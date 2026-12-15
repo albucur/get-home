@@ -1,0 +1,64 @@
+/* INTRO (M2) styles. Same stage rules: nothing scrolls, art is at most about half the width. */
+.idots{display:flex;gap:5px;margin-right:6px}.idots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gh-dim)}.idots i.on{background:var(--gh-nominal);border-color:var(--gh-nominal)}
+.i-left{width:566px;flex:none;display:flex;flex-direction:column;gap:12px;min-height:0}
+.i-left.wide{width:600px}
+.i-art{width:566px;height:318px}
+.i-widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.i-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.i-lines{flex:1;min-height:0;background:var(--gh-panel);border:1px solid var(--gh-hair);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden;cursor:pointer}
+.i-more{font-size:10px;color:var(--gh-faint)}
+.i-chips{display:flex;flex-direction:column;gap:8px}
+.chipbtn{text-align:left;font:500 17px/1.3 var(--gh-sans);color:var(--gh-nominal);background:var(--gh-raised);border:1.5px solid var(--gh-line);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:48px}
+.chipbtn.on{border-color:var(--gh-orange);box-shadow:var(--gh-glow-orange);color:#fff}
+.erase{position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:none;cursor:crosshair;transition:opacity .4s}
+.erase.gone{opacity:0}
+.i-tap{position:absolute;z-index:6;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:2px solid var(--gh-text);background:rgba(6,10,20,.45);color:var(--gh-text);font:500 13px var(--gh-mono);letter-spacing:.14em;cursor:pointer;box-shadow:0 0 0 6px rgba(230,236,245,.15);animation:ipulse 1.6s ease-in-out infinite}
+@keyframes ipulse{50%{box-shadow:0 0 0 14px rgba(230,236,245,.05)}}
+.i-readout{position:absolute;right:14px;bottom:14px;z-index:6;font:500 30px var(--gh-mono);background:rgba(6,10,20,.82);border:1px solid var(--gh-line);border-radius:6px;padding:6px 12px}
+/* pods */
+.pods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pod{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:10px;border-radius:8px;border:1.5px solid rgba(242,169,59,.5);background:var(--gh-panel);color:var(--gh-text);cursor:pointer;min-height:96px;font-family:var(--gh-sans)}
+.pod b{font-size:14px;line-height:1.2}.pod small{font-size:12px;color:var(--gh-dim)}.pod.seen{background:var(--gh-raised)}.pod.open{border-color:var(--gh-line)}
+.i-read{flex:1}
+/* breaker */
+.bksv{width:600px;height:330px;display:block;background:var(--gh-void);border:1px solid var(--gh-line);border-radius:10px;margin-top:6px}
+.bksv line{stroke:#5C6C8E;stroke-width:3;stroke-linecap:round}.bksv circle{fill:#5C6C8E}
+.bksv .bus line{stroke:var(--gh-nominal)}
+.bksv .br.live line{stroke:var(--gh-nominal);filter:drop-shadow(0 0 3px rgba(188,208,238,.7))}.bksv .br.live circle{fill:var(--gh-nominal)}
+.bksv .load{fill:var(--gh-raised);stroke:var(--gh-line);stroke-width:2}.bksv .br.live .load{stroke:var(--gh-nominal)}
+.bksv .br.live .load.kay{stroke:var(--gh-cyan);filter:drop-shadow(0 0 6px rgba(79,216,235,.8))}
+.bksv text{fill:var(--gh-text);font:500 13px var(--gh-mono)}.bksv .bl,.bksv .tk{fill:var(--gh-dim);font-size:11px}
+.bksv .ret{stroke:var(--gh-line)}
+.bkrow{display:flex;gap:8px;margin-top:10px}
+.brk{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:8px;border:1.5px solid var(--gh-line);background:var(--gh-panel);color:var(--gh-text);cursor:pointer;font-family:var(--gh-sans)}
+.brk b{font-size:13px}.brk small{font:500 11px var(--gh-mono);color:var(--gh-dim)}
+.brk .lev{width:22px;height:44px;border-radius:4px;background:var(--gh-void);border:1px solid var(--gh-line);position:relative}
+.brk .lev::after{content:"";position:absolute;left:2px;right:2px;height:18px;border-radius:3px;background:var(--gh-nominal);top:2px;transition:top var(--gh-dur)}
+.brk.trip{border-color:var(--gh-amber)}.brk.trip .lev::after{top:12px;background:var(--gh-amber)}.brk.trip small{color:var(--gh-amber)}
+.brk.off .lev::after{top:22px;background:var(--gh-dim)}
+.i-tip{margin-top:10px;min-height:52px;font-size:17px}
+.i-left.wide.dark .bksv{filter:brightness(.7)}
+/* KAY boot */
+.i-kay{display:flex;gap:12px;flex:1;min-height:0}
+.holo-p.sm{width:180px;height:240px}
+/* comms */
+.ldsv.big{width:100%;height:170px;background:var(--gh-void);border:1px solid var(--gh-line);border-radius:10px;margin-top:6px}
+.ldsv .pulse2{fill:var(--gh-text);opacity:0}.ldsv .pulse2.go{opacity:1;animation:ldp2 4s linear infinite}
+@keyframes ldp2{from{cx:80px}to{cx:486px}}
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:12px 0}
+.it{display:flex;flex-direction:column;gap:3px;background:var(--gh-panel);border:1px solid var(--gh-hair);border-radius:8px;padding:6px;min-width:0}
+.it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;display:block}
+.it b{font-size:11px;line-height:1.15}.it small{font:500 10px var(--gh-mono);color:var(--gh-dim)}
+.it.locked .lk{aspect-ratio:1;border-radius:5px;border:1.5px dashed var(--gh-amber);display:flex;align-items:center;justify-content:center;font:500 11px var(--gh-mono);color:var(--gh-amber);background:repeating-linear-gradient(45deg,rgba(242,169,59,.08) 0 6px,transparent 6px 12px)}
+#ibars .bars{gap:24px}#ibars .bar1{width:280px}
+.kaybtn{margin-top:12px;display:flex;align-items:center;gap:12px;background:rgba(79,216,235,.07);border:1.5px solid rgba(79,216,235,.55);border-radius:10px;padding:8px 12px;cursor:pointer;color:#D6F6FB;font-family:var(--gh-sans);box-shadow:var(--gh-glow-cyan);width:100%}
+.kaybtn img{width:44px;height:56px;object-fit:cover;border-radius:6px}.kaybtn span{text-align:left;font:500 13px var(--gh-mono);letter-spacing:.12em}.kaybtn b{display:block;color:var(--gh-cyan)}
+#sc-tool .solsv .dial{fill:rgba(6,10,20,.6);stroke:#34466B;stroke-width:2}#sc-tool .solsv .used{fill:rgba(185,119,90,.35)}#sc-tool .solsv .hand{stroke:#E6ECF5;stroke-width:3}
+/* breach */
+svg.tape{position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:none;cursor:crosshair}
+svg.tape .band{fill:rgba(230,236,245,.06);stroke:rgba(230,236,245,.35);stroke-dasharray:6 5}
+svg.tape .tp{fill:#8A9AB8;stroke:#BCD0EE;stroke-width:1.5}
+.i-press .pv{font:500 52px var(--gh-mono);margin:6px 0}
+.i-hand{border-color:var(--gh-orange)}
+.i-art .tg,.i-art .cap{pointer-events:none}

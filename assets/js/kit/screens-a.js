@@ -2,9 +2,9 @@
 (function(){
  const E=GH.esc;
  /* budget bars: time and materials, with a hatched preview of a pending cost */
- GH.bars=function(st,pv){pv=pv||{};const B=GH_BUDGET;
+ GH.bars=function(st,pv,lab){pv=pv||{};const B=GH_BUDGET;
   const one=(k,u)=>{const b=B[k],now=st[k],p=pv[k]||0,w=Math.max(0,now)/b.max*100,pw=Math.min(p,Math.max(0,now))/b.max*100,low=now/b.max<.25;
-   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E(b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+' '+u+'</b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
+   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+' '+u+'</b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
   return '<div class="bars">'+one('time','sols')+one('mat','panels')+'</div>'};
  GH.state=function(){try{return JSON.parse(localStorage.getItem('gh.budget'))||{time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}catch(e){return {time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}};
  GH.saveState=s=>{try{localStorage.setItem('gh.budget',JSON.stringify(s))}catch(e){}};
@@ -13,8 +13,8 @@
  GH.screen('title',{render(stage){
   const f=GH.el('<div class="scr ttlcard" data-screen="title"><div class="bg"></div><div class="sh"></div>'+
    '<div class="lock"><img src="assets/art/title/patch.png" alt="Mission patch"><div class="vb"></div><div><div class="ticks"><i></i><i class="s"></i><i class="s"></i><i></i><b></b></div><h1><span>GET</span><span>HOME</span></h1><div class="rule"><svg width="34" height="14" viewBox="0 0 34 14"><path d="M1 10.5 L17 2 L33 10.5" fill="none" stroke="rgba(188,208,238,.8)" stroke-width="1.6"/></svg></div><div class="sub">NOSTOS</div></div></div>'+
-   '<div class="foot">MISSION 01 \u00b7 MARS</div><button class="b pri start" type="button">TAP TO START</button><span class="ver">'+GH.VERSION+'</span></div>');
-  f.addEventListener('click',()=>{location.hash='#/deck'});stage.appendChild(f);GH.hook('title',{ok:true});
+   '<div class="foot">MISSION 01 \u00b7 MARS</div><a class="b q deckb" href="#/deck">DEMO DECK</a><button class="b pri start" type="button">TAP TO START</button><span class="ver">'+GH.VERSION+'</span></div>');
+  f.addEventListener('click',e=>{if(e.target.closest('.deckb'))return;location.hash='#/intro/2'});stage.appendChild(f);GH.hook('title',{ok:true});
  }});
 
  /* DECK: the demo index. Every card and tool type, plus slots for the intro (M2) and the hab chapter (M3) */
@@ -26,7 +26,7 @@
   const F=GH.frame({id:'deck',title:'DEMO DECK \u00b7 FOUNDATION',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">EVERY CARD AND TOOL TYPE, ONE WORKING EXAMPLE EACH</span><div class="grow"></div>'});
   F.body.innerHTML='<div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
    '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:30px">'+p[1]+'</button>').join('')+'</div></div>'+
-   '<div class="tile slot"><span class="eyebrow">CHAPTER SLOT \u00b7 M2</span><b>Intro: ten beats</b><small>Waking alone to the breach</small></div>'+
+   '<a class="tile" href="#/intro/1" data-go="intro"><span class="eyebrow">CHAPTER \u00b7 INTRO</span><b>Intro: ten beats</b><small>Waking alone to the breach. About 4 minutes</small></a>'+
    '<div class="tile slot"><span class="eyebrow">CHAPTER SLOT \u00b7 M3</span><b>The hab: builds 1 and 2</b><small>Hull Breach, Breathe</small></div></div>';
   F.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
   stage.appendChild(F.root);GH.hook('deck',{tiles:TILES.length,pops:POPS.length});

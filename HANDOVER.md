@@ -4,8 +4,10 @@ Owner: Gerry Hendley (Eastern Time). The player is a 14-year-old. Teaching is th
 
 ## Milestones
 - **M1 foundation: done** (Tue Dec 15 2026 3:10 PM ET). Shell, interface kit, THE CODE, drawing cards, pop-ups, every tool type once.
-- **M2 intro: next.** Ten beats in `/workspace/get-home/intro-beats.docx` (approved: KAY starts offline, Avram resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
-- **M3 hab chapter, builds 1 and 2.** Slot: `chapters/hab/builds.js`. Plan source: `/workspace/get-home/overnight-review/src/setup.tsx` (build 1 tables DESIGNS, BUDGET, HINTS). Story scripts: `/workspace/get-home/story-panels/stories_v2.json` and `hab-story-scripts.docx`.
+- **M2 intro: done** (Tue Dec 15 2026 3:40 PM ET). Engine `chapters/intro/intro.js`, words `chapters/intro/beats.js`, styles `chapters/intro/intro.css`, art `assets/art/intro/` (all reused frames). The breaker is a drawn SVG in intro.js, not the UI kit's `.gh-breaker`. Hook `GH_HOOKS.intro` (`next()`, `act()` does the pending hands-on step, `flip(k)`, `brk`, `pressure`). Test `tests/m2.test.mjs`.
+- **M2 brief (for reference).** Ten beats in `/workspace/get-home/intro-beats.docx` (approved: KAY starts offline, Avram resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
+- **M3 hab chapter, builds 1 and 2: next.** The intro's last beat hands off with a placeholder card (opens the hoop stress card); point it at build 1 in `chapters/intro/beats.js` (beat 10) when M3 lands. Then publish once, when Gerry says so.
+- **M3 detail.** Slot: `chapters/hab/builds.js`. Plan source: `/workspace/get-home/overnight-review/src/setup.tsx` (build 1 tables DESIGNS, BUDGET, HINTS). Story scripts: `/workspace/get-home/story-panels/stories_v2.json` and `hab-story-scripts.docx`.
 
 ## How to work (Gerry's hard rules)
 - Propose a short milestone plan before big builds; one milestone at a time.

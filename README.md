@@ -5,7 +5,7 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 ## Where things are
 | Path | What |
 |---|---|
-| `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/deck`, `#/code`, `#/code/<card id>`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
+| `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/intro/<1-10>`, `#/deck`, `#/code`, `#/code/<card id>`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
 | `assets/js/core/app.js` | Stage scaling, router, screen frame (top bar, body, bottom bar with the version bottom right), KAY line, swipe, test hooks (`window.GH_HOOKS`) |
 | `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (`/workspace/get-home/vault`). Patched, see PATCH-LIST.md |
 | `assets/js/kit/tools-extra.js` | New math pop-ups: hoop stress, hole shape (stress concentration), partial pressure, balance (three chemistry cards) |
@@ -13,12 +13,13 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 | `assets/js/kit/screens-a.js, screens-b.js` | Title, deck, THE CODE vault, story slider, trade-off, light-delay hints, KAY holo panel, code blocks, typed code, ROCKET EQ calculator |
 | `assets/css/` | Get Home tokens and kit CSS (from `/workspace/get-home/ui-kit`), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
 | `data/` | All words and numbers: `code-cards.js` (drawing cards, pop-up wiring), `drawings.js`, `stories.js`, `kit.js` (trade-off, hints, KAY, blocks, typed, calculator), `layouts/circuits.js` (saved circuit layouts) |
-| `chapters/intro/beats.js` | Slot for M2 (the ten intro beats) |
+| `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
 | `chapters/hab/builds.js` | Slot for M3 (builds 1 and 2) |
-| `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1 |
+| `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1 or M2; `assets/art/intro/` holds reused teaser frames and inventory tiles |
+| `tests/m2.test.mjs` | Plays the whole intro end to end with real taps and drags; `--shots` writes `shots/m2/` |
 | `tests/m1.test.mjs` | Playwright PASS/FAIL test of every screen. `cd tests && npm install && node m1.test.mjs --shots` (needs Chrome at /usr/bin/google-chrome or `CHROME=`) |
 | `tools/` | `dump_layout.mjs` (make the saved circuit layouts), `patch_sourcecode.py` (record of the engine patch), `analog-gh.svg` (circuit skin source) |
-| `shots/m1/` | One screenshot per screen type |
+| `shots/m1/`, `shots/m2/` | One screenshot per screen type (M1) and per intro beat (M2) |
 
 ## Rules this code follows
 - Colours: navy, rust for Mars, orange only for primary actions, amber warnings, red critical, cyan only for KAY. No green (the test checks).

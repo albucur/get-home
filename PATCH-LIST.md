@@ -9,3 +9,4 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 | P3 | assets/vendor/diagrams/logidrom.js (1.3.0) | The published build has a misplaced quote in its last line (syntax error); fixed copy from /workspace/get-home/diagrams-poc/vendor | Gates render at all |
 | P4 | assets/vendor/diagrams/skin.js | Get Home circuit skin (from analog-gh.svg): GH colours, IBM Plex Mono labels, added switch symbols | Circuits in the Get Home look |
 | P5 | data/kit.js | Trade-off option B text: "damaged section" (was a banned word) | Banned-word rule |
+| P6 | assets/js/kit/screens-a.js (our code, changed for M2) | `GH.bars(st,pv,lab)` takes label overrides; the title tap starts the intro (`#/intro/2`), DEMO DECK button opens the deck; the deck's intro slot is now a live tile | The intro reuses the bars with sol and panel labels |

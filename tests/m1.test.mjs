@@ -35,7 +35,7 @@ await p.goto(URL0);await p.evaluate(()=>localStorage.clear());await p.goto(URL0+
 /* 1 title */
 ok('title: shows',!!(await p.$('.ttlcard h1')));ok('title: version bottom right',await p.evaluate(()=>{const r=document.querySelector('.ttlcard .ver').getBoundingClientRect();return r.right>1100&&r.bottom>790}));
 await layout('title');await grab('title');await shot('01-title.png');
-await p.click('.ttlcard');await wait(400);ok('title: tap goes to deck',await p.evaluate(()=>document.body.dataset.screen==='deck'));
+await p.click('.ttlcard h1');await wait(400);ok('title: tap starts the intro',await p.evaluate(()=>document.body.dataset.screen==='intro'));await go('#/deck',400);
 /* 2 deck */
 await layout('deck');await green('deck');await grab('deck');await shot('02-deck.png');
 /* 3 THE CODE */

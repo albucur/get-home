@@ -1,7 +1,7 @@
 /* GET HOME app core: fixed 1180x820 stage scaled to fit, hash router, screen frame, small helpers, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.1.0 · M1';
+ const VERSION='BUILD 0.2.0 · M2';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
