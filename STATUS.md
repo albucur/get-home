@@ -5,7 +5,7 @@ Updated Tue Dec 15 2026 4:05 PM ET. Version on screen: BUILD 0.3.0 · M3.
 ## What's live
 M1 (foundation), M2 (intro) and M3 (the hab chapter, builds 1 and 2) are finished and verified on the box, archived as site-v02 and site-v03 (box and bot store, SHA-256 verified) and pushed to GitHub albucur/get-home.
 **Published once for the batch:** main on GitHub = the staging commit that carries this file, built and re-tested from a clean clone first. Backup branch: `backup/main-<first 7 characters of that commit>` (there was no main on GitHub before, so the backup points at the published commit).
-**Live site: pending Pages enablement.** Expected URL once Gerry turns on GitHub Pages (Settings, Pages, branch main, folder / root): https://albucur.github.io/get-home/
+**Live site: https://albucur.github.io/get-home/** (GitHub Pages from main, root). v03 (BUILD 0.3.0 · M3) published Tue 2026-12-15, 4:30 PM ET. Live checks against the live URL: m1 169, m2 75, m3 325, all PASS.
 
 ## M3: the hab chapter, `#/hab/1/1` to `#/hab/2/11`
 Intro beat 10 now hands off straight into build 1. Every choice is logged, costs carry forward on the time and materials bars, and every branch comes back together. Nothing locks the player out.
@@ -47,7 +47,6 @@ Title card, demo deck, THE CODE (now 15 cards: 10 law cards and 5 drawing cards)
 - All three suites re-run against a clean clone of staging before publishing.
 
 ## Waiting on Gerry
-- Turn on GitHub Pages (main, root). Then the site is at https://albucur.github.io/get-home/
 - Build 2's scrubber costs (sols and panels) are DEMO numbers. Keep or give real ones.
 - The typed-code KAY hints still need a server function holding an API key. Not built; the hint button is a labelled stub.
 
