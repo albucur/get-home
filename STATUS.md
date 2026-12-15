@@ -3,7 +3,7 @@
 Updated Tue Dec 15 2026 3:10 PM ET. Version on screen: BUILD 0.1.0 · M1.
 
 ## What's live
-Nothing is published. M1 (foundation) is finished and verified on the box at `/workspace/get-home/app`, committed on the staging branch, archived as site-v01.
+Nothing is published. M1 (foundation) is finished and verified on the box at /workspace/get-home/app, archived as site-v01 (box and bot store, SHA-256 verified), and pushed to GitHub albucur/get-home on the staging branch only. main is not pushed.
 
 ## M1: what is built
 - Title card B v2 (live HTML, night horizon, patch, version bottom right). Tap to start.
