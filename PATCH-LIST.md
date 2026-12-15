@@ -10,3 +10,8 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 | P4 | assets/vendor/diagrams/skin.js | Get Home circuit skin (from analog-gh.svg): GH colours, IBM Plex Mono labels, added switch symbols | Circuits in the Get Home look |
 | P5 | data/kit.js | Trade-off option B text: "damaged section" (was a banned word) | Banned-word rule |
 | P6 | assets/js/kit/screens-a.js (our code, changed for M2) | `GH.bars(st,pv,lab)` takes label overrides; the title tap starts the intro (`#/intro/2`), DEMO DECK button opens the deck; the deck's intro slot is now a live tile | The intro reuses the bars with sol and panel labels |
+| P7 | assets/js/core/app.js (our code, changed for M3) | `GH.ret()`: a screen opened from a hab build shows a BUILD button back to it instead of DECK (sessionStorage `gh.ret`, cleared on deck, title and intro) | Stories, drawings and THE CODE can be visited mid-build without losing the place |
+| P8 | assets/js/kit/screens-a.js (our code) | Story slider bar shows BACK TO BUILD when opened from a build; the deck's hab slot is a live tile to `#/hab/1/1` | Same |
+| P9 | assets/css/kit.css (override of the vault engine's sourcecode.css) | `#sc-holo` LAW DECRYPTED panel: 940 px wide, cards in two columns, no internal scroll; JSXGraph info box hidden | Build 1 decrypts six cards at once; nothing may scroll |
+| P10 | assets/js/engines/drawings.js, data/drawings.js, data/code-cards.js | New drawing card d_hyst (hysteresis, JSXGraph), decrypted with build 2 | Build 2's drawing card |
+| P11 | chapters/intro/intro.js | Beat 10 hand-off now opens build 1 (`#/hab/1/1`) | M3 |

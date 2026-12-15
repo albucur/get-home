@@ -1,7 +1,7 @@
 /* GET HOME app core: fixed 1180x820 stage scaled to fit, hash router, screen frame, small helpers, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.2.0 · M2';
+ const VERSION='BUILD 0.3.0 · M3';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -22,16 +22,19 @@ window.GH=(function(){
   const f=el('<div class="scr gh" data-screen="'+esc(o.id||'')+'">'+
    '<div class="top"><span class="gh-led gh-led--nominal"></span><div><div class="gh-stencil" style="font-size:12px;line-height:1">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+
    (o.right||'')+(o.kayLinked===false?'':'<span class="gh-led gh-led--cyan"></span><span class="mono" style="color:var(--gh-cyan)">KAY LINKED</span>')+
-   (o.home===false?'':'<a class="b q" href="#/deck" data-act="deck" style="height:38px;padding:0 14px">DECK</a>')+'</div>'+
+   (o.home===false?'':(ret()&&o.id!=='hab'?'<a class="b q" href="'+esc(ret())+'" data-act="ret" style="height:38px;padding:0 14px">\u25c2 BUILD</a>':'<a class="b q" href="#/deck" data-act="deck" style="height:38px;padding:0 14px">DECK</a>'))+'</div>'+
    '<div class="body"></div><div class="bar">'+(o.bar||'')+'<span class="ver">'+VERSION+'</span></div></div>');
   return {root:f,body:f.querySelector('.body'),bar:f.querySelector('.bar')};
  }
  let leave=null;
+ /* return-to-build: a screen opened from a hab build (story, drawing, THE CODE) shows a BUILD button that goes back to it */
+ function ret(){try{return sessionStorage.getItem('gh.ret')}catch(e){return null}}
  function route(){
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,''))||'title';const [id,...args]=h.split('/');
   const def=screens[id]||screens.title;
   try{if(leave)leave()}catch(e){console.error(e)}leave=null;
   document.querySelectorAll('#sc-tool,#sc-holo').forEach(x=>x.remove());const dl=document.getElementById('sc-detail');if(dl)dl.classList.remove('on');
+  try{if(id==='hab')sessionStorage.setItem('gh.ret',location.hash);else if(id==='deck'||id==='title'||id==='intro'||!screens[id])sessionStorage.removeItem('gh.ret')}catch(e){}
   const s=stage();s.innerHTML='';document.body.dataset.screen=screens[id]?id:'title';
   const r=def.render(s,args)||{};leave=r.leave||null;
   window.dispatchEvent(new CustomEvent('gh-screen',{detail:id}));
@@ -41,7 +44,7 @@ window.GH=(function(){
  function swipe(node,onLeft,onRight){let x0=null,y0=0;node.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
   node.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?onLeft():onRight()}})}
  function start(){addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {VERSION,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
+ return {VERSION,ret,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */

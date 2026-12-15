@@ -39,3 +39,11 @@
   who:'Galileo (first beam strength study); Euler and Bernoulli (the beam theory used today)',when:'1638; about 1750',
   limits:'Assumes a straight beam that bends only a little and stays elastic. Point loads, overhangs or fixed ends change the numbers.',bonus:''});
 })();
+/* Build 2 drawing card: hysteresis (the IF/ELSE rule with two thresholds), decrypted with build 2's laws */
+(function(){const i=PW_SC.findIndex(c=>c.id==='photo');PW_SC.splice(i+1,0,{id:'d_hyst',ch:2,sub:1,b:'BUILD 2 · AIR',topic:'Logic',kind:'draw',draw:'hyst',title:'Hysteresis: two numbers stop the chatter',
+ plain:'A rule that switches at one number flips back and forth when a wobbly reading sits near it. Give it two numbers, one to switch on and a lower one to switch off, and let it remember what it was doing in between.',
+ eq:'\\text{ON if } \\S{c}{c}>\\S{con}{c_{\\text{on}}},\\quad \\text{OFF if } \\S{c}{c}<\\S{coff}{c_{\\text{off}}}',eqFull:null,
+ sym:[['c','c','the CO\u2082 reading','parts per million (ppm)'],['con','c_{\\text{on}}','the number that switches the fan on','ppm'],['coff','c_{\\text{off}}','the lower number that switches it off','ppm']],
+ ex:'The sensor wobbles about 300 ppm top to bottom. ON at 4,600 and OFF at 4,000 leaves a 600 ppm gap: the fan switches a handful of times in 20 minutes instead of hundreds.',
+ who:'The on-off controller with a dead band, as in a home thermostat',when:'everyday control',
+ limits:'The gap must be wider than the sensor noise, but every extra ppm of gap lets the CO\u2082 swing further. A sensor stuck at one value fools any rule; that needs a second sensor.',bonus:''})})();

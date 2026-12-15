@@ -27,7 +27,7 @@
   F.body.innerHTML='<div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
    '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:30px">'+p[1]+'</button>').join('')+'</div></div>'+
    '<a class="tile" href="#/intro/1" data-go="intro"><span class="eyebrow">CHAPTER \u00b7 INTRO</span><b>Intro: ten beats</b><small>Waking alone to the breach. About 4 minutes</small></a>'+
-   '<div class="tile slot"><span class="eyebrow">CHAPTER SLOT \u00b7 M3</span><b>The hab: builds 1 and 2</b><small>Hull Breach, Breathe</small></div></div>';
+   '<a class="tile" href="#/hab/1/1" data-go="hab"><span class="eyebrow">CHAPTER \u00b7 THE HAB</span><b>Builds 1 and 2</b><small>Hull Breach, then Breathe</small></a></div>';
   F.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
   stage.appendChild(F.root);GH.hook('deck',{tiles:TILES.length,pops:POPS.length});
  }});
@@ -73,7 +73,7 @@
  GH.screen('story',{render(stage,args){
   const S=GH_STORIES[args[0]]||GH_STORIES.comet;let i=0;const N=S.panels.length;
   const F=GH.frame({id:'story',title:'STORY \u00b7 '+S.build.replace(/^BUILD \d+ \u00b7 /,''),right:'<span class="mono">TOLD BETWEEN BUILDS</span>',
-   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div><a class="b" href="#/deck">SKIP STORY</a><a class="b pri" href="#/deck">BACK TO DECK</a><span style="width:60px"></span>'});
+   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div>'+(GH.ret()?'<a class="b pri" href="'+E(GH.ret())+'">BACK TO BUILD</a>':'<a class="b" href="#/deck">SKIP STORY</a><a class="b pri" href="#/deck">BACK TO DECK</a>')+'<span style="width:60px"></span>'});
   F.body.innerHTML='<div class="sl-left"><div class="art sl-art gh-brackets gh-screws"><img alt=""><button class="tz l" type="button" aria-label="Previous panel">\u2039</button><button class="tz r" type="button" aria-label="Next panel">\u203a</button><span class="tg"></span></div>'+
    '<div class="sl-nav"><button class="arrow" id="prev" type="button" aria-label="Previous">\u2039</button><div class="dots">'+S.panels.map(()=>'<i class="dot"></i>').join('')+'</div><button class="arrow" id="nextp" type="button" aria-label="Next">\u203a</button></div></div>'+
    '<div class="sl-right"><div class="hd"><h1>'+E(S.title)+'</h1><div class="row"><span class="chip">'+E(S.era)+'</span>'+(S.tag?'<span class="chip amb">'+E(S.tag)+'</span>':'')+'</div></div><div class="sl-txt gh-brackets" id="txt"></div></div>';

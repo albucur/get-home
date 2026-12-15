@@ -1,13 +1,15 @@
 # HANDOVER · GET HOME app (for a bot with zero context)
 
-Owner: Gerry Hendley (Eastern Time). The player is a 14-year-old. Teaching is the unspoken goal; it must stay engaging, true to the Get Home world, nothing cartoonish.
+Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspoken goal; it must stay engaging, true to the Get Home world, nothing cartoonish.
 
 ## Milestones
 - **M1 foundation: done** (Tue Dec 15 2026 3:10 PM ET). Shell, interface kit, THE CODE, drawing cards, pop-ups, every tool type once.
 - **M2 intro: done** (Tue Dec 15 2026 3:40 PM ET). Engine `chapters/intro/intro.js`, words `chapters/intro/beats.js`, styles `chapters/intro/intro.css`, art `assets/art/intro/` (all reused frames). The breaker is a drawn SVG in intro.js, not the UI kit's `.gh-breaker`. Hook `GH_HOOKS.intro` (`next()`, `act()` does the pending hands-on step, `flip(k)`, `brk`, `pressure`). Test `tests/m2.test.mjs`.
 - **M2 brief (for reference).** Ten beats in `/workspace/get-home/intro-beats.docx` (approved: KAY starts offline, Avram resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
-- **M3 hab chapter, builds 1 and 2: next.** The intro's last beat hands off with a placeholder card (opens the hoop stress card); point it at build 1 in `chapters/intro/beats.js` (beat 10) when M3 lands. Then publish once, when Gerry says so.
-- **M3 detail.** Slot: `chapters/hab/builds.js`. Plan source: `/workspace/get-home/overnight-review/src/setup.tsx` (build 1 tables DESIGNS, BUDGET, HINTS). Story scripts: `/workspace/get-home/story-panels/stories_v2.json` and `hab-story-scripts.docx`.
+- **M3 hab chapter: done** (Tue Dec 15 2026 4:05 PM ET). Player `chapters/hab/hab.js` (one renderer per stage kind: talk, cut, fermi, sequence, hints, trade, stress, stories, drawing, decrypt, watch, ifelse, field), words and numbers `chapters/hab/builds.js`, styles `chapters/hab/hab.css`, art `assets/art/hab/` and `assets/art/story/<slug>/` (all reused). Route `#/hab/<build>/<stage>`. Choices live in localStorage `gh.hab` (per build: guess, why, cuts, fermi, order, lock, yield, design, corner, scrub, vars1/vars2, f...). Budget bars use `gh.budget` as before. Hook `GH_HOOKS.hab` (`do` holds each stage's actions). Screens opened from a build (story, drawing, THE CODE) show a BUILD button back (sessionStorage `gh.ret`, PATCH-LIST P6/P7). Test `tests/m3.test.mjs`.
+- **Numbers.** Cabin 88 kPa, r 2.0 m, 6061-T6 yield 276 MPa, SF 2. Peak = K p r / t (K: round 2.5, rounded 4, sharp 10). Design A joint 4 mm (SF 2.51, yields at 221 kPa); design C bare 3 mm at 56.5 kPa (SF 2.93, 166 kPa). The fan sim (`GH_FANSIM`) and the field-test rates are DEMO tuning, marked in builds.js.
+- **Published** once after M3 (see STATUS). Next publish only when Gerry asks, same steps: clean clone, all suites, secret scan, backup branch, fast-forward main.
+- **Next: build 3** (Keep the Lights On). Add it as a third entry in `GH_HAB.builds`; the player needs no changes for the existing stage kinds.
 
 ## How to work (Gerry's hard rules)
 - Propose a short milestone plan before big builds; one milestone at a time.
@@ -29,4 +31,4 @@ Owner: Gerry Hendley (Eastern Time). The player is a 14-year-old. Teaching is th
 ## Known limits
 - Circuit layout tuning is a top pad only so far; per-part nudges are supported in `tools/dump_layout.mjs` but not yet needed.
 - Typed code has no KAY hints (needs a server key, not in M1). The checker runs in a Web Worker with a 1.5 s limit.
-- Only the Comet story has art in the app; the other four stories come with M3.
+- All five hab stories are in the app. Stories for builds 3 onward are not written yet.

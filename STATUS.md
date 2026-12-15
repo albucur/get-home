@@ -1,46 +1,65 @@
 # STATUS · GET HOME app
 
-Updated Tue Dec 15 2026 3:40 PM ET. Version on screen: BUILD 0.2.0 · M2.
+Updated Tue Dec 15 2026 4:05 PM ET. Version on screen: BUILD 0.3.0 · M3.
 
 ## What's live
-Nothing is published. M1 (foundation) and M2 (intro) are finished and verified on the box at /workspace/get-home/app, archived as site-v01 and site-v02 (box and bot store, SHA-256 verified), and pushed to GitHub albucur/get-home on the staging branch only. main is not pushed. Publishing happens once, after M3.
+M1 (foundation), M2 (intro) and M3 (the hab chapter, builds 1 and 2) are finished and verified on the box, archived as site-v02 and site-v03 (box and bot store, SHA-256 verified) and pushed to GitHub albucur/get-home.
+**Published once for the batch:** main on GitHub = the staging commit that carries this file, built and re-tested from a clean clone first. Backup branch: `backup/main-<first 7 characters of that commit>` (there was no main on GitHub before, so the backup points at the published commit).
+**Live site: pending Pages enablement.** Expected URL once Gerry turns on GitHub Pages (Settings, Pages, branch main, folder / root): https://albucur.github.io/get-home/
+
+## M3: the hab chapter, `#/hab/1/1` to `#/hab/2/11`
+Intro beat 10 now hands off straight into build 1. Every choice is logged, costs carry forward on the time and materials bars, and every branch comes back together. Nothing locks the player out.
+**Build 1 · Hull Breach (10 stages)**
+1. Two problems: the crisis lines, then KAY asks what happened to the wall (3 answers, all logged).
+2. Why it split along its length: KAY's fixed line "The wall split along its length, not around it. Tell me why.", a 3-way Socratic choice, then The Cut (cut the hab along and around, by button or knife drag): p r / t vs p r / 2t. Hoop stress pop-up.
+3. Ballpark: force on a 1 m hatch at 88 kPa (about 69,000 N, 7 tonnes on Earth).
+4. The airlock, first code: put five program steps in order and run them (each wrong order fails for its own reason), then fix the interlock: OR or AND. SEE IT WORK opens the AND drawing card.
+5. What do we design to: the hint ladder with light-delay cost, then pick 276 or 310 MPa for the sheet.
+6. Seal the seam: three designs (doubler at full cabin pressure, spherical liner, exploration atmosphere at 56.5 kPa), each costing sols and panels. Change your mind any time; the cost is refunded.
+7. Stress test: corner shape (round, rounded, sharp), pressure ramp and 1,000 cycles on the design you chose. Sharp bursts, rounded fails the safety factor, round passes. The liner gets a proof test. A 310 MPa sheet gets caught here.
+8. Stories: The Comet and the tea-leaf leak hunt on the story slider.
+9. Design review (step 1: question every requirement), with lines for each design, KAY recalls your first guess, then LAW DECRYPTED files build 1's six cards in THE CODE.
+10. Watch before tomorrow: two videos, then build 2.
+**Build 2 · Breathe (11 stages)**
+1. The fan that can't decide: 3-way Socratic choice.
+2. Ballpark: lithium hydroxide for 30 sols (about 33 kg), with the balance-the-atoms pop-up.
+3. Code, one number: IF co2 > FAN_AT. It always chatters.
+4. How wide a gap: build 2's hint ladder (optional).
+5. Code, two numbers: IF / ELSE IF / ELSE with FAN_ON_AT and FAN_OFF_AT. Small gaps chatter, a wrong order or a too-high line is caught, and after three misses KAY offers her numbers.
+6. Pick a scrubber: canisters, regenerable bed or algae (costs are DEMO tuning).
+7. Field test: switch on the faults (scrubber fails, sensor stuck at zero, a sleeper wakes early), find the hour it tips over, and fix it with a second sensor and a second scrubber.
+8. Stories: Apollo 13, BIOS-3, Biosphere 2.
+9. Drawing card: the new hysteresis card (live JSXGraph drawing).
+10. The laws of air: branch lines, then LAW DECRYPTED files build 2's cards, including the new hysteresis card.
+11. Watch before tomorrow: two videos, then THE CODE.
+All five hab stories are in the app with their panels. Videos: four YouTube links from the approved plan; title and channel checked on YouTube 15 Dec 2026. No new art: every image is existing art.
 
 ## M2: the intro (ten beats, about 4 minutes), `#/intro/1` to `#/intro/10`
-1. Title: tap to start (a small DEMO DECK button opens the deck).
-2. Wake alone: wipe the frost off the visor with a finger; Mom's recorded scheduler nag.
-3. The pods: tap COMMANDER (MOM), PILOT (DAD), SURGEON, then the open fourth.
-4. Breaker puzzle: a small drawn circuit (bus, three breakers, three loads). Reset the tripped KAY CORE breaker: OFF first, then ON. The wrong breakers give feedback.
-5. KAY boots: glitch, memory scrambled / reasoning fine, prime check catches 91 = 7 x 13, the Martian nod, then the plain line that Avram is 14 and the Commander's son. Tap the dial: 88 kPa.
-6. The pods with KAY, ending "Then we get all four of you home."
-7. The window: wipe the dust off, see Kestrel.
-8. Calling Earth: type the call, watch the light delay (11:24 there, 22:48 for the earliest reply).
-9. Inventory: time and materials bars, the seven items (one locked), set panels aside, and KAY's first holo panel (a sol dial).
-10. Hull breach: pressure falls from 88 kPa; drag tape along the seam; hand-off card into build 1 (opens the hoop stress card; build 1 itself arrives with M3).
-No descent log in the intro. Pressure is 88 kPa throughout. No new art: every beat reuses existing frames.
+Title, wake alone, pods, breaker puzzle, KAY boots, pods with KAY, window and Kestrel, calling Earth with the light delay, inventory with KAY's sol holo panel, hull breach and the hand-off into build 1. Pressure is 88 kPa throughout; no descent log in the intro.
 
 ## M1: what is built
-- Title card B v2 (live HTML, night horizon, patch, version bottom right). Tap to start.
-- Demo deck: one tile per card or tool type, chips for every math pop-up, slots for the intro (M2) and the hab chapter (M3).
-- THE CODE: 14 cards (10 law cards + 4 drawing cards), LITE / DEEP CODE switch, tap-a-symbol legend, KaTeX with chemistry, paged grid, card detail in two columns, LAW DECRYPTED hologram with a demo "finish next build" button.
-- Drawing cards (law + live diagram): beam (JSXGraph), hydraulic line (JSXGraph), circuit (netlistsvg + elkjs, saved tuned layout), AND/NAND airlock gate (logidrom, patched copy).
-- Math pop-ups: 13 in total. New: hoop stress (with the two cuts), hole shape, partial pressure, and balance-the-atoms for LiOH, garden and Sabatier. Every law card now has at least one.
-- Story slider (The Comet, 4 panels), trade-off choice with time and materials bars, light-delay hint ladder, KAY holo panel with the boot and prime self-check, code blocks (drag or tap), typed code (hidden checks in the browser), ROCKET EQ calculator.
+Title card, demo deck, THE CODE (now 15 cards: 10 law cards and 5 drawing cards), drawing cards (beam, hydraulic, circuit, AND gate, hysteresis), 13 math pop-ups, story slider, trade-off, hint ladder, KAY holo panel, code blocks, typed code, ROCKET EQ calculator.
 
-## Test results
-`tests/m2.test.mjs` (the whole intro, real taps and drags, 1180x820, 2x): **75 PASS, 0 FAIL**. Screenshots: `shots/m2/` (one per beat, plus the holo panel).
-`tests/m1.test.mjs` at 1180x820, 2x: **168 PASS, 0 FAIL (title now starts the intro)**. Covers: every screen has no scroll, nothing off screen, no clipped text, no green, no banned words, no console errors; every card detail fits; every pop-up opens, fits and responds; every diagram renders and responds; the numbers in the beam, hydraulic, circuit, gate, light delay, trade-off, blocks, typed code and calculator.
+## Test results (1180x820, 2x)
+- `tests/m3.test.mjs` (both builds, every branch, real taps and drags where it matters): **325 PASS, 0 FAIL**. Screenshots: `shots/m3/` (one per screen type).
+- `tests/m2.test.mjs` (the whole intro): **75 PASS, 0 FAIL**.
+- `tests/m1.test.mjs` (every kit screen, card and pop-up): **169 PASS, 0 FAIL**.
+- All three suites re-run against a clean clone of staging before publishing.
 
 ## Waiting on Gerry
-- Say "publish" when you want a live site (not needed for M1).
-- Which drawing-card topics to add next, and whether the beam belongs in build 9.
-- The typed-code KAY hints need a server function holding an API key. Not built; the hint button is a labelled stub.
+- Turn on GitHub Pages (main, root). Then the site is at https://albucur.github.io/get-home/
+- Build 2's scrubber costs (sols and panels) are DEMO numbers. Keep or give real ones.
+- The typed-code KAY hints still need a server function holding an API key. Not built; the hint button is a labelled stub.
 
 ## Please test (on the iPad)
-0. Intro: play #/intro/1 to the end. Wipe the visor and window with a finger, reset the breaker, drag the tape.
-1. Title: tap anywhere starts the intro; DEMO DECK opens the deck. Deck: open each tile.
-2. THE CODE: switch LITE / DEEP, open a card, tap symbols, open a pop-up, press FINISH NEXT BUILD.
-3. Drag the knobs in the hoop and partial pressure pop-ups with a finger.
-4. Circuit: tap the switch in the drawing. Gate: tap A and B in the drawing.
-5. Story slider: swipe and tap the art edges.
-6. Code blocks: drag a block into a slot with a finger.
-7. Typed code: type with the iPad keyboard and run the checks.
+1. Play the intro to the end and tap START BUILD 1.
+2. Build 1, stage 2: drag a knife line along the hab, then around it, with a finger.
+3. Stage 4: put the airlock steps in order with the arrows, run a wrong order first, then tap SEE IT WORK and come back with the BUILD button.
+4. Stage 5: ask Earth and watch the sols drop; pick 310 MPa once, then see the stress test catch it.
+5. Stage 6 and 7: try each design and each corner shape. Drag the pressure slider.
+6. Stage 8: open both stories, swipe the panels, and tap BACK TO BUILD.
+7. Build 2, stages 3 and 5: drag the threshold sliders and run. Find a quiet gap yourself before KAY offers hers.
+8. Stage 7: switch faults and fixes on and off; read the tip-over hour.
+9. Stage 9: open the drawing card and drag the two lines.
+10. Tap each video link (opens YouTube in a new tab).
+11. Earlier milestones: the intro (visor, breaker, tape), the deck, THE CODE, pop-up knobs, the circuit and gate drawings, code blocks and typed code.

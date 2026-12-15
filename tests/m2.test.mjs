@@ -62,7 +62,7 @@ while(guard++<400){const h=await hook();{const key=h.beat+":"+h.i+":"+h.pending;
  if(h.i>=h.steps&&nb.includes('NEXT BEAT')){await closeBeat(h.beat)}
  await p.click('#next');await wait(h.i>=h.steps?500:120)}
 await closeBeat(10);
-ok('whole intro walked, beats 1-10',seen.size===10,[...seen]);ok('ends at the build 1 hand-off',(await hook()).done.includes('handoff')&&!!(await p.$('a[href="#/code/hoop"]')));
+ok('whole intro walked, beats 1-10',seen.size===10,[...seen]);ok('ends at the build 1 hand-off',(await hook()).done.includes('handoff')&&!!(await p.$('a[href="#/hab/1/1"]')));
 const all=texts.join('\n');
 ok('beat 5: Avram is fourteen and the Commander\u2019s son, the line right after the Martian joke',await p.evaluate(()=>{const S=GH_INTRO.beats[4].steps.map(x=>x.x||'');const j=S.findIndex(t=>t.includes('credit back'));return j>=0&&/fourteen/.test(S[j+1])&&/Commander/.test(S[j+1])}));
 ok('beat 5: prime self-check catches 91 = 7 x 13',all.includes('91 is 7 times 13'));

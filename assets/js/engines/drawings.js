@@ -61,6 +61,32 @@
   const fi=$('#f'),si=$('#s');fi.addEventListener('input',()=>{F1=+fi.value;upd()});si.addEventListener('input',()=>{st=+si.value;upd()});upd();
   Object.assign(hook,{ready:true,set(f,s){if(f!=null){F1=f;fi.value=f}if(s!=null){st=s;si.value=s}upd()},get(){return {F1,st,p:p(),F2:p()*1e6*A2*1e-4,over:p()>RATE}}});
  };
+ /* HYSTERESIS (JSXGraph): build 2's fan rule. Uses the same fan sim as the build (GH_FANSIM in chapters/hab/hab.js). */
+ R.hyst=function(body,fig,D,hook){
+  const F=GH_HAB.fan,NOM=css('--gh-nominal'),TXT=css('--gh-text'),DIM=css('--gh-dim'),AMB=css('--gh-amber'),RED=css('--gh-red');
+  let on=4600,off=4000;
+  body.querySelector('#ctl').innerHTML='<div class="eyebrow">FAN_ON_AT (ppm)</div><input id="hon" class="rng" type="range" min="'+F.min+'" max="'+F.max+'" step="'+F.step+'" aria-label="Fan on threshold"><div class="eyebrow">FAN_OFF_AT (ppm)</div><input id="hoff" class="rng" type="range" min="'+F.min+'" max="'+F.max+'" step="'+F.step+'" aria-label="Fan off threshold">';
+  body.querySelector('#rd').innerHTML='<div class="reads"><span>gap</span><b id="hg"></b><span>fan switches in 20 min</span><b id="hs"></b><span>peak CO\u2082</span><b id="hp"></b><span>status</span><b id="ht"></b></div>';
+  fig.innerHTML='<div id="jx" class="jxgbox" style="width:600px;height:600px;border:0;background:transparent"></div>';
+  const b=JXG.JSXGraph.initBoard('jx',{boundingbox:[-120,5800,1260,2900],axis:false,showCopyright:false,showNavigation:false,keepaspectratio:false,showInfobox:false,pan:{enabled:false},zoom:{enabled:false}});
+  const o={fixed:true,highlight:false};
+  b.create('segment',[[0,3300],[1200,3300]],Object.assign({strokeColor:DIM,strokeWidth:1},o));b.create('segment',[[0,3300],[0,5700]],Object.assign({strokeColor:DIM,strokeWidth:1},o));
+  b.create('text',[-110,5650,'ppm'],Object.assign({strokeColor:DIM,fontSize:13},o));b.create('text',[1000,3200,'20 min'],Object.assign({strokeColor:DIM,fontSize:13},o));
+  [3500,4000,4500,5000,5500].forEach(y=>b.create('text',[-115,y,String(y)],Object.assign({strokeColor:DIM,fontSize:12},o)));
+  b.create('segment',[[0,F.alarm],[1200,F.alarm]],Object.assign({strokeColor:RED,strokeWidth:2,dash:1},o));b.create('text',[1020,F.alarm+90,'ALARM'],Object.assign({strokeColor:RED,fontSize:13},o));
+  const rd=b.create('curve',[[0],[0]],{strokeColor:TXT,strokeWidth:1.4,highlight:false});
+  const fan=b.create('curve',[[0],[0]],{strokeColor:NOM,strokeWidth:2.5,highlight:false});
+  b.create('text',[-110,3050,'FAN'],Object.assign({strokeColor:NOM,fontSize:13},o));
+  const lon=b.create('segment',[[0,()=>on],[1200,()=>on]],Object.assign({strokeColor:NOM,strokeWidth:2.5,dash:2},o));
+  const loff=b.create('segment',[[0,()=>off],[1200,()=>off]],Object.assign({strokeColor:DIM,strokeWidth:2.5,dash:2},o));
+  b.create('text',[1120,()=>on+70,'ON'],Object.assign({strokeColor:NOM,fontSize:13},o));b.create('text',[1120,()=>off-30,'OFF'],Object.assign({strokeColor:DIM,fontSize:13},o));
+  const $=s=>body.querySelector(s);let res=null;
+  function upd(){res=GH_FANSIM(on,off,2);rd.dataX=res.t;rd.dataY=res.rd;fan.dataX=res.t;fan.dataY=res.fan.map(f=>f?3150:2980);
+   $('#hon').value=on;$('#hoff').value=off;$('#hg').textContent=(on-off)+' ppm';$('#hs').textContent=res.sw;$('#hp').textContent=Math.round(res.max)+' ppm';
+   const st=on<=off?'ON must be above OFF':res.max>=F.alarm?'hits the alarm':res.sw>F.quietMax?'chattering':'quiet';$('#ht').textContent=st;$('#ht').className=st==='quiet'?'':'warn';b.update()}
+  $('#hon').addEventListener('input',e=>{on=+e.target.value;upd()});$('#hoff').addEventListener('input',e=>{off=+e.target.value;upd()});upd();
+  Object.assign(hook,{ready:true,set(a,c){if(a!=null)on=a;if(c!=null)off=c;upd()},get(){return {on,off,sw:res.sw,max:res.max,quiet:on>off&&res.sw<=F.quietMax&&res.max<F.alarm}}});
+ };
  /* CIRCUIT (netlistsvg + elkjs + GH skin), replays a saved layout when one exists for this diagram and state */
  R.circuit=function(body,fig,D,hook){
   let closed=false;
