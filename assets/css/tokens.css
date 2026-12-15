@@ -1,0 +1,81 @@
+/* GET HOME · Nostos hab interface kit · design tokens
+   Sizes are CSS px = iPad points. Target: iPad landscape 2360x1640 px = 1180x820 pt @2x (1.44:1).
+   Colour law: ORANGE = primary action only (max one per screen). AMBER = warning. RED = critical.
+   CYAN = KAY only. Everything else is navy, steel and rust. No green: "nominal" is steel-white. */
+:root, .gh {
+  /* surfaces */
+  --gh-void:   #060A14;  /* behind everything, dialog scrims, art letterbox */
+  --gh-navy:   #0B1426;  /* screen background (matches round 4) */
+  --gh-panel:  #121D33;  /* panel face (matches round 4) */
+  --gh-raised: #1A2844;  /* keys, inputs, raised parts */
+  --gh-hair:   #24314D;  /* hairlines (matches round 4) */
+  --gh-line:   #34466B;  /* strong lines, control borders */
+  /* ink */
+  --gh-text:   #E6ECF5;
+  --gh-dim:    #8A9AB8;  /* labels; 6.1:1 on navy */
+  --gh-faint:  #5C6C8E;  /* decor only: serials, stencils, screws; never for meaning */
+  --gh-nominal:#BCD0EE;  /* "all fine" = steel-white, never green */
+  /* signal colours: each has ONE job */
+  --gh-orange:    #FF6A1A;  /* primary action */
+  --gh-orange-hi: #FF8442;
+  --gh-orange-lo: #D9540F;
+  --gh-on-orange: #1A0D05;
+  --gh-amber:  #F2A93B;     /* warning */
+  --gh-red:    #F0525A;     /* critical */
+  --gh-cyan:   #4FD8EB;     /* KAY, and nothing else */
+  /* world colours (art, sims, data series; never UI state) */
+  --gh-rust:    #B9775A;  /* Mars, desaturated */
+  --gh-rust-dk: #6B4333;
+  --gh-earth:   #9CC4F2;
+  --gh-paper:   #F3EFE6;  /* anything recorded on Earth (matches round 4 reminder) */
+  --gh-ink:     #1D1A15;
+  --gh-paper-line: #CFC7B6;
+  /* type */
+  --gh-sans:    "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  --gh-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gh-stencil: "Allerta Stencil", "Barlow Semi Condensed", sans-serif; /* decor only, never for reading */
+  --gh-t-micro: 12px;  /* mono caps, tracking .14em */
+  --gh-t-label: 14px;
+  --gh-t-small: 15px;
+  --gh-t-body:  17px;
+  --gh-t-h3:    20px;
+  --gh-t-h2:    26px;
+  --gh-t-h1:    34px;
+  --gh-t-read:  28px;  /* mono readout */
+  --gh-t-display: 52px; /* big clocks */
+  /* spacing, 4-pt scale */
+  --gh-s1: 4px; --gh-s2: 8px; --gh-s3: 12px; --gh-s4: 16px; --gh-s5: 24px; --gh-s6: 32px; --gh-s7: 48px; --gh-s8: 64px;
+  --gh-hit: 48px;      /* minimum touch target is 44; kit uses 48 */
+  /* radii */
+  --gh-r-xs: 3px;   /* chips, LED housings */
+  --gh-r-sm: 6px;   /* keys, fields */
+  --gh-r-md: 10px;  /* panels (round 4 used 10-16) */
+  --gh-r-lg: 14px;  /* dialogs, KAY panel */
+  --gh-r-pill: 999px;
+  /* strokes */
+  --gh-stroke-hair: 1px;
+  --gh-stroke: 1.5px;
+  --gh-stroke-strong: 2px;
+  /* shadows and glows */
+  --gh-sh-inset: inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(0,0,0,.35);
+  --gh-sh-panel: inset 0 1px 0 rgba(255,255,255,.04), 0 6px 18px rgba(0,0,0,.4);
+  --gh-sh-key:   inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35);
+  --gh-sh-pressed: inset 0 2px 5px rgba(0,0,0,.55);
+  --gh-sh-pop:   0 18px 48px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04);
+  --gh-glow-orange: 0 0 18px rgba(255,106,26,.32);
+  --gh-glow-amber:  0 0 14px rgba(242,169,59,.30);
+  --gh-glow-red:    0 0 16px rgba(240,82,90,.38);
+  --gh-glow-cyan:   0 0 18px rgba(79,216,235,.30);
+  --gh-glow-steel:  0 0 12px rgba(188,208,238,.22);
+  /* motion */
+  --gh-dur-press: 90ms;
+  --gh-dur-fast:  140ms;
+  --gh-dur:       220ms;
+  --gh-dur-slow:  420ms;
+  --gh-ease:      cubic-bezier(.2,.8,.2,1);
+  --gh-ease-snap: cubic-bezier(.3,0,0,1);
+  --gh-flicker:   90ms;  /* hologram steps */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, .gh { --gh-dur-press:0ms; --gh-dur-fast:0ms; --gh-dur:0ms; --gh-dur-slow:0ms; }
+}

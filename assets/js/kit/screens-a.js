@@ -1,0 +1,92 @@
+/* Kit screens part 1: title, deck (demo index), THE CODE vault, story slider. */
+(function(){
+ const E=GH.esc;
+ /* budget bars: time and materials, with a hatched preview of a pending cost */
+ GH.bars=function(st,pv){pv=pv||{};const B=GH_BUDGET;
+  const one=(k,u)=>{const b=B[k],now=st[k],p=pv[k]||0,w=Math.max(0,now)/b.max*100,pw=Math.min(p,Math.max(0,now))/b.max*100,low=now/b.max<.25;
+   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E(b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+' '+u+'</b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
+  return '<div class="bars">'+one('time','sols')+one('mat','panels')+'</div>'};
+ GH.state=function(){try{return JSON.parse(localStorage.getItem('gh.budget'))||{time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}catch(e){return {time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}};
+ GH.saveState=s=>{try{localStorage.setItem('gh.budget',JSON.stringify(s))}catch(e){}};
+
+ /* TITLE CARD B v2 (live HTML version of title/src/title.html #b, scaled to 1180x820) */
+ GH.screen('title',{render(stage){
+  const f=GH.el('<div class="scr ttlcard" data-screen="title"><div class="bg"></div><div class="sh"></div>'+
+   '<div class="lock"><img src="assets/art/title/patch.png" alt="Mission patch"><div class="vb"></div><div><div class="ticks"><i></i><i class="s"></i><i class="s"></i><i></i><b></b></div><h1><span>GET</span><span>HOME</span></h1><div class="rule"><svg width="34" height="14" viewBox="0 0 34 14"><path d="M1 10.5 L17 2 L33 10.5" fill="none" stroke="rgba(188,208,238,.8)" stroke-width="1.6"/></svg></div><div class="sub">NOSTOS</div></div></div>'+
+   '<div class="foot">MISSION 01 \u00b7 MARS</div><button class="b pri start" type="button">TAP TO START</button><span class="ver">'+GH.VERSION+'</span></div>');
+  f.addEventListener('click',()=>{location.hash='#/deck'});stage.appendChild(f);GH.hook('title',{ok:true});
+ }});
+
+ /* DECK: the demo index. Every card and tool type, plus slots for the intro (M2) and the hab chapter (M3) */
+ const TILES=[['code','THE CODE','Law cards, LITE and DEEP, tap-a-symbol, decrypt'],['draw/beam','DRAWING · BEAM','JSXGraph: load, supports, bending'],['draw/hydraulic','DRAWING · HYDRAULIC','JSXGraph: line pressure, two pistons'],['draw/circuit','DRAWING · CIRCUIT','netlistsvg + elkjs, saved layout'],
+  ['draw/gate','DRAWING · LOGIC GATE','logidrom: AND and NAND, live'],['story/comet','STORY SLIDER','The Comet, 1954. Four panels'],['tradeoff','TRADE-OFF CHOICE','Seal the seam: three designs'],['hint','LIGHT-DELAY HINTS','What a hint from Earth costs'],
+  ['kay','KAY HOLO PANEL','States, boot, self-check'],['blocks','CODE BLOCKS','Drag the airlock rule together'],['typed','TYPED CODE','Hidden checks, run in the browser'],['calc','ROCKET EQ CALCULATOR','Mass ratio in, delta-v out']];
+ const POPS=[['hoop','HOOP'],['kt','HOLE'],['dalton','PARTIAL P'],['bal_lioh','BALANCE LiOH'],['bal_photo','BALANCE GARDEN'],['bal_sab','BALANCE SABATIER'],['sin','SINE'],['ln','LN'],['vec','VECTOR'],['ellipse','ELLIPSE'],['rocket','ROCKET EQ']];
+ GH.screen('deck',{render(stage){
+  const F=GH.frame({id:'deck',title:'DEMO DECK \u00b7 FOUNDATION',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">EVERY CARD AND TOOL TYPE, ONE WORKING EXAMPLE EACH</span><div class="grow"></div>'});
+  F.body.innerHTML='<div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
+   '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:30px">'+p[1]+'</button>').join('')+'</div></div>'+
+   '<div class="tile slot"><span class="eyebrow">CHAPTER SLOT \u00b7 M2</span><b>Intro: ten beats</b><small>Waking alone to the breach</small></div>'+
+   '<div class="tile slot"><span class="eyebrow">CHAPTER SLOT \u00b7 M3</span><b>The hab: builds 1 and 2</b><small>Hull Breach, Breathe</small></div></div>';
+  F.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
+  stage.appendChild(F.root);GH.hook('deck',{tiles:TILES.length,pops:POPS.length});
+ }});
+
+ /* THE CODE vault: Build the Suit's vault logic, paged so it never scrolls */
+ GH.screen('code',{render(stage,args){
+  const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=12;
+  const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 THE CODE',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',
+   bar:'<span class="mono">DEMO</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><button class="b" id="pv" type="button" aria-label="Previous page">\u2039</button><span class="mono" id="pg"></span><button class="b" id="pn" type="button" aria-label="Next page">\u203a</button><span style="width:70px"></span>'});
+  F.body.style.flexDirection='column';F.body.style.gap='10px';
+  F.body.innerHTML='<div class="row" style="flex-wrap:nowrap">'+GH.kay('The laws this hab runs on. They were running long before anyone wrote them down. Finish a build and its laws decrypt here.','kay_neutral.jpg')+'</div><div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
+  stage.appendChild(F.root);
+  const $=s=>F.root.querySelector(s),el=$('#cards'),fl=$('#filters');
+  $('#ctl').prepend(X.modeSwitch());
+  ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
+   b.onclick=()=>{topic=t;page=0;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
+  function render(){const p=PW_STORE.get();el.innerHTML='';let open=0;
+   const list=PW_SC.filter(c=>topic==='All'||c.topic===topic),pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages-1);
+   list.forEach(c=>{if(X.unlocked(c,p))open++});
+   list.slice(page*PER,page*PER+PER).forEach((c,j)=>{const i=page*PER+j,u=X.unlocked(c,p);
+    const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked')+(u&&fresh===c.ch?' fresh':'');d.dataset.id=c.id;
+    if(u){d.type='button';d.innerHTML='<span class="kind k-'+c.kind+'">'+X.KIND[c.kind]+'</span><span class="tp">'+E(c.b)+'</span><b>'+E(c.title)+'</b><div class="ce"></div>';
+     const ce=d.querySelector('.ce');if(c.eq)X.tex(ce,X.eqOf(c),false);else ce.innerHTML='<i>'+X.prose(c.plain)+'</i>';d.onclick=()=>show(c)}
+    else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr2" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH '+E(PW_SC_BUILDS[c.ch]||'BUILD '+c.ch)+' TO DECRYPT</small>';
+    el.appendChild(d)});
+   el.querySelectorAll('.ce').forEach(X.fitEq);
+   $('#count').textContent=open+' OF '+list.length+' DECRYPTED';$('#pg').textContent='PAGE '+(page+1)+' / '+pages;$('#pv').disabled=page===0;$('#pn').disabled=page>=pages-1;
+   GH.hook('code',{page,pages,shown:el.children.length,open,total:list.length,show:id=>show(PW_SC.find(c=>c.id===id)),hide,setPage:n=>{page=n;render()}})}
+  const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
+  function show(c){if(!c)return;X.detail(c,body);dlg.classList.add('on')}
+  function hide(){if(X.unpeek(body))return;dlg.classList.remove('on');X.closeTool()}
+  document.getElementById('sc-x').onclick=hide;dlg.onclick=e=>{if(e.target===dlg)hide()};
+  $('#pv').onclick=()=>{page--;render()};$('#pn').onclick=()=>{page++;render()};
+  $('#next').onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;fresh=nx;PW_STORE.done(nx);render();X.decrypted(nx,1)};
+  $('#reset').onclick=()=>{PW_STORE.reset();fresh=null;render()};
+  const onMode=()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)};window.addEventListener('pw-scmode',onMode);
+  render();
+  if(args[0]){const c=PW_SC.find(x=>x.id===args[0]);if(c&&X.unlocked(c,PW_STORE.get()))show(c)}
+  return {leave(){window.removeEventListener('pw-scmode',onMode);dlg.classList.remove('on')}};
+ }});
+
+ /* STORY SLIDER: one panel at a time, art left, its lines right; arrows, swipe, side taps */
+ GH.screen('story',{render(stage,args){
+  const S=GH_STORIES[args[0]]||GH_STORIES.comet;let i=0;const N=S.panels.length;
+  const F=GH.frame({id:'story',title:'STORY \u00b7 '+S.build.replace(/^BUILD \d+ \u00b7 /,''),right:'<span class="mono">TOLD BETWEEN BUILDS</span>',
+   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div><a class="b" href="#/deck">SKIP STORY</a><a class="b pri" href="#/deck">BACK TO DECK</a><span style="width:60px"></span>'});
+  F.body.innerHTML='<div class="sl-left"><div class="art sl-art gh-brackets gh-screws"><img alt=""><button class="tz l" type="button" aria-label="Previous panel">\u2039</button><button class="tz r" type="button" aria-label="Next panel">\u203a</button><span class="tg"></span></div>'+
+   '<div class="sl-nav"><button class="arrow" id="prev" type="button" aria-label="Previous">\u2039</button><div class="dots">'+S.panels.map(()=>'<i class="dot"></i>').join('')+'</div><button class="arrow" id="nextp" type="button" aria-label="Next">\u203a</button></div></div>'+
+   '<div class="sl-right"><div class="hd"><h1>'+E(S.title)+'</h1><div class="row"><span class="chip">'+E(S.era)+'</span>'+(S.tag?'<span class="chip amb">'+E(S.tag)+'</span>':'')+'</div></div><div class="sl-txt gh-brackets" id="txt"></div></div>';
+  stage.appendChild(F.root);const $=s=>F.root.querySelector(s);
+  function fit(){const t=$('#txt');let fs=20;t.style.fontSize='';t.querySelectorAll('.ln').forEach(p=>p.style.fontSize=fs+'px');
+   while(t.scrollHeight>t.clientHeight+1&&fs>15){fs-=0.5;t.querySelectorAll('.ln').forEach(p=>p.style.fontSize=fs+'px')}return fs}
+  function go(n){i=Math.max(0,Math.min(N-1,n));const P=S.panels[i];$('.sl-art img').src=P.img;$('.tg').textContent=(P.kind==='hab'?'HAB':'ARCHIVE')+' \u00b7 PANEL '+(i+1)+' OF '+N;
+   $('#txt').innerHTML=P.beats.map(GH.line).join('');F.root.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k===i));
+   $('#prev').classList.toggle('off',i===0);$('#nextp').classList.toggle('off',i===N-1);const fs=fit();
+   GH.hook('story',{i,N,fs,go,overflow:$('#txt').scrollHeight-$('#txt').clientHeight})}
+  $('#prev').onclick=()=>go(i-1);$('#nextp').onclick=()=>go(i+1);$('.tz.l').onclick=()=>go(i-1);$('.tz.r').onclick=()=>go(i+1);
+  GH.swipe($('.sl-art'),()=>go(i+1),()=>go(i-1));
+  const key=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)};addEventListener('keydown',key);
+  document.fonts.ready.then(()=>go(i));go(0);return {leave(){removeEventListener('keydown',key)}};
+ }});
+})();

@@ -1,0 +1,28 @@
+# GET HOME · the app
+
+A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS and JavaScript: no build step, no server, no keys. Open `index.html` in a browser (Safari on iPad, or Chrome). Target screen: iPad landscape, 2360x1640 pixels = 1180x820 CSS px. The whole app sits on one fixed 1180x820 stage that scales to fit, so no screen can scroll.
+
+## Where things are
+| Path | What |
+|---|---|
+| `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/deck`, `#/code`, `#/code/<card id>`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
+| `assets/js/core/app.js` | Stage scaling, router, screen frame (top bar, body, bottom bar with the version bottom right), KAY line, swipe, test hooks (`window.GH_HOOKS`) |
+| `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (`/workspace/get-home/vault`). Patched, see PATCH-LIST.md |
+| `assets/js/kit/tools-extra.js` | New math pop-ups: hoop stress, hole shape (stress concentration), partial pressure, balance (three chemistry cards) |
+| `assets/js/engines/drawings.js` | Drawing screens. JSXGraph (beam, hydraulic), netlistsvg + elkjs + our skin (circuit, replays a saved layout), logidrom (gates) |
+| `assets/js/kit/screens-a.js, screens-b.js` | Title, deck, THE CODE vault, story slider, trade-off, light-delay hints, KAY holo panel, code blocks, typed code, ROCKET EQ calculator |
+| `assets/css/` | Get Home tokens and kit CSS (from `/workspace/get-home/ui-kit`), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
+| `data/` | All words and numbers: `code-cards.js` (drawing cards, pop-up wiring), `drawings.js`, `stories.js`, `kit.js` (trade-off, hints, KAY, blocks, typed, calculator), `layouts/circuits.js` (saved circuit layouts) |
+| `chapters/intro/beats.js` | Slot for M2 (the ten intro beats) |
+| `chapters/hab/builds.js` | Slot for M3 (builds 1 and 2) |
+| `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1 |
+| `tests/m1.test.mjs` | Playwright PASS/FAIL test of every screen. `cd tests && npm install && node m1.test.mjs --shots` (needs Chrome at /usr/bin/google-chrome or `CHROME=`) |
+| `tools/` | `dump_layout.mjs` (make the saved circuit layouts), `patch_sourcecode.py` (record of the engine patch), `analog-gh.svg` (circuit skin source) |
+| `shots/m1/` | One screenshot per screen type |
+
+## Rules this code follows
+- Colours: navy, rust for Mars, orange only for primary actions, amber warnings, red critical, cyan only for KAY. No green (the test checks).
+- Nothing scrolls; art panels are about half the width; the version sits discreetly bottom right.
+- Content lives in `data/`, never in screen code. Every toy has a test hook in `GH_HOOKS` (math pop-ups: `_set`/`_get` on `#sc-tool`).
+- Words never used anywhere: Gerry's banned course words (list: the banned regex in tests/m1.test.mjs). Use "build".
+- No secrets in the repo, ever.

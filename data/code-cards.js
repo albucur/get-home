@@ -1,0 +1,41 @@
+/* GET HOME · THE CODE: additions on top of assets/js/core/sourcecode-data.js (the law cards carried over from the vault).
+   1) Every card gets at least one math pop-up (tools:[...]); the engine also attaches sin/cos/tan/ln/vector/rocket automatically from the equation.
+   2) DRAWING CARDS (kind:'draw'): a law plus a live diagram. Field draw = the drawing screen id (#/draw/<id>), see data/drawings.js. */
+(function(){
+ const by=id=>PW_SC.find(c=>c.id===id);
+ const add=(id,t)=>{const c=by(id);if(c)c.tools=(c.tools||[]).concat(t)};
+ add('hoop',['hoop']);add('kt',['kt']);add('dalton',['dalton']);add('lioh',['bal_lioh']);add('photo',['bal_photo']);add('sabatier',['bal_sab']);
+ PW_SC_TOPICS.push('Circuits','Logic');
+ PW_SC_BUILDS[9]='BUILD 9 · STRUCTURES';
+ PW_SC_ORDER.splice(PW_SC_ORDER.indexOf(11),0,9);
+ PW_SC_KAY['9.1']='A floor is a beam with opinions. Load it in the middle and it tells you exactly where it will bend.';
+ const ins=(afterId,card)=>{const i=PW_SC.findIndex(c=>c.id===afterId);PW_SC.splice(i+1,0,card)};
+ ins('kt',{id:'d_hydraulic',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Structures',kind:'draw',draw:'hydraulic',title:'Pascal: push a little, lift a lot',
+  plain:'Squeeze a trapped liquid and the pressure rises the same amount everywhere in it. A small piston can make the pressure; a big piston turns that same pressure into a big force.',
+  eq:'\\S{p}{p}=\\dfrac{\\S{F1}{F_1}}{\\S{A1}{A_1}}\\qquad \\S{F2}{F_2}=\\S{p}{p}\\,\\S{A2}{A_2}',eqFull:null,
+  sym:[['p','p','pressure in the line, the same at both ends','pascal (Pa)'],['F1','F_1','force on the small piston','newton (N)'],['A1','A_1','area of the small piston','square metre (m\u00b2)'],['F2','F_2','force on the big piston','newton (N)'],['A2','A_2','area of the big piston','square metre (m\u00b2)']],
+  ex:'A 2 cm\u00b2 pump piston pushed with 200 N makes 1 MPa in the line. On a 50 cm\u00b2 jack piston that is 5,000 N, enough to lift half a tonne on Earth. The catch: the small piston has to travel 25 times as far.',
+  who:'Blaise Pascal (the principle); Joseph Bramah (the hydraulic press, patented 1795)',when:'1650s; 1795',
+  limits:'Ignores friction and the weight of the liquid itself. A tall column adds its own pressure at the bottom. Any air bubble in the line squashes, so the lift goes soft.',bonus:''});
+ ins('d_hydraulic',{id:'d_circuit',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Circuits',kind:'draw',draw:'circuit',title:'Ohm: the resistor decides the current',
+  plain:'Current only flows round a closed loop. The voltage pushes, the resistor holds back, and the current is the push divided by the hold-back. An LED takes a fixed bite of the voltage first.',
+  eq:'\\S{I}{I}=\\dfrac{\\S{V}{V}_{\\text{bat}}-\\S{V}{V}_{\\text{LED}}}{\\S{R}{R}}',eqFull:null,
+  sym:[['I','I','current round the loop','ampere (A)'],['V','V','voltage: the push from the battery, minus the bite the LED takes','volt (V)'],['R','R','resistance','ohm (\u03a9)']],
+  ex:'9 V battery, LED takes about 2 V, 470 \u03a9 resistor: $I = 7 / 470 \\approx 0.015$ A, about 15 mA. A small LED is happy near 20 mA, so it lives.',
+  who:'Georg Ohm',when:'1827',
+  limits:'True for resistors, not for the LED itself, which is why we treat its 2 V as a fixed bite. Real batteries sag a little as current rises.',bonus:''});
+ ins('d_circuit',{id:'d_gate',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Logic',kind:'draw',draw:'gate',title:'AND: the airlock interlock',
+  plain:'An AND gate says yes only when every input says yes. The outer airlock door may open only if the inner door is shut AND the pressures match. Flip one output and you get NAND, the gate every chip can be built from.',
+  eq:'\\S{Y}{Y}=\\S{A}{A}\\cdot \\S{B}{B}\\qquad \\text{NAND: }\\S{Y}{Y}=\\overline{\\S{A}{A}\\cdot \\S{B}{B}}',eqFull:null,
+  sym:[['A','A','input A: inner door shut (1) or open (0)','1 or 0'],['B','B','input B: pressures equal (1) or not (0)','1 or 0'],['Y','Y','output: outer door allowed to open','1 or 0']],
+  ex:'Inner door shut (1), pressure still high (0): $1 \\cdot 0 = 0$, the outer door stays locked. Both 1: it may open. Four input pairs, one yes.',
+  who:'George Boole (the algebra); Henry Sheffer showed NAND alone is enough',when:'1854; 1913',
+  limits:'A gate trusts its inputs. A stuck sensor that always reads "shut" defeats the interlock, which is why the stress test checks a stuck input too.',bonus:''});
+ PW_SC.push({id:'d_beam',ch:9,sub:1,b:'BUILD 9 · STRUCTURES',topic:'Structures',kind:'draw',draw:'beam',title:'A beam under a spread load',
+  plain:'A beam resting on two supports carries a load spread along it. Each support takes half. The beam bends most in the middle, where the bending moment peaks.',
+  eq:'\\S{R}{R}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}}{2}\\qquad \\S{M}{M}_{\\max}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}^{2}}{8}',eqFull:null,
+  sym:[['R','R','force each support pushes up with','newton (N)'],['w','w','load per metre of beam','newton per metre (N/m)'],['L','L','span between the supports','metre (m)'],['M','M','bending moment: how hard the load tries to bend the beam','newton metre (N\u00b7m)']],
+  ex:'A 10 m floor beam with 4 kN per metre: each support takes 20 kN, and the middle sees $4 \\times 100 / 8 = 50$ kN\u00b7m of bending.',
+  who:'Galileo (first beam strength study); Euler and Bernoulli (the beam theory used today)',when:'1638; about 1750',
+  limits:'Assumes a straight beam that bends only a little and stays elastic. Point loads, overhangs or fixed ends change the numbers.',bonus:''});
+})();

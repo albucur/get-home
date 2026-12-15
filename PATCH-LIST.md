@@ -1,0 +1,11 @@
+# PATCH-LIST
+
+Targeted changes to reused or vendored code. Re-apply if a file is replaced.
+
+| # | File | Change | Why |
+|---|---|---|---|
+| P1 | assets/js/core/sourcecode.js (Build the Suit engine via the Get Home vault) | ROOT regex accepts `assets/js/core/`; KIND gains `draw: 'DRAWING CARD'`; `mathTool` wraps `mathTool0` and calls `PW_TOOL_LAYOUT`; tools may define `build(T,d,h)`; decrypt text says THE CODE and links to `#/code/<id>`; `detail` calls `PW_DETAIL_LAYOUT`. Script: tools/patch_sourcecode.py (applies to an unpatched copy) | Two-column pop-ups and card details so nothing scrolls; data-driven pop-ups; app routes |
+| P2 | assets/vendor/diagrams/netlistsvg.bundle.js (1.0.2) | `render(skin, netlist, done, elkData)`: an optional saved ELK layout skips auto layout; the last layout is kept in `window.GH_NLSVG_LAST_LAYOUT` (marked "GH PATCH 1") | Saved, tuned layout per circuit diagram |
+| P3 | assets/vendor/diagrams/logidrom.js (1.3.0) | The published build has a misplaced quote in its last line (syntax error); fixed copy from /workspace/get-home/diagrams-poc/vendor | Gates render at all |
+| P4 | assets/vendor/diagrams/skin.js | Get Home circuit skin (from analog-gh.svg): GH colours, IBM Plex Mono labels, added switch symbols | Circuits in the Get Home look |
+| P5 | data/kit.js | Trade-off option B text: "damaged section" (was a banned word) | Banned-word rule |
