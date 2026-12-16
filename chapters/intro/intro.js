@@ -131,6 +131,12 @@
     if(!sealed&&hi-lo>=566*0.85&&st.pending==='tape'){sealed=true;GH.audio&&GH.audio.stopLoop('hiss');SFX('ok');$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};
    sv.addEventListener('pointerdown',e=>{if(st.pending!=='tape')return;on=true;SFX('tape',{vol:.7});try{sv.setPointerCapture(e.pointerId)}catch(_){}f(e);e.preventDefault()});sv.addEventListener('pointermove',e=>{if(on)f(e)});['pointerup','pointercancel'].forEach(k=>sv.addEventListener(k,()=>on=false));
    st.tapeAll=()=>{lo=0;hi=566;tp.setAttribute('x',0);tp.setAttribute('width',566);if(!sealed){sealed=true;$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};st.getP=()=>p};
+  /* the parts picker (M11): pick the right thing before the hands-on step; wrong picks get KAY's reason */
+  W.pick=()=>{const s=beat.steps[st.i-1]||{},U=GH_PARTS.uses[s.use||'tear'];
+   const open=()=>GH.picker({title:U.title,ask:U.ask,set:U.set,onPick:k=>{const okk=k===U.answer;const line=okk?U.right:U.wrong[k];st.shown.push({t:'a',x:GH_PARTS.items[k].name+'.'});st.shown.push({t:'k',x:line});renderLines();
+     if(okk){SFX('ok');st.picked=k;const pb=$('#pkopen');if(pb)pb.remove();setTimeout(()=>finish('pick'),700)}return {ok:okk,line}}});
+   const w=$('#wl');if(w&&!w.querySelector('#pkopen'))w.insertAdjacentHTML('afterbegin','<div class="row" style="margin-bottom:10px"><button class="b pri" id="pkopen" type="button">PICK YOUR TOOL OR PART</button></div>');
+   const b=$('#pkopen');if(b)b.onclick=()=>{if(st.pending==='pick')open()};st.openPick=open;open()};
   W.handoff=()=>{try{localStorage.setItem('gh.introDone','1')}catch(e){}$('#wl').innerHTML='<div class="pnl i-hand"><div class="eyebrow">NEXT \u00b7 BUILD 01 \u00b7 HULL BREACH</div><p class="lead" style="margin:6px 0 10px">The wall split along its length, not around it. Build 1 starts with why.</p><div class="row"><a class="b pri" href="#/hab/1/1">START BUILD 1 \u25b8</a><a class="b" href="#/deck">MAIN DECK</a><a class="b" href="#/intro/1">REPLAY INTRO</a></div></div>';finish('handoff');$('#next').disabled=true;$('#next').textContent='INTRO DONE'};
   /* ---------- step machine ---------- */
   function finish(a){st.done[a]=1;if(st.pending===a){st.pending=null;GH.instr($('#prompt'),'',false);$('#next').disabled=false;if(a!=='handoff')next()}else hk()}
@@ -154,7 +160,8 @@
    if(a==='call'){$('#msg').click();$('#callb').click();return}
    if(a==='setaside'){const r=$('#aside');r.value=2;r.dispatchEvent(new Event('input'));return}
    if(a==='holo'){$('#kayb').click();setTimeout(()=>PW_SCX.closeTool(),50);return}
-   if(a==='tape'){st.tapeAll();return}}
+   if(a==='tape'){st.tapeAll();return}
+   if(a==='pick'){if(!document.getElementById('gh-dlg'))st.openPick();GH_HOOKS.picker.pick(GH_PARTS.uses.tear.answer);return}}
   function hk(){GH.hook('intro',{beat:n,i:st.i,steps:beat.steps.length,pending:st.pending,shown:st.shown.length,done:Object.keys(st.done),next,act,get brk(){return st.brk&&Object.assign({},st.brk)},flip:st.flip,
    get auto(){return AUTO.on},get autoPending(){return !!AUTO.t},overflow:(()=>{const L=$('#lines');return L&&!L.classList.contains('scrollp')?L.scrollHeight-L.clientHeight:0})(),get pressure(){return st.getP?st.getP():null},end:n===B.length&&st.i>=beat.steps.length})}
   $('#next').onclick=()=>{skip();next()};$('#lines').onclick=()=>{if(!$('#next').disabled){skip();next()}};

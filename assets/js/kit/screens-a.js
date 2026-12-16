@@ -51,7 +51,7 @@
    el.querySelectorAll('.ce').forEach(X.fitEq);
    if(topic==='All'||topic==='Units'){if(topic==='Units')el.innerHTML='';el.insertAdjacentHTML('beforeend',GH.unitsSection());el.querySelectorAll('[data-utile]').forEach(b=>b.onclick=()=>GH.unitPop(b.dataset.utile))}
    $('#count').textContent=open+' OF '+list.length+' DECRYPTED';$('#pg').textContent=list.length>8?'SCROLL FOR MORE':'';GH.scroller(el).update();
-   GH.hook('code',{page,pages,shown:el.children.length,open,total:list.length,show:id=>show(PW_SC.find(c=>c.id===id)),hide,setPage:n=>{page=n;render()}})}
+   GH.hook('code',{page,pages,shown:el.querySelectorAll('.sc-card').length,units:el.querySelectorAll('.utile').length,open,total:list.length,show:id=>show(PW_SC.find(c=>c.id===id)),hide,setPage:n=>{page=n;render()}})}
   const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
   function show(c){if(!c)return;GH.openCard(c.id)}
   function hide(){GH.closeCard()}
