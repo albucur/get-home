@@ -1,0 +1,292 @@
+[
+ {
+  "name": "s00",
+  "frame": "beat00_title.png",
+  "lines": [],
+  "starts": [],
+  "ld": [],
+  "sfx": [],
+  "t0": 0.0,
+  "L": 0.1,
+  "frames": 3
+ },
+ {
+  "name": "s02",
+  "frame": "beat02-03_black.png",
+  "lines": [],
+  "starts": [],
+  "ld": [],
+  "sfx": [
+   "thud"
+  ],
+  "t0": 0.1,
+  "L": 2.6,
+  "frames": 78
+ },
+ {
+  "name": "s03",
+  "frame": "beat02-03_black.png",
+  "lines": [
+   "beat03_habsystem_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   3.671833
+  ],
+  "sfx": [
+   "alarm"
+  ],
+  "t0": 2.7,
+  "L": 4.966666666666667,
+  "frames": 149
+ },
+ {
+  "name": "s01",
+  "frame": "beat02-03_black.png",
+  "lines": [
+   "beat01_narrator_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   4.530417
+  ],
+  "sfx": [],
+  "t0": 7.666666666666667,
+  "L": 5.166666666666667,
+  "frames": 155
+ },
+ {
+  "name": "s04",
+  "frame": "beat04_pod.jpg",
+  "lines": [
+   "beat04_avi_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   1.950042
+  ],
+  "sfx": [
+   "alarm"
+  ],
+  "t0": 12.833333333333334,
+  "L": 2.6333333333333333,
+  "frames": 79
+ },
+ {
+  "name": "s05",
+  "frame": "beat05_kay_teen.jpg",
+  "lines": [
+   "beat05_kay_1",
+   "beat05_kay_2",
+   "beat05_kay_3"
+  ],
+  "starts": [
+   0.3,
+   4.590083,
+   9.195291000000001
+  ],
+  "ld": [
+   4.090083,
+   4.405208,
+   5.652875
+  ],
+  "sfx": [
+   "emitter"
+  ],
+  "t0": 15.466666666666667,
+  "L": 15.233333333333333,
+  "frames": 457
+ },
+ {
+  "name": "s06",
+  "frame": "beat06_gauge.jpg",
+  "lines": [
+   "beat06_avi_1",
+   "beat06_kay_1"
+  ],
+  "starts": [
+   0.3,
+   1.042125
+  ],
+  "ld": [
+   0.542125,
+   1.838042
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "t0": 30.7,
+  "L": 3.2666666666666666,
+  "frames": 98
+ },
+ {
+  "name": "s07",
+  "frame": "beat07_pods.jpg",
+  "lines": [
+   "beat07_kay_1",
+   "beat07_kay_2"
+  ],
+  "starts": [
+   0.3,
+   3.288833
+  ],
+  "ld": [
+   2.788833,
+   1.649792
+  ],
+  "sfx": [],
+  "t0": 33.96666666666667,
+  "L": 5.333333333333333,
+  "frames": 160
+ },
+ {
+  "name": "s08",
+  "frame": "beat08_kestrel.jpg",
+  "lines": [
+   "beat08_kay_1",
+   "beat08_avi_1"
+  ],
+  "starts": [
+   0.3,
+   4.543292
+  ],
+  "ld": [
+   4.043292,
+   0.654958
+  ],
+  "sfx": [],
+  "t0": 39.300000000000004,
+  "L": 6.466666666666667,
+  "frames": 194
+ },
+ {
+  "name": "s09",
+  "frame": "beat09_seam.jpg",
+  "lines": [
+   "beat09_kay_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   7.478708
+  ],
+  "sfx": [
+   "hiss"
+  ],
+  "t0": 45.76666666666667,
+  "L": 8.166666666666666,
+  "frames": 245
+ },
+ {
+  "name": "s10",
+  "frame": "beat10_comms.jpg",
+  "lines": [
+   "beat10_kay_1",
+   "beat10_avi_1"
+  ],
+  "starts": [
+   0.3,
+   6.41125
+  ],
+  "ld": [
+   5.91125,
+   0.570125
+  ],
+  "sfx": [
+   "send"
+  ],
+  "t0": 53.93333333333334,
+  "L": 8.333333333333334,
+  "frames": 250
+ },
+ {
+  "name": "s11",
+  "frame": "beat11_tape.jpg",
+  "lines": [
+   "beat11_kay_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   5.974417
+  ],
+  "sfx": [
+   "tape",
+   "hiss"
+  ],
+  "t0": 62.26666666666667,
+  "L": 6.7,
+  "frames": 201
+ },
+ {
+  "name": "s12",
+  "frame": "beat12_tradeoff.jpg",
+  "lines": [
+   "beat12_kay_1",
+   "beat12_avi_1",
+   "beat12_kay_2"
+  ],
+  "starts": [
+   0.3,
+   4.524208,
+   5.890458
+  ],
+  "ld": [
+   4.024208,
+   1.16625,
+   1.182542
+  ],
+  "sfx": [],
+  "t0": 68.96666666666667,
+  "L": 7.8,
+  "frames": 234
+ },
+ {
+  "name": "s13",
+  "frame": "beat13_window.jpg",
+  "lines": [
+   "beat13_kay_1",
+   "beat13_avi_1",
+   "beat13_kay_2"
+  ],
+  "starts": [
+   0.3,
+   6.440792,
+   7.413459
+  ],
+  "ld": [
+   5.940792,
+   0.772667,
+   2.046
+  ],
+  "sfx": [],
+  "t0": 76.76666666666667,
+  "L": 9.833333333333334,
+  "frames": 295
+ },
+ {
+  "name": "s14",
+  "frame": "beat14_title.png",
+  "lines": [
+   "beat14_narrator_1"
+  ],
+  "starts": [
+   0.3
+  ],
+  "ld": [
+   2.398792
+  ],
+  "sfx": [],
+  "t0": 86.6,
+  "L": 3.033333333333333,
+  "frames": 91
+ }
+]
