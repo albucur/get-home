@@ -5,8 +5,8 @@
  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
  GH.screen('draw',{render(stage,args){
   const id=args[0]||'beam',D=GH_DRAWINGS[id]||GH_DRAWINGS.beam;
-  const F=GH.frame({id:'draw',kicker:'THE CODE · DRAWING CARD',title:D.title,
-   bar:'<a class="b" href="#/code/'+D.card+'">\u25c0 THE CODE</a><span class="mono">'+Object.keys(GH_DRAWINGS).map(k=>'<a class="chip'+(k===id?' amb':'')+'" style="margin-right:6px;text-decoration:none" href="#/draw/'+k+'">'+k+'</a>').join('')+'</span><div class="grow"></div>'});
+  const F=GH.frame({id:'draw',kicker:'NOSTOS · BLUEPRINT',title:D.title,
+   bar:'<a class="b" href="#/blueprints">ALL BLUEPRINTS</a><button class="b" type="button" onclick="GH.openCard(\''+D.card+'\')">THE CARD</button><span class="mono">'+Object.keys(GH_DRAWINGS).map(k=>'<a class="chip'+(k===id?' amb':'')+'" style="margin-right:6px;text-decoration:none" href="#/draw/'+k+'">'+k+'</a>').join('')+'</span><div class="grow"></div>'});
   F.body.innerHTML='<div class="dc-left"><div class="eyebrow">'+GH.esc(D.eyebrow)+'</div><div class="pnl" style="display:flex;flex-direction:column;gap:10px"><p class="lead">'+GH.esc(D.blurb)+'</p><div class="dc-eq" id="dceq"></div><div id="ctl"></div></div><div class="pnl" id="rd"></div>'+GH.kay(D.kay,'kay_neutral.jpg')+'</div>'+
    '<div class="dc-fig"><div class="cap"><span class="eyebrow">'+GH.esc(D.fig)+'</span><span class="chip" id="eng">'+D.engine.toUpperCase()+'</span></div><div class="stage" id="fig"><span class="mono">LOADING DRAWING\u2026</span></div></div>';
   stage.appendChild(F.root);GH.scroller(F.body.querySelector('.dc-left'));

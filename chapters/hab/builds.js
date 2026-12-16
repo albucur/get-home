@@ -147,7 +147,7 @@ window.GH_HAB={status:'M3',P:88,R_M:2.0,YIELD:276,
    lines:[{t:'k',x:'Air holds. Fan\u2019s quiet. Two videos, then sleep. The power is next, and it won\u2019t wait.'}],
    videos:[{title:'How Duct Tape Saved the Lives of the Apollo 13 Crew',site:'Smithsonian Channel',href:'https://www.youtube.com/watch?v=eeEM_IBUv70'},
     {title:'Building a Marsbase is a Horrible Idea: Let\u2019s do it!',site:'Kurzgesagt \u2013 In a Nutshell',href:'https://www.youtube.com/watch?v=uqKGREZs6-w'}],
-   verified:'Both links from the approved plan; title and channel checked on YouTube 15 Dec 2026.',next:{label:'THE CODE',href:'#/code'}}]}],
+   verified:'Both links from the approved plan; title and channel checked on YouTube 15 Dec 2026.',next:{label:'LEG DONE \u00b7 MAIN DECK',href:'#/deck/hab'}}]}],
 
  /* hint ladders with light-delay cost. b1 reuses data/kit.js GH_HINTS (the approved build 1 ladder). */
  hints:{b2:{q:'How far apart should FAN_ON_AT and FAN_OFF_AT be?',

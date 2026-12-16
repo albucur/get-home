@@ -5,16 +5,16 @@ Updated Tue Dec 15 2026, Eastern Time. Version on screen: BUILD 0.4.0 (M4 to M7 
 ## Batch in progress: Gerry's iPad playtest fixes (M4 to M7)
 Progress notes (for a bot taking over after a crash): work is on `staging`; each finished milestone is committed and pushed there. Resume from the last "M<n>:" commit.
 - **M4 layout and readability: done.** The stage fills the screen width (no black side stripes; 820 logical px tall, wider when Safari's toolbars show). All fonts +2 px. Intro and build art about half the width (640 px column). Inventory icons about 2.3x (4 across). Big budget bars. Text panels scroll inside with a fade and ▼ MORE. Build screens with art and a question put the question under the art; dialogue gets the full right height. Evening Stream (was "Watch before tomorrow") shows its picture large. "Demo" and "Beat" removed. Permanent control strip top right on every screen and over every overlay: ◀ BACK TO <where you came from>, MAIN DECK, sound. Every pop-up has one big ✕ CLOSE. New art: `assets/art/hab/art_hab_deck.jpg` regenerated once at 1280x960 for the 640x480 slot on Pick a design (original kept in the store, `get-home/art-backup/`). Intro gauge swapped to `assets/art/intro/t_gauge.jpg` (reads about 88 kPa). Layout rules for future art: LAYOUT-SPEC.md.
-- M5 navigation: next.
-- M6 intro feel: waiting.
+- **M5 navigation: done.** MAIN DECK is the home page with tabs LEGS, THE CODE, BLUEPRINTS, ORIGIN STORIES, LOST MEMORIES and a bottom row of wide drawers to the libraries (room for a fifth: the planned player's log). Picking a leg shows only that leg's laws, blueprints, stories and memories. Every Back/Close returns exactly where the player came from (navigation trail; a card that was open reopens). The old demo index is now the TOOL BENCH inside the deck. THE CODE is one scrolling list of law cards; drawings live in BLUEPRINTS. Story slider: NEXT on the last panel goes back to the build it was opened from, else the next story. Build 2 ends with LEG DONE · MAIN DECK. Player name is one variable (`GH.NAME`, `{P}` in data, default Avram; set localStorage `gh.name` to change; no prompt yet). "Leg" is now "Leg" everywhere the player looks; NOSTOS shows on the deck (patch), headers and the comms panel.
+- M6 intro feel: in progress.
 - M7 intro voices: waiting.
 
 ## What's live
-M1 (foundation), M2 (intro) and M3 (the hab chapter, builds 1 and 2) are finished and verified on the box, archived as site-v02 and site-v03 (box and bot store, SHA-256 verified) and pushed to GitHub albucur/get-home.
+M1 (foundation), M2 (intro) and M3 (Leg 1 (the hab), builds 1 and 2) are finished and verified on the box, archived as site-v02 and site-v03 (box and bot store, SHA-256 verified) and pushed to GitHub albucur/get-home.
 **Published once for the batch:** main on GitHub = the staging commit that carries this file, built and re-tested from a clean clone first. Backup branch: `backup/main-<first 7 characters of that commit>` (there was no main on GitHub before, so the backup points at the published commit).
 **Live site: https://albucur.github.io/get-home/** (GitHub Pages from main, root). v03 (BUILD 0.3.0 · M3) published Tue 2026-12-15, 4:30 PM ET. Live checks against the live URL: m1 169, m2 75, m3 325, all PASS.
 
-## M3: the hab chapter, `#/hab/1/1` to `#/hab/2/11`
+## M3: Leg 1 (the hab), `#/hab/1/1` to `#/hab/2/11`
 Intro beat 10 now hands off straight into build 1. Every choice is logged, costs carry forward on the time and materials bars, and every branch comes back together. Nothing locks the player out.
 **Build 1 · Hull Breach (10 stages)**
 1. Two problems: the crisis lines, then KAY asks what happened to the wall (3 answers, all logged).

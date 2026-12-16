@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.4.0 · M4';
+ const VERSION='BUILD 0.4.0 · M5';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -73,7 +73,7 @@ window.GH=(function(){
  /* ---------- the permanent control strip, top right on every screen and above every overlay ----------
    Back to wherever you came from (when there is somewhere), MAIN DECK (always), sound. Room is left for more permanent controls. */
  function strip(){let s=document.getElementById('ghstrip');if(!s){s=el('<div id="ghstrip" class="gh" role="toolbar" aria-label="Always here"></div>');document.body.appendChild(s)}
-  const bi=backInfo(),here=fam(location.hash),showBack=bi&&here!=='intro'&&here!=='hab'&&here!=='home'&&fam(bi.h)!==here;
+  const bi=backInfo(),here=fam(location.hash),showBack=bi&&here!=='intro'&&here!=='hab'&&here!=='home'&&fam(bi.h)!==here&&fam(bi.h)!=='home';
   s.innerHTML=(showBack?'<button class="b navb backb" type="button" data-act="back">\u25c0 '+esc(bi.label)+'</button>':'')+
    '<a class="b navb deckb'+(here==='home'&&/deck/.test(location.hash)?' here':'')+'" href="#/deck" data-act="deck">MAIN DECK</a>'+muteBtn();
   document.documentElement.style.setProperty('--stripw',Math.ceil(s.getBoundingClientRect().width/(+s.dataset.k||1))+'px')}

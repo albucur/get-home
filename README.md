@@ -5,17 +5,19 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 ## Where things are
 | Path | What |
 |---|---|
-| `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/intro/<1-10>`, `#/hab/<1-2>/<stage>`, `#/deck`, `#/code`, `#/code/<card id>`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
+| `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/intro/<1-10>`, `#/hab/<1-2>/<stage>`, `#/deck` (Main Deck, last leg), `#/deck/<intro|hab|bench>`, `#/code`, `#/code/<card id>`, `#/blueprints`, `#/stories`, `#/memories`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
 | `assets/js/core/app.js` | Stage sizing, router, navigation trail (`GH.back()`, sessionStorage `gh.trail`), the permanent control strip (`#ghstrip`: back, MAIN DECK, sound), screen frame, scrolling text panels (`GH.scroller`), cards overlay (`GH.openCard`), player name (`GH.NAME`, `{P}` in data), KAY line, swipe, test hooks (`window.GH_HOOKS`) |
 | `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (`/workspace/get-home/vault`). Patched, see PATCH-LIST.md |
 | `assets/js/kit/tools-extra.js` | New math pop-ups: hoop stress, hole shape (stress concentration), partial pressure, balance (three chemistry cards) |
 | `assets/js/engines/drawings.js` | Drawing screens. JSXGraph (beam, hydraulic), netlistsvg + elkjs + our skin (circuit, replays a saved layout), logidrom (gates) |
+| `assets/js/kit/deck.js`, `data/deck.js` | Main Deck (tabs, legs, drawers), library screens, Lost Memories (sources, Evening Stream videos, corrupted descent-log fragments) |
 | `assets/js/kit/screens-a.js, screens-b.js` | Title, deck, THE CODE vault, story slider, trade-off, light-delay hints, KAY holo panel, code blocks, typed code, ROCKET EQ calculator |
 | `assets/css/` | Get Home tokens and kit CSS (from `/workspace/get-home/ui-kit`), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
 | `data/` | All words and numbers: `code-cards.js` (drawing cards, pop-up wiring), `drawings.js`, `stories.js`, `kit.js` (trade-off, hints, KAY, blocks, typed, calculator), `layouts/circuits.js` (saved circuit layouts) |
 | `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
-| `chapters/hab/` | The hab chapter (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |
+| `chapters/hab/` | Leg 1 (the hab) (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |
 | `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1, M2 or M3; `assets/art/hab/` and `assets/art/story/` hold reused swatches and the five hab stories' panels; `assets/art/intro/` holds reused teaser frames and inventory tiles |
+| `tests/m5.test.mjs` | M5 navigation: deck tabs, leg filtering, libraries, every Back/Close returns to its origin, Next on last screens, MAIN DECK on every screen and overlay, player name |
 | `tests/m4.test.mjs` | M4 layout: full width at 1180x820 and 1180x740, fonts, icons, bars, art sizes, scrolling panels, MAIN DECK on every screen and overlay; `--shots` writes `shots/m4/` |
 | `tests/m3.test.mjs` | Plays builds 1 and 2, every branch; `--shots` writes `shots/m3/` |
 | `tests/m2.test.mjs` | Plays the whole intro end to end with real taps and drags; `--shots` writes `shots/m2/` |

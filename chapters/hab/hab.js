@@ -195,7 +195,7 @@
    $('#dc').onclick=()=>A.decrypt();if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
 
   /* EVENING STREAM: the night picture large on the left; real, checked links only; an empty slot says TBD */
-  K.watch=()=>{const V=S.videos||[];
+  K.watch=()=>{const V=S.videos||[];GH.markSeen&&GH.markSeen('watch:'+bn);
    layout(art(S.art,true),'<div class="pnl h-watch"><div class="eyebrow">EVENING STREAM</div><div class="vids">'+(V.length?V.map(v=>'<a class="vid" href="'+E(v.href)+'" target="_blank" rel="noopener"><span class="pl">\u25b6</span><span><b>'+E(v.title)+'</b><small>'+E(v.site)+' \u00b7 YOUTUBE</small></span></a>').join(''):'<div class="vid tbd"><b>VIDEO SLOT \u00b7 TBD</b><small>No checked link yet.</small></div>')+'</div>'+(S.verified?'<p class="mono" style="margin-top:8px">'+E(S.verified)+'</p>':'')+'</div>'+
     '<div class="row"><a class="b" href="#/code">OPEN THE CODE</a></div>');
    addLines(S.lines);ok()};

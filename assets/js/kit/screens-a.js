@@ -17,35 +17,28 @@
   f.addEventListener('click',e=>{if(e.target.closest('.deckb'))return;location.hash='#/intro/2'});stage.appendChild(f);GH.hook('title',{ok:true});
  }});
 
- /* DECK: the demo index. Every card and tool type, plus slots for the intro (M2) and the hab chapter (M3) */
+ /* TOOL BENCH (inside the Main Deck, #/deck/bench): every card and tool type once, for testing */
  const TILES=[['code','THE CODE','Law cards, LITE and DEEP, tap-a-symbol, decrypt'],['draw/beam','DRAWING · BEAM','JSXGraph: load, supports, bending'],['draw/hydraulic','DRAWING · HYDRAULIC','JSXGraph: line pressure, two pistons'],['draw/circuit','DRAWING · CIRCUIT','netlistsvg + elkjs, saved layout'],
   ['draw/gate','DRAWING · LOGIC GATE','logidrom: AND and NAND, live'],['story/comet','STORY SLIDER','The Comet, 1954. Four panels'],['tradeoff','TRADE-OFF CHOICE','Seal the seam: three designs'],['hint','LIGHT-DELAY HINTS','What a hint from Earth costs'],
   ['kay','KAY HOLO PANEL','States, boot, self-check'],['blocks','CODE BLOCKS','Drag the airlock rule together'],['typed','TYPED CODE','Hidden checks, run in the browser'],['calc','ROCKET EQ CALCULATOR','Mass ratio in, delta-v out']];
  const POPS=[['hoop','HOOP'],['kt','HOLE'],['dalton','PARTIAL P'],['bal_lioh','BALANCE LiOH'],['bal_photo','BALANCE GARDEN'],['bal_sab','BALANCE SABATIER'],['sin','SINE'],['ln','LN'],['vec','VECTOR'],['ellipse','ELLIPSE'],['rocket','ROCKET EQ']];
- GH.screen('deck',{render(stage){
-  const F=GH.frame({id:'deck',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">EVERY CARD AND TOOL TYPE, ONE WORKING EXAMPLE EACH</span><div class="grow"></div>'});
-  F.body.innerHTML='<div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
-   '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:30px">'+p[1]+'</button>').join('')+'</div></div>'+
-   '<a class="tile" href="#/intro/1" data-go="intro"><span class="eyebrow">CHAPTER \u00b7 INTRO</span><b>Intro: ten beats</b><small>Waking alone to the breach. About 4 minutes</small></a>'+
-   '<a class="tile" href="#/hab/1/1" data-go="hab"><span class="eyebrow">CHAPTER \u00b7 THE HAB</span><b>Builds 1 and 2</b><small>Hull Breach, then Breathe</small></a></div>';
-  F.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
-  stage.appendChild(F.root);GH.hook('deck',{tiles:TILES.length,pops:POPS.length});
- }});
-
- /* THE CODE vault: Build the Suit's vault logic, paged so it never scrolls */
+ GH.benchHTML=function(){return '<div class="eyebrow sec">TOOL BENCH \u00b7 EACH SCREEN AND POP-UP ONCE</div><div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
+   '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:34px">'+p[1]+'</button>').join('')+'</div></div></div>'};
+ GH.wireBench=function(root){root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool))};
+ /* THE CODE: Build the Suit's vault logic. Law cards only (drawings live in BLUEPRINTS); the grid scrolls inside its panel */
  GH.screen('code',{render(stage,args){
-  const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=12;
-  const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 THE CODE',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',
-   bar:'<span class="mono">TESTING</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><button class="b" id="pv" type="button" aria-label="Previous page">\u2039</button><span class="mono" id="pg"></span><button class="b" id="pn" type="button" aria-label="Next page">\u203a</button><span style="width:70px"></span>'});
+  const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=1e9;
+  const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 MAIN DECK',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',home:false,
+   bar:'<span class="mono">TESTING</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><span class="mono" id="pg"></span><span style="width:70px"></span>'});
   F.body.style.flexDirection='column';F.body.style.gap='10px';
-  F.body.innerHTML='<div class="row" style="flex-wrap:nowrap">'+GH.kay('The laws this hab runs on. They were running long before anyone wrote them down. Finish a build and its laws decrypt here.','kay_neutral.jpg')+'</div><div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
+  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('code')+'<div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
   stage.appendChild(F.root);
   const $=s=>F.root.querySelector(s),el=$('#cards'),fl=$('#filters');
   $('#ctl').prepend(X.modeSwitch());
   ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
    b.onclick=()=>{topic=t;page=0;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
   function render(){const p=PW_STORE.get();el.innerHTML='';let open=0;
-   const list=PW_SC.filter(c=>topic==='All'||c.topic===topic),pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages-1);
+   const list=PW_SC.filter(c=>c.kind!=='draw'&&(topic==='All'||c.topic===topic)),pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages-1);
    list.forEach(c=>{if(X.unlocked(c,p))open++});
    list.slice(page*PER,page*PER+PER).forEach((c,j)=>{const i=page*PER+j,u=X.unlocked(c,p);
     const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked')+(u&&fresh===c.ch?' fresh':'');d.dataset.id=c.id;
@@ -54,13 +47,12 @@
     else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr2" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH '+E(PW_SC_BUILDS[c.ch]||'BUILD '+c.ch)+' TO DECRYPT</small>';
     el.appendChild(d)});
    el.querySelectorAll('.ce').forEach(X.fitEq);
-   $('#count').textContent=open+' OF '+list.length+' DECRYPTED';$('#pg').textContent='PAGE '+(page+1)+' / '+pages;$('#pv').disabled=page===0;$('#pn').disabled=page>=pages-1;
+   $('#count').textContent=open+' OF '+list.length+' DECRYPTED';$('#pg').textContent=list.length>8?'SCROLL FOR MORE':'';GH.scroller(el).update();
    GH.hook('code',{page,pages,shown:el.children.length,open,total:list.length,show:id=>show(PW_SC.find(c=>c.id===id)),hide,setPage:n=>{page=n;render()}})}
   const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');
-  function show(c){if(!c)return;X.detail(c,body);dlg.classList.add('on')}
-  function hide(){if(X.unpeek(body))return;dlg.classList.remove('on');X.closeTool()}
-  document.getElementById('sc-x').onclick=hide;dlg.onclick=e=>{if(e.target===dlg)hide()};
-  $('#pv').onclick=()=>{page--;render()};$('#pn').onclick=()=>{page++;render()};
+  function show(c){if(!c)return;GH.openCard(c.id)}
+  function hide(){GH.closeCard()}
+  
   $('#next').onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;fresh=nx;PW_STORE.done(nx);render();X.decrypted(nx,1)};
   $('#reset').onclick=()=>{PW_STORE.reset();fresh=null;render()};
   const onMode=()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)};window.addEventListener('pw-scmode',onMode);
@@ -73,18 +65,21 @@
  GH.screen('story',{render(stage,args){
   const S=GH_STORIES[args[0]]||GH_STORIES.comet;let i=0;const N=S.panels.length;
   const F=GH.frame({id:'story',title:'STORY \u00b7 '+S.build.replace(/^BUILD \d+ \u00b7 /,''),right:'<span class="mono">TOLD BETWEEN BUILDS</span>',
-   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div>'+(GH.ret()?'<a class="b pri" href="'+E(GH.ret())+'">BACK TO BUILD</a>':'<a class="b" href="#/deck">SKIP STORY</a><a class="b pri" href="#/deck">BACK TO DECK</a>')+'<span style="width:60px"></span>'});
+   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div><button class="b" id="skip" type="button">SKIP STORY</button><button class="b pri" id="fin" type="button">NEXT PANEL \u25b8</button><span style="width:70px"></span>'});
+  /* what comes after the last panel: back where the story was opened from, else the next story, else the library */
+  const bi=GH.backInfo(),keys=Object.keys(GH_STORIES),nk=keys[keys.indexOf(S.slug||args[0])+1];
+  const after=bi&&!/^#\/(deck|title)/.test(bi.h)?{label:bi.label,go:()=>GH.back()}:nk?{label:'NEXT STORY',go:()=>{location.hash='#/story/'+nk}}:{label:'ORIGIN STORIES',go:()=>{location.hash='#/stories'}};
   F.body.innerHTML='<div class="sl-left"><div class="art sl-art gh-brackets gh-screws"><img alt=""><button class="tz l" type="button" aria-label="Previous panel">\u2039</button><button class="tz r" type="button" aria-label="Next panel">\u203a</button><span class="tg"></span></div>'+
    '<div class="sl-nav"><button class="arrow" id="prev" type="button" aria-label="Previous">\u2039</button><div class="dots">'+S.panels.map(()=>'<i class="dot"></i>').join('')+'</div><button class="arrow" id="nextp" type="button" aria-label="Next">\u203a</button></div></div>'+
    '<div class="sl-right"><div class="hd"><h1>'+E(S.title)+'</h1><div class="row"><span class="chip">'+E(S.era)+'</span>'+(S.tag?'<span class="chip amb">'+E(S.tag)+'</span>':'')+'</div></div><div class="sl-txt gh-brackets" id="txt"></div></div>';
   stage.appendChild(F.root);const $=s=>F.root.querySelector(s);
-  function fit(){const t=$('#txt');let fs=20;t.style.fontSize='';t.querySelectorAll('.ln').forEach(p=>p.style.fontSize=fs+'px');
-   while(t.scrollHeight>t.clientHeight+1&&fs>15){fs-=0.5;t.querySelectorAll('.ln').forEach(p=>p.style.fontSize=fs+'px')}return fs}
+  function fit(){const t=$('#txt');const u=GH.scroller(t);t.scrollTop=0;u.update();return parseFloat(getComputedStyle(t.querySelector('.ln')||t).fontSize)}
   function go(n){i=Math.max(0,Math.min(N-1,n));const P=S.panels[i];$('.sl-art img').src=P.img;$('.tg').textContent=(P.kind==='hab'?'HAB':'ARCHIVE')+' \u00b7 PANEL '+(i+1)+' OF '+N;
    $('#txt').innerHTML=P.beats.map(GH.line).join('');F.root.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k===i));
    $('#prev').classList.toggle('off',i===0);$('#nextp').classList.toggle('off',i===N-1);const fs=fit();
-   GH.hook('story',{i,N,fs,go,overflow:$('#txt').scrollHeight-$('#txt').clientHeight})}
-  $('#prev').onclick=()=>go(i-1);$('#nextp').onclick=()=>go(i+1);$('.tz.l').onclick=()=>go(i-1);$('.tz.r').onclick=()=>go(i+1);
+   $('#fin').textContent=i<N-1?'NEXT PANEL \u25b8':after.label+' \u25b8';if(i===N-1)GH.markSeen('story:'+(S.slug||args[0]));
+   GH.hook('story',{i,N,fs,go,last:i===N-1,after:after.label,scrolls:$('#txt').classList.contains('scrollp'),overflow:$('#txt').classList.contains('scrollp')?0:$('#txt').scrollHeight-$('#txt').clientHeight})}
+  $('#fin').onclick=()=>{if(i<N-1)go(i+1);else after.go()};$('#skip').onclick=()=>after.go();$('#prev').onclick=()=>go(i-1);$('#nextp').onclick=()=>go(i+1);$('.tz.l').onclick=()=>go(i-1);$('.tz.r').onclick=()=>go(i+1);
   GH.swipe($('.sl-art'),()=>go(i+1),()=>go(i-1));
   const key=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)};addEventListener('keydown',key);
   document.fonts.ready.then(()=>go(i));go(0);return {leave(){removeEventListener('keydown',key)}};

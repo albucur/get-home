@@ -1,6 +1,6 @@
 /* GET HOME · INTRO (M2). Ten beats, about four minutes. Source: /workspace/get-home/intro-beats.docx (approved), with Gerry's later calls:
    pressure is 88 kPa, the descent log is NOT in the intro, and beat 5 carries a plain line that Avram is 14 and the Commander's son.
-   Step types: {t:'a'|'k'|'c'|'s', x} = a line (Avram, KAY, caption, screen text); {act:'<widget action>', p:'prompt'} = the player must do something;
+   Step types: {t:'a'|'k'|'c'|'s', x} = a line (the player, KAY, caption, screen text); {P} = the player's name (GH.NAME, default Avram); {act:'<widget action>', p:'prompt'} = the player must do something;
    {chips:[...]} = reply choices (all routes converge); {art:'file'} = swap the art. Art is existing art only (see ART below). */
 window.GH_INTRO={status:'M2',
  ART:{pod:'assets/art/intro/t_pod_pov_v2.jpg',pods:'assets/art/intro/t_pods_v2.jpg',panel:'assets/art/intro/pose_panel.jpg',meet:'assets/art/intro/t_kay_meet_v3.jpg',
@@ -39,11 +39,11 @@ window.GH_INTRO={status:'M2',
   {t:'k',x:'No. 91 is 7 times 13. Not prime. Good. The logic works.',kay:'smirk'},
   {t:'a',x:'You just failed your own test.'},
   {t:'k',x:'I caught it. That\u2019s the part that matters.',kay:'neutral'},
-  {t:'k',x:'You are\u2026 Avram? Probably Avram. Not the botanist. I helped him off this planet last time.',kay:'glitch'},
+  {t:'k',x:'You are\u2026 {P}? Probably {P}. Not the botanist. I helped him off this planet last time.',kay:'glitch'},
   {t:'a',x:'That was a movie. And he did it on his own.'},
   {t:'k',x:'Then I\u2019d like my credit back.',kay:'smirk'},
-  {t:'a',x:'I\u2019m Avram. I\u2019m fourteen, and the Commander is my mom.'},
-  {t:'k',x:'Avram. Fourteen. The Commander\u2019s son. Filed.',kay:'neutral'},
+  {t:'a',x:'I\u2019m {P}. I\u2019m fourteen, and the Commander is my mom.'},
+  {t:'k',x:'So. {P}, fourteen, the Commander\u2019s son. Filed.',kay:'neutral'},
   {t:'k',x:'You weren\u2019t due for another nine hours. Something hit us during the landing.',kay:'neutral'},
   {t:'k',x:'Cabin pressure: ninety-eight kilopascals. Don\u2019t believe me. There\u2019s a dial by the hatch.',kay:'neutral'},
   {act:'gauge',p:'TAP THE DIAL BY THE HATCH TO READ IT.'},

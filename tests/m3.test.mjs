@@ -36,7 +36,7 @@ async function check(tag,kindShot){const h=await hk();if(h)ok(tag+': lines fit',
  if(SHOTS&&kindShot&&!shotsTaken.has(kindShot)){shotsTaken.add(kindShot);await p.screenshot({path:OUT+kindShot+'.png'})}}
 
 await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.goto(URL0+'#/deck');await p.evaluate(()=>document.fonts.ready);await wait(400);
-ok('deck: hab tile is live',!!(await p.$('a.tile[href="#/hab/1/1"]')));
+await p.evaluate(()=>{location.hash='#/deck/hab'});await p.waitForTimeout(500);ok('deck: Leg 1 page plays build 1',!!(await p.$('.chplay a[href="#/hab/1/1"]')));
 /* the intro hands off to build 1 */
 await go('#/intro/10',500);await p.evaluate(()=>{for(let i=0;i<30;i++){const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()}});await wait(400);
 ok('intro beat 10 hands off to build 1',!!(await p.$('a[href="#/hab/1/1"]')));await p.click('a[href="#/hab/1/1"]');await wait(400);
@@ -102,7 +102,7 @@ await go('#/hab/1/8');ok('b1 stories: comet and tea-leaves tiles',(await p.$$('.
 async function story(slug,from){await p.click('.stile[data-s="'+slug+'"]');await wait(500);const n=await p.evaluate(()=>GH_STORIES[location.hash.split('/')[2]].panels.length);let worst=0;
  for(let i=0;i<n;i++){await p.evaluate(i=>GH_HOOKS.story.go(i),i);await wait(250);const o=await p.evaluate(()=>GH_HOOKS.story.overflow||0);worst=Math.max(worst,o);await layout('story '+slug+' panel '+(i+1))}
  ok('story '+slug+': '+n+' panels, all text fits',worst<=1,{worst});if(SHOTS&&!shotsTaken.has('09-story')){shotsTaken.add('09-story');await p.screenshot({path:OUT+'09-story.png'})}
- const back=await p.$('a.pri[href="'+from+'"]');ok('story '+slug+': BACK TO BUILD button',!!back);await back.click();await wait(400);ok('story '+slug+': returns to the stories stage',(await hk()).s===+from.split('/').pop())}
+ const back=await p.$('#fin');ok('story '+slug+': last panel offers BACK TO BUILD',!!back&&/BACK TO BUILD/.test(await back.textContent()));await back.click();await wait(400);ok('story '+slug+': returns to the stories stage',(await hk()).s===+from.split('/').pop())}
 await story('comet','#/hab/1/8');await story('tea-leaves','#/hab/1/8');
 /* 9 review + decrypt: every design branch and every first guess */
 for(const d of ['A','B','C']){for(const g of ['bent','seam','air']){await setState(1,{design:d,guess:g,decrypted:null},'#/hab/1/9');const L=await lines();const G=await p.evaluate(()=>document.querySelector('.h-left').innerText);

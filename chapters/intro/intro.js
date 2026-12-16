@@ -56,7 +56,7 @@
   const setArt=(src,tag)=>{const a=$('#art');if(!a)return;a.querySelector('img')?a.querySelector('img').src=src:a.insertAdjacentHTML('afterbegin','<img alt="" src="'+src+'">');let t=a.querySelector('.tg');if(!t){a.insertAdjacentHTML('beforeend','<span class="tg"></span>');t=a.querySelector('.tg')}t.textContent=tag||'HAB A'};
   if(beat.art&&ART[beat.art])setArt(ART[beat.art],{pod:'POD 4 \u00b7 INSIDE',pods:'SLEEP BAY',window:'VIEWPORT 2',seam:'HAB A \u00b7 SEAM 3'}[beat.art]);
   if(beat.art==='kay')setArt(ART.meet,'HAB A \u00b7 KAY EMITTER');
-  if(wide&&beat.widget==='breaker')$('#smallart').innerHTML='<div class="art" style="width:270px;height:360px"><img alt="Avram at the power panel" src="'+ART.panel+'"><span class="tg">POWER PANEL</span></div>';
+  if(wide&&beat.widget==='breaker')$('#smallart').innerHTML='<div class="art" style="width:270px;height:360px"><img alt="'+E(GH.NAME)+' at the power panel" src="'+ART.panel+'"><span class="tg">POWER PANEL</span></div>';
   /* ---------- lines ---------- */
   function renderLines(){const L=$('#lines');L.innerHTML=st.shown.map(GH.line).join('');GH.scroller(L).toEnd();hk()}
   /* ---------- widgets ---------- */
@@ -88,8 +88,8 @@
   W.gauge=()=>{setArt(I().ART.gauge,'HATCH \u00b7 PRESSURE DIAL');$('#art').insertAdjacentHTML('beforeend','<button class="i-tap" id="dial" type="button" style="left:36%;top:43%" aria-label="Read the dial">TAP</button>');
    $('#dial').onclick=()=>{$('#dial').remove();$('#art').insertAdjacentHTML('beforeend','<div class="i-readout">'+I().PRESSURE+' kPa</div>');finish('gauge')}};
   W.call=()=>{const one=DIST/C,mm=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');st.msg=null;
-   $('#wl').innerHTML='<div class="eyebrow">COMMS \u00b7 EARTH LINK</div><svg viewBox="0 0 560 170" class="ldsv big"><circle cx="50" cy="85" r="26" class="mars"/><text class="tk" x="30" y="135">MARS</text><circle cx="510" cy="85" r="22" class="earth"/><text class="tk" x="490" y="135">EARTH</text><line class="beam" x1="80" y1="85" x2="486" y2="85"/><circle class="pulse2" cy="85" r="6" cx="80"/><text class="tk" x="190" y="160">'+Math.round(DIST/1e6)+' MILLION KM TODAY</text></svg>'+
-    '<div class="eyebrow" style="margin:10px 0 6px">YOUR MESSAGE</div><button class="chipbtn" type="button" id="msg">This is Avram. I\u2019m awake. Everyone else isn\u2019t. Help.</button>'+
+   $('#wl').innerHTML='<div class="eyebrow">COMMS \u00b7 EARTH LINK</div><svg viewBox="0 0 560 170" class="ldsv big"><circle cx="50" cy="85" r="26" class="mars"/><text class="tk" x="14" y="135">NOSTOS BASE</text><circle cx="510" cy="85" r="22" class="earth"/><text class="tk" x="490" y="135">EARTH</text><line class="beam" x1="80" y1="85" x2="486" y2="85"/><circle class="pulse2" cy="85" r="6" cx="80"/><text class="tk" x="190" y="160">'+Math.round(DIST/1e6)+' MILLION KM TODAY</text></svg>'+
+    '<div class="eyebrow" style="margin:10px 0 6px">YOUR MESSAGE</div><button class="chipbtn" type="button" id="msg">This is '+E(GH.NAME)+'. I\u2019m awake. Everyone else isn\u2019t. Help.</button>'+
     '<div class="row" style="margin-top:12px"><button class="b" type="button" id="callb" disabled>CALL EARTH</button></div><div class="pnl" id="cres" style="margin-top:12px"><div class="reads"><span>arrives at earth in</span><b id="arr">\u2014</b><span>earliest reply</span><b id="rep">\u2014</b><span>light delay</span><b>'+(one/60).toFixed(1)+' min each way</b></div></div>';
    $('#msg').onclick=()=>{st.msg=1;$('#msg').classList.add('on');$('#callb').disabled=false;$('#callb').classList.add('pri')};
    $('#callb').onclick=()=>{if(!st.msg||st.done.call)return;$('#arr').textContent=mm(one);$('#rep').textContent=mm(2*one);F.root.querySelector('.pulse2').classList.add('go');st.shown.push({t:'a',x:$('#msg').textContent});st.shown.push({t:'s',x:'SENT \u00b7 ARRIVES AT EARTH IN '+mm(one)+' \u00b7 EARLIEST REPLY '+mm(2*one)});renderLines();finish('call')}};

@@ -39,7 +39,7 @@ await p.click('.ttlcard h1');await wait(400);ok('title: tap starts the intro',aw
 /* 2 deck */
 await layout('deck');await green('deck');await grab('deck');await shot('02-deck.png');
 /* 3 THE CODE */
-await go('#/code',700);const c0=await hook('code');ok('code: grid paged',c0&&c0.shown<=12&&c0.pages>=2,c0&&{shown:c0.shown,pages:c0.pages,open:c0.open,total:c0.total});
+await go('#/code',700);const c0=await hook('code');ok('code: one scrolling list, law cards only',c0&&c0.shown===c0.total&&c0.pages===1,c0&&{shown:c0.shown,pages:c0.pages,open:c0.open,total:c0.total});
 ok('code: KaTeX renders, no errors',await p.evaluate(()=>document.querySelectorAll('#stage .katex').length>4&&!document.querySelectorAll('.katex-error').length));
 await layout('code');await green('code');await grab('code');await shot('03-code-vault.png');
 await p.click('.sc-mode button[data-m=deep]');await wait(300);await layout('code deep');await p.click('.sc-mode button[data-m=lite]');await wait(200);
