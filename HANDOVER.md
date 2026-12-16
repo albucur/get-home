@@ -42,3 +42,6 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 - Circuit layout tuning is a top pad only so far; per-part nudges are supported in `tools/dump_layout.mjs` but not yet needed.
 - Typed code has no KAY hints (needs a server key, not in M1). The checker runs in a Web Worker with a 1.5 s limit.
 - All five hab stories are in the app. Stories for builds 3 onward are not written yet.
+
+## Master outline
+- docs/outline-draft-8.docx is the master project outline (Draft 8): premise, cast, intro, Legs and builds 1-14, ladders, libraries, clue trail, Plants and Payoffs, open questions. docs/outline-draft-8.md is the same text for bots.

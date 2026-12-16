@@ -10,10 +10,11 @@ Every planted clue or setup: where it is planted, where it pays off, and its sta
 | 4 | Descent-log clue trail, step 4: a checksum build | Build not chosen yet | Shows which copy of the log is genuine | Planned, build not placed yet |
 | 5 | Descent-log clue trail, finale | The final Go/No-Go | The trail resolves before launch | Planned, not built |
 | 6 | Who signed the override: "Noted. Proceed with landing." | The line itself is found later, never in the intro | Not placed yet | **Open question** |
-| 7 | Yohan's reveal: KAY's heartbeat count goes from four to five; he has been living in the rover | Chapter 2, at the airlock | The fifth survivor joins the story | Planned (first-pass script drafted in chat), not built |
-| 8 | Yohan's "Martian friend" is the archived adult KAY on the rover's backup system; she rationed the scrubber and the power | Chapter 2, with Yohan | Her memory may hold what teen KAY lost | Planted idea; payoff not placed yet |
+| 7 | Yohan's reveal: KAY's heartbeat count goes from four to five; he has been living in the rover | Leg 2, at the airlock | The fifth survivor joins the story | Planned (first-pass script drafted in chat), not built |
+| 8 | Yohan's "Martian friend" is the archived adult KAY on the rover's backup system; she rationed the scrubber and the power | Leg 2, with Yohan | Her memory may hold what teen KAY lost | Planted idea; payoff not placed yet |
 | 9 | The scheduler bug: Mom's nag lines and Dad's misattributed quotes | Intro (Mom's recorded stretch reminder) and later scheduler lines | Build 12: Avram finds the bug | Plant live in the intro (beat 2); payoff planned, not built |
 | 10 | The Odysseus / Nostos gag | Mission name NOSTOS (title card, top bars) | Build 5 | Planned, not built |
 | 11 | Resupply ordered | After build 5 | Lands about build 11 | Planned, not built |
 | 12 | Musk's engineering steps unlock one at a time | Build 1 (step 1: question every requirement, live in the design review) | Further steps at builds 3, 8, 10, 13 and 14 | Step 1 live (build 1); the rest planned |
 | 13 | The deliberate 98 kPa line | Teaser and intro beat 5: KAY says ninety-eight kilopascals | The hatch gauge reads 88 kPa; the player learns to check KAY | Live in the intro (beat 5, gauge t_gauge.jpg reads about 88) |
+| 14 | "Then we get all four of you home." | Intro beat 6 | Becomes a clue once Yohan makes five, at the Leg 2 airlock reveal | Live in the intro; payoff planned, not built |

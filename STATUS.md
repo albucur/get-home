@@ -76,3 +76,7 @@ Title card, demo deck, THE CODE (now 15 cards: 10 law cards and 5 drawing cards)
 9. Stage 9: open the drawing card and drag the two lines.
 10. Tap each video link (opens YouTube in a new tab).
 11. Earlier milestones: the intro (visor, breaker, tape), the deck, THE CODE, pop-up knobs, the circuit and gate drawings, code blocks and typed code.
+
+## Outline Draft 8 (Tue Dec 15 2026, evening ET)
+- Master project outline Draft 8 written for Gerry's review: docs/outline-draft-8.docx (and .md for bots). Planning only; no app change, nothing published.
+- PLANTS.md: Leg 2 wording, new plant 14 ("Then we get all four of you home.").
