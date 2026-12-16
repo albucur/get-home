@@ -8,6 +8,8 @@ A Mars survival game in which Avi (Avram), 14, wakes alone in a damaged hab and 
 3. **docs/content-review.docx** (same text in docs/content-review.md): THE master content file.
 4. **LAYOUT-SPEC.md**: screen layout and the exact pixel size to make new art at.
 5. **PLANTS.md**: every planted clue and its payoff. **PATCH-LIST.md**: patches to reused code, and planned items.
+6. **AUTHORING/README.md**: how to write dialogue, make art, use the character kit, story bank, plants, voices and UI standard, plus markdown exports of the earlier online Pages.
+7. **handover/README.md**: supporting files (plans, review packs, voice samples, milestone notes, scripts, test logs).
 
 ## Run it locally
 ```
@@ -42,6 +44,8 @@ Every suite prints PASS/FAIL lines and a total. Release checks (v0.5): m1 169, m
 | tests/ | Playwright test suites m1 to m13 |
 | tools/ | Voice generation (tools/voice), sound effects (tools/sfx), layout and patch helpers |
 | shots/ | Screenshots from the test runs |
+| AUTHORING/ | Authoring guides, character kit, exported Pages |
+| handover/ | Supporting files for takeover (see handover/README.md) |
 | archives/ | SHA-256 files of the release archives (site-v04, site-v05). The .tar.gz archives themselves are kept outside git (see HANDOVER.md) |
 
 ### App files
@@ -49,12 +53,12 @@ Every suite prints PASS/FAIL lines and a total. Release checks (v0.5): m1 169, m
 |---|---|
 | `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/intro/<1-10>`, `#/hab/<1-2>/<stage>`, `#/deck` (Main Deck, last leg), `#/deck/<intro|hab|bench>`, `#/code`, `#/code/<card id>`, `#/blueprints`, `#/stories`, `#/memories`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
 | `assets/js/core/app.js` | Stage sizing, router, navigation trail (`GH.back()`, sessionStorage `gh.trail`), the permanent control strip (`#ghstrip`: back, MAIN DECK, sound), screen frame, scrolling text panels (`GH.scroller`), cards overlay (`GH.openCard`), player name (`GH.NAME`, `{P}` in data), KAY line, swipe, test hooks (`window.GH_HOOKS`) |
-| `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (source copies go under handover/ when added). Patched, see PATCH-LIST.md |
+| `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (copies in handover/ui-kit). Patched, see PATCH-LIST.md |
 | `assets/js/kit/tools-extra.js` | New math pop-ups: hoop stress, hole shape (stress concentration), partial pressure, balance (three chemistry cards) |
 | `assets/js/engines/drawings.js` | Drawing screens. JSXGraph (beam, hydraulic), netlistsvg + elkjs + our skin (circuit, replays a saved layout), logidrom (gates) |
 | `assets/js/kit/deck.js`, `data/deck.js` | Main Deck (tabs, legs, drawers), library screens, Lost Memories (sources, Evening Stream videos, corrupted descent-log fragments) |
 | `assets/js/kit/screens-a.js, screens-b.js` | Title, deck, THE CODE vault, story slider, trade-off, light-delay hints, KAY holo panel, code blocks, typed code, ROCKET EQ calculator |
-| `assets/css/` | Get Home tokens and kit CSS (from the UI kit; source copies go under handover/ when added), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
+| `assets/css/` | Get Home tokens and kit CSS (from the UI kit; copies in handover/ui-kit), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
 | `data/` | All words and numbers: `code-cards.js` (drawing cards, pop-up wiring), `drawings.js`, `stories.js`, `kit.js` (trade-off, hints, KAY, blocks, typed, calculator), `layouts/circuits.js` (saved circuit layouts) |
 | `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
 | `chapters/hab/` | Leg 1, the hab (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |

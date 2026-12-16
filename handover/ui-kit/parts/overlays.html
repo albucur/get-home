@@ -1,0 +1,44 @@
+<div class="gh"><div class="gh-stage gh-scan" data-demo style="min-height:470px">
+ <div class="gh-stage__bg gh-tex-grid"></div>
+ <div style="position:relative;z-index:1;padding:20px;display:grid;gap:14px">
+  <div class="gh-label">DIALOGS · tap one</div>
+  <div class="row">
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="confirm">Confirm</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="warn">Warning</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="crit">Critical</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="tx">Transmission</button>
+  </div>
+  <div class="gh-label" style="margin-top:6px">TOASTS · tap one</div>
+  <div class="row">
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="nominal|SOLAR ARRAY B ONLINE|Charging at 6.4 kW.">Nominal</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="amber|CO₂ 4,120 PPM|Scrubber bed A is saturating. Swap cartridges soon.">Warning</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="red|POD 2 COOLANT HIGH|0.4 °C over setpoint. Check now.">Critical</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="cyan|KAY|I remember something about heat exchangers. Ask me again.">KAY</button>
+  </div>
+  <div class="gh-label" style="margin-top:6px">ALERT BANNERS · stay until acknowledged</div>
+  <div class="gh-alert"><span class="gh-led gh-led--nominal"></span><div class="grow"><div class="gh-alert__t">DISH LOCKED ON EARTH</div><div class="gh-alert__m">High-gain, −131 dBm, one-way light time 14:22.</div></div></div>
+  <div class="gh-alert gh-alert--amber"><span class="gh-led gh-led--amber is-blink"></span><div class="grow"><div class="gh-alert__t">POWER MARGIN 0.4 kW</div><div class="gh-alert__m">Dusk. Solar is falling. Garden lights are the next load to shed.</div></div><button class="gh-btn gh-btn--secondary gh-btn--sm" data-log="ACK POWER MARGIN">Acknowledge</button></div>
+  <div class="gh-alert gh-alert--red"><span class="gh-led gh-led--red is-blink"></span><div class="grow"><div class="gh-alert__t">CABIN PRESSURE FALLING</div><div class="gh-alert__m">68.1 kPa and dropping 0.2 per minute. Find the leak.</div></div><button class="gh-btn gh-btn--danger gh-btn--sm" data-log="ACK CABIN PRESSURE">Acknowledge</button></div>
+  <div class="gh-eventlog" aria-live="polite">open a dialog, fire a toast</div>
+ </div>
+
+ <div class="gh-scrim" data-dialog="confirm" hidden><div class="gh-dialog" role="dialog" aria-label="Commit air plan">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--nominal"></span><span class="grow">CONFIRM · BUILD 02</span><span class="gh-serial">DLG-C01</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Commit the air plan?</div><div class="gh-dialog__text">The garden carries 10 % of the CO₂ load. Sorbent orders stay open until sol 52, then they lock. You can revise at Go/No-Go.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close>Keep working</button><button class="gh-btn gh-btn--primary" data-close data-toast="nominal|AIR PLAN LOGGED|Revisit at Go/No-Go.">Commit plan</button></div></div></div>
+ <div class="gh-scrim" data-dialog="warn" hidden><div class="gh-dialog gh-dialog--warning" role="alertdialog" aria-label="Power margin warning">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--amber is-blink"></span><span class="grow">WARNING · POWER</span><span class="gh-serial">DLG-W02</span></div>
+  <div class="gh-hazard-bar" style="margin:0"></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Margin is under 1 kW</div><div class="gh-dialog__text">Garden lights plus scrubbers leave 0.4 kW. If a dust storm cuts the array, the lights are the first thing to go.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close data-toast="amber|PLAN COMMITTED WITH WARNING|Margin 0.4 kW.">Continue anyway</button><button class="gh-btn gh-btn--primary" data-close>Revise plan</button></div></div></div>
+ <div class="gh-scrim gh-scrim--crit" data-dialog="crit" hidden><div class="gh-dialog gh-dialog--critical" role="alertdialog" aria-label="Vent cabin">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--red is-blink"></span><span class="grow">CRITICAL · CABIN</span><span class="gh-serial">DLG-X03</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Vent the cabin?</div><div class="gh-dialog__text">Pressure falls to 12 kPa in about 90 seconds. The pods are sealed, but nobody else is suited for it. This cannot be undone.</div><div class="gh-small">Press and hold the red key. Release to cancel.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close>Abort</button><button class="gh-btn gh-btn--danger gh-hold" data-close data-toast="red|CABIN VENTING|12 kPa in 90 s."><span>Hold to vent</span></button></div></div></div>
+ <div class="gh-scrim" data-dialog="tx" hidden><div class="gh-dialog gh-dialog--tx" role="dialog" aria-label="Transmission sent">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--nominal"></span><span class="grow">TRANSMISSION SENT · HIGH-GAIN</span><span class="gh-serial">TX-0418</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Sent to Houston. Reply in 22 min.</div><div class="gh-dialog__text">"Pod 2 coolant reads 0.4 °C high. Normal drift?"</div>
+   <div class="gh-txline"><div class="row" style="justify-content:space-between"><span class="gh-label">ONE-WAY LIGHT TIME</span><span class="gh-num">11:01</span></div><div class="row" style="justify-content:space-between"><span class="gh-label">REPLY NOT BEFORE</span><span class="gh-read" data-tx-count style="font-size:22px">22:00</span></div><div class="gh-progress"><i style="--v:0%"></i></div></div>
+   <div class="gh-small" style="font-size:13px;color:var(--gh-faint)">DEMO CLOCK ×60: one second here is one minute there.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--primary" data-close>Back to work</button></div></div></div>
+</div></div>

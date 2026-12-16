@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GET HOME · interface kit</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><style>body{margin:0;background:#0B1426;color:#E6ECF5;font-family:"Barlow Semi Condensed",system-ui,sans-serif}main{max-width:1180px;margin:0 auto;padding:32px 24px 96px;display:flex;flex-direction:column;gap:40px}h2.gh-h2{margin-bottom:14px}</style></head><body><main class="gh"><h1 class="gh-h1">GET HOME · Nostos interface kit</h1><section><h2 class="gh-h2">1 · Tokens</h2><div class="gh"><div class="col" style="gap:28px">
+<div class="gh-spec"><div class="gh-label">SURFACES · dark navy and near-black</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-void);"></div><div class="gh-swatch__m"><b>Void</b><span class="gh-num t-dim" style="font-size:13px">#060A14</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Scrims, art letterbox, KAY panel base</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-navy);"></div><div class="gh-swatch__m"><b>Navy</b><span class="gh-num t-dim" style="font-size:13px">#0B1426</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Screen background</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-panel);"></div><div class="gh-swatch__m"><b>Panel</b><span class="gh-num t-dim" style="font-size:13px">#121D33</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Panel face</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-raised);"></div><div class="gh-swatch__m"><b>Raised</b><span class="gh-num t-dim" style="font-size:13px">#1A2844</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Keys, inputs, hovered rows</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-hair);"></div><div class="gh-swatch__m"><b>Hair</b><span class="gh-num t-dim" style="font-size:13px">#24314D</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Hairlines, grid</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-line);"></div><div class="gh-swatch__m"><b>Line</b><span class="gh-num t-dim" style="font-size:13px">#34466B</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Control borders</span></div></div></div></div>
+<div class="gh-spec"><div class="gh-label">INK</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-text);"></div><div class="gh-swatch__m"><b>Text</b><span class="gh-num t-dim" style="font-size:13px">#E6ECF5</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Primary text, readouts</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-dim);"></div><div class="gh-swatch__m"><b>Dim</b><span class="gh-num t-dim" style="font-size:13px">#8A9AB8</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Labels, secondary text</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-faint);"></div><div class="gh-swatch__m"><b>Faint</b><span class="gh-num t-dim" style="font-size:13px">#5C6C8E</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Decor only: serials, screws, stencils</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-nominal);"></div><div class="gh-swatch__m"><b>Nominal</b><span class="gh-num t-dim" style="font-size:13px">#BCD0EE</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Steel-white. "All fine". There is no green.</span></div></div></div></div>
+<div class="gh-spec"><div class="gh-label">SIGNALS · each colour has exactly one job</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-orange);"></div><div class="gh-swatch__m"><b>Orange</b><span class="gh-num t-dim" style="font-size:13px">#FF6A1A</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">PRIMARY ACTION only. One per screen.</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-amber);"></div><div class="gh-swatch__m"><b>Amber</b><span class="gh-num t-dim" style="font-size:13px">#F2A93B</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">WARNING: act soon</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-red);"></div><div class="gh-swatch__m"><b>Red</b><span class="gh-num t-dim" style="font-size:13px">#F0525A</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">CRITICAL: act now</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-cyan);"></div><div class="gh-swatch__m"><b>Cyan</b><span class="gh-num t-dim" style="font-size:13px">#4FD8EB</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">KAY only. Nothing else may be cyan.</span></div></div></div></div>
+<div class="gh-spec"><div class="gh-label">WORLD · art and sim data, never UI state</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-rust);"></div><div class="gh-swatch__m"><b>Rust</b><span class="gh-num t-dim" style="font-size:13px">#B9775A</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Mars, desaturated</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-rust-dk);"></div><div class="gh-swatch__m"><b>Rust dark</b><span class="gh-num t-dim" style="font-size:13px">#6B4333</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Mars shadow, regolith</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-earth);"></div><div class="gh-swatch__m"><b>Earth</b><span class="gh-num t-dim" style="font-size:13px">#9CC4F2</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Earth, Earth-side data</span></div></div><div class="gh-swatch"><div class="gh-swatch__c" style="background:var(--gh-paper);"></div><div class="gh-swatch__m"><b>Paper</b><span class="gh-num t-dim" style="font-size:13px">#F3EFE6</span><span class="gh-small" style="font-size:13.5px;line-height:1.25">Anything recorded on Earth: parent reminders</span></div></div></div></div>
+
+<div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel gh-spec gh-brackets" style="gap:14px"><div class="gh-label">TYPE PAIRING · free web fonts (SIL OFL)</div>
+  <div><div class="gh-label t-dim" style="margin-bottom:4px">SANS · BARLOW SEMI CONDENSED 400 / 600</div><div style="font-size:34px;font-weight:600;line-height:1.1">Scrubber bed A is saturating</div><div class="gh-body" style="margin-top:6px">Technical, narrow and sturdy. Labels, buttons, dialogue. Its roots are road and aircraft signage, so it reads at a glance and never looks like a consumer app.</div></div>
+  <div><div class="gh-label t-dim" style="margin-bottom:4px">MONO · IBM PLEX MONO 400 / 500</div><div class="gh-display">14:22</div><div class="gh-num" style="font-size:17px;margin-top:6px">T² ∝ a³ · 3,050 ppm · −131 dBm · Δv +412 m/s</div><div class="gh-small" style="margin-top:6px">Every number, clock, unit and serial. Tabular figures, so readouts never jitter. The dotted zero is a small hab-system tell.</div></div>
+  <div><div class="gh-label t-dim" style="margin-bottom:4px">DECOR ONLY · ALLERTA STENCIL</div><div class="gh-stencil-block">CB-07 · NOSTOS</div><div class="gh-small" style="margin-top:6px">Painted-on hull and wall labels. Never for reading text.</div></div>
+ </div>
+ <div class="gh-panel gh-spec" style="gap:0"><div class="gh-label" style="margin-bottom:8px">TYPE SCALE · px = iPad pt</div>
+  <table class="gh-table"><thead><tr><th>Token</th><th class="num">Size</th><th>Use</th></tr></thead><tbody style="cursor:default">
+   <tr><td class="gh-num">--gh-t-micro</td><td class="num">12</td><td>Mono caps labels, +0.14em</td></tr>
+   <tr><td class="gh-num">--gh-t-label</td><td class="num">14</td><td>Captions, hints</td></tr>
+   <tr><td class="gh-num">--gh-t-small</td><td class="num">15</td><td>Secondary text</td></tr>
+   <tr><td class="gh-num">--gh-t-body</td><td class="num">17</td><td>Body, dialogue (minimum for reading)</td></tr>
+   <tr><td class="gh-num">--gh-t-h3</td><td class="num">20</td><td>Panel titles</td></tr>
+   <tr><td class="gh-num">--gh-t-h2</td><td class="num">26</td><td>Screen sections</td></tr>
+   <tr><td class="gh-num">--gh-t-h1</td><td class="num">34</td><td>Build titles</td></tr>
+   <tr><td class="gh-num">--gh-t-read</td><td class="num">28</td><td>Mono readouts</td></tr>
+   <tr><td class="gh-num">--gh-t-display</td><td class="num">52</td><td>Mono clocks</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="gh-gallery">
+ <div class="gh-panel gh-spec"><div class="gh-label">SPACING · 4-pt scale</div>
+  <div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s1</span><i style="display:block;height:12px;width:4px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">4</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s2</span><i style="display:block;height:12px;width:8px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">8</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s3</span><i style="display:block;height:12px;width:12px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">12</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s4</span><i style="display:block;height:12px;width:16px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">16</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s5</span><i style="display:block;height:12px;width:24px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">24</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s6</span><i style="display:block;height:12px;width:32px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">32</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s7</span><i style="display:block;height:12px;width:48px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">48</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">--gh-s8</span><i style="display:block;height:12px;width:64px;background:var(--gh-dim);border-radius:2px"></i><span class="gh-num" style="font-size:13px">64</span></div>
+  <div class="gh-small" style="margin-top:6px">Touch target: <span class="gh-num t-text">--gh-hit 48</span>. Floor is 44 pt; nothing tappable goes under it.</div></div>
+ <div class="gh-panel gh-spec"><div class="gh-label">RADII</div>
+  <div class="row" style="gap:16px;align-items:flex-end"><div class="col" style="gap:6px;align-items:center"><div style="width:54px;height:54px;border:1.5px solid var(--gh-line);border-radius:3px;background:var(--gh-raised)"></div><span class="gh-num" style="font-size:12px">xs 3</span><span class="gh-small" style="font-size:12.5px;text-align:center;max-width:76px;line-height:1.15">chips, LED housings</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:54px;height:54px;border:1.5px solid var(--gh-line);border-radius:6px;background:var(--gh-raised)"></div><span class="gh-num" style="font-size:12px">sm 6</span><span class="gh-small" style="font-size:12.5px;text-align:center;max-width:76px;line-height:1.15">keys, fields</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:54px;height:54px;border:1.5px solid var(--gh-line);border-radius:10px;background:var(--gh-raised)"></div><span class="gh-num" style="font-size:12px">md 10</span><span class="gh-small" style="font-size:12.5px;text-align:center;max-width:76px;line-height:1.15">panels</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:54px;height:54px;border:1.5px solid var(--gh-line);border-radius:14px;background:var(--gh-raised)"></div><span class="gh-num" style="font-size:12px">lg 14</span><span class="gh-small" style="font-size:12.5px;text-align:center;max-width:76px;line-height:1.15">dialogs, KAY</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:54px;height:54px;border:1.5px solid var(--gh-line);border-radius:27px;background:var(--gh-raised)"></div><span class="gh-num" style="font-size:12px">pill </span><span class="gh-small" style="font-size:12.5px;text-align:center;max-width:76px;line-height:1.15">LEDs, rare</span></div></div>
+  <div class="gh-label" style="margin-top:14px">STROKES</div>
+  <div class="col" style="gap:10px"><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">hair</span><i style="display:block;flex:1;height:1px;background:var(--gh-dim)"></i><span class="gh-num" style="font-size:13px;width:36px">1px</span><span class="gh-small" style="font-size:13px;width:130px">panels, dividers</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">stroke</span><i style="display:block;flex:1;height:1.5px;background:var(--gh-dim)"></i><span class="gh-num" style="font-size:13px;width:36px">1.5px</span><span class="gh-small" style="font-size:13px;width:130px">controls, brackets</span></div><div class="row" style="flex-wrap:nowrap"><span class="gh-num t-dim" style="width:84px;font-size:13px">strong</span><i style="display:block;flex:1;height:2px;background:var(--gh-dim)"></i><span class="gh-num" style="font-size:13px;width:36px">2px</span><span class="gh-small" style="font-size:13px;width:130px">focus ring, active tab</span></div></div></div>
+ <div class="gh-panel gh-spec"><div class="gh-label">SHADOWS AND GLOWS</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 2px">
+   <div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-sh-panel)"></div><span class="gh-num" style="font-size:11.5px">panel</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-sh-key)"></div><span class="gh-num" style="font-size:11.5px">key</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-sh-pressed)"></div><span class="gh-num" style="font-size:11.5px">pressed</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-glow-orange)"></div><span class="gh-num" style="font-size:11.5px">glow-orange</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-glow-amber)"></div><span class="gh-num" style="font-size:11.5px">glow-amber</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-glow-red)"></div><span class="gh-num" style="font-size:11.5px">glow-red</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-glow-cyan)"></div><span class="gh-num" style="font-size:11.5px">glow-cyan</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-glow-steel)"></div><span class="gh-num" style="font-size:11.5px">glow-steel</span></div><div class="col" style="gap:6px;align-items:center"><div style="width:100%;height:40px;border-radius:6px;background:var(--gh-raised);border:1px solid var(--gh-hair);box-shadow:var(--gh-sh-pop)"></div><span class="gh-num" style="font-size:11.5px">pop</span></div>
+  </div><div class="gh-small">Glows follow the colour law: orange glow on the primary key only, cyan glow on KAY only.</div></div>
+ <div class="gh-panel gh-spec" data-demo><div class="gh-label">MOTION · tap to replay</div>
+  <button class="gh-mo" data-motion style="all:unset;cursor:pointer;display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;min-height:44px"><span class="gh-num t-dim" style="font-size:13px">press</span><span style="display:block;height:8px;border-radius:4px;background:#0a1224;overflow:hidden"><i data-fill style="display:block;height:100%;width:0;background:var(--gh-nominal);transition:width var(--gh-dur-press) var(--gh-ease)"></i></span><span class="gh-num" style="font-size:12.5px">90ms</span></button><button class="gh-mo" data-motion style="all:unset;cursor:pointer;display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;min-height:44px"><span class="gh-num t-dim" style="font-size:13px">fast</span><span style="display:block;height:8px;border-radius:4px;background:#0a1224;overflow:hidden"><i data-fill style="display:block;height:100%;width:0;background:var(--gh-nominal);transition:width var(--gh-dur-fast) var(--gh-ease)"></i></span><span class="gh-num" style="font-size:12.5px">140ms</span></button><button class="gh-mo" data-motion style="all:unset;cursor:pointer;display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;min-height:44px"><span class="gh-num t-dim" style="font-size:13px">standard</span><span style="display:block;height:8px;border-radius:4px;background:#0a1224;overflow:hidden"><i data-fill style="display:block;height:100%;width:0;background:var(--gh-nominal);transition:width var(--gh-dur) var(--gh-ease)"></i></span><span class="gh-num" style="font-size:12.5px">220ms</span></button><button class="gh-mo" data-motion style="all:unset;cursor:pointer;display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;min-height:44px"><span class="gh-num t-dim" style="font-size:13px">slow</span><span style="display:block;height:8px;border-radius:4px;background:#0a1224;overflow:hidden"><i data-fill style="display:block;height:100%;width:0;background:var(--gh-nominal);transition:width var(--gh-dur-slow) var(--gh-ease)"></i></span><span class="gh-num" style="font-size:12.5px">420ms</span></button>
+  <div class="gh-small">Ease: <span class="gh-num t-text">cubic-bezier(.2,.8,.2,1)</span>; key snap <span class="gh-num t-text">(.3,0,0,1)</span>. Hologram flicker steps at 90 ms. Critical pulse 1.8 s. Reduced-motion setting zeroes everything.</div></div>
+</div></div></div></section><section><h2 class="gh-h2">2a · Buttons</h2><div class="gh"><div data-demo class="gh-panel gh-brackets gh-screws gh-wear" style="padding:22px 26px">
+ <div class="col" style="gap:14px">
+ <div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px"><div></div><div class="gh-label t-dim">DEFAULT</div><div class="gh-label t-dim">PRESSED</div><div class="gh-label t-dim">DISABLED</div></div>
+ <div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px;align-items:center"><div class="gh-label">PRIMARY</div>
+ <button class="gh-btn gh-btn--primary">Send to Houston</button><button class="gh-btn gh-btn--primary is-pressed" tabindex="-1">Send to Houston</button><button class="gh-btn gh-btn--primary" disabled>Commit plan</button></div>
+ <div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px;align-items:center"><div class="gh-label">SECONDARY</div>
+ <button class="gh-btn gh-btn--secondary">Hold</button><button class="gh-btn gh-btn--secondary is-pressed" tabindex="-1">Hold</button><button class="gh-btn gh-btn--secondary" disabled>Hold</button></div>
+ <div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px;align-items:center"><div class="gh-label">QUIET</div>
+ <button class="gh-btn gh-btn--quiet">Skip</button><button class="gh-btn gh-btn--quiet is-pressed" tabindex="-1">Skip</button><button class="gh-btn gh-btn--quiet" disabled>Skip</button></div>
+ <div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px;align-items:center"><div class="gh-label">DANGER</div>
+ <button class="gh-btn gh-btn--danger">Vent cabin</button><button class="gh-btn gh-btn--danger is-pressed" tabindex="-1">Vent cabin</button><button class="gh-btn gh-btn--danger" disabled>Vent cabin</button></div>
+ <div class="row" style="margin-top:6px;gap:16px"><button class="gh-btn gh-btn--icon gh-btn--secondary" aria-label="Zoom out">−</button><button class="gh-btn gh-btn--icon gh-btn--secondary" aria-label="Zoom in">+</button><button class="gh-btn gh-btn--secondary gh-btn--sm">Swap cartridge <span class="gh-chip gh-chip--cost">2 kg</span></button>
+ <span class="gh-small grow">Keys are 48 pt tall, uppercase, tracked. Press = 2 px drop and an inset shadow in 90 ms. Disabled = hatched and dashed, never just faded.</span></div>
+ <div class="gh-eventlog" aria-live="polite">tap any key</div>
+ </div></div></div></section><section><h2 class="gh-h2">2b · Sliders, switches, steppers, dropdowns, tabs</h2><div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">FAN SPEED · SCRUBBER BED A</div><div class="gh-read"><span data-out="fan">62</span><span class="gh-unit">%</span></div></div>
+  <input class="gh-range" type="range" min="0" max="100" value="62" data-out-id="fan" data-zone-amber="85" data-zone-red="95" aria-label="Fan speed">
+  <div class="gh-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  <div class="gh-small">Fill turns amber above 85 % and red above 95 %, the point where the fan starts costing more power than it clears.</div>
+ </div>
+ <div class="gh-panel gh-brackets col" data-calc="resupply">
+  <div class="gh-slider-head"><div class="gh-label">RESUPPLY · TRANSIT TIME vs CARGO</div><div class="gh-read"><span data-out="rs-days">220 d</span></div></div>
+  <div class="gh-tradeoff">
+   <input class="gh-range" type="range" min="120" max="260" step="5" value="220" data-calc-driver aria-label="Transit time in days">
+   <div class="gh-tradeoff__ends"><div><div class="gh-label">◀ FAST</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Bigger burn, less cargo</div></div><div><div class="gh-label">SLOW ▶</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Cheap transfer, full hold</div></div></div>
+   <div class="gh-readouts"><div class="gh-readout"><div class="gh-label">ARRIVES</div><div class="gh-read" data-out="rs-arrive">SOL 289</div></div><div class="gh-readout"><div class="gh-label">CARGO</div><div class="gh-read" data-out="rs-cargo">3,300 kg</div></div><div class="gh-readout"><div class="gh-label">EXTRA Δv</div><div class="gh-read" data-out="rs-dv">+0 m/s</div></div></div>
+   <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block" role="img" aria-label="Cargo mass against transit time">
+    <line x1="24" y1="120" x2="316" y2="120" stroke="#34466B"/><line x1="24" y1="20" x2="24" y2="120" stroke="#34466B"/>
+    <text x="24" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">120 d</text><text x="107.42857142857143" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">160 d</text><text x="190.85714285714286" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">200 d</text><text x="274.2857142857143" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">240 d</text><text x="316" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">260 d</text>
+    <path d="M24.0 75.1 L34.4 73.1 L44.9 71.1 L55.3 69.1 L65.7 67.0 L76.1 64.9 L86.6 62.8 L97.0 60.7 L107.4 58.5 L117.9 56.4 L128.3 54.2 L138.7 52.0 L149.1 49.8 L159.6 47.7 L170.0 45.6 L180.4 43.5 L190.9 41.4 L201.3 39.4 L211.7 37.4 L222.1 35.6 L232.6 33.8 L243.0 32.1 L253.4 30.5 L263.9 29.0 L274.3 27.7 L284.7 26.5 L295.1 25.6 L305.6 24.9 L316.0 24.5 " fill="none" stroke="#BCD0EE" stroke-width="2.2"/>
+    <line data-rs-drop x1="232.57142857142858" x2="232.57142857142858" y1="33.76482079838493" y2="120" stroke="#8A9AB8" stroke-dasharray="3 3"/>
+    <circle data-rs-marker cx="232.57142857142858" cy="33.76482079838493" r="6" fill="#0B1426" stroke="#E6ECF5" stroke-width="2.4"/>
+    <text x="30" y="15" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5">CARGO kg</text>
+   </svg>
+   <div class="row" style="justify-content:space-between"><div class="gh-small" data-out="rs-note">Lands in time for Build 11.</div>
+   <div class="gh-seg" data-on="resup-preset"><button data-v="120" aria-pressed="false">Fastest</button><button data-v="190" aria-pressed="false">Balanced</button><button data-v="260" aria-pressed="false">Cheapest</button></div></div>
+   <div class="gh-small" style="font-size:13px;color:var(--gh-faint)">ILLUSTRATIVE FIGURES. Real curve comes from the rocket equation in Build 5.</div>
+  </div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">TOGGLES</div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="true" aria-label="Scrubber bed A"></button><span class="gh-led gh-led--nominal"></span><div class="grow"><div style="font-weight:600">SCRUBBER BED A</div><div class="gh-small" data-sw-state data-on="RUNNING · 3.1 kW" data-off="STOPPED">RUNNING · 3.1 kW</div></div></div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="false" aria-label="Garden lights"></button><span class="gh-led gh-led--off"></span><div class="grow"><div style="font-weight:600">GARDEN LIGHTS</div><div class="gh-small" data-sw-state data-on="ON · 0.9 kW" data-off="OFF">OFF</div></div></div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="false" aria-label="Cabin fan B" disabled></button><span class="gh-led gh-led--off"></span><div class="grow"><div style="font-weight:600;color:var(--gh-faint)">CABIN FAN B</div><div class="gh-small" style="color:var(--gh-faint)">LOCKED OUT · BEARING FAULT</div></div></div>
+  <div class="gh-eventlog" aria-live="polite">flip a switch</div>
+ </div>
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">BREAKERS AND GUARDED SWITCH</div>
+  <div class="row" style="gap:18px;align-items:flex-start;justify-content:space-between">
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="true" aria-label="CB-03 COMMS"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--nominal"></span><div class="gh-breaker__cap">CB-03<br>COMMS</div></div>
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="true" aria-label="CB-07 SCRUBBER A"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--nominal"></span><div class="gh-breaker__cap">CB-07<br>SCRUBBER A</div></div>
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="false" aria-label="CB-11 POD COOLANT"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--off"></span><div class="gh-breaker__cap">CB-11<br>POD COOLANT</div></div>
+   <div class="gh-guard"><div class="gh-guard__well"><button class="gh-guard__switch" role="switch" aria-checked="false" aria-label="Cabin vent" disabled></button><button class="gh-guard__cover" aria-label="Lift guard"></button></div><span class="gh-led gh-led--off"></span><div class="gh-breaker__cap">VENT CABIN<br><span class="t-red">GUARDED</span></div></div>
+  </div>
+  <div class="gh-small">Breakers are the quiet kind of switch: no confirmation. The guarded switch needs two deliberate moves, lift the cover then throw it.</div>
+  <div class="gh-eventlog" aria-live="polite">throw a breaker</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">STEPPERS</div>
+  <div class="row" style="justify-content:space-between"><div><div class="gh-label t-dim" style="margin-bottom:6px">CARTRIDGES TO SWAP</div><div class="gh-stepper" data-stepper data-name="CARTRIDGES" data-value="2" data-min="0" data-max="6" data-step="1"><button data-dir="-1" aria-label="Fewer">−</button><div class="gh-stepper__val"><span class="gh-read">2</span></div><button data-dir="1" aria-label="More">+</button></div></div>
+  <div><div class="gh-label t-dim" style="margin-bottom:6px">DISH AZIMUTH</div><div class="gh-stepper" data-stepper data-name="AZIMUTH" data-value="112.4" data-min="0" data-max="359.5" data-step="0.5" data-dec="1"><button data-dir="-1" aria-label="Rotate left">−</button><div class="gh-stepper__val"><span class="gh-read">112.4</span><span class="gh-label" style="font-size:10px">DEGREES</span></div><button data-dir="1" aria-label="Rotate right">+</button></div></div></div>
+  <div class="gh-label" style="margin-top:6px">NUMERIC INPUT</div>
+  <div class="gh-field" data-hint="Allowed 60 to 101. Alarm above 95."><label class="gh-label t-dim" for="n1">CABIN PRESSURE SETPOINT</label><div class="gh-field__box"><input id="n1" inputmode="decimal" value="70.3" data-min="60" data-max="101" data-warn="95"><span class="gh-unit">kPa</span></div><div class="gh-field__msg">Allowed 60 to 101. Alarm above 95.</div></div>
+  <div class="gh-eventlog" aria-live="polite">type or step a value</div>
+ </div>
+ <div class="gh-panel col" data-demo style="min-height:330px">
+  <div class="gh-label">DROPDOWN</div>
+  <div class="gh-select" style="max-width:340px"><button class="gh-select__btn" aria-haspopup="listbox" aria-expanded="false"><span>REGOLITH · BAY 2</span></button>
+   <ul class="gh-select__list" role="listbox" hidden>
+    <li role="option" tabindex="0" aria-selected="true" data-label="REGOLITH · BAY 2">REGOLITH · BAY 2<small>2.4 t</small></li>
+    <li role="option" tabindex="0" aria-selected="false" data-label="ICE · MINER 1">ICE · MINER 1<small>0.9 t</small></li>
+    <li role="option" tabindex="0" aria-selected="false" data-label="SALVAGE · LANDER">SALVAGE · LANDER<small>5.1 t</small></li>
+   </ul></div>
+  <div class="gh-small">Options are 48 pt rows. The open list sits on the hab's raised plate and closes on any outside tap.</div>
+  <div class="gh-eventlog" aria-live="polite">open the list</div>
+ </div>
+ <div class="gh-panel col gh-span" data-demo>
+  <div class="gh-label">TABS</div>
+  <div class="gh-tabs" role="tablist"><button class="gh-tab" role="tab" aria-selected="true" aria-controls="tp1">Life support <span class="gh-chip gh-chip--amber">1</span></button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp2">Power</button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp3">Comms</button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp4">Propellant</button></div>
+  <div class="gh-tabpanel" id="tp1"><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">CABIN</div><div class="gh-read">70.3 <span class="gh-unit">kPa</span></div></div><div class="gh-readout"><div class="gh-label">OXYGEN</div><div class="gh-read">26.5 <span class="gh-unit">%</span></div></div><div class="gh-readout is-amber"><div class="gh-label">CO₂ ▲</div><div class="gh-read">3,050 <span class="gh-unit">ppm</span></div></div><div class="gh-readout"><div class="gh-label">HUMIDITY</div><div class="gh-read">48 <span class="gh-unit">%</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp2" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">SOLAR</div><div class="gh-read">6.4 <span class="gh-unit">kW</span></div></div><div class="gh-readout"><div class="gh-label">FISSION</div><div class="gh-read">10.0 <span class="gh-unit">kW</span></div></div><div class="gh-readout"><div class="gh-label">BATTERY</div><div class="gh-read">62 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">MARGIN</div><div class="gh-read">2.7 <span class="gh-unit">kW</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp3" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">LIGHT TIME</div><div class="gh-read">14:22</div></div><div class="gh-readout"><div class="gh-label">AZIMUTH</div><div class="gh-read">112.4°</div></div><div class="gh-readout"><div class="gh-label">ELEVATION</div><div class="gh-read">18.0°</div></div><div class="gh-readout"><div class="gh-label">SIGNAL</div><div class="gh-read">−131 <span class="gh-unit">dBm</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp4" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">CH₄</div><div class="gh-read">62 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">LOX</div><div class="gh-read">48 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">PLANT</div><div class="gh-read">RUNNING</div></div><div class="gh-readout"><div class="gh-label">RATE</div><div class="gh-read">6.1 <span class="gh-unit">kg/h</span></div></div></div></div>
+ </div>
+</div></div></section><section><h2 class="gh-h2">2c · Dialogs, toasts, alerts</h2><div class="gh"><div class="gh-stage gh-scan" data-demo style="min-height:470px">
+ <div class="gh-stage__bg gh-tex-grid"></div>
+ <div style="position:relative;z-index:1;padding:20px;display:grid;gap:14px">
+  <div class="gh-label">DIALOGS · tap one</div>
+  <div class="row">
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="confirm">Confirm</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="warn">Warning</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="crit">Critical</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-open="tx">Transmission</button>
+  </div>
+  <div class="gh-label" style="margin-top:6px">TOASTS · tap one</div>
+  <div class="row">
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="nominal|SOLAR ARRAY B ONLINE|Charging at 6.4 kW.">Nominal</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="amber|CO₂ 4,120 PPM|Scrubber bed A is saturating. Swap cartridges soon.">Warning</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="red|POD 2 COOLANT HIGH|0.4 °C over setpoint. Check now.">Critical</button>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-toast="cyan|KAY|I remember something about heat exchangers. Ask me again.">KAY</button>
+  </div>
+  <div class="gh-label" style="margin-top:6px">ALERT BANNERS · stay until acknowledged</div>
+  <div class="gh-alert"><span class="gh-led gh-led--nominal"></span><div class="grow"><div class="gh-alert__t">DISH LOCKED ON EARTH</div><div class="gh-alert__m">High-gain, −131 dBm, one-way light time 14:22.</div></div></div>
+  <div class="gh-alert gh-alert--amber"><span class="gh-led gh-led--amber is-blink"></span><div class="grow"><div class="gh-alert__t">POWER MARGIN 0.4 kW</div><div class="gh-alert__m">Dusk. Solar is falling. Garden lights are the next load to shed.</div></div><button class="gh-btn gh-btn--secondary gh-btn--sm" data-log="ACK POWER MARGIN">Acknowledge</button></div>
+  <div class="gh-alert gh-alert--red"><span class="gh-led gh-led--red is-blink"></span><div class="grow"><div class="gh-alert__t">CABIN PRESSURE FALLING</div><div class="gh-alert__m">68.1 kPa and dropping 0.2 per minute. Find the leak.</div></div><button class="gh-btn gh-btn--danger gh-btn--sm" data-log="ACK CABIN PRESSURE">Acknowledge</button></div>
+  <div class="gh-eventlog" aria-live="polite">open a dialog, fire a toast</div>
+ </div>
+
+ <div class="gh-scrim" data-dialog="confirm" hidden><div class="gh-dialog" role="dialog" aria-label="Commit air plan">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--nominal"></span><span class="grow">CONFIRM · BUILD 02</span><span class="gh-serial">DLG-C01</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Commit the air plan?</div><div class="gh-dialog__text">The garden carries 10 % of the CO₂ load. Sorbent orders stay open until sol 52, then they lock. You can revise at Go/No-Go.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close>Keep working</button><button class="gh-btn gh-btn--primary" data-close data-toast="nominal|AIR PLAN LOGGED|Revisit at Go/No-Go.">Commit plan</button></div></div></div>
+ <div class="gh-scrim" data-dialog="warn" hidden><div class="gh-dialog gh-dialog--warning" role="alertdialog" aria-label="Power margin warning">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--amber is-blink"></span><span class="grow">WARNING · POWER</span><span class="gh-serial">DLG-W02</span></div>
+  <div class="gh-hazard-bar" style="margin:0"></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Margin is under 1 kW</div><div class="gh-dialog__text">Garden lights plus scrubbers leave 0.4 kW. If a dust storm cuts the array, the lights are the first thing to go.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close data-toast="amber|PLAN COMMITTED WITH WARNING|Margin 0.4 kW.">Continue anyway</button><button class="gh-btn gh-btn--primary" data-close>Revise plan</button></div></div></div>
+ <div class="gh-scrim gh-scrim--crit" data-dialog="crit" hidden><div class="gh-dialog gh-dialog--critical" role="alertdialog" aria-label="Vent cabin">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--red is-blink"></span><span class="grow">CRITICAL · CABIN</span><span class="gh-serial">DLG-X03</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Vent the cabin?</div><div class="gh-dialog__text">Pressure falls to 12 kPa in about 90 seconds. The pods are sealed, but nobody else is suited for it. This cannot be undone.</div><div class="gh-small">Press and hold the red key. Release to cancel.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close>Abort</button><button class="gh-btn gh-btn--danger gh-hold" data-close data-toast="red|CABIN VENTING|12 kPa in 90 s."><span>Hold to vent</span></button></div></div></div>
+ <div class="gh-scrim" data-dialog="tx" hidden><div class="gh-dialog gh-dialog--tx" role="dialog" aria-label="Transmission sent">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--nominal"></span><span class="grow">TRANSMISSION SENT · HIGH-GAIN</span><span class="gh-serial">TX-0418</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Sent to Houston. Reply in 22 min.</div><div class="gh-dialog__text">"Pod 2 coolant reads 0.4 °C high. Normal drift?"</div>
+   <div class="gh-txline"><div class="row" style="justify-content:space-between"><span class="gh-label">ONE-WAY LIGHT TIME</span><span class="gh-num">11:01</span></div><div class="row" style="justify-content:space-between"><span class="gh-label">REPLY NOT BEFORE</span><span class="gh-read" data-tx-count style="font-size:22px">22:00</span></div><div class="gh-progress"><i style="--v:0%"></i></div></div>
+   <div class="gh-small" style="font-size:13px;color:var(--gh-faint)">DEMO CLOCK ×60: one second here is one minute there.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--primary" data-close>Back to work</button></div></div></div>
+</div></div></section><section><h2 class="gh-h2">2d · Gauges and progress</h2><div class="gh"><div class="gh-gallery">
+ <div class="gh-panel gh-brackets col" data-demo style="align-items:center">
+  <div class="gh-label" style="align-self:flex-start">RADIAL GAUGE · CO₂</div>
+  <div class="gh-gauge" id="rg1" data-radial data-min="0" data-max="6000" data-warn="4000" data-crit="5000" data-value="3050" data-unit="ppm" data-label="CABIN CO₂" data-size="220"></div>
+  <input class="gh-range" type="range" min="0" max="6000" step="50" value="3050" data-drive="rg1" aria-label="Simulate CO₂">
+  <div class="gh-small" style="align-self:flex-start">Drag to simulate. Arc turns amber at 4,000 and red at the 5,000 ppm alarm.</div>
+ </div>
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-label">TANK LEVEL · PROPELLANT</div>
+  <div class="gh-tank" id="tk1" data-tank data-value="62" data-cap="4000" data-unit="kg" data-label="CH₄ TANK A" data-low="25" data-crit="10"></div>
+  <div class="row"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-tank-delta="-15" data-log="DRAW 15 %">Draw 15 %</button><button class="gh-btn gh-btn--secondary gh-btn--sm" data-tank-delta="15" data-log="FILL 15 %">Fill 15 %</button></div>
+  <div class="gh-small">Level, graduations, and the amber/red thresholds sit on the tank itself, like a sight glass.</div>
+  <div class="gh-eventlog" aria-live="polite">draw it down</div>
+ </div>
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">BAR GAUGES</div>
+  <div><div class="gh-slider-head"><span class="gh-label t-dim">BATTERY · 120 kWh</span><span class="gh-num">62%</span></div><div class="gh-segbar" id="sg1" data-segbar data-segs="24" data-value="0.62" data-warn="0.8" data-crit="0.92" style="margin-top:6px"></div></div>
+  <input class="gh-range" type="range" min="0" max="100" value="62" data-drive-segbar="sg1" aria-label="Simulate battery load">
+  <div class="gh-label" style="margin-top:6px">PROGRESS BARS</div>
+  <div class="col" style="gap:14px">
+   <div><div class="gh-slider-head"><span class="gh-label t-dim">CARTRIDGE BAKE-OUT</span><span class="gh-num" style="font-size:14px">40%</span></div><div class="gh-progress" style="--v:40%;margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-amber">SORBENT STOCK LOW</span><span class="gh-num t-amber" style="font-size:14px">18%</span></div><div class="gh-progress gh-progress--amber" style="--v:18%;margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-dim">SEARCHING FOR EARTH</span><span class="gh-num t-dim" style="font-size:14px">···</span></div><div class="gh-progress gh-progress--busy" style="margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-cyan">KAY MEMORY RESTORE</span><span class="gh-num t-cyan" style="font-size:14px">38%</span></div><div class="gh-progress gh-progress--cyan" style="--v:38%;margin-top:6px"><i></i></div></div>
+   <div class="row"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-run-progress data-log="BAKE-OUT STARTED">Run bake-out</button></div>
+  </div>
+ </div>
+</div></div></section><section><h2 class="gh-h2">2e · Go/No-Go, KAY, replies, reminders, budget, hints</h2><div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">GO / NO-GO · LAUNCH READINESS</div><div class="gh-label t-dim">tap a row to cycle</div></div>
+  <div class="gh-check">
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Propellant loaded</span><br><span class="gh-check__sub">TANK A, TANK B · 100 %</span></span><span class="gh-chip">PROPULSION</span></button>
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Engine static fire</span><br><span class="gh-check__sub">6.0 s · CHAMBER PRESSURE NOMINAL</span></span><span class="gh-chip">PROPULSION</span></button>
+   <button class="gh-check__row" data-s="hold"><span class="gh-check__box"></span><span><span class="gh-check__name">Ascent guidance code</span><br><span class="gh-check__sub">SIM RUN 3 OF 5 · PITCH-OVER LATE</span></span><span class="gh-chip">CONTROL</span></button>
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Cabin seals</span><br><span class="gh-check__sub">LEAK RATE 0.01 kPa/h</span></span><span class="gh-chip">LIFE SUPPORT</span></button>
+   <button class="gh-check__row" data-s="nogo"><span class="gh-check__box"></span><span><span class="gh-check__name">Pod power on ascent</span><br><span class="gh-check__sub">BATTERY MARGIN −0.6 kW</span></span><span class="gh-chip">POWER</span></button>
+   <div class="gh-check__foot"><span class="gh-label" data-check-sum>0 / 5 GO</span><button class="gh-btn gh-btn--primary gh-btn--sm" data-check-commit disabled data-log="GO/NO-GO CALL MADE">Call Go / No-Go</button></div>
+  </div>
+  <div class="gh-eventlog" aria-live="polite">clear every row to enable the call</div>
+ </div>
+
+ <div class="col" data-demo style="gap:16px">
+  <div class="gh-kay gh-brackets gh-brackets--cyan" data-state="stable" data-img-ok="assets/kay_neutral.jpg" data-img-glitch="assets/kay_glitch.jpg" data-say="Bed A reads saturated. Do you know what that means, or did you just like the word?">
+   <div class="gh-kay__ph"><img alt="KAY, hologram" src="assets/kay_neutral.jpg"></div>
+   <div><div class="gh-kay__name"><span class="gh-led gh-led--cyan"></span>KAY<span class="rule"></span><span class="gh-chip gh-kay__state gh-chip--cyan" style="position:static">LINK STABLE</span></div><div class="gh-kay__text" aria-live="polite"></div></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><div class="gh-seg" data-on="kay"><button data-v="stable" aria-pressed="true">Stable</button><button data-v="partial" aria-pressed="false">Partial</button><button data-v="glitch" aria-pressed="false">Glitch</button></div>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-kay-line="You have a point. I hate that you have a point.">Next line</button></div>
+  <div class="gh-label" style="margin-top:4px">AVRAM · REPLY</div>
+  <div class="gh-choices">
+   <button class="gh-choice" aria-pressed="false" data-reply="Full of CO₂. It can't hold any more." data-kay="Good. So what do you do with a bed that's full, and what does it cost you?"><span class="gh-choice__k">A</span><span>It's full of CO₂. It can't hold any more.</span></button>
+   <button class="gh-choice" aria-pressed="false" data-reply="It's broken." data-kay="Not broken. Full. Different problem, different fix. Try again."><span class="gh-choice__k">B</span><span>It's broken.</span></button>
+   <button class="gh-choice" aria-pressed="false" data-reply="Ballpark first: how much do four people breathe out?" data-kay="Now that's an engineer's question. Start with one person and one breath."><span class="gh-choice__k">C</span><span>Ballpark first: how much do four people breathe out?</span><span class="gh-chip">FERMI</span></button>
+  </div>
+  <div class="gh-eventlog" aria-live="polite">pick a reply</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">PARENT REMINDER · scheduler fault</div>
+  <div class="gh-seg" data-on="reminder"><button aria-pressed="true" data-from="From Mom" data-msg="Avram, drink some water. And bed by eleven, mister." data-sig="— MOM · RECORDED BEFORE HIBERNATION">Mom</button><button aria-pressed="false" data-from="From Dad" data-msg="Slow is smooth, smooth is fast. Check the pod coolant first." data-sig="— DAD · RECORDED BEFORE HIBERNATION">Dad</button></div>
+  <div style="background:var(--gh-void);border-radius:12px;padding:22px;display:flex;justify-content:center;box-shadow:inset 0 0 0 1px var(--gh-hair)">
+   <div class="gh-reminder"><span class="gh-reminder__stamp">SCHEDULER FAULT</span><div class="gh-label"><span class="gh-led gh-led--amber"></span>EARTH RECORDING</div><div class="gh-reminder__from">From Mom</div><div class="gh-reminder__msg">Avram, drink some water. And bed by eleven, mister.</div><div class="gh-reminder__sig">— MOM · RECORDED BEFORE HIBERNATION</div>
+   <div class="row" style="margin-top:4px"><button class="gh-btn gh-btn--primary" data-log="REMINDER: POD CHECK STARTED">Start pod check</button><button class="gh-btn gh-btn--secondary" data-log="REMINDER SNOOZED 10 MIN">Later</button></div></div></div>
+  <div class="gh-small">Paper means Earth. This is the only warm-white surface in the kit, and the only one that is not a screen.</div>
+  <div class="gh-eventlog" aria-live="polite">answer your parents</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">RESOURCE BUDGET · TIME AND MATERIALS</div>
+  <div class="gh-budget">
+   <div class="gh-budget__row" data-budget="time" data-total="48" data-used="31" data-prev="0" data-unit="H" data-fmt="dec"><div class="gh-budget__head"><span class="gh-label">TIME · BUILD 02 HOURS</span><span class="gh-num" data-b-text style="font-size:15px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div><div class="gh-budget__note"><span data-b-note></span></div></div>
+   <div class="gh-budget__row" data-budget="mat" data-total="1000" data-used="340" data-prev="0" data-unit="KG"><div class="gh-budget__head"><span class="gh-label">MATERIALS · PARTS AND CONSUMABLES</span><span class="gh-num" data-b-text style="font-size:15px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div><div class="gh-budget__note"><span data-b-note></span></div></div>
+  </div>
+  <div class="gh-label t-dim">PREVIEW A DESIGN</div>
+  <div class="gh-seg" data-on="budget"><button aria-pressed="false" data-time="6" data-mat="40" data-note="Cheap and quick. Bed A stays marginal.">Repair bed A</button><button aria-pressed="false" data-time="14" data-mat="180" data-note="Middle road. Uses the lander's spare sorbent.">Salvage swap</button><button aria-pressed="false" data-time="30" data-mat="420" data-note="Strong, but the hours do not fit.">Fabricate new</button></div>
+  <div class="gh-small" data-opt-note>Pick a design to see its cost before you commit.</div>
+  <div class="gh-label" style="margin-top:6px">HINT · COSTS LIGHT-DELAY TIME</div>
+  <div class="gh-hint" data-cost-units="0.37">
+   <button class="gh-hint__btn" aria-expanded="false"><span><span style="font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px">Ask Houston for a hint</span><br><span class="gh-small" style="font-size:13.5px">A human answers. Light has to go there and back first.</span></span><span class="gh-chip gh-chip--cost">−22 MIN</span></button>
+   <div class="gh-hint__confirm" hidden><span class="gh-small" style="color:var(--gh-text)">This costs 22 minutes of build time. Ask?</span><span class="row" style="gap:8px"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-hint-send>Send</button></span></div>
+   <div class="gh-hint__tx" hidden><div class="row" style="justify-content:space-between"><span class="gh-label">HINT IN TRANSIT</span><span class="gh-num" data-hint-count>22:04</span></div><div class="gh-progress"><i style="--v:0%"></i></div><div class="gh-small" style="font-size:13px;color:var(--gh-faint)">DEMO CLOCK: 22 minutes shown in 4 seconds.</div></div>
+   <div class="gh-hint__reply" hidden><span class="gh-label" style="display:block;margin-bottom:4px">HOUSTON</span>Lights draw more than the scrubbers save. Watch the margin before you commit.</div>
+  </div>
+ </div>
+</div></div></section><section><h2 class="gh-h2">2f · Table and graph</h2><div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel col gh-brackets" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">DATA TABLE · SALVAGE INVENTORY</div><div class="gh-label t-dim">tap a header to sort</div></div>
+  <div class="gh-tablewrap"><table class="gh-table"><thead><tr><th><button>Part</button></th><th class="num"><button>Qty</button></th><th class="num"><button>Mass kg</button></th><th><button>Source</button></th><th><button>Status</button></th></tr></thead><tbody>
+   <tr tabindex="0" aria-selected="false"><td>Turbopump, CH₄</td><td class="num">1</td><td class="num">38.5</td><td>LANDER STAGE 2</td><td><span class="gh-chip gh-chip--amber">DAMAGED</span></td></tr>
+   <tr tabindex="0" aria-selected="false"><td>Tank, CH₄ (A)</td><td class="num">1</td><td class="num">112.0</td><td>LANDER STAGE 2</td><td><span class="gh-chip gh-chip--go">INTACT</span></td></tr>
+   <tr tabindex="0" aria-selected="false"><td>Oxidizer line, 12 mm</td><td class="num">6</td><td class="num">4.8</td><td>SALVAGE</td><td><span class="gh-chip gh-chip--go">INTACT</span></td></tr>
+   <tr tabindex="0" aria-selected="false"><td>Reaction wheel</td><td class="num">3</td><td class="num">7.2</td><td>HAB</td><td><span class="gh-chip gh-chip--red">MISSING</span></td></tr>
+   <tr tabindex="0" aria-selected="false"><td>Landing leg</td><td class="num">4</td><td class="num">61.0</td><td>LANDER</td><td><span class="gh-chip gh-chip--go">INTACT</span></td></tr>
+   <tr tabindex="0" aria-selected="false"><td>Igniter, torch</td><td class="num">2</td><td class="num">1.1</td><td>STORES</td><td><span class="gh-chip gh-chip--amber">DAMAGED</span></td></tr>
+  </tbody></table></div>
+  <div class="gh-eventlog" aria-live="polite">select a row</div>
+ </div>
+ <div class="gh-panel col gh-brackets" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">GRAPH FRAME · CABIN CO₂</div><div class="gh-label t-dim">drag across the plot</div></div>
+  <div style="position:relative"><div class="gh-graph" data-graph data-cfg='{"title":"Cabin CO2 against sol","x0":0,"x1":60,"y0":2000,"y1":5500,"xlabel":"SOL","ylabel":"CO₂ ppm","xname":"SOL","limit":{"v":5000,"label":"ALARM 5,000"},"series":[{"name":"SCRUBBERS ONLY","color":"#B9775A","pts":[[0,2400],[4,2687],[8,2938],[12,3158],[16,3351],[20,3519],[24,3667],[28,3796],[32,3908],[36,4007],[40,4094],[44,4169],[48,4236],[52,4294],[56,4344],[60,4389]]},{"name":"WITH GARDEN","color":"#9CC4F2","pts":[[0,2400],[4,2544],[8,2688],[12,2832],[16,2976],[20,3120],[24,3090],[28,3021],[32,2931],[36,2833],[40,2731],[44,2629],[48,2528],[52,2429],[56,2332],[60,2236]]}]}'></div><div class="gh-graph__legend" style="margin-top:10px"></div></div>
+  <div class="gh-small">Two scenarios from the same slider. Series colours are world colours (Mars rust, Earth blue). Amber is reserved for the limit line.</div>
+ </div>
+</div></div></section><section><h2 class="gh-h2">2g · Boot, loading, chrome</h2><div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-boot gh-brackets gh-scan gh-screws" data-boot data-script='[["NOSTOS HAB CONTROL","REV C · SN NHC-0412-B",""],["POWER BUS A","16.4 kW","ok"],["POWER BUS B","DEGRADED","warn"],["LIFE SUPPORT","SCRUBBER A · SATURATING","warn"],["COMMS · HIGH-GAIN","LOCKED · 14:22","ok"],["PODS 1 · 2 · 3","COLD · STABLE","ok"],["PARENT SCHEDULER","FAULT · UNVERIFIED","warn"],["KAY LINK","RESTORING MEMORY…","kay"]]'>
+  <div class="row" style="gap:16px;flex-wrap:nowrap"><span class="gh-patch-slot gh-patch-slot--lg">MISSION<br>PATCH<br>SLOT</span><div class="grow"><div class="gh-stencil-block" style="font-size:24px">NOSTOS</div><div class="gh-label" style="margin-top:6px">HAB CONTROL · COLD START</div><div class="gh-serial" style="margin-top:2px" data-boot-status>BOOT 0%</div></div><button class="gh-btn gh-btn--secondary gh-btn--sm" data-boot-replay>Replay</button></div>
+  <div class="gh-progress" style="--v:0%"><i></i></div>
+  <div class="gh-boot__log"></div>
+  <div class="row" style="justify-content:flex-end"><button class="gh-btn gh-btn--primary" data-boot-enter disabled>Enter hab control</button></div>
+ </div>
+ <div class="col">
+  <div class="gh-panel col" data-demo>
+   <div class="gh-label">LOADING STATES</div>
+   <div class="row" style="gap:22px"><div class="gh-spinner" role="status" aria-label="Loading"></div><div class="gh-linkload" aria-label="Link establishing"><i></i><i></i><i></i><i></i><i></i></div><div class="grow"><div class="gh-label">LINK ESTABLISHING</div><div class="gh-small">Ring for short waits, bars for anything that crosses space.</div></div></div>
+  </div>
+  <div class="gh-panel col">
+   <div class="gh-label">STATUS LEDS</div>
+   <div class="row" style="gap:22px">
+    <span class="row" style="gap:8px"><i class="gh-led gh-led--nominal"></i><span class="gh-label">NOMINAL</span></span>
+    <span class="row" style="gap:8px"><i class="gh-led gh-led--amber is-blink"></i><span class="gh-label">WARNING</span></span>
+    <span class="row" style="gap:8px"><i class="gh-led gh-led--red is-blink"></i><span class="gh-label">CRITICAL</span></span>
+    <span class="row" style="gap:8px"><i class="gh-led gh-led--cyan"></i><span class="gh-label">KAY</span></span>
+    <span class="row" style="gap:8px"><i class="gh-led gh-led--off"></i><span class="gh-label">OFF</span></span>
+   </div>
+   <div class="gh-label" style="margin-top:6px">LABELS, STENCILS, SERIALS</div>
+   <div class="row" style="justify-content:space-between"><span class="gh-stencil-block">CB-07</span><span class="gh-serial">SN NHC-0412-B · REV C · LOT 3<br>INSPECTED SOL 0 · DO NOT PAINT</span><span class="gh-chip">SCRUBBER A</span></div>
+  </div>
+ </div>
+ <div class="gh-gallery gh-span" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="gh-spec"><div class="gh-panel gh-brackets" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">BRACKETS</span></div><div class="gh-spec__cap">Corner brackets frame anything live: sims, KAY, art.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-screws" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">SCREWS</span></div><div class="gh-spec__cap">Four slotted screws, each at its own angle.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-scan gh-scan--sweep" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">SCAN LINES + SWEEP</span></div><div class="gh-spec__cap">3 px lines, 4 % white, slow sweep. Never over text.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-wear" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">WEAR</span></div><div class="gh-spec__cap">Noise and scratch overlay at 55 %, soft-light.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-tex-grid" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">GRID</span></div><div class="gh-spec__cap">24 pt grid for sim and graph backgrounds.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-tex-dots" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">DOTS</span></div><div class="gh-spec__cap">Dot field for map and orbit views.</div></div>
+  <div class="gh-spec"><div class="gh-panel gh-tex-hatch" style="height:130px;display:flex;align-items:center;justify-content:center"><span class="gh-label">HATCH</span></div><div class="gh-spec__cap">Previews and disabled areas.</div></div>
+  <div class="gh-spec"><div class="gh-panel" style="height:130px;display:flex;flex-direction:column;justify-content:center;gap:12px"><div class="gh-hazard-bar"></div><span class="gh-label" style="text-align:center">HAZARD STRIPE</span><div class="gh-hazard-bar"></div></div><div class="gh-spec__cap">Amber stripes: guards and warning dialogs only.</div></div>
+ </div>
+</div></div></section></main><script src="kit.js"></script><script>GHKit.init(document);</script></body></html>

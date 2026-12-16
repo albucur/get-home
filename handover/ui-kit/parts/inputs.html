@@ -1,0 +1,74 @@
+<div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">FAN SPEED · SCRUBBER BED A</div><div class="gh-read"><span data-out="fan">62</span><span class="gh-unit">%</span></div></div>
+  <input class="gh-range" type="range" min="0" max="100" value="62" data-out-id="fan" data-zone-amber="85" data-zone-red="95" aria-label="Fan speed">
+  <div class="gh-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  <div class="gh-small">Fill turns amber above 85 % and red above 95 %, the point where the fan starts costing more power than it clears.</div>
+ </div>
+ <div class="gh-panel gh-brackets col" data-calc="resupply">
+  <div class="gh-slider-head"><div class="gh-label">RESUPPLY · TRANSIT TIME vs CARGO</div><div class="gh-read"><span data-out="rs-days">220 d</span></div></div>
+  <div class="gh-tradeoff">
+   <input class="gh-range" type="range" min="120" max="260" step="5" value="220" data-calc-driver aria-label="Transit time in days">
+   <div class="gh-tradeoff__ends"><div><div class="gh-label">◀ FAST</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Bigger burn, less cargo</div></div><div><div class="gh-label">SLOW ▶</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Cheap transfer, full hold</div></div></div>
+   <div class="gh-readouts"><div class="gh-readout"><div class="gh-label">ARRIVES</div><div class="gh-read" data-out="rs-arrive">SOL 289</div></div><div class="gh-readout"><div class="gh-label">CARGO</div><div class="gh-read" data-out="rs-cargo">3,300 kg</div></div><div class="gh-readout"><div class="gh-label">EXTRA Δv</div><div class="gh-read" data-out="rs-dv">+0 m/s</div></div></div>
+   <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block" role="img" aria-label="Cargo mass against transit time">
+    <line x1="24" y1="120" x2="316" y2="120" stroke="#34466B"/><line x1="24" y1="20" x2="24" y2="120" stroke="#34466B"/>
+    <text x="24" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">120 d</text><text x="107.42857142857143" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">160 d</text><text x="190.85714285714286" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">200 d</text><text x="274.2857142857143" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">240 d</text><text x="316" y="138" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle">260 d</text>
+    <path d="M24.0 75.1 L34.4 73.1 L44.9 71.1 L55.3 69.1 L65.7 67.0 L76.1 64.9 L86.6 62.8 L97.0 60.7 L107.4 58.5 L117.9 56.4 L128.3 54.2 L138.7 52.0 L149.1 49.8 L159.6 47.7 L170.0 45.6 L180.4 43.5 L190.9 41.4 L201.3 39.4 L211.7 37.4 L222.1 35.6 L232.6 33.8 L243.0 32.1 L253.4 30.5 L263.9 29.0 L274.3 27.7 L284.7 26.5 L295.1 25.6 L305.6 24.9 L316.0 24.5 " fill="none" stroke="#BCD0EE" stroke-width="2.2"/>
+    <line data-rs-drop x1="232.57142857142858" x2="232.57142857142858" y1="33.76482079838493" y2="120" stroke="#8A9AB8" stroke-dasharray="3 3"/>
+    <circle data-rs-marker cx="232.57142857142858" cy="33.76482079838493" r="6" fill="#0B1426" stroke="#E6ECF5" stroke-width="2.4"/>
+    <text x="30" y="15" fill="#8A9AB8" font-family="IBM Plex Mono, monospace" font-size="9.5">CARGO kg</text>
+   </svg>
+   <div class="row" style="justify-content:space-between"><div class="gh-small" data-out="rs-note">Lands in time for Build 11.</div>
+   <div class="gh-seg" data-on="resup-preset"><button data-v="120" aria-pressed="false">Fastest</button><button data-v="190" aria-pressed="false">Balanced</button><button data-v="260" aria-pressed="false">Cheapest</button></div></div>
+   <div class="gh-small" style="font-size:13px;color:var(--gh-faint)">ILLUSTRATIVE FIGURES. Real curve comes from the rocket equation in Build 5.</div>
+  </div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">TOGGLES</div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="true" aria-label="Scrubber bed A"></button><span class="gh-led gh-led--nominal"></span><div class="grow"><div style="font-weight:600">SCRUBBER BED A</div><div class="gh-small" data-sw-state data-on="RUNNING · 3.1 kW" data-off="STOPPED">RUNNING · 3.1 kW</div></div></div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="false" aria-label="Garden lights"></button><span class="gh-led gh-led--off"></span><div class="grow"><div style="font-weight:600">GARDEN LIGHTS</div><div class="gh-small" data-sw-state data-on="ON · 0.9 kW" data-off="OFF">OFF</div></div></div>
+  <div class="gh-switchrow"><button class="gh-switch" role="switch" aria-checked="false" aria-label="Cabin fan B" disabled></button><span class="gh-led gh-led--off"></span><div class="grow"><div style="font-weight:600;color:var(--gh-faint)">CABIN FAN B</div><div class="gh-small" style="color:var(--gh-faint)">LOCKED OUT · BEARING FAULT</div></div></div>
+  <div class="gh-eventlog" aria-live="polite">flip a switch</div>
+ </div>
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">BREAKERS AND GUARDED SWITCH</div>
+  <div class="row" style="gap:18px;align-items:flex-start;justify-content:space-between">
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="true" aria-label="CB-03 COMMS"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--nominal"></span><div class="gh-breaker__cap">CB-03<br>COMMS</div></div>
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="true" aria-label="CB-07 SCRUBBER A"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--nominal"></span><div class="gh-breaker__cap">CB-07<br>SCRUBBER A</div></div>
+   <div class="gh-breaker"><button class="gh-breaker__body" role="switch" aria-checked="false" aria-label="CB-11 POD COOLANT"><span class="gh-breaker__lever"></span></button><span class="gh-led gh-led--off"></span><div class="gh-breaker__cap">CB-11<br>POD COOLANT</div></div>
+   <div class="gh-guard"><div class="gh-guard__well"><button class="gh-guard__switch" role="switch" aria-checked="false" aria-label="Cabin vent" disabled></button><button class="gh-guard__cover" aria-label="Lift guard"></button></div><span class="gh-led gh-led--off"></span><div class="gh-breaker__cap">VENT CABIN<br><span class="t-red">GUARDED</span></div></div>
+  </div>
+  <div class="gh-small">Breakers are the quiet kind of switch: no confirmation. The guarded switch needs two deliberate moves, lift the cover then throw it.</div>
+  <div class="gh-eventlog" aria-live="polite">throw a breaker</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">STEPPERS</div>
+  <div class="row" style="justify-content:space-between"><div><div class="gh-label t-dim" style="margin-bottom:6px">CARTRIDGES TO SWAP</div><div class="gh-stepper" data-stepper data-name="CARTRIDGES" data-value="2" data-min="0" data-max="6" data-step="1"><button data-dir="-1" aria-label="Fewer">−</button><div class="gh-stepper__val"><span class="gh-read">2</span></div><button data-dir="1" aria-label="More">+</button></div></div>
+  <div><div class="gh-label t-dim" style="margin-bottom:6px">DISH AZIMUTH</div><div class="gh-stepper" data-stepper data-name="AZIMUTH" data-value="112.4" data-min="0" data-max="359.5" data-step="0.5" data-dec="1"><button data-dir="-1" aria-label="Rotate left">−</button><div class="gh-stepper__val"><span class="gh-read">112.4</span><span class="gh-label" style="font-size:10px">DEGREES</span></div><button data-dir="1" aria-label="Rotate right">+</button></div></div></div>
+  <div class="gh-label" style="margin-top:6px">NUMERIC INPUT</div>
+  <div class="gh-field" data-hint="Allowed 60 to 101. Alarm above 95."><label class="gh-label t-dim" for="n1">CABIN PRESSURE SETPOINT</label><div class="gh-field__box"><input id="n1" inputmode="decimal" value="70.3" data-min="60" data-max="101" data-warn="95"><span class="gh-unit">kPa</span></div><div class="gh-field__msg">Allowed 60 to 101. Alarm above 95.</div></div>
+  <div class="gh-eventlog" aria-live="polite">type or step a value</div>
+ </div>
+ <div class="gh-panel col" data-demo style="min-height:330px">
+  <div class="gh-label">DROPDOWN</div>
+  <div class="gh-select" style="max-width:340px"><button class="gh-select__btn" aria-haspopup="listbox" aria-expanded="false"><span>REGOLITH · BAY 2</span></button>
+   <ul class="gh-select__list" role="listbox" hidden>
+    <li role="option" tabindex="0" aria-selected="true" data-label="REGOLITH · BAY 2">REGOLITH · BAY 2<small>2.4 t</small></li>
+    <li role="option" tabindex="0" aria-selected="false" data-label="ICE · MINER 1">ICE · MINER 1<small>0.9 t</small></li>
+    <li role="option" tabindex="0" aria-selected="false" data-label="SALVAGE · LANDER">SALVAGE · LANDER<small>5.1 t</small></li>
+   </ul></div>
+  <div class="gh-small">Options are 48 pt rows. The open list sits on the hab's raised plate and closes on any outside tap.</div>
+  <div class="gh-eventlog" aria-live="polite">open the list</div>
+ </div>
+ <div class="gh-panel col gh-span" data-demo>
+  <div class="gh-label">TABS</div>
+  <div class="gh-tabs" role="tablist"><button class="gh-tab" role="tab" aria-selected="true" aria-controls="tp1">Life support <span class="gh-chip gh-chip--amber">1</span></button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp2">Power</button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp3">Comms</button><button class="gh-tab" role="tab" aria-selected="false" aria-controls="tp4">Propellant</button></div>
+  <div class="gh-tabpanel" id="tp1"><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">CABIN</div><div class="gh-read">70.3 <span class="gh-unit">kPa</span></div></div><div class="gh-readout"><div class="gh-label">OXYGEN</div><div class="gh-read">26.5 <span class="gh-unit">%</span></div></div><div class="gh-readout is-amber"><div class="gh-label">CO₂ ▲</div><div class="gh-read">3,050 <span class="gh-unit">ppm</span></div></div><div class="gh-readout"><div class="gh-label">HUMIDITY</div><div class="gh-read">48 <span class="gh-unit">%</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp2" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">SOLAR</div><div class="gh-read">6.4 <span class="gh-unit">kW</span></div></div><div class="gh-readout"><div class="gh-label">FISSION</div><div class="gh-read">10.0 <span class="gh-unit">kW</span></div></div><div class="gh-readout"><div class="gh-label">BATTERY</div><div class="gh-read">62 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">MARGIN</div><div class="gh-read">2.7 <span class="gh-unit">kW</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp3" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">LIGHT TIME</div><div class="gh-read">14:22</div></div><div class="gh-readout"><div class="gh-label">AZIMUTH</div><div class="gh-read">112.4°</div></div><div class="gh-readout"><div class="gh-label">ELEVATION</div><div class="gh-read">18.0°</div></div><div class="gh-readout"><div class="gh-label">SIGNAL</div><div class="gh-read">−131 <span class="gh-unit">dBm</span></div></div></div></div>
+  <div class="gh-tabpanel" id="tp4" hidden><div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">CH₄</div><div class="gh-read">62 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">LOX</div><div class="gh-read">48 <span class="gh-unit">%</span></div></div><div class="gh-readout"><div class="gh-label">PLANT</div><div class="gh-read">RUNNING</div></div><div class="gh-readout"><div class="gh-label">RATE</div><div class="gh-read">6.1 <span class="gh-unit">kg/h</span></div></div></div></div>
+ </div>
+</div></div>

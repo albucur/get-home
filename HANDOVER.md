@@ -163,14 +163,17 @@ More patches may follow.
 | docs/outline-draft-8.docx / .md | Superseded outline, kept for the record |
 | LAYOUT-SPEC.md | Layout, art slot sizes, render sizes, v0.5 UI standards |
 | PLANTS.md | Plants and payoffs |
+| AUTHORING/ | Authoring guides, character kit with reference images, exported Pages |
+| handover/ | Supporting files: plans, review packs, voice samples and picks, milestone notes, scripts, test logs, UI kit |
+| art-src/ | All generated art, used and unused, with ART-MAP.md (added next) |
 | PATCH-LIST.md | Patches to reused/vendored code; planned items |
 
 ## 15. Earlier online Pages (Gerry's Library)
-These Pages live in the previous account and may not open from another account. Their content is being exported as markdown into the repo (see the AUTHORING folder / handover folder if present). Pages: Hub (morning review), Draft 7 content review, Draft 6 mission map, Story bank, Parent reminder bank, Interface kit, Teaser, Hab story panels, Bolt-ins, Teaching tracks, Asset inventory and trailer plan, Setup and the Hab, Visual swatches rounds 1–2.
+These Pages live in the previous account and may not open from another account. Their content is exported as markdown in AUTHORING/pages/. Pictures stored inside those Pages could not be exported; they appear as (image: name), and most of those images are in art-src/ or assets/. Pages: Hub (morning review), Draft 7 content review, Draft 6 mission map, Story bank, Parent reminder bank, Interface kit, Teaser, Hab story panels, Bolt-ins, Teaching tracks, Asset inventory and trailer plan, Setup and the Hab, Visual swatches rounds 1–2.
 
 ---
 
-Paths under /workspace/... in this appendix were on the previous bot's computer; the files they name are being copied into the repo.
+Paths under /workspace/... in this appendix were on the previous bot's computer; copies of most of them are in handover/ and art-src/.
 
 # Appendix A · Code notes from earlier milestones (kept from the previous HANDOVER)
 
@@ -185,7 +188,7 @@ Paths under /workspace/... in this appendix were on the previous bot's computer;
 ## Milestones
 - **M1 foundation: done** (Tue Dec 15 2026 3:10 PM ET). Shell, interface kit, THE CODE, drawing cards, pop-ups, every tool type once.
 - **M2 intro: done** (Tue Dec 15 2026 3:40 PM ET). Engine `chapters/intro/intro.js`, words `chapters/intro/beats.js`, styles `chapters/intro/intro.css`, art `assets/art/intro/` (all reused frames). The breaker is a drawn SVG in intro.js, not the UI kit's `.gh-breaker`. Hook `GH_HOOKS.intro` (`next()`, `act()` does the pending hands-on step, `flip(k)`, `brk`, `pressure`). Test `tests/m2.test.mjs`.
-- **M2 brief (for reference).** Ten beats in `intro-beats.docx` (to be added under handover/ in the repo) (approved: KAY starts offline, Avi resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
+- **M2 brief (for reference).** Ten beats in `handover/plans/intro-beats.docx` (approved: KAY starts offline, Avi resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
 - **M3 Leg 1, the hab: done** (Tue Dec 15 2026 4:05 PM ET). Player `chapters/hab/hab.js` (one renderer per stage kind: talk, cut, fermi, sequence, hints, trade, stress, stories, drawing, decrypt, watch, ifelse, field), words and numbers `chapters/hab/builds.js`, styles `chapters/hab/hab.css`, art `assets/art/hab/` and `assets/art/story/<slug>/` (all reused). Route `#/hab/<build>/<stage>`. Choices live in localStorage `gh.hab` (per build: guess, why, cuts, fermi, order, lock, yield, design, corner, scrub, vars1/vars2, f...). Budget bars use `gh.budget` as before. Hook `GH_HOOKS.hab` (`do` holds each stage's actions). Screens opened from a build (story, drawing, THE CODE) show a BUILD button back (sessionStorage `gh.ret`, PATCH-LIST P6/P7). Test `tests/m3.test.mjs`.
 - **Numbers.** Cabin 88 kPa, r 2.0 m, 6061-T6 yield 276 MPa, SF 2. Peak = K p r / t (K: round 2.5, rounded 4, sharp 10). Design A joint 4 mm (SF 2.51, yields at 221 kPa); design C bare 3 mm at 56.5 kPa (SF 2.93, 166 kPa). The fan sim (`GH_FANSIM`) and the field-test rates are DEMO tuning, marked in builds.js.
 - **Published** once after M3 (see STATUS). Next publish only when Gerry asks, same steps: clean clone, all suites, secret scan, backup branch, fast-forward main.

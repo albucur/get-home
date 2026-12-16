@@ -1,0 +1,28 @@
+<div class="gh"><div class="gh-gallery">
+ <div class="gh-panel gh-brackets col" data-demo style="align-items:center">
+  <div class="gh-label" style="align-self:flex-start">RADIAL GAUGE · CO₂</div>
+  <div class="gh-gauge" id="rg1" data-radial data-min="0" data-max="6000" data-warn="4000" data-crit="5000" data-value="3050" data-unit="ppm" data-label="CABIN CO₂" data-size="220"></div>
+  <input class="gh-range" type="range" min="0" max="6000" step="50" value="3050" data-drive="rg1" aria-label="Simulate CO₂">
+  <div class="gh-small" style="align-self:flex-start">Drag to simulate. Arc turns amber at 4,000 and red at the 5,000 ppm alarm.</div>
+ </div>
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-label">TANK LEVEL · PROPELLANT</div>
+  <div class="gh-tank" id="tk1" data-tank data-value="62" data-cap="4000" data-unit="kg" data-label="CH₄ TANK A" data-low="25" data-crit="10"></div>
+  <div class="row"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-tank-delta="-15" data-log="DRAW 15 %">Draw 15 %</button><button class="gh-btn gh-btn--secondary gh-btn--sm" data-tank-delta="15" data-log="FILL 15 %">Fill 15 %</button></div>
+  <div class="gh-small">Level, graduations, and the amber/red thresholds sit on the tank itself, like a sight glass.</div>
+  <div class="gh-eventlog" aria-live="polite">draw it down</div>
+ </div>
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">BAR GAUGES</div>
+  <div><div class="gh-slider-head"><span class="gh-label t-dim">BATTERY · 120 kWh</span><span class="gh-num">62%</span></div><div class="gh-segbar" id="sg1" data-segbar data-segs="24" data-value="0.62" data-warn="0.8" data-crit="0.92" style="margin-top:6px"></div></div>
+  <input class="gh-range" type="range" min="0" max="100" value="62" data-drive-segbar="sg1" aria-label="Simulate battery load">
+  <div class="gh-label" style="margin-top:6px">PROGRESS BARS</div>
+  <div class="col" style="gap:14px">
+   <div><div class="gh-slider-head"><span class="gh-label t-dim">CARTRIDGE BAKE-OUT</span><span class="gh-num" style="font-size:14px">40%</span></div><div class="gh-progress" style="--v:40%;margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-amber">SORBENT STOCK LOW</span><span class="gh-num t-amber" style="font-size:14px">18%</span></div><div class="gh-progress gh-progress--amber" style="--v:18%;margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-dim">SEARCHING FOR EARTH</span><span class="gh-num t-dim" style="font-size:14px">···</span></div><div class="gh-progress gh-progress--busy" style="margin-top:6px"><i></i></div></div>
+   <div><div class="gh-slider-head"><span class="gh-label t-cyan">KAY MEMORY RESTORE</span><span class="gh-num t-cyan" style="font-size:14px">38%</span></div><div class="gh-progress gh-progress--cyan" style="--v:38%;margin-top:6px"><i></i></div></div>
+   <div class="row"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-run-progress data-log="BAKE-OUT STARTED">Run bake-out</button></div>
+  </div>
+ </div>
+</div></div>

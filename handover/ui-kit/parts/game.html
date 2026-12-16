@@ -1,0 +1,58 @@
+<div class="gh"><div class="gh-gallery gh-gallery--2">
+ <div class="gh-panel gh-brackets col" data-demo>
+  <div class="gh-slider-head"><div class="gh-label">GO / NO-GO · LAUNCH READINESS</div><div class="gh-label t-dim">tap a row to cycle</div></div>
+  <div class="gh-check">
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Propellant loaded</span><br><span class="gh-check__sub">TANK A, TANK B · 100 %</span></span><span class="gh-chip">PROPULSION</span></button>
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Engine static fire</span><br><span class="gh-check__sub">6.0 s · CHAMBER PRESSURE NOMINAL</span></span><span class="gh-chip">PROPULSION</span></button>
+   <button class="gh-check__row" data-s="hold"><span class="gh-check__box"></span><span><span class="gh-check__name">Ascent guidance code</span><br><span class="gh-check__sub">SIM RUN 3 OF 5 · PITCH-OVER LATE</span></span><span class="gh-chip">CONTROL</span></button>
+   <button class="gh-check__row" data-s="go"><span class="gh-check__box"></span><span><span class="gh-check__name">Cabin seals</span><br><span class="gh-check__sub">LEAK RATE 0.01 kPa/h</span></span><span class="gh-chip">LIFE SUPPORT</span></button>
+   <button class="gh-check__row" data-s="nogo"><span class="gh-check__box"></span><span><span class="gh-check__name">Pod power on ascent</span><br><span class="gh-check__sub">BATTERY MARGIN −0.6 kW</span></span><span class="gh-chip">POWER</span></button>
+   <div class="gh-check__foot"><span class="gh-label" data-check-sum>0 / 5 GO</span><button class="gh-btn gh-btn--primary gh-btn--sm" data-check-commit disabled data-log="GO/NO-GO CALL MADE">Call Go / No-Go</button></div>
+  </div>
+  <div class="gh-eventlog" aria-live="polite">clear every row to enable the call</div>
+ </div>
+
+ <div class="col" data-demo style="gap:16px">
+  <div class="gh-kay gh-brackets gh-brackets--cyan" data-state="stable" data-img-ok="{{img:kay_neutral}}" data-img-glitch="{{img:kay_glitch}}" data-say="Bed A reads saturated. Do you know what that means, or did you just like the word?">
+   <div class="gh-kay__ph"><img alt="KAY, hologram" src="{{img:kay_neutral}}"></div>
+   <div><div class="gh-kay__name"><span class="gh-led gh-led--cyan"></span>KAY<span class="rule"></span><span class="gh-chip gh-kay__state gh-chip--cyan" style="position:static">LINK STABLE</span></div><div class="gh-kay__text" aria-live="polite"></div></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><div class="gh-seg" data-on="kay"><button data-v="stable" aria-pressed="true">Stable</button><button data-v="partial" aria-pressed="false">Partial</button><button data-v="glitch" aria-pressed="false">Glitch</button></div>
+   <button class="gh-btn gh-btn--secondary gh-btn--sm" data-kay-line="You have a point. I hate that you have a point.">Next line</button></div>
+  <div class="gh-label" style="margin-top:4px">AVRAM · REPLY</div>
+  <div class="gh-choices">
+   <button class="gh-choice" aria-pressed="false" data-reply="Full of CO₂. It can't hold any more." data-kay="Good. So what do you do with a bed that's full, and what does it cost you?"><span class="gh-choice__k">A</span><span>It's full of CO₂. It can't hold any more.</span></button>
+   <button class="gh-choice" aria-pressed="false" data-reply="It's broken." data-kay="Not broken. Full. Different problem, different fix. Try again."><span class="gh-choice__k">B</span><span>It's broken.</span></button>
+   <button class="gh-choice" aria-pressed="false" data-reply="Ballpark first: how much do four people breathe out?" data-kay="Now that's an engineer's question. Start with one person and one breath."><span class="gh-choice__k">C</span><span>Ballpark first: how much do four people breathe out?</span><span class="gh-chip">FERMI</span></button>
+  </div>
+  <div class="gh-eventlog" aria-live="polite">pick a reply</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">PARENT REMINDER · scheduler fault</div>
+  <div class="gh-seg" data-on="reminder"><button aria-pressed="true" data-from="From Mom" data-msg="Avram, drink some water. And bed by eleven, mister." data-sig="— MOM · RECORDED BEFORE HIBERNATION">Mom</button><button aria-pressed="false" data-from="From Dad" data-msg="Slow is smooth, smooth is fast. Check the pod coolant first." data-sig="— DAD · RECORDED BEFORE HIBERNATION">Dad</button></div>
+  <div style="background:var(--gh-void);border-radius:12px;padding:22px;display:flex;justify-content:center;box-shadow:inset 0 0 0 1px var(--gh-hair)">
+   <div class="gh-reminder"><span class="gh-reminder__stamp">SCHEDULER FAULT</span><div class="gh-label"><span class="gh-led gh-led--amber"></span>EARTH RECORDING</div><div class="gh-reminder__from">From Mom</div><div class="gh-reminder__msg">Avram, drink some water. And bed by eleven, mister.</div><div class="gh-reminder__sig">— MOM · RECORDED BEFORE HIBERNATION</div>
+   <div class="row" style="margin-top:4px"><button class="gh-btn gh-btn--primary" data-log="REMINDER: POD CHECK STARTED">Start pod check</button><button class="gh-btn gh-btn--secondary" data-log="REMINDER SNOOZED 10 MIN">Later</button></div></div></div>
+  <div class="gh-small">Paper means Earth. This is the only warm-white surface in the kit, and the only one that is not a screen.</div>
+  <div class="gh-eventlog" aria-live="polite">answer your parents</div>
+ </div>
+
+ <div class="gh-panel col" data-demo>
+  <div class="gh-label">RESOURCE BUDGET · TIME AND MATERIALS</div>
+  <div class="gh-budget">
+   <div class="gh-budget__row" data-budget="time" data-total="48" data-used="31" data-prev="0" data-unit="H" data-fmt="dec"><div class="gh-budget__head"><span class="gh-label">TIME · BUILD 02 HOURS</span><span class="gh-num" data-b-text style="font-size:15px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div><div class="gh-budget__note"><span data-b-note></span></div></div>
+   <div class="gh-budget__row" data-budget="mat" data-total="1000" data-used="340" data-prev="0" data-unit="KG"><div class="gh-budget__head"><span class="gh-label">MATERIALS · PARTS AND CONSUMABLES</span><span class="gh-num" data-b-text style="font-size:15px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div><div class="gh-budget__note"><span data-b-note></span></div></div>
+  </div>
+  <div class="gh-label t-dim">PREVIEW A DESIGN</div>
+  <div class="gh-seg" data-on="budget"><button aria-pressed="false" data-time="6" data-mat="40" data-note="Cheap and quick. Bed A stays marginal.">Repair bed A</button><button aria-pressed="false" data-time="14" data-mat="180" data-note="Middle road. Uses the lander's spare sorbent.">Salvage swap</button><button aria-pressed="false" data-time="30" data-mat="420" data-note="Strong, but the hours do not fit.">Fabricate new</button></div>
+  <div class="gh-small" data-opt-note>Pick a design to see its cost before you commit.</div>
+  <div class="gh-label" style="margin-top:6px">HINT · COSTS LIGHT-DELAY TIME</div>
+  <div class="gh-hint" data-cost-units="0.37">
+   <button class="gh-hint__btn" aria-expanded="false"><span><span style="font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px">Ask Houston for a hint</span><br><span class="gh-small" style="font-size:13.5px">A human answers. Light has to go there and back first.</span></span><span class="gh-chip gh-chip--cost">−22 MIN</span></button>
+   <div class="gh-hint__confirm" hidden><span class="gh-small" style="color:var(--gh-text)">This costs 22 minutes of build time. Ask?</span><span class="row" style="gap:8px"><button class="gh-btn gh-btn--secondary gh-btn--sm" data-hint-send>Send</button></span></div>
+   <div class="gh-hint__tx" hidden><div class="row" style="justify-content:space-between"><span class="gh-label">HINT IN TRANSIT</span><span class="gh-num" data-hint-count>22:04</span></div><div class="gh-progress"><i style="--v:0%"></i></div><div class="gh-small" style="font-size:13px;color:var(--gh-faint)">DEMO CLOCK: 22 minutes shown in 4 seconds.</div></div>
+   <div class="gh-hint__reply" hidden><span class="gh-label" style="display:block;margin-bottom:4px">HOUSTON</span>Lights draw more than the scrubbers save. Watch the margin before you commit.</div>
+  </div>
+ </div>
+</div></div>

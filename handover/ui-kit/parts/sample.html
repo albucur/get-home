@@ -1,0 +1,73 @@
+<div class="gh"><div class="gh-fit"><div class="gh-screen gh-wear" data-screen data-calc="air">
+ <div class="gh-topbar">
+  <span class="gh-patch-slot" title="Mission patch goes here">PATCH<br>SLOT</span>
+  <div><div class="gh-stencil" style="font-size:12px;line-height:1">NOSTOS HAB CONTROL</div><div style="font-size:22px;font-weight:600;letter-spacing:.04em;line-height:1.15">BUILD 02 · BREATHE</div></div>
+  <div class="grow"></div>
+  <span class="row" style="gap:7px"><i class="gh-led gh-led--nominal"></i><span class="gh-label">PWR</span></span>
+  <span class="row" style="gap:7px"><i class="gh-led gh-led--amber is-blink"></i><span class="gh-label t-amber">AIR</span></span>
+  <span class="row" style="gap:7px"><i class="gh-led gh-led--nominal"></i><span class="gh-label">COMMS</span></span>
+  <span class="row" style="gap:7px"><i class="gh-led gh-led--cyan"></i><span class="gh-label t-cyan">KAY</span></span>
+  <span class="sep"></span>
+  <div style="text-align:right"><div class="gh-label" style="font-size:10.5px">MISSION CLOCK</div><div class="gh-num" style="font-size:19px;font-weight:500">SOL 6 · <span data-clock>14:20</span></div></div>
+  <div style="text-align:right"><div class="gh-label" style="font-size:10.5px">LIGHT TIME</div><div class="gh-num" style="font-size:19px;font-weight:500">11:01</div></div>
+  <button class="gh-chip t-amber" style="min-height:44px;background:rgba(242,169,59,.07);border-color:rgba(242,169,59,.55);cursor:pointer" data-open="rem" aria-label="Scheduler fault: open parent reminder">▲ SCHEDULER</button>
+ </div>
+ <div class="gh-screen__body">
+  <div class="gh-screen__col" style="gap:14px">
+   <div class="gh-art gh-brackets gh-scan">
+    <img alt="Hab deck, art panel placeholder" src="{{img:art_hab_deck}}"><div class="gh-art__shade"></div>
+    <div class="gh-art__tag"><span class="gh-chip">ART PANEL · SIM VIEW</span></div>
+    <div class="gh-art__over"><div class="gh-gauge" id="air-co2" data-air-radial data-radial data-min="0" data-max="6000" data-warn="4000" data-crit="5000" data-value="3500" data-unit="ppm" data-label="CO₂ · PROJECTED AT SOL +30" data-size="170"></div>
+     <div style="text-align:right;max-width:210px"><div class="gh-label">GARDEN RACK 1</div><div class="gh-small" style="color:#c4d0e4;font-size:14px;line-height:1.25;margin-top:2px" data-air-note>Margin holds. The garden is carrying part of the load.</div></div></div>
+   </div>
+   <div class="gh-panel gh-brackets gh-screws" style="padding:18px 22px 16px">
+    <div class="gh-slider-head" style="margin-bottom:2px"><div class="gh-label">AIR PLAN · WHO CARRIES THE CO₂ LOAD</div><div class="gh-read" style="font-size:24px"><span data-out="air-pct">10%</span> <span class="gh-unit">GARDEN</span></div></div>
+    <input class="gh-range" type="range" min="0" max="30" step="1" value="10" data-calc-driver aria-label="Share of CO2 load carried by the garden">
+    <div class="gh-tradeoff__ends" style="margin:-4px 0 10px"><div><div class="gh-label">◀ SCRUBBER BED A</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Burns sorbent</div></div><div><div class="gh-label">GARDEN ▶</div><div class="gh-small" style="font-size:13.5px;line-height:1.2">Burns power</div></div></div>
+    <div class="gh-readouts" style="--cols:4"><div class="gh-readout"><div class="gh-label">RACK AREA</div><div class="gh-read" data-out="air-area" style="font-size:22px">9 m²</div></div><div class="gh-readout"><div class="gh-label">LIGHTS</div><div class="gh-read" data-out="air-lights" style="font-size:22px">1.4 kW</div></div><div class="gh-readout"><div class="gh-label">PWR MARGIN</div><div class="gh-read" data-out="air-margin" style="font-size:22px">+1.6 kW</div></div><div class="gh-readout"><div class="gh-label">SORBENT</div><div class="gh-read" data-out="air-sorb" style="font-size:22px">167 sols</div></div></div>
+   </div>
+   <div class="gh-panel" style="padding:14px 20px 12px"><div class="gh-budget">
+    <div class="gh-budget__row" data-budget="time" data-total="120" data-used="38.4" data-prev="0" data-unit="SOLS" data-fmt="dec2"><div class="gh-budget__head"><span class="gh-label">TIME · DEADLINE IS SOFT</span><span class="gh-num" data-b-text style="font-size:14px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div></div>
+    <div class="gh-budget__row" data-budget="mat" data-total="1000" data-used="340" data-prev="0" data-unit="KG" style="margin-top:-4px"><div class="gh-budget__head"><span class="gh-label">MATERIALS</span><span class="gh-num" data-b-text style="font-size:14px"></span></div><div class="gh-budget__bar"><div class="gh-budget__used"></div><div class="gh-budget__prev"></div><div class="gh-budget__ticks"></div></div></div>
+   </div></div>
+  </div>
+
+  <div class="gh-screen__col" style="gap:14px">
+   <div class="gh-kay gh-brackets gh-brackets--cyan" data-state="stable" data-img-ok="{{img:kay_neutral}}" data-img-glitch="{{img:kay_glitch}}" data-say="Scrubber bed A is nearly full. What else on this planet takes CO₂ out of air? Think small, green and slow.">
+    <div class="gh-kay__ph"><img alt="KAY, hologram" src="{{img:kay_neutral}}"></div>
+    <div><div class="gh-kay__name"><span class="gh-led gh-led--cyan"></span>KAY<span class="rule"></span><span class="gh-chip gh-kay__state gh-chip--cyan" style="position:static">LINK STABLE</span></div><div class="gh-kay__text" aria-live="polite"></div></div>
+   </div>
+   <div class="gh-panel" style="padding:14px 16px 16px"><div class="gh-label" style="margin-bottom:10px">AVRAM · REPLY</div>
+    <div class="gh-choices">
+     <button class="gh-choice" aria-pressed="false" data-reply="Plants. A garden." data-kay="There it is. Now put a number on it: how many plants does one person's breathing take? Guess first."><span class="gh-choice__k">A</span><span>Plants. A garden.</span></button>
+     <button class="gh-choice" aria-pressed="false" data-reply="Nothing. Only a scrubber can." data-kay="Nothing? Bold. Look at the rack in the corner and try again."><span class="gh-choice__k">B</span><span>Nothing. Only a scrubber can.</span></button>
+     <button class="gh-choice" aria-pressed="false" data-reply="Ballpark first: how much CO₂ does one person breathe out?" data-kay="Good instinct. Start with one breath. How big, and how many an hour?"><span class="gh-choice__k">C</span><span>Ballpark first: how much CO₂ does one person breathe out?</span><span class="gh-chip">FERMI</span></button>
+    </div></div>
+   <div class="gh-hint" data-cost-units="0.02">
+    <button class="gh-hint__btn" aria-expanded="false"><span><span style="font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px">Ask Houston for a hint</span></span><span class="gh-chip gh-chip--cost">−22 MIN</span></button>
+    <div class="gh-hint__confirm" hidden><span class="gh-small" style="color:var(--gh-text)">Costs 22 min of mission clock. Ask?</span><button class="gh-btn gh-btn--secondary gh-btn--sm" data-hint-send>Send</button></div>
+    <div class="gh-hint__tx" hidden><div class="row" style="justify-content:space-between"><span class="gh-label">HINT IN TRANSIT</span><span class="gh-num" data-hint-count>22:04</span></div><div class="gh-progress"><i style="--v:0%"></i></div></div>
+    <div class="gh-hint__reply" hidden><span class="gh-label" style="display:block;margin-bottom:4px">HOUSTON</span>Lights draw more than the scrubbers save. Watch the margin before you commit.</div>
+   </div>
+   <div class="gh-panel" style="padding:12px 16px 14px"><div class="gh-label" style="margin-bottom:8px">BUILD 02 EXIT CHECKS · LIVE</div>
+    <div class="col" style="gap:6px">
+     <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="gh-small" style="color:var(--gh-text)">Cabin CO₂ stays under 4,000 ppm</span><span class="gh-chip gh-chip--go" data-ex="co2">GO</span></div>
+     <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="gh-small" style="color:var(--gh-text)">Power margin at least 1 kW</span><span class="gh-chip gh-chip--go" data-ex="pwr">GO</span></div>
+     <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="gh-small" style="color:var(--gh-text)">Sorbent lasts 150 sols</span><span class="gh-chip gh-chip--go" data-ex="sorb">GO</span></div>
+    </div></div>
+   <div class="grow"></div>
+   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="gh-serial">NHC-0412-B · BUILD 02 · SCREEN 02/07</span><div class="row" style="gap:12px;flex-wrap:nowrap"><button class="gh-btn gh-btn--secondary" data-toast="nominal|DRAFT SAVED|Plan kept at this setting.">Save draft</button><button class="gh-btn gh-btn--primary" data-open="confirm" data-commit>Commit air plan</button></div></div>
+  </div>
+ </div>
+
+ <div class="gh-scrim" data-dialog="confirm" hidden><div class="gh-dialog" role="dialog" aria-label="Commit air plan">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--nominal"></span><span class="grow">CONFIRM · BUILD 02</span><span class="gh-serial">DLG-C01</span></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">Commit the air plan?</div><div class="gh-dialog__text">The garden carries <b class="gh-num"><span data-commit-pct>10%</span></b> of the CO₂ load. Sorbent orders lock on sol 52. You can revise at Go/No-Go.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close>Keep working</button><button class="gh-btn gh-btn--primary" data-close data-toast="nominal|AIR PLAN LOGGED|Revisit at Go/No-Go.">Commit plan</button></div></div></div>
+ <div class="gh-scrim" data-dialog="warn" hidden><div class="gh-dialog gh-dialog--warning" role="alertdialog" aria-label="Power margin negative">
+  <div class="gh-dialog__bar"><span class="gh-led gh-led--amber is-blink"></span><span class="grow">WARNING · POWER</span><span class="gh-serial">DLG-W02</span></div>
+  <div class="gh-hazard-bar" style="margin:0"></div>
+  <div class="gh-dialog__body"><div class="gh-dialog__title">The lights outspend the array</div><div class="gh-dialog__text">With this much garden, the power margin goes negative on the night side and the scrubbers brown out. CO₂ climbs.</div></div>
+  <div class="gh-dialog__actions"><button class="gh-btn gh-btn--secondary" data-close data-toast="amber|COMMITTED WITH NEGATIVE MARGIN|Expect brownouts.">Commit anyway</button><button class="gh-btn gh-btn--primary" data-close>Revise plan</button></div></div></div>
+ <div class="gh-scrim" data-dialog="rem" hidden><div class="gh-reminder" role="dialog" aria-label="Parent reminder"><span class="gh-reminder__stamp">SCHEDULER FAULT</span><div class="gh-label"><span class="gh-led gh-led--amber"></span>EARTH RECORDING</div><div class="gh-reminder__from">From Dad</div><div class="gh-reminder__msg">The only easy day was yesterday. Check your coolant readings.</div><div class="gh-reminder__sig">— DAD · RECORDED BEFORE HIBERNATION</div><div class="row" style="margin-top:4px"><button class="gh-btn gh-btn--primary" data-close data-toast="nominal|POD CHECK QUEUED|Added to the build 02 task list.">Start pod check</button><button class="gh-btn gh-btn--secondary" data-close>Later</button></div></div></div>
+</div></div></div>
