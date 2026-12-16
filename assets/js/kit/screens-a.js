@@ -37,10 +37,10 @@
   stage.appendChild(F.root);
   const $=s=>F.root.querySelector(s),el=$('#cards'),fl=$('#filters');
   $('#ctl').prepend(X.modeSwitch());
-  ['All'].concat(PW_SC_TOPICS).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
+  ['All'].concat(PW_SC_TOPICS,['Units']).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.toUpperCase();b.dataset.t=t;b.setAttribute('aria-pressed',t===topic);
    b.onclick=()=>{topic=t;page=0;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));render()};fl.appendChild(b)});
   function render(){const p=PW_STORE.get();el.innerHTML='';let open=0;
-   const list=PW_SC.filter(c=>c.kind!=='draw'&&(topic==='All'||c.topic===topic)),pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages-1);
+   const list=PW_SC.filter(c=>c.kind!=='draw'&&topic!=='Units'&&(topic==='All'||c.topic===topic)),pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages-1);
    list.forEach(c=>{if(X.unlocked(c,p))open++});
    list.slice(page*PER,page*PER+PER).forEach((c,j)=>{const i=page*PER+j,u=X.unlocked(c,p);
     const d=document.createElement(u?'button':'div');d.className='sc-card k-'+c.kind+(u?'':' locked')+(u&&fresh===c.ch?' fresh':'');d.dataset.id=c.id;
@@ -49,6 +49,7 @@
     else d.innerHTML='<span class="kind">ENCRYPTED</span><div class="scr2" aria-hidden="true">'+X.scramble(i*7919+13,22)+'</div><small>FINISH '+E(PW_SC_BUILDS[c.ch]||'BUILD '+c.ch)+' TO DECRYPT</small>';
     el.appendChild(d)});
    el.querySelectorAll('.ce').forEach(X.fitEq);
+   if(topic==='All'||topic==='Units'){if(topic==='Units')el.innerHTML='';el.insertAdjacentHTML('beforeend',GH.unitsSection());el.querySelectorAll('[data-utile]').forEach(b=>b.onclick=()=>GH.unitPop(b.dataset.utile))}
    $('#count').textContent=open+' OF '+list.length+' DECRYPTED';$('#pg').textContent=list.length>8?'SCROLL FOR MORE':'';GH.scroller(el).update();
    GH.hook('code',{page,pages,shown:el.children.length,open,total:list.length,show:id=>show(PW_SC.find(c=>c.id===id)),hide,setPage:n=>{page=n;render()}})}
   const dlg=document.getElementById('sc-detail'),body=document.getElementById('sc-body');

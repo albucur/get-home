@@ -66,3 +66,12 @@
 @keyframes ghFlyDrawer{0%{transform:none;opacity:1}100%{transform:translate(38vw,-44vh) scale(.06) rotate(6deg);opacity:.2}}
 .flydrawer{position:fixed;right:18px;top:80px;z-index:1001;padding:10px 16px;border-radius:8px;background:var(--gh-raised);border:2px solid var(--gh-orange);color:#fff;font:700 16px var(--gh-mono);letter-spacing:.14em;box-shadow:var(--gh-glow-orange);transition:opacity .4s}
 @media (prefers-reduced-motion: reduce){#sc-holo.fly .holo{animation:none!important}}
+/* M10 units */
+button.unit{all:unset;cursor:pointer;border-bottom:2px dotted currentColor;padding:0 1px}
+button.unit:focus-visible{outline:2px solid var(--gh-orange)}
+.unitsec{grid-column:1/-1}.unitgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+.utile{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1.5px solid var(--gh-line);border-radius:10px;background:var(--gh-panel);color:var(--gh-text);cursor:pointer;font-family:var(--gh-sans)}
+.utile b{font:700 22px var(--gh-mono)}.utile span{font-size:18px}.utile small{font:500 13px var(--gh-mono);color:var(--gh-dim);letter-spacing:.08em;text-transform:uppercase}
+.reads b.un{text-transform:none}
+.mem.dimcorrupt{opacity:.55}.mem.dimcorrupt .scr2{font-size:18px;letter-spacing:.1em}
+.fansv text.glab{font-size:13px;stroke:none!important;stroke-dasharray:none!important}

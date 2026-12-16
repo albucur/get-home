@@ -205,14 +205,14 @@
    layout('<div class="pnl"><div class="eyebrow">THE FAN\u2019S PROGRAM</div><pre class="code" id="cd"></pre><div id="vs"></div><div class="row"><button class="b pri" id="rn" type="button">RUN 20 MINUTES</button><span class="mono" id="rr"></span></div></div>'+
     '<div class="pnl"><svg viewBox="0 0 600 200" class="fansv" id="gr" aria-label="CO2 reading over 20 minutes, with the fan state"></svg></div>','<div id="kv"></div>',{wide:true});
    addLines(S.lines);
-   const y=v=>(180-(v-3000)/2700*170).toFixed(1);
+   const y=v=>(180-(v-3000)/2700*170).toFixed(1),GX=100; /* labels sit in a left gutter, clear of the chart (M10) */
    function code(){$('#cd').innerHTML=X.code.map(l=>{let h=E(l);X.vars.forEach(v=>{h=h.split(v.k).join('<span class="vn">'+v.k+'</span>')});return h}).join('\n')+'\n\n'+X.vars.map(v=>'<span class="vn">'+v.k+'</span> = '+fmt(vals[v.k])).join('   ')}
    function vs(){$('#vs').innerHTML=X.vars.map(v=>'<div class="row vrow"><span class="mono vn">'+v.k+'</span><input class="rng" type="range" min="'+FN.min+'" max="'+FN.max+'" step="'+FN.step+'" value="'+vals[v.k]+'" data-v="'+v.k+'" aria-label="'+v.k+'"><b class="mono">'+fmt(vals[v.k])+' ppm</b></div>').join('');
     $$('[data-v]').forEach(i=>i.oninput=()=>A.set(i.dataset.v,+i.value))}
-   function graph(r){const g=$('#gr');const L=(v,c,t)=>'<line class="'+c+'" x1="40" x2="590" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="'+c+'" x="2" y="'+(+y(v)+4)+'">'+t+'</text>';
+   function graph(r){const g=$('#gr');const L=(v,c,t)=>'<line class="'+c+'" x1="'+GX+'" x2="590" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="'+c+' glab" x="'+(GX-6)+'" text-anchor="end" y="'+(+y(v)+4)+'">'+t+'</text>';
     let h=L(FN.alarm,'al','ALARM')+(X.mode===1?L(vals.FAN_AT,'on','FAN_AT'):L(vals.FAN_ON_AT,'on','ON')+L(vals.FAN_OFF_AT,'off','OFF'));
-    if(r){h+='<polyline class="rd" points="'+r.t.map((t,i)=>(40+t/FN.secs*550).toFixed(1)+','+y(Math.max(3000,Math.min(5700,r.rd[i])))).join(' ')+'"/>';let x0=null;r.fan.forEach((f,i)=>{const x=40+r.t[i]/FN.secs*550;if(f&&x0==null)x0=x;if((!f||i===r.fan.length-1)&&x0!=null){h+='<rect class="fb" x="'+x0.toFixed(1)+'" y="186" width="'+Math.max(1,x-x0).toFixed(1)+'" height="10"/>';x0=null}})}
-    g.innerHTML=h+'<text class="lb" x="40" y="199">FAN ON</text>'}
+    if(r){h+='<polyline class="rd" points="'+r.t.map((t,i)=>(GX+t/FN.secs*(590-GX)).toFixed(1)+','+y(Math.max(3000,Math.min(5700,r.rd[i])))).join(' ')+'"/>';let x0=null;r.fan.forEach((f,i)=>{const x=GX+r.t[i]/FN.secs*(590-GX);if(f&&x0==null)x0=x;if((!f||i===r.fan.length-1)&&x0!=null){h+='<rect class="fb" x="'+x0.toFixed(1)+'" y="186" width="'+Math.max(1,x-x0).toFixed(1)+'" height="10"/>';x0=null}})}
+    g.innerHTML=h+'<text class="lb glab" x="'+(GX-6)+'" text-anchor="end" y="195">FAN ON</text>'}
    A.set=(k,v)=>{vals[k]=v;save();code();const b=$('[data-v="'+k+'"]');if(b){b.value=v;b.nextElementSibling.textContent=fmt(v)+' ppm'}graph(null);hk()};
    A.run=()=>{const on=X.mode===1?vals.FAN_AT:vals.FAN_ON_AT,off=X.mode===1?0:vals.FAN_OFF_AT;const r=GH_FANSIM(on,off,X.mode);graph(r);
     const why=X.mode===1?'chatter':on<=off?'order':r.sw>FN.quietMax?'chatter':r.max>=FN.alarm?'alarm':'pass';res={sw:r.sw,max:Math.round(r.max),why};
@@ -235,9 +235,9 @@
    addLines(S.lines);
    function sim(){const G=X.G+(on.wake?X.G2:0),units=1+(on.parallel?1:0),work=Math.max(0,units-(on.fail?1:0)),blind=on.stuck&&!on.sensor2,cap=blind?0:work*X.cap,net=G-cap;
     const rate=net>0?net*X.ppmPerKgDay:0,tip=rate>0?(X.alarm-X.start)/rate:null;return {G,cap,net,rate,tip,blind,holds:tip==null||tip>X.hours}}
-   function draw(){const r=sim();const y=v=>(200-(Math.min(v,5600)-4000)/1600*185).toFixed(1),x=h=>(40+h/X.hours*550).toFixed(1);
+   function draw(){const r=sim();const y=v=>(200-(Math.min(v,5600)-4000)/1600*185).toFixed(1),x=h=>(100+h/X.hours*490).toFixed(1);
     let pts=[];for(let h=0;h<=X.hours;h+=1)pts.push(x(h)+','+y(X.start+r.rate*h));
-    $('#gr').innerHTML='<line class="al" x1="40" x2="590" y1="'+y(X.alarm)+'" y2="'+y(X.alarm)+'"/><text class="al" x="2" y="'+(+y(X.alarm)+4)+'">ALARM</text><polyline class="rd" points="'+pts.join(' ')+'"/>'+(r.tip!=null&&r.tip<=X.hours?'<line class="tip" x1="'+x(r.tip)+'" x2="'+x(r.tip)+'" y1="10" y2="200"/><text class="tip" x="'+(+x(r.tip)+6)+'" y="24">HOUR '+r.tip.toFixed(1)+'</text>':'')+'<text class="lb" x="540" y="215">48 h</text>';
+    $('#gr').innerHTML='<line class="al" x1="100" x2="590" y1="'+y(X.alarm)+'" y2="'+y(X.alarm)+'"/><text class="al glab" x="94" text-anchor="end" y="'+(+y(X.alarm)+4)+'">ALARM</text><polyline class="rd" points="'+pts.join(' ')+'"/>'+(r.tip!=null&&r.tip<=X.hours?'<line class="tip" x1="'+x(r.tip)+'" x2="'+x(r.tip)+'" y1="10" y2="200"/><text class="tip" x="'+(+x(r.tip)+6)+'" y="24">HOUR '+r.tip.toFixed(1)+'</text>':'')+'<text class="lb" x="540" y="215">48 h</text>';
     $('#rd').innerHTML='<span>CO\u2082 made</span><b>'+r.G+' kg a sol</b><span>scrubbing</span><b>'+r.cap+' kg a sol'+(r.blind?' (fan never runs)':'')+'</b><span>result</span><b class="'+(r.holds?'':'warn')+'">'+(r.holds?'holds 48 hours':'alarm at hour '+r.tip.toFixed(1))+'</b>';
     $('#fl').innerHTML=X.faults.map(f=>'<button class="chipbtn sm'+(on[f.k]?' on':'')+'" type="button" data-f="'+f.k+'">'+E(f.x)+'</button>').join('');
     $('#fx').innerHTML=X.fixes.map(f=>'<button class="chipbtn sm'+(on[f.k]?' on':'')+'" type="button" data-f="'+f.k+'">'+E(f.x)+'</button>').join('');

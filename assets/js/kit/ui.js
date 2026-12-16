@@ -34,6 +34,12 @@
   D.root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));
   GH.hook('picker',{open:true,items:keys,pick,wrong:[]});return D};
 
+ /* units: the tap-to-explain pop-up (data/units.js), also opened from THE CODE's Units section */
+ GH.unitPop=function(k){const U=(window.GH_UNITS||{u:{}}).u[k];if(!U)return;
+  const D=GH.dialog({id:'unit',kicker:'THE CODE · UNITS',title:U.sym+' · '+U.name,
+   html:'<div class="reads"><span>measures</span><b class="un">'+E(U.what)+'</b></div><p class="lead" style="margin-top:10px">'+E(U.def)+'</p><div class="ueq"></div><p class="lead" style="margin-top:6px;color:var(--gh-dim)">'+E(U.feel)+'</p>'});
+  if(U.eq&&window.katex)katex.render(U.eq,D.root.querySelector('.ueq'),{displayMode:true,throwOnError:false});GH.hook('unit',{k,open:true});return D};
+ GH.unitsSection=function(){const G=window.GH_UNITS;if(!G)return '';return '<div class="unitsec"><div class="eyebrow sec">UNITS · TAP ONE</div><div class="unitgrid">'+G.order.map(k=>{const U=G.u[k];return '<button type="button" class="utile" data-utile="'+k+'"><b>'+E(U.sym)+'</b><span>'+E(U.name)+'</span><small>'+E(U.what)+'</small></button>'}).join('')+'</div></div>'};
  /* passive toast in the bottom bar */
  GH.toast=function(text){const bar=document.querySelector('#stage .scr>.bar');if(!bar)return;let t=bar.querySelector('.ghtoast');
   if(!t){t=document.createElement('span');t.className='ghtoast mono';bar.appendChild(t)}t.textContent=text;t.classList.remove('gone');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('gone'),3500);GH.hook('toast',{text})};

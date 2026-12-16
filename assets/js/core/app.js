@@ -27,10 +27,13 @@ window.GH=(function(){
  function instr(node,text,act){if(!node)return;text=text||'';node.classList.add('instr');const a=!!(act&&text);node.classList.toggle('act',a);
   node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.innerHTML=(a?GORING:'')+'<span class="ins-t">'+(a?'<span class="sr">ACTION REQUIRED: </span>':'')+esc(text)+'</span>';
   hooks.instr={text,act:a}}
+ /* units in running text: a number followed by a unit becomes tap-to-explain (M10). Input is already-escaped HTML. */
+ const UNITRE=/(\d[\d,.]*)(\s|&nbsp;| )?(MPa|kPa|Pa|ppm|kg|N|J|W|mm)(?![A-Za-z0-9₂])/g;
+ function units(h){return String(h).replace(UNITRE,(m,n,sp,u)=>n+(sp||'')+'<button type="button" class="unit" data-unit="'+u+'" aria-label="'+u+': what is it?">'+u+'</button>')}
  /* KAY's line, cyan only for her */
- function kay(text,img){return '<div class="kayline"><img src="assets/art/kay/'+(img||'kay_neutral.jpg')+'" alt="KAY"><div class="t"><b>KAY</b>'+esc(nm(text))+'</div></div>'}
+ function kay(text,img){return '<div class="kayline"><img src="assets/art/kay/'+(img||'kay_neutral.jpg')+'" alt="KAY"><div class="t"><b>KAY</b>'+units(esc(nm(text)))+'</div></div>'}
  function line(b){const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
-  return '<p class="ln '+W[0]+'"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+(W[1]?'<b class="who">'+(b.t==='k'?'<i></i>':'')+esc(W[1])+'</b>':'')+esc(nm(b.x))+'</p>'}
+  return '<p class="ln '+W[0]+'"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+(W[1]?'<b class="who">'+(b.t==='k'?'<i></i>':'')+esc(W[1])+'</b>':'')+units(esc(nm(b.x)))+'</p>'}
 
  /* ---------- navigation trail (sessionStorage gh.trail) ----------
    Every route is remembered. Going somewhere new pushes it; steps inside one place (intro beats, build stages, library tabs) replace it;
@@ -118,12 +121,13 @@ window.GH=(function(){
   node.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?onLeft():onRight()}})}
  function start(){
   ['GH_INTRO','GH_HAB','GH_STORIES','GH_TRADEOFF','GH_HINTS','GH_KAYKIT','GH_MEMORIES'].forEach(k=>applyName(window[k]));
+  document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('button.unit');if(u&&GH.unitPop){e.stopPropagation();e.preventDefault();GH.unitPop(u.dataset.unit)}},true);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
    if(a==='back'){e.preventDefault();back()}else if(a==='mute'){e.preventDefault();setMuted(!muted())}});
   const x=document.getElementById('sc-x');if(x){x.innerHTML='\u2715 CLOSE';x.classList.add('xbig');x.onclick=closeCard}
   const dl=document.getElementById('sc-detail');if(dl)dl.addEventListener('click',e=>{if(e.target===dl)closeCard()});
   strip();addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
+ return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */
