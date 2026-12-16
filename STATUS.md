@@ -14,7 +14,7 @@ M1 (foundation), M2 (intro) and M3 (Leg 1 (the hab), builds 1 and 2) are finishe
 **Published once for the batch:** main on GitHub = the staging commit that carries this file, built and re-tested from a clean clone first. Backup branch: `backup/main-<first 7 characters of that commit>` (there was no main on GitHub before, so the backup points at the published commit).
 **Live site: https://albucur.github.io/get-home/** (GitHub Pages from main, root). v03 (BUILD 0.3.0 · M3) published Tue 2026-12-15, 4:30 PM ET. Live checks against the live URL: m1 169, m2 75, m3 325, all PASS.
 
-## M3: Leg 1 (the hab), `#/hab/1/1` to `#/hab/2/11`
+## M3: Leg 1, the hab, `#/hab/1/1` to `#/hab/2/11`
 Intro beat 10 now hands off straight into build 1. Every choice is logged, costs carry forward on the time and materials bars, and every branch comes back together. Nothing locks the player out.
 **Build 1 · Hull Breach (10 stages)**
 1. Two problems: the crisis lines, then KAY asks what happened to the wall (3 answers, all logged).
