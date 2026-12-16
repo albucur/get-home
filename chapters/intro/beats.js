@@ -1,6 +1,6 @@
 /* GET HOME · INTRO (M2). Ten beats, about four minutes. Source: /workspace/get-home/intro-beats.docx (approved), with Gerry's later calls:
-   pressure is 88 kPa, the descent log is NOT in the intro, and beat 5 carries a plain line that Avram is 14 and the Commander's son.
-   Step types: {t:'a'|'k'|'c'|'s', x} = a line (the player, KAY, caption, screen text); {P} = the player's name (GH.NAME, default Avram); {act:'<widget action>', p:'prompt'} = the player must do something;
+   pressure is 88 kPa, the descent log is NOT in the intro, and beat 5 carries a plain line that Avi is 14 and the Commander's son.
+   Step types: {t:'a'|'k'|'c'|'s', x} = a line (the player, KAY, caption, screen text); {P} = the player's name (GH.NAME, default Avi); {act:'<widget action>', p:'prompt'} = the player must do something;
    {chips:[...]} = reply choices (all routes converge); {art:'file'} = swap the art. Art is existing art only (see ART below). */
 window.GH_INTRO={status:'M2',
  ART:{pod:'assets/art/intro/t_pod_pov_v2.jpg',pods:'assets/art/intro/t_pods_v2.jpg',panel:'assets/art/intro/pose_panel.jpg',meet:'assets/art/intro/t_kay_meet_v3.jpg',

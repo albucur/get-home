@@ -14,8 +14,8 @@ window.GH=(function(){
  function engine(name){return loadAll(ENGINES[name])}
  function hook(name,obj){hooks[name]=obj;return obj}
  function screen(id,def){screens[id]=def}
- /* ---------- player name: one variable. Data text writes {P}; the default is Avram (ELB-24) ---------- */
- const DEFAULT_NAME='Avram';
+ /* ---------- player name: one variable. Data text writes {P}; the default is Avi (ELB-24) ---------- */
+ const DEFAULT_NAME='Avi';
  function playerName(){try{return localStorage.getItem('gh.name')||DEFAULT_NAME}catch(e){return DEFAULT_NAME}}
  const NAME=playerName();
  const nm=s=>typeof s==='string'?s.split('{P}').join(NAME):s;

@@ -19,9 +19,9 @@ const H=()=>p.evaluate(()=>({i:GH_HOOKS.intro.i,beat:GH_HOOKS.intro.beat,pending
 /* clip files */
 const L=JSON.parse(fs.readFileSync(ROOT+'/tools/voice/lines.json','utf8'));
 ok('every spoken line has a clip over 1 KB',L.length>=45&&L.every(l=>fs.existsSync(ROOT+'/assets/audio/voice/'+l.id+'.mp3')&&fs.statSync(ROOT+'/assets/audio/voice/'+l.id+'.mp3').size>=1024),L.length);
-ok('no spoken line opens with the name',!L.some(l=>/^Avram\b/.test(l.say)));
+ok('no spoken line opens with the name',!L.some(l=>/^Avi\b/.test(l.say)));
 ok('no all-caps words in spoken text',!L.some(l=>/\b(?!K-2\b)[A-Z]{3,}\b/.test(l.say)),L.filter(l=>/\b(?!K-2\b)[A-Z]{3,}\b/.test(l.say)).map(l=>l.id));
-ok('speakers: KAY, Avram and others',['KAY','Avram','Narrator'].every(s=>L.some(l=>l.speaker===s)));
+ok('speakers: KAY, Avi and others',['KAY','Avi','Narrator'].every(s=>L.some(l=>l.speaker===s)));
 await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.goto(URL0+'#/title');await p.evaluate(()=>document.fonts.ready);await wait(300);
 ok('clip map loaded',await p.evaluate(()=>Object.keys(GH_VOICE.clips).length)===L.length);
 /* voice plays and auto-play waits for it */
@@ -34,10 +34,10 @@ await clear();await p.click('#lines');await wait(300);v=await voices();ok('tap s
 await p.click('#ghstrip .mute');await go('#/intro/3',300);await clear();await go('#/intro/6',400);const h0=await H();await wait(6500);const h1=await H();v=await voices();
 ok('muted: no voice',v.length===0,v);ok('muted: text still runs',h1.i>h0.i,{h0,h1});await p.click('#ghstrip .mute');
 await go('#/intro/3',300);await go('#/intro/6',1000);const m0=await H();await p.click('#ghstrip .mute');await wait(6000);const m1=await H();ok('muting in the middle of a clip: the line still moves on',m1.i>m0.i,{m0,m1});await p.click('#ghstrip .mute');
-/* player picked another name: clips with Avram are skipped */
+/* player picked another name: clips with Avi are skipped */
 async function walk5(){await clear();await go('#/intro/5',400);for(let k=0;k<30;k++){const h=await H();if(h.beat!==5)break;await p.evaluate(()=>{const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()});await wait(120);if((await voices()).includes('b5_10'))break}return voices()}
-v=await walk5();ok('default name: the Avram clip plays',v.includes('b5_08'),v);await shot('02-kay-voiced.png');
-await p.evaluate(()=>localStorage.setItem('gh.name','Zed'));await p.reload();await wait(600);v=await walk5();ok('another name: the Avram clip is skipped, others play',!v.includes('b5_08')&&v.includes('b5_07')&&v.includes('b5_09'),v);
+v=await walk5();ok('default name: the Avi clip plays',v.includes('b5_08'),v);await shot('02-kay-voiced.png');
+await p.evaluate(()=>localStorage.setItem('gh.name','Zed'));await p.reload();await wait(600);v=await walk5();ok('another name: the Avi clip is skipped, others play',!v.includes('b5_08')&&v.includes('b5_07')&&v.includes('b5_09'),v);
 await p.evaluate(()=>localStorage.removeItem('gh.name'));
 ok('regeneration script present',fs.existsSync(ROOT+'/tools/voice/make_voices.mjs'));
 ok('no page errors',!errs.length,errs.slice(0,3));

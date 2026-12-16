@@ -64,7 +64,7 @@ while(guard++<400){const h=await hook();{const key=h.beat+":"+h.i+":"+h.pending;
 await closeBeat(10);
 ok('whole intro walked, beats 1-10',seen.size===10,[...seen]);ok('ends at the build 1 hand-off',(await hook()).done.includes('handoff')&&!!(await p.$('a[href="#/hab/1/1"]')));
 const all=texts.join('\n');
-ok('beat 5: Avram is fourteen and the Commander\u2019s son, the line right after the Martian joke',await p.evaluate(()=>{const S=GH_INTRO.beats[4].steps.map(x=>x.x||'');const j=S.findIndex(t=>t.includes('credit back'));return j>=0&&/fourteen/.test(S[j+1])&&/Commander/.test(S[j+1])}));
+ok('beat 5: Avi is fourteen and the Commander\u2019s son, the line right after the Martian joke',await p.evaluate(()=>{const S=GH_INTRO.beats[4].steps.map(x=>x.x||'');const j=S.findIndex(t=>t.includes('credit back'));return j>=0&&/fourteen/.test(S[j+1])&&/Commander/.test(S[j+1])}));
 ok('beat 5: prime self-check catches 91 = 7 x 13',all.includes('91 is 7 times 13'));
 ok('beat 6: ends with all four of you home',all.includes('Then we get all four of you home.'));
 ok('no descent log in the intro',!/descent log|proceed with landing|wave-off/i.test(all));

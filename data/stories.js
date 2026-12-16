@@ -1,6 +1,6 @@
 /* Story slider data: all five hab stories. Told between builds; one panel at a time, art left, that panel's lines right.
    Source: /workspace/get-home/story-panels/stories_v2.json (approved scripts, facts and sources checked there). Build 1: comet, tea-leaves. Build 2: apollo13, bios3, biosphere2.
-   Beat types: c = caption, a = Avram, k = KAY. */
+   Beat types: c = caption, a = Avi, k = KAY. */
 window.GH_STORIES={
  "comet": {
   "slug": "comet",

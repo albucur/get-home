@@ -14,7 +14,7 @@
   "beat": 2,
   "step": 2,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Okay. That’s not the welcome party.",
   "say": "Okay. That’s not the welcome party.",
   "named": false
@@ -24,7 +24,7 @@
   "beat": 2,
   "step": 3,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Mom? Dad? ... KAY?",
   "say": "Mom? Dad? … Kay?",
   "named": false
@@ -54,7 +54,7 @@
   "beat": 2,
   "step": 6,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "I’m already older, Mom.",
   "say": "I’m already older, Mom.",
   "named": false
@@ -74,7 +74,7 @@
   "beat": 3,
   "step": 2,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "They’re asleep. All three.",
   "say": "They’re asleep. All three.",
   "named": false
@@ -84,7 +84,7 @@
   "beat": 3,
   "step": 3,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Mom. Can you hear me?",
   "say": "Mom. Can you hear me?",
   "named": false
@@ -114,7 +114,7 @@
   "beat": 4,
   "step": 1,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Come on. Somebody has to be awake in here.",
   "say": "Come on. Somebody has to be awake in here.",
   "named": false
@@ -204,7 +204,7 @@
   "beat": 5,
   "step": 6,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "You just failed your own test.",
   "say": "You just failed your own test.",
   "named": false
@@ -226,7 +226,7 @@
   "who": "k",
   "speaker": "KAY",
   "text": "You are… {P}? Probably {P}. Not the botanist. I helped him off this planet last time.",
-  "say": "You are… Avram? Probably Avram. Not the botanist. I helped him off this planet last time.",
+  "say": "You are… Avi? Probably Avi. Not the botanist. I helped him off this planet last time.",
   "named": true
  },
  {
@@ -234,7 +234,7 @@
   "beat": 5,
   "step": 9,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "That was a movie. And he did it on his own.",
   "say": "That was a movie. And he did it on his own.",
   "named": false
@@ -254,9 +254,9 @@
   "beat": 5,
   "step": 11,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "I’m {P}. I’m fourteen, and the Commander is my mom.",
-  "say": "I’m Avram. I’m fourteen, and the Commander is my mom.",
+  "say": "I’m Avi. I’m fourteen, and the Commander is my mom.",
   "named": true
  },
  {
@@ -266,7 +266,7 @@
   "who": "k",
   "speaker": "KAY",
   "text": "So. {P}, fourteen, the Commander’s son. Filed.",
-  "say": "So. Avram, fourteen, the Commander’s son. Filed.",
+  "say": "So. Avi, fourteen, the Commander’s son. Filed.",
   "named": true
  },
  {
@@ -294,7 +294,7 @@
   "beat": 5,
   "step": 16,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Eighty-eight.",
   "say": "Eighty eight.",
   "named": false
@@ -324,7 +324,7 @@
   "beat": 6,
   "step": 1,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "So wake them up.",
   "say": "So wake them up.",
   "named": false
@@ -344,7 +344,7 @@
   "beat": 6,
   "step": 3,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Then what?",
   "say": "Then… what?",
   "named": false
@@ -374,7 +374,7 @@
   "beat": 7,
   "step": 2,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "It’s lying down.",
   "say": "It’s lying down.",
   "named": false
@@ -444,7 +444,7 @@
   "beat": 9,
   "step": 4,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "And the locked crate?",
   "say": "And the locked crate?",
   "named": false
@@ -484,7 +484,7 @@
   "beat": 10,
   "step": 2,
   "who": "a",
-  "speaker": "Avram",
+  "speaker": "Avi",
   "text": "Cool. Cool cool cool.",
   "say": "Cool. Cool cool cool.",
   "named": false

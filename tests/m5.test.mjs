@@ -67,9 +67,9 @@ for(const h of ['#/title','#/intro/1','#/intro/2','#/intro/4','#/intro/9','#/hab
 await go('#/intro/9',900);await p.click('#kayb');await wait(500);await deckOnTop('intro holo pop-up');await p.click('#sc-tool .xbig');await wait(300);
 /* player name variable */
 await p.evaluate(()=>localStorage.setItem('gh.name','Zed'));await p.goto(URL0+'#/intro/5');await p.reload();await wait(700);for(let k=0;k<20;k++){const b=await p.evaluate(()=>GH_HOOKS.intro.beat);if(b!==5)break;const left=await p.evaluate(()=>GH_HOOKS.intro.i<GH_HOOKS.intro.steps);if(!left)break;await p.evaluate(()=>{const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()});await wait(80)}
-const t5=await p.evaluate(()=>document.getElementById('lines').innerText);ok('player name: lines use the name variable',/Zed/.test(t5)&&!/Avram/.test(t5)&&/ZED/.test(t5),t5.slice(0,120));
+const t5=await p.evaluate(()=>document.getElementById('lines').innerText);ok('player name: lines use the name variable',/Zed/.test(t5)&&!/Avi/.test(t5)&&/ZED/.test(t5),t5.slice(0,120));
 await p.evaluate(()=>localStorage.removeItem('gh.name'));await p.goto(URL0+'#/intro/5');await p.reload();await wait(700);for(let k=0;k<20;k++){const b=await p.evaluate(()=>GH_HOOKS.intro.beat);if(b!==5)break;const left=await p.evaluate(()=>GH_HOOKS.intro.i<GH_HOOKS.intro.steps);if(!left)break;await p.evaluate(()=>{const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()});await wait(80)}
-ok('player name: default is Avram',/Avram/.test(await p.evaluate(()=>document.getElementById('lines').innerText)));
+ok('player name: default is Avi',/Avi/.test(await p.evaluate(()=>document.getElementById('lines').innerText)));
 ok('no "chapter" shown to the player on the deck',await (async()=>{await go('#/deck/hab');return !/chapter/i.test(await p.evaluate(()=>document.body.innerText))})());
 ok('no page errors',!errs.length,errs.slice(0,3));
 await browser.close();

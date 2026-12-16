@@ -18,13 +18,13 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 - **Resupply.** There is one resupply ship. It is ordered after build 5 and lands about build 11, whatever speed he picks. The speed choice changes only how much cargo fits. This settles Draft 7's open question about arrival timing.
 - **Fundamentals audit approved.** New mechanical, fluids and thermal ladders, and an extended code ladder, are folded into existing builds as sub-steps of problems the story already poses. Cut: buoyancy, corrosion, AC vs DC. Coding in 9 builds instead of 8 is fine with Gerry, which settles Draft 7's code-load problem.
 - **Typed code.** Most coding stays multiple choice, selectors and drag-the-blocks. Typed code appears only at 2 or 3 peak moments, starting with build 13. The browser checks the code against tests; later a small server calls Grok for KAY's hints.
-- **Approved intro.** KAY starts offline and Avram brings her back by resetting a tripped breaker. Her glitchy boot includes the 91 = 7 × 13 prime check and a nameless nod to The Martian. The descent log is out of the opening. The override line is "Noted. Proceed with landing." The intro is built and live, ten beats.
+- **Approved intro.** KAY starts offline and Avi brings her back by resetting a tripped breaker. Her glitchy boot includes the 91 = 7 × 13 prime check and a nameless nod to The Martian. The descent log is out of the opening. The override line is "Noted. Proceed with landing." The intro is built and live, ten beats.
 - **Descent-log clue trail.** A subplot of clues spread through the game, ending at the final Go/No-Go.
 - **Plants and Payoffs.** Every clue and setup is logged in its own section (section 21) and in PLANTS.md in the repo.
-- **Yohan.** Avram's younger brother, about 9, joins in Leg 2 through an airlock reveal. He is a semi-NPC who keeps breaking things, which teaches testing at and beyond the edges of a design. His "Martian friend" is the archived adult KAY on the rover's backup system.
+- **Yohan.** Avi's younger brother, about 9, joins in Leg 2 through an airlock reveal. He is a semi-NPC who keeps breaking things, which teaches testing at and beyond the edges of a design. His "Martian friend" is the archived adult KAY on the rover's backup system.
 - **"Leg".** The old story-unit name is replaced by "Leg". Leg 1 · The Hab is builds 1 and 2.
 - **Nostos** is cultivated throughout: headers, the "Nostos Base" callsign, the patch, KAY and Mom lines, the Log, and the build 5 Odysseus gag (decided for build 5).
-- **Libraries.** THE CODE, Blueprints, Origin Stories and KAY's Lost Memories open from wide drawers at the bottom of Main Deck. A fifth library, Avram's Log, is planned for the next plan.
+- **Libraries.** THE CODE, Blueprints, Origin Stories and KAY's Lost Memories open from wide drawers at the bottom of Main Deck. A fifth library, Avi's Log, is planned for the next plan.
 - **Top control strip.** Always shows MAIN DECK. Save/Restore and Demo Mode are planned for it.
 - **Voices and sound.** The intro has 14 sound effects and all 51 spoken lines voiced with edge-tts. It auto-plays.
 - **Layout.** Full-width stage, bigger fonts, icons and bars, no page scrolling, and all new art generated once at the sizes in the layout spec.
@@ -34,21 +34,21 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 
 ## 2. What Draft 7 changed since Draft 6 (kept for the record)
 
-- **Setup:** both parents are in pods. Mom is the Commander, Dad the pilot, plus the surgeon. Crew of four, Avram (14) awake alone.
-- **Running gag:** a broken scheduler plays the parents' pre-recorded reminders. Mom nags with care; Dad's SEAL, pilot and Aristotle lines turn out motivating, and KAY corrects the misattributions. In build 12 Avram finds the bug and chooses whether to fix it.
+- **Setup:** both parents are in pods. Mom is the Commander, Dad the pilot, plus the surgeon. Crew of four, Avi (14) awake alone.
+- **Running gag:** a broken scheduler plays the parents' pre-recorded reminders. Mom nags with care; Dad's SEAL, pilot and Aristotle lines turn out motivating, and KAY corrects the misattributions. In build 12 Avi finds the bug and chooses whether to fix it.
 - **KAY** is a teen hologram, about 15: still Socratic, dry and scrambled. Adult KAY is archived for another role (now the rover hook, section 11).
-- **Nostos** is the mission and the base. Avram asks, KAY tells him about Odysseus, and he jokes they'd better beat ten years or it's "Nostos Two". The patch is a chevron over the Mars limb, Earth above, no lettering.
+- **Nostos** is the mission and the base. Avi asks, KAY tells him about Odysseus, and he jokes they'd better beat ten years or it's "Nostos Two". The patch is a chevron over the Mars limb, Earth above, no lettering.
 - **Fermi estimation** runs through the course: KAY asks for an order-of-magnitude guess before the real value, about one or two per build, not every build.
 - **Orbit math as applied math:** Kepler places Earth for the dish in build 5 and gives the light delay, then returns for the departure window and the climb in 13. Kepler is a physics prerequisite.
-- **Resupply:** Avram also sets the cargo ship's speed. Faster costs more fuel, so less cargo fits. Shown as a slider and a curve. (Draft 7 also said faster arrives sooner; the later decision is that arrival stays about build 11 and speed changes only cargo mass.)
-- **Build 2:** a Socratic brainstorm leads to Avram's eureka that a garden is a machine that removes CO2, then a Fermi check on plant area. It helps but can't replace the scrubbers, so it's a trade-off option.
+- **Resupply:** Avi also sets the cargo ship's speed. Faster costs more fuel, so less cargo fits. Shown as a slider and a curve. (Draft 7 also said faster arrives sooner; the later decision is that arrival stays about build 11 and speed changes only cargo mass.)
+- **Build 2:** a Socratic brainstorm leads to Avi's eureka that a garden is a machine that removes CO2, then a Fermi check on plant area. It helps but can't replace the scrubbers, so it's a trade-off option.
 - **The Socratic brainstorm** becomes a named, recurring way solutions are reached.
 - **Art:** interiors a little brighter, not washed out.
 - **Carried from overnight:** build 7's oxygen-gap correction, and the intro's Everest line (about twenty minutes).
 
 ## 3. Premise and the filter
 
-**Logline.** Fourteen-year-old Avram wakes nine hours early on Mars, in a crashed hab, with three sleeping crew he can't wake, one of them his mother, and a brilliant AI who can't trust her own memory. The ride home is in orbit. The way up is a broken lander. Bring them home.
+**Logline.** Fourteen-year-old Avi wakes nine hours early on Mars, in a crashed hab, with three sleeping crew he can't wake, one of them his mother, and a brilliant AI who can't trust her own memory. The ride home is in orbit. The way up is a broken lander. Bring them home.
 
 **The filter.** Teaching is the unspoken goal. Every topic and toy must also be super-engaging, true to the Get Home world, and buildable slick in the app without heavy code or cartoonish art. If it fails that test, it is cut or becomes a video to watch, however good the teaching.
 
@@ -63,22 +63,22 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 | Safety net | Always completable. Choices change budgets, not what comes next. A weak design costs sols and margin, never the mission. |
 | Rule | Learn all, choose one. Every toy covers all options before the choice, so no branch skips a teaching goal. |
 
-**What happened (setup).** The crew of four flew for seven months in torpor. Wake-up was scheduled for after landing, in the hab. With the crew asleep, the go to descend was made ahead of time. KAY flagged rising dust and a degraded radar and asked for one more orbit. The reply: "Noted. Proceed with landing." Dust fooled the radar. Kestrel, the lander, came down hard, folded a leg and tore the hab seam. KAY's reference banks shook loose; her reasoning survived. The impact interrupted revival: three pods dropped into safe-hold, and Avram's kicked into early wake-up. The revival gear is wrecked, and the surgeon is one of the sleepers. What's left: a crippled lander, a leaking hab, a short inventory of parts and scrap, a locked launch-critical crate, and a fuel plant 4 km away that went quiet months before they arrived.
+**What happened (setup).** The crew of four flew for seven months in torpor. Wake-up was scheduled for after landing, in the hab. With the crew asleep, the go to descend was made ahead of time. KAY flagged rising dust and a degraded radar and asked for one more orbit. The reply: "Noted. Proceed with landing." Dust fooled the radar. Kestrel, the lander, came down hard, folded a leg and tore the hab seam. KAY's reference banks shook loose; her reasoning survived. The impact interrupted revival: three pods dropped into safe-hold, and Avi's kicked into early wake-up. The revival gear is wrecked, and the surgeon is one of the sleepers. What's left: a crippled lander, a leaking hab, a short inventory of parts and scrap, a locked launch-critical crate, and a fuel plant 4 km away that went quiet months before they arrived.
 
 **Goal and clock.** Get everyone up to the return ship in orbit: rebuild Kestrel's ascent stage, make its propellant on Mars, fly it to orbit, dock. The pods fly as payload and are never on the cut list. The best departure is about 480 sols away; leaving late is possible but costs propellant, so the deadline is soft. No crewed ship can come in time: the next normal Earth window is over a year out.
 
-**Tone, and The Martian.** Wry, tense, warm. Funny in the gaps, never grim. Danger is felt through gauges and budgets. The Martian is the obvious influence, and the game says so with a nameless nod in the intro, then twists it: Watney waited to be rescued; Avram is carrying people and builds the ride himself. Dialogue is punchy but plainly readable. Text is cheap, so stories are told fully, without making screens dense.
+**Tone, and The Martian.** Wry, tense, warm. Funny in the gaps, never grim. Danger is felt through gauges and budgets. The Martian is the obvious influence, and the game says so with a nameless nod in the intro, then twists it: Watney waited to be rescued; Avi is carrying people and builds the ride himself. Dialogue is punchy but plainly readable. Text is cheap, so stories are told fully, without making screens dense.
 
 ## 4. Characters
 
 | Who | Who they are |
 |---|---|
-| **Avram** | 14, blue hair, black hoodie. Quick and cocky, quiet when it counts; theatrical when goofing; hates being told things; would rather try it than read about it. The mission's youngest passenger, with a junior job logging the hab's systems. Interests for scenes and puns: ice hockey, drums, volleyball; loves manga. His name is one setting (default Avram) that all text uses, so it can later be the player's name. The art stays Avram. |
-| **KAY** | The mission's flight-engineering AI, now a teen hologram, about 15, so Avram can relate. Named after Katherine Johnson, whom John Glenn asked to check the new computer's numbers by hand. Cyan, human, dry, precise, Socratic. Her reasoning survived the crash; her memory banks did not, so she asks instead of tells. Gets steadier, and a little warmer, as banks come back. |
+| **Avi (Avram)** | 14, blue hair, black hoodie. Quick and cocky, quiet when it counts; theatrical when goofing; hates being told things; would rather try it than read about it. The mission's youngest passenger, with a junior job logging the hab's systems. Interests for scenes and puns: ice hockey, drums, volleyball; loves manga. His name is one setting (default Avi) that all text uses, so it can later be the player's name. The art stays Avram. |
+| **KAY** | The mission's flight-engineering AI, now a teen hologram, about 15, so Avi can relate. Named after Katherine Johnson, whom John Glenn asked to check the new computer's numbers by hand. Cyan, human, dry, precise, Socratic. Her reasoning survived the crash; her memory banks did not, so she asks instead of tells. Gets steadier, and a little warmer, as banks come back. |
 | **Mom** | The Commander, in a pod in safe-hold. Her recorded reminders play through a broken scheduler: caring nags. |
 | **Dad** | The pilot, in a pod. His recorded lines are SEAL sayings, pilot sayings and quotes he credits to Aristotle; they turn out motivating, and KAY corrects the misattributions. |
 | **The surgeon** | The third sleeper. The pods are a power load he can never shed and a payload he can never cut. |
-| **Yohan** | Avram's younger brother, about 9. Revealed in Leg 2 at the airlock. Curious and fearless, not a brat: every break he causes exposes a real flaw. See section 11. |
+| **Yohan** | Avi's younger brother, about 9. Revealed in Leg 2 at the airlock. Curious and fearless, not a brat: every break he causes exposes a real flaw. See section 11. |
 | **Adult KAY** | The archived grown-up KAY. Recycled for another role: currently Yohan's "Martian friend" on the rover's backup system. Her exact role is still open. |
 | **Earth** | Mission Control: brilliant, slow and cautious. Help at the speed of light. Earth calls the base "Nostos Base". |
 
@@ -92,14 +92,14 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 |---|---|---|---|
 | Questions only | 1–4 | Mostly dark | Asks every step, refuses facts, prompts every ritual |
 | Sparring partner | 5–10 | COMMS back, others returning | Prompts only on skipped steps; hands over tagged given values; relays Earth |
-| Colleague | 11–13 | Most restored, FLIGHT DYNAMICS partial | Avram chairs the review; she challenges, and he sometimes catches her wrong |
+| Colleague | 11–13 | Most restored, FLIGHT DYNAMICS partial | Avi chairs the review; she challenges, and he sometimes catches her wrong |
 | Quiet | 14 | Never fully restored | Stays silent at Go/No-Go. Her one full smile comes at liftoff. |
 
-**KAY's memory banks.** LIFE (air, physiology) repaired at 2; POWER (circuits, power, heat) at 3; COMMS (radio, Earth relay) at 5; CHEM at 7; MATERIALS at 8; PROPULSION at 9 and 10; NAVIGATION at 12; FLIGHT DYNAMICS at 13, only partly. The reliability figures on Draft 6 are a proposal. The Bayes link: Avram keeps her track record per bank and updates his trust. Recall restores KAY: her banks come back when he retrieves earlier principles.
+**KAY's memory banks.** LIFE (air, physiology) repaired at 2; POWER (circuits, power, heat) at 3; COMMS (radio, Earth relay) at 5; CHEM at 7; MATERIALS at 8; PROPULSION at 9 and 10; NAVIGATION at 12; FLIGHT DYNAMICS at 13, only partly. The reliability figures on Draft 6 are a proposal. The Bayes link: Avi keeps her track record per bank and updates his trust. Recall restores KAY: her banks come back when he retrieves earlier principles.
 
 **KAY's look.** A human teen rendered as a hologram in cyan. Code does the hologram: translucency, scanlines, soft cyan glow, slow idle drift, a voice waveform, and chromatic split and flicker from a damaged bank. No full animation, no lip-sync. The intro's boot glitch is now bigger: colour-split ghosts, slicing, scanlines and a flickering holo panel.
 
-**Scheduler gag (running).** A broken scheduler plays the parents' pre-recorded reminders at odd moments. Mom nags with care; Dad's lines turn out motivating. In build 12 Avram finds the bug and chooses whether to fix it. The first reminder, Mom's "Remember to stretch", plays as he wakes in the intro.
+**Scheduler gag (running).** A broken scheduler plays the parents' pre-recorded reminders at odd moments. Mom nags with care; Dad's lines turn out motivating. In build 12 Avi finds the bug and chooses whether to fix it. The first reminder, Mom's "Remember to stretch", plays as he wakes in the intro.
 
 ## 5. World, mission name and look
 
@@ -108,8 +108,8 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 - The Nostos patch on Main Deck and on the title card: a chevron over the Mars limb, Earth above, no lettering.
 - Comms use "Nostos Base" as the callsign, so Earth says it every time they call.
 - KAY and Mom can say "Nostos" the way crews name their ship.
-- The build 5 Odysseus gag (decided): Avram asks what Nostos means, KAY tells him about Odysseus, and he jokes they'd better get home faster than Odysseus or it becomes "Nostos Two".
-- Avram's Log entries can carry the Nostos name.
+- The build 5 Odysseus gag (decided): Avi asks what Nostos means, KAY tells him about Odysseus, and he jokes they'd better get home faster than Odysseus or it becomes "Nostos Two".
+- Avi's Log entries can carry the Nostos name.
 
 **Look.**
 - Dark mode on iPad: navy to near-black, about 60% of every screen.
@@ -120,7 +120,7 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 - Interiors bright enough that a human eye sees the prompted detail: moody, not dark.
 - Night exteriors shot with a Hollywood day-for-night look: cool blue fill, terrain and structures readable.
 - Small UI accent ornaments keep the atmosphere. Changing borders or backgrounds between hab and outside is parked as later polish.
-- Art rules: never crop generated art, never make a sheet to crop, generate each image once at exactly the size it will be displayed (the layout spec sizes). Don't polish art that is good enough. Avram images always use both reference images. Yohan images follow the kids-character-kit, and he is never drawn in the ski jacket: that photo is his favorite expression, not his outfit.
+- Art rules: never crop generated art, never make a sheet to crop, generate each image once at exactly the size it will be displayed (the layout spec sizes). Don't polish art that is good enough. Avi images always use both reference images. Yohan images follow the kids-character-kit, and he is never drawn in the ski jacket: that photo is his favorite expression, not his outfit.
 
 **Layout rules (live, BUILD 0.4.0).**
 - iPad landscape, 1180 × 820 logical px. The stage fills the full width, with no black side stripes.
@@ -136,7 +136,7 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 
 **Method rules.** Predict before every toy: the guess is locked first. Try first, explain after. No unguided sandboxes: every toy has a goal, limits and KAY's scaffolds. Recall restores KAY.
 
-**The method, seven steps.** Each is a ritual KAY runs until Avram runs it himself.
+**The method, seven steps.** Each is a ritual KAY runs until Avi runs it himself.
 
 | Step | Rooted in | In-world ritual | Her question | Starts | Unprompted by |
 |---|---|---|---|---|---|
@@ -160,9 +160,9 @@ Fading: in builds 1–4 she prompts every step; in 5–10 only when he skips one
 | 4 Accelerate cycle time | 10 Pumps | He sped up tests on a part his own review then deletes |
 | 5 Automate | 13 Ascent | He automates the ascent; the orbit slips and the automation is wrong until the requirements settle |
 
-At build 14 Avram runs all five unprompted, and the review plants one ownerless rule and one deletable part to see if he catches them. Yohan is a living "question every requirement": sometimes his break shows a part nobody needed.
+At build 14 Avi runs all five unprompted, and the review plants one ownerless rule and one deletable part to see if he catches them. Yohan is a living "question every requirement": sometimes his break shows a part nobody needed.
 
-**The Socratic brainstorm (Draft 7).** A named, recurring way solutions are reached: (1) KAY reframes the job; (2) Avram throws ideas, and KAY only asks what each would cost; (3) the eureka is his; (4) a Fermi check; (5) the idea becomes an option card. Candidate marquee eurekas: 2 (a garden is a machine that removes CO2), 7 (fuel making is combustion run backwards), 8 (store it cold instead of building a bigger tank), 11 (throw away empty tanks: staging), 12 (two-of-three voting). Cap it so it stays a reward, and keep the "I've got it" skip.
+**The Socratic brainstorm (Draft 7).** A named, recurring way solutions are reached: (1) KAY reframes the job; (2) Avi throws ideas, and KAY only asks what each would cost; (3) the eureka is his; (4) a Fermi check; (5) the idea becomes an option card. Candidate marquee eurekas: 2 (a garden is a machine that removes CO2), 7 (fuel making is combustion run backwards), 8 (store it cold instead of building a bigger tank), 11 (throw away empty tanks: staging), 12 (two-of-three voting). Cap it so it stays a reward, and keep the "I've got it" skip.
 
 **Fermi estimates.** KAY asks for an order-of-magnitude guess before the real value, about one or two per build, not every build.
 
@@ -188,34 +188,34 @@ At build 14 Avram runs all five unprompted, and the review plants one ownerless 
 
 ## 7. The intro (approved and live)
 
-Ten beats, about 4 minutes. KAY starts offline and Avram brings her back. The descent log is not in the opening. Pressure is 88 kPa throughout. Live in M6 and M7 with auto-play, sound effects and voices.
+Ten beats, about 4 minutes. KAY starts offline and Avi brings her back. The descent log is not in the opening. Pressure is 88 kPa throughout. Live in M6 and M7 with auto-play, sound effects and voices.
 
 | Beat | What happens | Key lines |
 |---|---|---|
 | 1 Title | The title card (night horizon v2, smaller patch). Tap to start. | One low note. |
-| 2 Wake, alone | Inside the frosted pod; a hand sweeps across the glass with WIPE THE GLASS until he rubs. | AVRAM: "Okay. That's not the welcome party." · SCHEDULER (Mom, recorded): "Remember to stretch. You'll thank me when you're older." |
-| 3 The pods | Three pods with amber lights, one open fourth pod. Labels COMMANDER (MOM) · PILOT (DAD) · SURGEON · SAFE-HOLD. | AVRAM: "They're asleep. All three." |
+| 2 Wake, alone | Inside the frosted pod; a hand sweeps across the glass with WIPE THE GLASS until he rubs. | AVI: "Okay. That's not the welcome party." · SCHEDULER (Mom, recorded): "Remember to stretch. You'll thank me when you're older." |
+| 3 The pods | Three pods with amber lights, one open fourth pod. Labels COMMANDER (MOM) · PILOT (DAD) · SURGEON · SAFE-HOLD. | AVI: "They're asleep. All three." |
 | 4 Bring KAY back | A small panel schematic: POWER, BREAKER, KAY CORE. He resets the tripped breaker or reroutes power. Step zero of the electrical ladder: a circuit needs a closed path. | SCREEN: KAY CORE: NO POWER · BREAKER K-2: TRIPPED |
-| 5 KAY boots | Glitchy first reveal, the prime check, the Martian nod, and the gauge. | KAY: "…Kay. KAY online. Mostly." · "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19... 91." · "No. 91 is 7 times 13. Not prime." · "You are… Avram? Probably Avram. Not the botanist. I helped him off this planet last time." · "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch." · AVRAM: "Eighty-eight." |
+| 5 KAY boots | Glitchy first reveal, the prime check, the Martian nod, and the gauge. | KAY: "…Kay. KAY online. Mostly." · "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19... 91." · "No. 91 is 7 times 13. Not prime." · "You are… Avi? Probably Avi. Not the botanist. I helped him off this planet last time." · "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch." · AVI: "Eighty-eight." |
 | 6 The pods, with KAY | Why he can't wake them; the goal. | KAY: "The revival gear is wrecked." · "Then we get all four of you home." |
 | 7 The window | Dawn through the viewport, Kestrel tilted outside. Drag the dust off the glass. | KAY: "Kestrel. Our ride back to orbit. It's had a bad day." |
 | 8 Calling Earth | The light delay. | KAY: "Eleven minutes there. Eleven back. Say something worth twenty-two minutes." |
 | 9 Inventory | Time and materials, the budget bars, the KAY holo panel. | KAY: "Every fix will spend some of both. Keep an eye on these two bars." · "Launch-critical. It stays locked until we need it." |
 | 10 Hull breach | Hiss, frost along the seam, tape. Hand-off into build 1. | KAY: "In about twenty minutes the air in here is as thin as Everest base camp." · "Before you touch anything else. The wall split along its length, not around it. Tell me why." |
 
-Notes. KAY's 98 kPa is deliberate: the gauge reads 88, and he learns to check her. The Martian nod replaced the line saying Avram is 14 and the Commander's son; that still needs a later mention. The intro says "all four of you", which becomes a clue once Yohan makes five. Avram's background line, the Odysseus gag (saved for build 5) and the descent log (found later) are all kept out of the intro.
+Notes. KAY's 98 kPa is deliberate: the gauge reads 88, and he learns to check her. The Martian nod replaced the line saying Avi is 14 and the Commander's son; that still needs a later mention. The intro says "all four of you", which becomes a clue once Yohan makes five. Avi's background line, the Odysseus gag (saved for build 5) and the descent log (found later) are all kept out of the intro.
 
 **Auto-play, sound and voices (live).** Lines that need no input play on their own; a tap skips ahead; PAUSE / AUTO-PLAY sits in the bottom bar. Fourteen sound effects were made from scratch (CC0): muffled alarm and thud, a swish while wiping, pod beeps, breaker clunk and power hum, KAY boot and glitch, the dial, message chirps, the leak hiss, the tape. The sound button in the control strip silences everything.
 
 | Speaker | Voice (edge-tts) | Settings |
 |---|---|---|
 | KAY | en-US-AvaMultilingualNeural | Rate +0%, pitch −2 Hz |
-| Avram | en-US-AndrewMultilingualNeural | Rate +4%, pitch +2 Hz |
+| Avi | en-US-AndrewMultilingualNeural | Rate +4%, pitch +2 Hz |
 | Narrator captions | Brian (Multilingual) | +0% |
 | Mom's recorded reminder | Emma (Multilingual) | +0% |
 | Hab system | William (Multilingual, Australian) | +0% |
 
-Voice rules: never open a line with a name, no all-caps words, check by ear. Every clip was checked with speech recognition; two short lines were re-recorded. Lines that say "Avram" go silent if another name is chosen. Gerry's ears are the real test, especially KAY's "…Kay. KAY online. Mostly." and the beat 4 hab system lines.
+Voice rules: never open a line with a name, no all-caps words, check by ear. Every clip was checked with speech recognition; two short lines were re-recorded. Lines that say "Avi" go silent if another name is chosen. Gerry's ears are the real test, especially KAY's "…Kay. KAY online. Mostly." and the beat 4 hab system lines.
 
 ## 8. The 14 builds, outline
 
@@ -223,7 +223,7 @@ Based on Draft 6 and the setup and Hab Page, with Draft 7's additions updated to
 
 | # | Build | Crisis | Core ideas | Options | Changes and additions |
 |---|---|---|---|---|---|
-| Intro | Wake-up | Hard landing; Avram wakes early. Mom (Commander), Dad (pilot) and the surgeon stay in safe-hold. KAY is offline. | Bring KAY back with the breaker; check the AI; the light delay; the stakes. | Reply chips only; everything converges. | Approved and live, ten beats. The scheduler's first reminder ("Remember to stretch"). Prime check and Martian nod. Descent log out of the opening. Nostos patch on the title card; the Odysseus gag is in build 5. |
+| Intro | Wake-up | Hard landing; Avi wakes early. Mom (Commander), Dad (pilot) and the surgeon stay in safe-hold. KAY is offline. | Bring KAY back with the breaker; check the AI; the light delay; the stakes. | Reply chips only; everything converges. | Approved and live, ten beats. The scheduler's first reminder ("Remember to stretch"). Prime check and Martian nod. Descent log out of the opening. Nostos patch on the title card; the Odysseus gag is in build 5. |
 | 1 | Hull Breach | The seam splits lengthwise; the airlock controller is fried. | Pressure, hoop vs axial stress, corners; sequence; AND/OR gates; compounding odds. | Doubler patch / reshape toward a sphere / light patch at lower pressure. | One Fermi: the force on a hatch, in tonnes, before the real number. Live. |
 | 2 | Breathe | CO2 alarm; the scrubber fan chatters. | Partial pressure, scrubber chemistry, rates, hysteresis, variables and IF/ELSE, p² redundancy. | LiOH canisters / regenerable bed / living loop (algae or a garden). | Socratic brainstorm: the garden eureka, then a Fermi on plant area per person. Fermi on the safe CO2 limit. Sleeper numbers from the torpor check (section 14). Clue trail step 1. Live. |
 | 3 | Keep the Lights On | Long night, fading batteries, the power manager crashes in a storm. | Power vs energy, inverse square, storage, state machines; wire loss; RTG efficiency. | Big solar / salvaged RTG / oversized batteries. | Mars gets about 43% of Earth's sunlight (1/1.52²): the first taste of orbit numbers. The three pods are a fixed load. Leg 2 starts here; Yohan's reveal is in Leg 2. |
@@ -236,7 +236,7 @@ Based on Draft 6 and the setup and Hab Page, with Draft 7's additions updated to
 | 9 | Light the Fire | First firing lights, then rattles. | Combustion, exhaust speed, nozzles; test-stand truss and beam; resonance. | Hot and lean / cooler / big nozzle. | Audit additions only. |
 | 10 | Feed the Beast | The engine wants propellant faster than tanks can push. | Pascal and hydraulics, pressure head, pressure drop, pumps and cavitation; reliability chains. | Pressure-fed / electric pump / turbopump. | Draft 7 kept it light on purpose; the audit makes it the fluids build. |
 | 11 | Every Gram Counts | Can't lift it all; the resupply has landed. | The rocket equation (logs: the math ceiling), staging, landing legs and buckling, sample run (traveling salesman). | One stage / two stages / cut payload. | Reuses the resupply curve's rocket equation. Fermi: a propellant-fraction ballpark. |
-| 12 | Keep It Upright | A test hop; one sensor disagrees. | Feedback (P, PD, then I), vectors and trig, two-of-three voting, sensor sampling. | Aggressive / gentle / extra sensors. | Avram finds the scheduler bug and chooses whether to fix it. Fermi: why Earth can't fly it (reaction time vs light delay). |
+| 12 | Keep It Upright | A test hop; one sensor disagrees. | Feedback (P, PD, then I), vectors and trig, two-of-three voting, sensor sampling. | Aggressive / gentle / extra sensors. | Avi finds the scheduler bug and chooses whether to fix it. Fermi: why Earth can't fly it (reaction time vs light delay). |
 | 13 | Climb to Orbit | The ride home is in orbit, and its orbit slipped. | Orbit as falling and missing, gravity turn, rendezvous; closed-loop guidance. | Steep / shallow / big reserve. | Orbit math reused: phasing for the rendezvous, and the roughly 480-sol departure window from the same Kepler model. First typed-code peak. |
 | 14 | Go / No-Go | Launch morning; one sensor reads cold. | Margins, fault trees, deciding under pressure. | Go / wait / partial fix. | The window again: what leaving late costs. Final parent reminders land here. Clue trail finale. Then the docking finale (section 16). |
 
@@ -247,7 +247,7 @@ Based on Draft 6 and the setup and Hab Page, with Draft 7's additions updated to
 | Step | What happens | Example |
 |---|---|---|
 | 1 | KAY reframes the job | "Forget the hardware. What does this job actually need done?" |
-| 2 | Avram throws ideas | No wrong answers. KAY only asks what each idea would cost or break. |
+| 2 | Avi throws ideas | No wrong answers. KAY only asks what each idea would cost or break. |
 | 3 | The eureka is his | The reframe clicks for him, never for KAY: a garden is a CO2-removing machine. |
 | 4 | A Fermi check | Ballpark first, then the real figure. Often the idea shrinks to fit. |
 | 5 | It becomes an option card | The idea joins the trade-off as one design, with its costs. |
@@ -269,11 +269,11 @@ Sources: Wheeler, NASA (2015), https://ntrs.nasa.gov/api/citations/20150022488/d
 
 ## 11. Yohan
 
-**Who.** Avram's younger brother, about 9, a semi-NPC. He keeps breaking things, which teaches testing at the limit (the edge of the spec) and beyond it (assuming someone will break it anyway), and then designing so the mistake can't happen, like a plug that only fits one way. He stays for the rest of the game but appears only where there is material for him.
+**Who.** Avi's younger brother, about 9, a semi-NPC. He keeps breaking things, which teaches testing at the limit (the edge of the spec) and beyond it (assuming someone will break it anyway), and then designing so the mistake can't happen, like a plug that only fits one way. He stays for the rest of the game but appears only where there is material for him.
 
 **The Leg 2 reveal (working direction, first-pass script drafted in chat).** Someone buzzes the airlock.
 - KAY: "I count… five heartbeats. I had four."
-- AVRAM: "Yohan?! Where have you been?"
+- AVI: "Yo?! Where have you been?"
 - YOHAN: "Playing outside. Mama said come back when she calls. She never called."
 - To a 9-year-old, "outside" means the pressurized rover parked on the surface. He has been living in it.
 - YOHAN: "Not outside outside. In the rover. It has snacks."
@@ -281,7 +281,7 @@ Sources: Wheeler, NASA (2015), https://ntrs.nasa.gov/api/citations/20150022488/d
 
 The "why didn't it run out" line ties back to build 2's scrubber and gives the Leg its first Fermi ballpark. The intro's "all four of you" becomes a clue.
 
-**The Martian friend (hook, payoff not placed).** Yohan says he wasn't alone: "My Martian friend told me when to sleep and when to eat." · AVRAM: "Yohan. There are no Martians." · YOHAN: "She talks like KAY. But slower. And she's a grown-up." · KAY: "…Show me the rover." The friend is the archived adult KAY, running on the rover's backup system. She kept him alive by rationing the scrubber and power. Her memory might hold what teen KAY lost, maybe even a descent-log clue.
+**The Martian friend (hook, payoff not placed).** Yohan says he wasn't alone: "My Martian friend told me when to sleep and when to eat." · AVI: "Yo. There are no Martians." · YOHAN: "She talks like KAY. But slower. And she's a grown-up." · KAY: "…Show me the rover." The friend is the archived adult KAY, running on the rover's backup system. She kept him alive by rationing the scrubber and power. Her memory might hold what teen KAY lost, maybe even a descent-log clue.
 
 **His build ties (proposed, folded into existing builds).**
 - Mechanical: he leans on the wrong side of a railing or hangs off the winch cable. Loads in a direction nobody designed for, then safety factor as the cushion for the unknown.
@@ -291,9 +291,9 @@ The "why didn't it run out" line ties back to build 2's scrubber and gives the L
 - Rocket equation: his 30 kg changes the mass budget for the ride home. Every kilo counts, and now it's personal.
 - Musk steps: a living "question every requirement".
 
-**Guardrails.** Not a brat: curious and fearless, not destructive for laughs. Every break exposes a real flaw, and Avram learns to thank him for it, grudgingly. Light touch: an occasional surprise, maybe one per build.
+**Guardrails.** Not a brat: curious and fearless, not destructive for laughs. Every break exposes a real flaw, and Avi learns to thank him for it, grudgingly. Light touch: an occasional surprise, maybe one per build.
 
-**Look and interests.** Visual canon is the kids-character-kit. Never the ski jacket. Interests for scenes and puns: ice hockey, guitar, ping pong, doing accents very well, and a phenomenal memory. He loves manga, like Avram. Yohan has not been drawn yet.
+**Look and interests.** Visual canon is the kids-character-kit. Never the ski jacket. Interests for scenes and puns: ice hockey, guitar, ping pong, doing accents very well, and a phenomenal memory. He loves manga, like Avi. Yohan has not been drawn yet.
 
 ## 12. Branch walk: every build, every option
 
@@ -377,7 +377,7 @@ Draft 7's list, highest severity first, with a status column added for what has 
 | Medium | Socratic fatigue | Over-used, the brainstorm becomes a gate. It needs a cap and the "I've got it" skip. | All | Open |
 | Medium | Yohan adds a passenger | His 30 kg joins the rocket mass budget (11), and his build ties add small steps to several builds. | Leg 2 onward, 11 | New since Draft 7; check in the budget sim |
 | Low | RTG-dependent option in 4 | Build 4's option C only exists if build 3 took the RTG. | 3, 4 | Open, low |
-| Low | Broccoli line still in the reminder bank | Mom's "Something green" line has Avram answer about broccoli, which the decision rules out. | Bank | Open |
+| Low | Broccoli line still in the reminder bank | Mom's "Something green" line has Avi answer about broccoli, which the decision rules out. | Bank | Open |
 | Low | Fixed light delay in bank lines | "Grandma is 22 light-minutes away" and Dad's 22-minute line fix a delay that the Kepler model will make vary (4–24 min). | Bank, 5 | Open |
 | Low | Interiors brighter: old frames | Teaser and round 1–2 interiors predate the brighter look. | Art | Partly done: brighter v2 frames exist; the teaser still needs them swapped in |
 
@@ -385,7 +385,7 @@ Draft 7's list, highest severity first, with a status column added for what has 
 
 | Question | Verdict | What the sources say | What it means for us |
 |---|---|---|---|
-| (a) Does torpor cut O2 use and CO2 output? | Yes, modestly | The NASA-funded SpaceWorks torpor study uses therapeutic hypothermia at 32–34 °C. Oxygen use falls about 7% per °C of core cooling (351 cardiac-surgery patients). Sleep alone runs about 5–12% below basal rate (overnight 0.95, lowest 0.88 of BMR). | Roughly 20–30% less than a resting adult, before any sleep effect. Three sleepers are still about two resting adults' worth of CO2, plus Avram working. Flag: whether CO2 falls by exactly the same share depends on their nutrition. |
+| (a) Does torpor cut O2 use and CO2 output? | Yes, modestly | The NASA-funded SpaceWorks torpor study uses therapeutic hypothermia at 32–34 °C. Oxygen use falls about 7% per °C of core cooling (351 cardiac-surgery patients). Sleep alone runs about 5–12% below basal rate (overnight 0.95, lowest 0.88 of BMR). | Roughly 20–30% less than a resting adult, before any sleep effect. Three sleepers are still about two resting adults' worth of CO2, plus Avi working. Flag: whether CO2 falls by exactly the same share depends on their nutrition. |
 | (b) The laser-cat video | Verified | Dec 11, 2023: a 15-second ultra-HD video of Taters, an orange tabby and the pet of a JPL employee, chasing a laser pointer. Sent by laser from Psyche to the 5 m Hale telescope at Palomar. It took 101 seconds to cross about 19 million miles. A nod to the 1928 Felix the Cat TV test. | Safe to use. JPL doesn't name the owner, so neither should we. |
 | (b) The Atlas pad collapse | Verified, with a correction | May 11, 1963, Vandenberg: an Atlas-Agena D. A gas bubble during fueling caused a hydraulic ram that broke a LOX connection. The LOX tank was drained, and with the Agena's weight on top it buckled. Kerosene flooded the pad but didn't ignite. | It wasn't a simple leak. The tank emptied and buckled under the upper stage. Great for build 8, as long as the narration says so. One online answer says 1962, which is wrong. |
 | (b) Bellman naming dynamic programming | Disputed | The story comes from Bellman's 1984 autobiography. But he used the term in a 1952 paper title, and Wilson only became Secretary of Defense in 1953; Russell and Norvig say it "cannot be strictly true". | Tell it as "as Bellman told it", or as a myth to bust. |
@@ -444,7 +444,7 @@ Each build lists its crisis, the first principles, the toy and stress test, the 
 - **Live stages (11).** The fan that can't decide · ballpark lithium hydroxide for 30 sols (about 33 kg) · code, one number: IF co2 > FAN_AT (always chatters) · how wide a gap · code, two numbers: IF / ELSE IF / ELSE with FAN_ON_AT and FAN_OFF_AT · pick a scrubber (costs are DEMO tuning) · field test (scrubber fails, sensor stuck at zero, a sleeper wakes early) · stories · hysteresis drawing card · the laws of air · Evening Stream.
 - **Toy.** Crew Air Tank: crew breathe, CO2 climbs on a live graph; add canisters, a regenerable bed or a living loop.
 - **Options.** A) Lithium hydroxide canisters: simple, burns inventory. B) Regenerable bed: reusable, costs power. C) Living loop (algae, or a garden from the brainstorm).
-- **Brainstorm (Draft 7).** Avram's eureka that a garden is a machine that removes CO2, then a Fermi on plant area per person. A person needs about 830 g of oxygen a day (NASA design figure). Crops need about 12 to 94 m² per person depending on light; BIOS-3 used 8 m² of exposed Chlorella per person under strong lamps; Biosphere 2's oxygen fell to 14.5%. A garden helps and gives food, but can't replace the scrubbers.
+- **Brainstorm (Draft 7).** Avi's eureka that a garden is a machine that removes CO2, then a Fermi on plant area per person. A person needs about 830 g of oxygen a day (NASA design figure). Crops need about 12 to 94 m² per person depending on light; BIOS-3 used 8 m² of exposed Chlorella per person under strong lamps; Biosphere 2's oxygen fell to 14.5%. A garden helps and gives food, but can't replace the scrubbers.
 - **Sleepers.** Torpor cuts oxygen use only modestly, roughly 20–30% less than resting, so three sleepers are still about two resting adults' worth of CO2.
 - **Code.** C2 logic with memory and hysteresis, now with named variables (FAN_ON_AT, FAN_OFF_AT) in IF/ELSE cards.
 - **Chemistry.** CO2 + 2LiOH → Li₂CO₃ + H₂O; the used canister gets heavier on a scale; algae as a living backup loop (ESA's MELiSSA).
@@ -495,7 +495,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **After build 5.** The resupply is ordered.
 
 ### Resupply (R)
-- One ship, mostly for the thrill of watching it land. After build 5, Earth offers a fixed number of cargo slots. Avram fills the manifest under uncertainty. It lands about build 11, whatever speed he picks.
+- One ship, mostly for the thrill of watching it land. After build 5, Earth offers a fixed number of cargo slots. Avi fills the manifest under uncertainty. It lands about build 11, whatever speed he picks.
 - **Choices.** Spares (insurance) · performance (saves sols) · consumables (slow choices hurt less) · the ship's speed: faster costs more fuel, so less cargo fits (transfer orbit plus the rocket equation, a given-value curve). Speed changes cargo mass only.
 - **Code (audit).** Knapsack: he picks a packing rule (most valuable first, lightest first, best value per kg). On the planted manifest, greedy misses the best load by one item. 30 items is about a billion combinations (2³⁰).
 - Real timing: launch windows open about every 26 months; Perseverance took about seven months (NASA). The ship is never required to finish.
@@ -568,7 +568,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Biology.** Bone loss and radiation dose as a cost of every extra sol.
 - **Yohan tie (proposed).** His 30 kg in the rocket mass budget.
 - **Story.** Moon landers had no seats. Back: the tank they stopped painting. Forward: Don Pettit on the tyranny of the rocket equation. New candidate (facts to verify): Quebec Bridge, 1907, buckling.
-- **Method.** Avram chairs the design review for the first time.
+- **Method.** Avi chairs the design review for the first time.
 - **Risk.** Mass closure is still unproven; it needs a budget sim over every combination and a guaranteed closing lever.
 
 ### Build 12 · Keep It Upright
@@ -578,7 +578,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Code.** C8 feedback: P, then PD, then I last, with windup as the stress test; plus two-of-three voting. Audit adds an ADC card: a step-quantized trace and a sample-rate slider; too slow and the controller chases ghosts.
 - **Math.** Vectors and basic trig: thrust split into up and sideways.
 - **Options.** A) Aggressive: fast, twitchy. B) Gentle: smooth, slow. C) Extra sensors: safer, more mass and power.
-- **Story.** Avram finds the scheduler bug and chooses whether to fix it. Top pick: Minorsky learns PID by watching helmsmen. Back: Apollo 11's 1202 alarms. Forward: Ingenuity, 5 flights planned, 72 flown.
+- **Story.** Avi finds the scheduler bug and chooses whether to fix it. Top pick: Minorsky learns PID by watching helmsmen. Back: Apollo 11's 1202 alarms. Forward: Ingenuity, 5 flights planned, 72 flown.
 - **Fermi.** Why Earth can't fly it: reaction time vs light delay.
 - **Yohan tie (proposed).** Toy radio interference.
 
@@ -586,7 +586,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Crisis.** The ride home waits in orbit. Its orbit just slipped.
 - **First principles.** Newton's cannon again: orbit is falling and missing; gravity turn; rendezvous timing.
 - **Toy.** Ascent Planner: his guidance flies the climb. **Typed code peak:** this is the first place typed code appears (decided).
-- **Rendezvous.** To catch a ship ahead, drop lower to go faster, then rise to meet it. Gemini 4 learned that the hard way in 1965. Avram may rehearse on a simulator from Mars.
+- **Rendezvous.** To catch a ship ahead, drop lower to go faster, then rise to meet it. Gemini 4 learned that the hard way in 1965. Avi may rehearse on a simulator from Mars.
 - **Orbit math.** Phasing for the rendezvous, and the roughly 480-sol departure window from the same Kepler model.
 - **Options.** A) Steep: less drag, more gravity loss. B) Shallow: efficient, longer exposure. C) Big reserve: safer, heavier.
 - **Code.** C9 payoff: closed-loop guidance that combines the state machine, the planner and PID, and re-plans after the slip.
@@ -600,7 +600,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Options.** A) Go now: carry the risk. B) Wait and fix: costs time. C) Partial fix.
 - **Math.** Products of probabilities, a fault tree.
 - **Story.** Challenger: the cold everyone knew about; normalization of deviance. The window again: what leaving late costs. Final parent reminders land here.
-- **Clue trail.** The finale: the trail resolves before launch, timed so Avram faces the same kind of call, trust the machine or overrule it.
+- **Clue trail.** The finale: the trail resolves before launch, timed so Avi faces the same kind of call, trust the machine or overrule it.
 
 ### The ending
 The ascent climbs to Mars orbit and docks with the return ship. The docking carries the Gemini 4 rendezvous idea and a Gemini 8 moment: in March 1966 a thruster stuck open while docked to an Agena, the obvious fix (undocking) made the spin worse, and Armstrong stopped it with the reentry thrusters. Then the return trip, and a meeting in low Earth orbit with a shuttle (maybe Starship) that takes them down. No Earth reentry. The blue-marble shot is the finale image. Return ship and docking art exists from swatches round 6; the Gemini 8 tumble frame needs another pass (it docks to the side instead of the nose port).
@@ -660,7 +660,7 @@ The ascent climbs to Mars orbit and docks with the return ship. The docking carr
 | **Blueprints** | Drawing cards: basic engineering drawings such as force on a plate, pressure in a hydraulic line, circuits and logic gates, with live diagrams. | Live |
 | **Origin Stories** | Real engineering stories on the story slider, each with sources. | Live (five Leg 1 stories) |
 | **KAY's Lost Memories** (on screen LOST MEMORIES) | Sources, footnotes and links, and the Evening Stream videos, each stamped RECOVERED as it unlocks. Descent-log clues sit in the same collection in amber, marked corrupted. | Live, with two placeholder corrupted fragments |
-| **Avram's Log** (follows the player-name variable) | End-of-Leg recaps of what was figured out, such as "Leg 1 · Pressure" or "Gate Logic": the learning outcomes, never called that. Written for the player, short, in Avram's voice. Each page starts blank and fills in after 2 or 3 quick checks (recall, a ballpark, which law). Later KAY pop-quizzes old pages when a new build needs them. | Planned for the next plan; room left for the fifth drawer |
+| **Avi's Log** (follows the player-name variable) | End-of-Leg recaps of what was figured out, such as "Leg 1 · Pressure" or "Gate Logic": the learning outcomes, never called that. Written for the player, short, in Avi's voice. Each page starts blank and fills in after 2 or 3 quick checks (recall, a ballpark, which law). Later KAY pop-quizzes old pages when a new build needs them. | Planned for the next plan; room left for the fifth drawer |
 
 **Navigation.** Every Back and Close returns exactly where the player came from. Big ◀ BACK TO BUILD where needed, and a big ✕ CLOSE on every pop-up. The last panel of a story, and the last stage of a build, offers what comes next. "Demo" and "Beat" are gone from the screens; "Watch before tomorrow" is now **Evening Stream**.
 
@@ -668,9 +668,9 @@ The ascent climbs to Mars orbit and docks with the return ship. The docking carr
 - **Save/Restore (planned).** Moves progress between devices as a copy/paste text string.
 - **Demo Mode (planned).** Unlocks everything; every challenge gets a **Show Answer** pop-up and a **Plug Them In** button that feeds the answer into the toy or simulator. For testing. Gated by a simple password or a magic-link address. It is only a casual gate to keep a player from stumbling in, not security. Only a scrambled version of the password goes in the code, never the word itself.
 
-**Player name.** One setting, default Avram, used by every line that names him. The name prompt is not built yet.
+**Player name.** One setting, default Avi, used by every line that names him. The name prompt is not built yet.
 
-**Sticky-note clue board (idea, not decided).** A board in Avram's bunk where clues are pinned as they are found, so players can piece the mystery together. The interface kit has a paper reminder-note style that could serve.
+**Sticky-note clue board (idea, not decided).** A board in Avi's bunk where clues are pinned as they are found, so players can piece the mystery together. The interface kit has a paper reminder-note style that could serve.
 
 ## 20. The descent-log mystery
 
@@ -699,13 +699,13 @@ Every planted clue or setup: where it is planted, where it pays off, and its sta
 | 6 | Who signed the override: "Noted. Proceed with landing." | The line itself is found later, never in the intro | Not placed yet | **Open question** |
 | 7 | Yohan's reveal: KAY's heartbeat count goes from four to five; he has been living in the rover | Leg 2, at the airlock | The fifth survivor joins the story | Planned (first-pass script drafted in chat), not built |
 | 8 | Yohan's "Martian friend" is the archived adult KAY on the rover's backup system; she rationed the scrubber and the power | Leg 2, with Yohan | Her memory may hold what teen KAY lost | Planted idea; payoff not placed yet |
-| 9 | The scheduler bug: Mom's nag lines and Dad's misattributed quotes | Intro (Mom's recorded stretch reminder) and later scheduler lines | Build 12: Avram finds the bug | Plant live in the intro (beat 2); payoff planned, not built |
+| 9 | The scheduler bug: Mom's nag lines and Dad's misattributed quotes | Intro (Mom's recorded stretch reminder) and later scheduler lines | Build 12: Avi finds the bug | Plant live in the intro (beat 2); payoff planned, not built |
 | 10 | The Odysseus / Nostos gag | Mission name NOSTOS (title card with the patch, top bars) | Build 5 | Planned, not built |
 | 11 | Resupply ordered | After build 5 | Lands about build 11 | Planned, not built |
 | 12 | Musk's engineering steps unlock one at a time | Build 1 (step 1: question every requirement, live in the design review) | Further steps at builds 3, 8, 10, 13 and 14 | Step 1 live (build 1); the rest planned |
 | 13 | The deliberate 98 kPa line | Teaser and intro beat 5: KAY says ninety-eight kilopascals | The hatch gauge reads 88 kPa; the player learns to check KAY | Live in the intro (beat 5, gauge reads about 88) |
 | 14 | "Then we get all four of you home." | Intro beat 6 | Becomes a clue once Yohan makes five, at the Leg 2 airlock reveal | Live in the intro; payoff planned, not built |
-| 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avram face the same kind of call | Proposal from Draft 6; ties to the descent-log trail |
+| 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avi face the same kind of call | Proposal from Draft 6; ties to the descent-log trail |
 
 ## 22. Stories and Evening Stream
 
@@ -807,7 +807,7 @@ A section-by-section check that nothing from the Draft 7 Page was lost in the me
 8) **Buckling build.** Landing legs and the buckling card: ascent build 11 or 13?
 9) **Sleepers.** Use the real range (about 20–30% less than resting) as a given value, or round it to one number?
 10) **Pilot Dad asleep through the landing.** Believable, or does the setup need a reason the pilot wasn't awake?
-11) **Why is KAY a teen?** An avatar chosen for Avram, a training persona, or never explained?
+11) **Why is KAY a teen?** An avatar chosen for Avi, a training persona, or never explained?
 12) **Build 2 living loop.** Should the garden replace the algae option, or sit beside it?
 13) **CO2 limits.** Teach partial pressure (tied to build 1's low-pressure option), or stay in ppm?
 14) **Scheduler fix in build 12.** Does fixing it make the reminders play on time, so the ending's lines survive, or go silent?
@@ -818,7 +818,7 @@ A section-by-section check that nothing from the Draft 7 Page was lost in the me
 19) **Adult KAY's role.** Beyond the rover hook, which role, if any?
 20) **Draft 6 items still open.** KAY going quiet at Go/No-Go; naming and crediting Musk's algorithm in-world; the method fading pace; a soft deadline; resupply cargo slots and honest or fuzzy odds; the proposed threads (keep or cut each).
 21) **Leg grouping.** How builds 4 to 14 group into Legs, and which build opens Yohan's reveal.
-22) **Avram's background line.** Where to say he is 14 and the Commander's son, since the Martian nod replaced it in the intro.
+22) **Avi's background line.** Where to say he is 14 and the Commander's son, since the Martian nod replaced it in the intro.
 23) **Breaker cause.** What tripped KAY's power: a brownout trip or a feed that needed rerouting?
 24) **Nostoi bonus (Draft 7).** Where does the Nostoi bonus land? No later decision found.
 

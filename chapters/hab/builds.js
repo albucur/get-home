@@ -4,7 +4,7 @@
    Cabin pressure is standardised at 88 kPa (the plan's worked values used 100 kPa; every number here is recomputed for 88).
    Aluminum 6061-T6: yield 276 MPa, allowable 138 MPa at safety factor 2. Hab radius 2.0 m. Corner factors: round 2.5, rounded 4, sharp 10.
    Values marked DEMO are game tuning picked for this demo, not facts.
-   Every stage: {id, kind, title, art?, lines:[{t,x}], ...}. Line types: c caption, a Avram, k KAY, s system. */
+   Every stage: {id, kind, title, art?, lines:[{t,x}], ...}. Line types: c caption, a Avi, k KAY, s system. */
 window.GH_HAB={status:'M3',P:88,R_M:2.0,YIELD:276,
  builds:[
  {n:1,id:'hull',name:'Hull Breach',kicker:'BUILD 01 \u00b7 HULL BREACH \u00b7 SOL 1',
