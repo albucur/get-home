@@ -18,12 +18,15 @@
   stopLoop(name){stopH(loops[name]);delete loops[name]},
   stopLoops(){Object.keys(loops).forEach(A.stopLoop)},
   voice(src){A.stopVoice();A.log.push('voice:'+src);if(GH.muted()||!src)return Promise.resolve({ok:false,muted:GH.muted()});
-   const tok={};cur=tok;return play(src,{vol:1}).then(h=>{if(cur!==tok){stopH(h);return {ok:false}}tok.h=h;return h.done.then(()=>({ok:cur===tok}))}).catch(()=>({ok:false}))},
-  stopVoice(){if(cur&&cur.h)stopH(cur.h);cur=null},
+   const tok={};cur=tok;const stopped=new Promise(r=>{tok.stop=()=>r({ok:false,stopped:true})});
+       return Promise.race([stopped,play(src,{vol:1}).then(h=>{if(cur!==tok){stopH(h);return {ok:false}}tok.h=h;return h.done.then(()=>({ok:cur===tok}))})]).catch(()=>({ok:false}))},
+  stopVoice(){if(cur){if(cur.h)stopH(cur.h);cur.stop&&cur.stop()}cur=null},
   get unlocked(){return unlocked},get state(){return ctx?ctx.state:'none'}};
  window.addEventListener('gh-mute',e=>{init();if(master)master.gain.value=e.detail?0:1;if(e.detail){A.stopVoice();A.stopLoops()}});
  window.addEventListener('hashchange',()=>{A.stopVoice();A.stopLoops()}); /* registered before the router, so it runs before the next screen starts its sounds */
  /* a soft click on buttons */
  document.addEventListener('click',e=>{if(e.target.closest('button,.b,.chipbtn,.dtab,.drawer,.mini,.stile2'))A.sfx('tap',{vol:.5})},true);
+ /* muting stops the voice (its line then runs on reading time) and the loops; the master gain handles anything else */
+ window.addEventListener('gh-mute',()=>{const m=GH.muted();if(master)master.gain.value=m?0:1;if(m){A.stopVoice();A.stopLoops()}});
  GH.audio=A;
 })();

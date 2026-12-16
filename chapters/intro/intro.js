@@ -71,7 +71,7 @@
   function onLine(s,idx){const tok=++AUTO.tok;if(GH.audio)GH.audio.stopVoice();
    if(s.t==='k'&&s.kay==='glitch'){SFX('glitch',{vol:.8});glitchFx(idx<=1)}
    if(s.sfx)SFX(s.sfx);
-   const id='b'+n+'_'+String(idx).padStart(2,'0'),src=(window.GH_VOICE&&GH_VOICE.clips[id])||null;
+   const id='b'+n+'_'+String(idx).padStart(2,'0'),V=window.GH_VOICE,src=(V&&V.clips[id]&&!(V.named.indexOf(id)>=0&&GH.NAME!==V.name))?V.clips[id]:null; /* clips that say "Avram" are skipped if the player picked another name */
    if(src&&GH.audio&&!GH.muted())GH.audio.voice(src).then(r=>{if(tok!==AUTO.tok)return;schedule(r&&r.ok?500:readMs(s.x))});else schedule(readMs(s.x))}
   function skip(){clearAuto();AUTO.tok++;if(GH.audio)GH.audio.stopVoice()}
   ({wake:()=>{SFX('alarm',{vol:.7});setTimeout(()=>SFX('thud'),900)},breaker:()=>SFX('hum',{loop:true,vol:.12}),boot:()=>{SFX('boot');SFX('emitter',{vol:.5})},breach:()=>{SFX('hiss',{loop:true,vol:.35})}}[beat.id]||(()=>{}))();

@@ -19,6 +19,8 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 
 - **M6 intro feel: done.** Auto-play, skip, PAUSE and per-beat sounds live in `chapters/intro/intro.js` (`onLine`, `schedule`, the beat-id sound table); glitch and wipe-nudge styles at the end of `intro.css`. Sounds: `python3 tools/sfx/make_sfx.py` rebuilds `assets/audio/sfx/`. Play one with `GH.audio.sfx(name)`. Test `tests/m6.test.mjs`.
 
+- **M7 intro voices: done.** Script `tools/voice/make_voices.mjs` reads `chapters/intro/beats.js`, writes `tools/voice/lines.json`, `assets/audio/voice/b<beat>_<step>.mp3` and `chapters/intro/voice.js`. Clip ids follow the step index in beats.js, so after editing a beat re-run the script (it re-renders only changed lines and deletes orphans). Spoken-only rewording goes in its `SAY` table. Voice rules: never open a line with the name, no all-caps words, casual wording, check by ear. edge-tts lives at `/workspace/.venv-tts/bin/edge-tts`. Test `tests/m7.test.mjs`.
+
 ## How to work (Gerry's hard rules)
 - Propose a short milestone plan before big builds; one milestone at a time.
 - Code, test, build and screenshot on the box from this working copy; release from a clean clone. Cloud agents never write features.

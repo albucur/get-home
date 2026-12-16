@@ -17,6 +17,8 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 | `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
 | `chapters/hab/` | Leg 1 (the hab) (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |
 | `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1, M2 or M3; `assets/art/hab/` and `assets/art/story/` hold reused swatches and the five hab stories' panels; `assets/art/intro/` holds reused teaser frames and inventory tiles |
+| `tests/m7.test.mjs` | M7 intro voices: every line has a clip, sync with auto-play, tap skips, mute, name variable |
+| `tools/voice/make_voices.mjs`, `assets/audio/voice/`, `chapters/intro/voice.js` | Intro voice clips (Edge neural TTS) and the script that regenerates them from the beat text |
 | `tests/m6.test.mjs` | M6 intro feel: wipe nudge, KAY glitch, auto-play/skip/PAUSE, sounds per beat, mute |
 | `assets/js/core/audio.js`, `assets/audio/sfx/`, `tools/sfx/make_sfx.py` | Sound engine (Web Audio, iOS unlock, mute) and the synthesized CC0 sound effects |
 | `tests/m5.test.mjs` | M5 navigation: deck tabs, leg filtering, libraries, every Back/Close returns to its origin, Next on last screens, MAIN DECK on every screen and overlay, player name |
