@@ -32,6 +32,14 @@
 - "Yo" for Yohan in Avi's lines: no natural place in Leg 1; applies from Leg 2.
 - Earlier open questions are in the Content Review, section 27.
 
+## Queued for v06 (not started, build only on Gerry's go)
+Gerry's patches from Dec 16 2026. Nothing is built yet. Show a proposal or samples and wait for his go, since he may bundle more changes in.
+1. **Main Deck: "Completed" and its checkmark in GREEN.** The one approved exception to the no-green rule, only for this label and checkmark.
+2. **More unit explanations:** tap-to-explain for every unit except kg, m and s (newton, pascal, kPa, MPa, joule, watt, kelvin and so on).
+3. **Title page:** no redraw. Slide the art up about 10–15% so the horizon sits about mid-page instead of below it; fill the bottom strip with black (it is already near-black) so the buttons sit on dark ground, clear of the rover.
+More patches may follow. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug; Gerry said to ignore it.
+
+
 ---
 
 # STATUS · GET HOME app

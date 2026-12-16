@@ -1,6 +1,178 @@
-# HANDOVER · GET HOME app (for a bot with zero context)
+# HANDOVER · GET HOME · zero-start guide for the next bot
 
-Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspoken goal; it must stay engaging, true to the Get Home world, nothing cartoonish.
+Written Wed Dec 16 2026, after v0.5 (BUILD 0.5.0 · M13) went live. This file plus the repo is everything a bot in another account needs: it has no access to the previous bot's computer or storage.
+**Refresh rule:** this full handover pack (HANDOVER, README-first, distilled context, all supporting files) is rebuilt **only when Gerry asks**, not on every build. STATUS.md still gets a short update on each publish.
+
+## 1. What the project is
+GET HOME is a Mars engineering learning game for a 14-year-old player, a static web app on GitHub Pages (not Vercel). Repo: https://github.com/albucur/get-home . Live: https://albucur.github.io/get-home/ . Sister app: **Build the Suit** (separate repo and bot); Get Home reuses its THE CODE engine and some pop-ups, re-skinned.
+Teaching is the unspoken objective: super-engaging, true to the world, slick, light on coding, nothing cartoonish.
+
+## 2. The owner and how he likes to work
+- Gerry is a pilot. He dictates, so expect mis-transcriptions: "Danny" = Then, "Abraham/Abram" = Avram/Avi, "Honda" = On the, "crimes" = primes, "Whaley" = Watney, "cash" = cache.
+- He studied engineering long ago under theory-heavy Eastern Bloc schooling; the game teaches problem-first, hands-on.
+- **Do not put his surname in public files.**
+- **Ask before ANY rebuild, rename or code change:** show samples or a proposal first and wait for "go" (he usually bundles more changes in).
+- Brainstorm riffs are direction, not literal specs: keep what's strong, fill gaps, drop tangents, flag missing threads.
+- Samples first (voices, art) before anything goes into the game.
+- Approves plans before content gets built; one milestone at a time, with his playtest feedback.
+- Summaries in chat, full versions in files. Review files and briefs are Word .docx (python-docx; no pandoc on the box); add .md only when meant for pasting into bots.
+- Times in Eastern Time. If something is ambiguous, ask.
+- Long jobs: status update every 10–20 min at most. View screenshots and logs once. After a crash, resume from the last saved milestone.
+- Developer platforms (GitHub, Vercel, xAI API): dummy-level step-by-step instructions with exact clicks, direct links and field values.
+- Standing review role: walk every branch for lockouts, teaching goals, engagement and feasibility.
+- Don't polish art that's already good enough; only targeted cheap fixes Gerry flags, edits over regeneration.
+- Token-conscious about art: never crop, never sheets to crop, generate once at display size.
+
+## 3. Hard workflow rules
+- Code, test, build and screenshot on the bot's own computer from a working repo copy. Each release is built from a clean clone. Cloud agents never write features; at most a tiny exact publish job on verified work.
+- Conservative milestones; propose a short milestone plan before big builds.
+- Every milestone and every generated art file lives in two places: the bot's persistent storage and GitHub. Staging happens on a non-main branch (`staging`). Keep only the last one or two backups.
+- Publish only finished, verified milestones, and only when Gerry says "publish". Never publish partial work. After a clean publish, don't report SHAs or branch names to Gerry.
+- Secrets: never in chat, files or the repo. The Demo Mode password is NEVER written anywhere; only its hash lives in code.
+
+## 4. Publish procedure (step by step)
+1. Gerry says "publish". Work must be finished and verified.
+2. Fresh clone of `staging` into a temp folder; `cd tests && npm install`; run all suites m1 to m13 (see README). All must pass. Run a secret scan (`git grep -n -i -E "password|token|secret"` and review hits; the Demo password must not appear).
+3. Make the numbered archive of the site: `tar --exclude=.git --exclude=tests/node_modules -czf site-vNN.tar.gz -C <clone> .` and `sha256sum site-vNN.tar.gz > site-vNN.tar.gz.sha256`. Keep the archive outside git (it is large); commit only the .sha256 into `archives/`.
+4. Create the backup branch of the current live main: `git branch backup/main-$(git rev-parse --short origin/main) origin/main` and push it.
+5. Verify the hash: `sha256sum -c site-vNN.tar.gz.sha256`.
+6. Fast-forward `main` to `staging`: `git checkout main && git merge --ff-only staging`.
+7. Push with the token through the inline credential helper (never print the token, never put it in a remote URL or git config). If the token is in env var GH_GETHOME_TOKEN:
+   `git -c credential.helper= -c credential.helper='!f(){ echo username=x-access-token; echo "password=$GH_GETHOME_TOKEN"; }; f' push origin main`
+   then the same for `staging` and the backup branch.
+8. Update STATUS.md (short update: live build, tests, waiting on Gerry, please-test list), commit to staging and main, push both.
+9. Live checks: wait a minute for GitHub Pages, confirm the version string on https://albucur.github.io/get-home/ and run the suites with URL0 set to the live URL.
+10. Keep only the last two archives and the last two backup branches (see section 12).
+
+### Making your own GitHub token (fine-grained)
+1. Sign in to GitHub as an account with write access to albucur/get-home. Open https://github.com/settings/personal-access-tokens/new
+2. Token name: e.g. "get-home-publish". Expiration: pick a date (e.g. 90 days).
+3. Repository access: "Only select repositories", choose **albucur/get-home**.
+4. Permissions → Repository permissions → **Contents: Read and write**. Leave the rest as is.
+5. Click "Generate token", copy it once, and store it as an environment secret (e.g. GH_GETHOME_TOKEN) in your own environment. Never paste it into chat, files or the repo.
+
+## 5. Writing rules
+- Banned words anywhere, docs included: Gerry's five course words (the exact list is the banned regex in tests/m1.test.mjs; it covers the words for a taught session, a talk, a course unit, a taught group and set work, and their plurals). Say "build". Never "Chapter": use "Leg" (Leg 1 · The Hab). (Code identifiers such as CSS class names or JS module paths are not player text.)
+- Dialogue punchy but plainly readable; never cryptic or cute. Tell stories fully without dense screens.
+- Voice lines: never open a line with a name; no words in all caps.
+- Math tops out at logs; harder math is shown visually or given as a value; flag heavy math.
+- Videos: only verified real YouTube URLs. Never invent facts, sources or videos.
+- Fundamentals fold into the big story problems; apply the feasibility test. Anything that can't be done well is cut or becomes a video.
+- Story bank test: a story must show an important principle AND be memorable.
+- Methods: pepper in Fermi ballparks, use the Socratic brainstorm, weave in orbital mechanics, pepper in Avi–KAY banter.
+- Every clue, plant and setup MUST be logged in Content Review's Plants and Payoffs section AND in PLANTS.md.
+- Cultivate the mission name **Nostos** throughout.
+- Physics reach-backs: flag them and point to Build the Suit or a refresher.
+
+## 6. Art and screens
+- iPad landscape about 2360×1640 (about 1180×820 CSS px), no 4K. Page fills the full width; art blocks fixed size; text panels stretch.
+- The page never scrolls. Scrolling inside the right text panel is OK. Storyboard panels and their dialogue fit one iPad landscape screen.
+- NEVER crop generated art, NEVER generate sheets to crop. Generate each image ONCE at its exact display size per LAYOUT-SPEC.md (story panels about half the landscape width, minus menus and buttons).
+- Interiors moody but bright enough that a human eye sees the prompted detail; night exteriors use a Hollywood day-for-night look (cool blue fill, terrain and structures readable), never pitch-dark. Navy and rust palette.
+- **Avi** images: always pass BOTH reference images avram-arena-drums.png and avram-bunk-stretch.png. Keep him teen-appropriate.
+- **Yohan** images: face lock yohan-ski-fav.png (character kit); NEVER draw him in the ski jacket or goggles; dress him for the scene.
+- Mission patch: no lettering.
+
+## 7. UI standard (v0.5)
+- Orange (#ff7a1a) = the active/next step, primary actions, action prompts and Close buttons. Amber for warnings, red for critical, cyan only for KAY.
+- No green, EXCEPT (approved Dec 16, queued for v06): the Main Deck "Completed" label and its checkmark.
+- Instructions board (bottom bar): when an action is required it shows the **Go ring** (orange #ff7a1a circle, navy play triangle, faint outer ring) and orange pulsing text. Passive hints are plain. Passive notes ("Avi filed a note") use GH.toast: no orange, no pulse.
+- On-art TAP prompts are orange, pulsing, and duplicated in the bar.
+- Text standard = the Stories panel size, 21 px, for right-hand text boxes, pop-ups and law cards.
+- Every pop-up uses GH.dialog with an orange ✕ CLOSE and closes back to where it was opened. Back buttons carry ◂.
+- Drawer subtitles must fit whole. Formulas sit on their own line.
+
+## 8. Story and decisions
+- Premise: Mars "GET HOME", built from local resources; launch and alloys contracted out. Europa and planetary defense were rejected.
+- Currencies: time and materials; hints cost light-delay time. One resupply, ordered after build 5, lands around build 11; speed changes cargo mass only. 2–3 designs per build; branches reconverge.
+- Ending: Mars-orbit docking (Gemini 4 and 8 stories), then the LEO shuttle. No Earth reentry. Landing legs at build 11.
+- Ships: **Argo** = the ONE orbital ship (Earth→Mars, waits in Mars orbit, flies them home). **Kestrel** = the Mars lander (kept). Argo pun at intro beat 6 (Jason/Argonauts → "we're in the Odyssey"). Kestrel falcon beat drafted, NOT built (awaiting Gerry).
+- Hero **Avi (Avram)**, 14, awake alone at start; interests ice hockey, drums, volleyball, manga.
+- **KAY**: teen cyan hologram, about 15, Socratic, scrambled memory; Musk's steps unlock at builds 1, 3, 8, 10, 13 (+14). Adult KAY, archived on the rover backup system, is Yohan's "Martian friend".
+- Crew: Mom (Commander), Dad (pilot), surgeon. Scheduler gag: Mom's lines are nags, Dad's are misattributed quotes; Avi finds the scheduler bug in build 12.
+- **Yohan**, about 9, "Yo" in Avi's speech where natural (from Leg 2). Leg 2 reveal: the heartbeat count goes from four to five; he had been living in the rover. Interests: ice hockey, guitar, ping pong, accents, phenomenal memory.
+- **Nostos** = mission and base name (callsign "Nostos Base"); Odysseus gag in build 5; patch on the title card.
+- Libraries via Main Deck drawers: THE CODE (laws + Units), Blueprints, Origin Stories, KAY's Lost Memories (unlock by progress), Avi's Log/recaps, Avi's Notes (fifth drawer, v0.5, with end-of-Leg recap).
+- Coming soon: Save/Restore as a copy/paste string; Demo Mode (password gate, unlocks all, Show Answer + "Plug Them In").
+- "Evening Stream" replaces "Watch before tomorrow". Drawing engines: JSXGraph, netlistsvg + elkjs, logidrom. Prefer diagram plug-ins.
+- Intro: the breaker brings KAY back, 91 = 7×13 check, Martian nod, "Noted. Proceed with landing." The descent log is out of the opening.
+- Fixed lines: "In about twenty minutes the air in here is as thin as Everest base camp." / "The wall split along its length, not around it. Tell me why." Cabin 88 kPa. Facts: Comet 3,057 cycles; Biosphere 2 8,370 m², O₂ fell to 14.5%; BIOS-3 1972–73.
+- A new game starts with nothing decrypted (v0.5). A report that "answers are already given from the airlock on" turned out to be an old v04 save in the browser, not a bug.
+
+## 9. Teaching threads
+- Mechanical: hoop stress (1) → A-frame (6) → winch (6) → safety factor (8) → truss & beam (9) → buckling (11 or 13, open). Fluids: build 10. Thermal: builds 4, 3, 8.
+- Code: airlock (1) → IF/ELSE (2) → state machine (3) → loops (5) → BFS/Dijkstra/A* (7) → knapsack → TSP & P vs NP (11). Typed code only at 2–3 peaks, build 13 first. Cut: buoyancy, corrosion, AC/DC.
+
+## 10. Voices (FINAL CAST) and the voice pipeline
+| Role | Engine and voice | Settings |
+|---|---|---|
+| KAY | Edge en-US-AvaMultilingualNeural | rate +0%, pitch -2Hz |
+| Avi | Edge en-US-AndrewMultilingualNeural | rate +4%, pitch +2Hz |
+| Narrator | Kokoro-82M am_michael | speed 1.0 |
+| Mom | Edge en-US-MichelleNeural | rate -3%, pitch -2Hz |
+| Hab system | Edge en-US-AriaNeural | rate -6%, pitch -2Hz |
+| Dad | Kokoro-82M am_santa | speed 0.88, dialect spelling (Chuck Yeager West Virginia drawl feel) |
+Rejected: Brian, Emma, William, paid TTS.
+
+Regenerating the intro voices (from the repo root):
+```
+python3 -m venv ~/.venv-tts && ~/.venv-tts/bin/pip install edge-tts          # Edge neural voices (needs internet)
+python3 -m venv ~/.venv-kokoro && ~/.venv-kokoro/bin/pip install kokoro-onnx soundfile   # Kokoro-82M, Apache-2.0, runs locally
+mkdir -p ~/tts-models && cd ~/tts-models
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd - ; sudo apt-get install -y ffmpeg      # if ffmpeg is missing
+EDGE_TTS=~/.venv-tts/bin/edge-tts KOKORO_PY=~/.venv-kokoro/bin/python \
+  KOKORO_MODEL=~/tts-models/kokoro-v1.0.onnx KOKORO_VOICES=~/tts-models/voices-v1.0.bin \
+  node tools/voice/make_voices.mjs
+```
+The script reads chapters/intro/beats.js, writes tools/voice/lines.json, assets/audio/voice/b<beat>_<step>.mp3 and chapters/intro/voice.js. It re-renders only changed lines and deletes orphans; `--force` re-renders all, `--only b5_08,b6_02` re-renders some. Clip ids follow the step index in beats.js, so re-run after editing a beat. Spoken-only rewording goes in its SAY table. Defaults in the script point at the previous bot's paths; the env vars above override them. Check new clips by ear. Then run tests/m7.test.mjs.
+Sound effects: `python3 tools/sfx/make_sfx.py` rebuilds assets/audio/sfx/.
+
+## 11. Open questions / waiting on Gerry
+- iPad playtest feedback on v0.5.0 (please-test list in STATUS.md).
+- Queued v06 patches (section 13): build only on Gerry's go.
+- Teaser vs trailer call (recommend both, teaser first). Teaser fixes: beats 2 and 14 spoilers; beat 7 → "The revival gear is wrecked."; beat 5 teen KAY; MERIDIAN → Nostos; patch overlay; brighter frames.
+- Kestrel falcon beat approval.
+- Who signed the override.
+- Leg grouping for builds 4–14, and which build has Yohan's reveal.
+- Build 2 scrubber numbers. Doubler at 88 kPa vs Earth pressure.
+- Logotype; closing Mom line; Nostoi bonus placement.
+- Buckling in build 11 or 13. Gemini 8 art.
+- Plant 3 wording; plant 15 proposal.
+- "Yo" for Yohan: no natural place in Leg 1; applies from Leg 2.
+
+## 12. Branches, archives, backups
+- `main` = live site (GitHub Pages). `staging` = working branch; keep it identical to main between builds (fast-forward).
+- `backup/main-<sha>` branches: snapshots of previous live versions. Keep only the last two.
+- Release archives site-v04.tar.gz and site-v05.tar.gz (about 77 MB and 97 MB) are too big for git. Their .sha256 files are committed in archives/. The archives live on the previous bot's computer and store, which another account cannot reach; everything needed to rebuild the site is in git history (each release is a commit on main), so a missing archive can be rebuilt from the release commit with `git archive`.
+
+## 13. Queued for v06 (not started, build only on Gerry's go)
+1. Main Deck: "Completed" label + checkmark in GREEN (explicit exception to the no-green rule).
+2. Units: tap-to-explain for every unit except kg, m and s (N, Pa/kPa/MPa, J, W, K, etc.).
+3. Title page: no redraw; slide the art up about 10–15% so the horizon is about mid-page, fill the bottom strip black (already near-black) so the buttons sit clear of the rover.
+More patches may follow.
+
+## 14. Docs map
+| File | What |
+|---|---|
+| README.md | Read me first: run, test, folder map, reading order |
+| HANDOVER.md | This guide |
+| STATUS.md | Live build, tests, waiting on Gerry, please-test, queued patches |
+| docs/content-review.docx / .md | THE master content file (Draft 7 structure, branch walk, fact checks, Plants and Payoffs, open questions) |
+| docs/outline-draft-8.docx / .md | Superseded outline, kept for the record |
+| LAYOUT-SPEC.md | Layout, art slot sizes, render sizes, v0.5 UI standards |
+| PLANTS.md | Plants and payoffs |
+| PATCH-LIST.md | Patches to reused/vendored code; planned items |
+
+## 15. Earlier online Pages (Gerry's Library)
+These Pages live in the previous account and may not open from another account. Their content is being exported as markdown into the repo (see the AUTHORING folder / handover folder if present). Pages: Hub (morning review), Draft 7 content review, Draft 6 mission map, Story bank, Parent reminder bank, Interface kit, Teaser, Hab story panels, Bolt-ins, Teaching tracks, Asset inventory and trailer plan, Setup and the Hab, Visual swatches rounds 1–2.
+
+---
+
+Paths under /workspace/... in this appendix were on the previous bot's computer; the files they name are being copied into the repo.
+
+# Appendix A · Code notes from earlier milestones (kept from the previous HANDOVER)
 
 ## v0.5 (M8 to M13), published Wed Dec 16 2026 as BUILD 0.5.0 · M13
 - **M8:** text-size standard, instructions board (GH.instr, Go ring, orange active state), orange on-art taps. Styles in assets/css/v05.css (loaded last).
@@ -13,7 +185,7 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 ## Milestones
 - **M1 foundation: done** (Tue Dec 15 2026 3:10 PM ET). Shell, interface kit, THE CODE, drawing cards, pop-ups, every tool type once.
 - **M2 intro: done** (Tue Dec 15 2026 3:40 PM ET). Engine `chapters/intro/intro.js`, words `chapters/intro/beats.js`, styles `chapters/intro/intro.css`, art `assets/art/intro/` (all reused frames). The breaker is a drawn SVG in intro.js, not the UI kit's `.gh-breaker`. Hook `GH_HOOKS.intro` (`next()`, `act()` does the pending hands-on step, `flip(k)`, `brk`, `pressure`). Test `tests/m2.test.mjs`.
-- **M2 brief (for reference).** Ten beats in `/workspace/get-home/intro-beats.docx` (approved: KAY starts offline, Avi resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
+- **M2 brief (for reference).** Ten beats in `intro-beats.docx` (to be added under handover/ in the repo) (approved: KAY starts offline, Avi resets a tripped breaker, glitchy boot with the prime check and a nameless Martian nod; the descent-log line is "Noted. Proceed with landing." and is found later, never in the intro). Slot: `chapters/intro/beats.js`. Reuse: KAY panel, story slider layout, bars, breaker from the UI kit (`.gh-breaker` in components.css).
 - **M3 Leg 1, the hab: done** (Tue Dec 15 2026 4:05 PM ET). Player `chapters/hab/hab.js` (one renderer per stage kind: talk, cut, fermi, sequence, hints, trade, stress, stories, drawing, decrypt, watch, ifelse, field), words and numbers `chapters/hab/builds.js`, styles `chapters/hab/hab.css`, art `assets/art/hab/` and `assets/art/story/<slug>/` (all reused). Route `#/hab/<build>/<stage>`. Choices live in localStorage `gh.hab` (per build: guess, why, cuts, fermi, order, lock, yield, design, corner, scrub, vars1/vars2, f...). Budget bars use `gh.budget` as before. Hook `GH_HOOKS.hab` (`do` holds each stage's actions). Screens opened from a build (story, drawing, THE CODE) show a BUILD button back (sessionStorage `gh.ret`, PATCH-LIST P6/P7). Test `tests/m3.test.mjs`.
 - **Numbers.** Cabin 88 kPa, r 2.0 m, 6061-T6 yield 276 MPa, SF 2. Peak = K p r / t (K: round 2.5, rounded 4, sharp 10). Design A joint 4 mm (SF 2.51, yields at 221 kPa); design C bare 3 mm at 56.5 kPa (SF 2.93, 166 kPa). The fan sim (`GH_FANSIM`) and the field-test rates are DEMO tuning, marked in builds.js.
 - **Published** once after M3 (see STATUS). Next publish only when Gerry asks, same steps: clean clone, all suites, secret scan, backup branch, fast-forward main.
@@ -28,16 +200,6 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 - **M6 intro feel: done.** Auto-play, skip, PAUSE and per-beat sounds live in `chapters/intro/intro.js` (`onLine`, `schedule`, the beat-id sound table); glitch and wipe-nudge styles at the end of `intro.css`. Sounds: `python3 tools/sfx/make_sfx.py` rebuilds `assets/audio/sfx/`. Play one with `GH.audio.sfx(name)`. Test `tests/m6.test.mjs`.
 
 - **M7 intro voices: done.** Script `tools/voice/make_voices.mjs` reads `chapters/intro/beats.js`, writes `tools/voice/lines.json`, `assets/audio/voice/b<beat>_<step>.mp3` and `chapters/intro/voice.js`. Clip ids follow the step index in beats.js, so after editing a beat re-run the script (it re-renders only changed lines and deletes orphans). Spoken-only rewording goes in its `SAY` table. Voice rules: never open a line with the name, no all-caps words, casual wording, check by ear. edge-tts lives at `/workspace/.venv-tts/bin/edge-tts`. Test `tests/m7.test.mjs`.
-
-## How to work (Gerry's hard rules)
-- Propose a short milestone plan before big builds; one milestone at a time.
-- Code, test, build and screenshot on the box from this working copy; release from a clean clone. Cloud agents never write features.
-- Commit on `staging`. Never push main. Publish only when Gerry says "publish": numbered archive with SHA-256, backup/main-<sha> branch, verify, push, update STATUS.md, live checks.
-- Each milestone archive lives in two places: `/workspace/get-home/archives/` and the bot store `get-home/archives/`. Keep only the last 2.
-- Art: never generate in a milestone unless agreed; never crop generated art; generate once at display size. Avram images always pass both reference images in `/workspace/shared/avram-character/`.
-- Writing: dialogue punchy but plainly readable; tell stories fully but keep screens light. Never use Gerry's five banned course words anywhere, docs included (the exact list is the banned regex in tests/m1.test.mjs; say 'build' instead). HTML attributes and one netlistsvg JSON key spell one of them in code; players never see those.
-- Maths tops out at logs; harder values are handed over as given values. Never invent facts or videos.
-- Look at screenshots and logs once; status every 10-20 minutes on long jobs; after a crash resume from the last commit.
 
 ## How the pieces fit
 - `GH.screen(id,{render(stage,args)})` registers a screen; `GH.frame({...})` gives the standard chrome. Return `{leave}` to clean up.

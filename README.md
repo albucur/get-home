@@ -1,18 +1,60 @@
-# GET HOME · the app
+# GET HOME · READ ME FIRST
 
-A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS and JavaScript: no build step, no server, no keys. Open `index.html` in a browser (Safari on iPad, or Chrome). Target screen: iPad landscape, 2360x1640 pixels = 1180x820 CSS px. The stage is 820 logical px tall and as wide as the screen (at least 1180), scaled to fit, so the page never scrolls; long text scrolls inside its own panel (`GH.scroller`). Art slot sizes and the pixel size to render new art at: **LAYOUT-SPEC.md** (for Gerry: `/workspace/get-home/layout-spec.docx`).
+A Mars survival game in which Avi (Avram), 14, wakes alone in a damaged hab and engineers his way home. Plain HTML, CSS and JavaScript: no build step, no server, no keys. Live: https://albucur.github.io/get-home/ (BUILD 0.5.0 · M13, published from `main` with GitHub Pages). Owner: Gerry (Eastern Time).
 
-## Where things are
+**New here, taking over from another bot? Read in this order:**
+1. **HANDOVER.md**: the complete zero-start guide (Gerry's working rules, hard workflow and publish steps, story and decisions, art and voice rules, open questions, queued patches).
+2. **STATUS.md**: what is live, test results, what waits on Gerry, the please-test list, queued patches.
+3. **docs/content-review.docx** (same text in docs/content-review.md): THE master content file.
+4. **LAYOUT-SPEC.md**: screen layout and the exact pixel size to make new art at.
+5. **PLANTS.md**: every planted clue and its payoff. **PATCH-LIST.md**: patches to reused code, and planned items.
+
+## Run it locally
+```
+git clone https://github.com/albucur/get-home.git && cd get-home
+python3 -m http.server 8000        # then open http://localhost:8000/ in Chrome
+```
+Opening `index.html` straight from disk also works in Chrome. Target screen: iPad landscape, 2360x1640 px = 1180x820 CSS px. The page never scrolls; long text scrolls inside its own panel.
+
+## Run the tests
+Tests use Node (built with Node 24; Node 20 or newer is fine) and Playwright with Google Chrome.
+```
+cd tests
+npm install                                   # installs playwright-core
+# if Chrome is missing:  npx playwright install chrome   (or set CHROME=/path/to/chrome)
+for n in 1 2 3 4 5 6 7 8 9 10 11 12 13; do node m$n.test.mjs; done
+node m4.test.mjs --shots                      # --shots writes screenshots to shots/mN/
+URL0=https://albucur.github.io/get-home/ node m1.test.mjs   # URL0 tests the live site (works on every suite)
+```
+Every suite prints PASS/FAIL lines and a total. Release checks (v0.5): m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42.
+
+## Folder map
+| Path | What |
+|---|---|
+| README.md | This file |
+| HANDOVER.md | Zero-start guide for the next bot |
+| STATUS.md | Live build, tests, waiting on Gerry, please-test, queued patches |
+| LAYOUT-SPEC.md | Layout, art slots, render sizes, UI standards |
+| PLANTS.md | Plants and payoffs |
+| PATCH-LIST.md | Patches to reused code; planned items |
+| docs/ | Content Review (master, .docx + .md); outline Draft 8 (superseded, kept for the record) |
+| index.html, assets/, chapters/, data/ | The app (see below) |
+| tests/ | Playwright test suites m1 to m13 |
+| tools/ | Voice generation (tools/voice), sound effects (tools/sfx), layout and patch helpers |
+| shots/ | Screenshots from the test runs |
+| archives/ | SHA-256 files of the release archives (site-v04, site-v05). The .tar.gz archives themselves are kept outside git (see HANDOVER.md) |
+
+### App files
 | Path | What |
 |---|---|
 | `index.html` | Loads everything, then `GH.start()`. Routes are hashes: `#/title`, `#/intro/<1-10>`, `#/hab/<1-2>/<stage>`, `#/deck` (Main Deck, last leg), `#/deck/<intro|hab|bench>`, `#/code`, `#/code/<card id>`, `#/blueprints`, `#/stories`, `#/memories`, `#/draw/<beam\|hydraulic\|circuit\|gate>`, `#/story/comet`, `#/tradeoff`, `#/hint`, `#/kay`, `#/blocks`, `#/typed`, `#/calc` |
 | `assets/js/core/app.js` | Stage sizing, router, navigation trail (`GH.back()`, sessionStorage `gh.trail`), the permanent control strip (`#ghstrip`: back, MAIN DECK, sound), screen frame, scrolling text panels (`GH.scroller`), cards overlay (`GH.openCard`), player name (`GH.NAME`, `{P}` in data), KAY line, swipe, test hooks (`window.GH_HOOKS`) |
-| `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (`/workspace/get-home/vault`). Patched, see PATCH-LIST.md |
+| `assets/js/core/sourcecode*.js, store.js` | THE CODE engine and law cards, reused from Build the Suit via the Get Home vault (source copies go under handover/ when added). Patched, see PATCH-LIST.md |
 | `assets/js/kit/tools-extra.js` | New math pop-ups: hoop stress, hole shape (stress concentration), partial pressure, balance (three chemistry cards) |
 | `assets/js/engines/drawings.js` | Drawing screens. JSXGraph (beam, hydraulic), netlistsvg + elkjs + our skin (circuit, replays a saved layout), logidrom (gates) |
 | `assets/js/kit/deck.js`, `data/deck.js` | Main Deck (tabs, legs, drawers), library screens, Lost Memories (sources, Evening Stream videos, corrupted descent-log fragments) |
 | `assets/js/kit/screens-a.js, screens-b.js` | Title, deck, THE CODE vault, story slider, trade-off, light-delay hints, KAY holo panel, code blocks, typed code, ROCKET EQ calculator |
-| `assets/css/` | Get Home tokens and kit CSS (from `/workspace/get-home/ui-kit`), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
+| `assets/css/` | Get Home tokens and kit CSS (from the UI kit; source copies go under handover/ when added), vault skin, `app.css` (shell), `kit.css` (screens and pop-ups) |
 | `data/` | All words and numbers: `code-cards.js` (drawing cards, pop-up wiring), `drawings.js`, `stories.js`, `kit.js` (trade-off, hints, KAY, blocks, typed, calculator), `layouts/circuits.js` (saved circuit layouts) |
 | `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
 | `chapters/hab/` | Leg 1, the hab (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |
@@ -35,11 +77,8 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 | `shots/m1/`, `shots/m2/`, `shots/m3/` | One screenshot per screen type (M1, M3) and per intro beat (M2) |
 
 ## Rules this code follows
-- Colours: navy, rust for Mars, orange only for primary actions, amber warnings, red critical, cyan only for KAY. No green (the test checks).
-- The page never scrolls (text panels may scroll inside); art panels are about half the width (LAYOUT-SPEC.md); the version sits discreetly bottom right; the control strip sits top right on every screen.
-- Content lives in `data/`, never in screen code. Every toy has a test hook in `GH_HOOKS` (math pop-ups: `_set`/`_get` on `#sc-tool`).
-- Words never used anywhere: Gerry's banned course words (list: the banned regex in tests/m1.test.mjs). Use "build".
+- Colours: navy, rust for Mars; orange for the active/next step, primary actions, action prompts and Close buttons; amber warnings; red critical; cyan only for KAY. No green, except the Main Deck "Completed" label and checkmark (approved for v06, not built yet).
+- The page never scrolls (text panels may scroll inside); art panels are about half the width; the version sits discreetly bottom right; the control strip sits top right.
+- Content lives in `data/` and the chapter data files, never in screen code.
+- Banned words anywhere, docs included: the five course words listed in the banned regex in tests/m1.test.mjs. Say "build". Never "Chapter" for players: say "Leg".
 - No secrets in the repo, ever.
-
-## Live site
-Published from main with GitHub Pages: https://albucur.github.io/get-home/ (BUILD 0.5.0 · M13). Run tests with: cd tests && node mN.test.mjs; set URL0 to test the live site.

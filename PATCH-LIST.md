@@ -31,3 +31,9 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 - **Fifth drawer: built in v0.5 as AVI'S NOTES** (M13), with end-of-leg recaps.
 - **Control strip: Save/Restore button** (upcoming). Goes in `#ghstrip` (app.js `strip()`), which is a flex row sized to its buttons; the top bar reserves its measured width (`--stripw`), so two more buttons fit. Today the strip is about 330 px with BACK showing; keep Save and Demo as compact icon buttons (about 56 px each) so the busiest top bar (intro: title, 10 dots, KAY) still fits at 1180 px.
 - **Control strip: Demo Mode button** (upcoming): unlock everything, Show Answer and "Plug Them In" on every challenge, gated by a password or magic link. Same strip.
+
+## Queued for v06 (not started, build only on Gerry's go)
+1. **Main Deck: "Completed" and its checkmark in GREEN.** The one approved exception to the no-green rule, only for this label and checkmark.
+2. **More unit explanations:** tap-to-explain for every unit except kg, m and s (newton, pascal, kPa, MPa, joule, watt, kelvin and so on).
+3. **Title page:** no redraw. Slide the art up about 10–15% so the horizon sits about mid-page instead of below it; fill the bottom strip with black (it is already near-black) so the buttons sit on dark ground, clear of the rover.
+More patches may follow. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug; Gerry said to ignore it.
