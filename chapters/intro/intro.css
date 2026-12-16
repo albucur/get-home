@@ -72,3 +72,28 @@ svg.tape .tp{fill:#8A9AB8;stroke:#BCD0EE;stroke-width:1.5}
 .i-invside{display:flex;flex-direction:column;gap:10px}
 .i-ibeat,.ibeat{font-size:15px}
 .i-lines{gap:12px}
+
+/* ===== M6: intro feel ===== */
+/* wipe nudge: a hand sweeping across the glass */
+.wipehint{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:26px}
+.wh-hand{position:absolute;left:18%;top:38%;animation:whsweep 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+@keyframes whsweep{0%{transform:translate(0,0) rotate(-8deg);opacity:0}12%{opacity:1}55%{transform:translate(330px,-30px) rotate(6deg);opacity:1}75%{opacity:0}100%{transform:translate(330px,-30px);opacity:0}}
+.wh-txt{font:600 20px var(--gh-mono);letter-spacing:.2em;color:#0B1426;background:rgba(230,236,245,.9);padding:9px 16px;border-radius:6px;animation:whpulse 1.4s ease-in-out infinite}
+@keyframes whpulse{50%{opacity:.55}}
+/* KAY's reboot glitch: colour-split ghost layers, slice jitter, scanlines, flicker */
+#art .gl1,#art .gl2{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;z-index:3;mix-blend-mode:screen}
+#art .gl1{filter:sepia(1) hue-rotate(150deg) saturate(5) brightness(1.1)}
+#art .gl2{filter:grayscale(1) brightness(1.6)}
+#art .glscan{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(79,216,235,.18) 0 2px,transparent 2px 5px)}
+#art.glitching img{animation:glflick 1.3s steps(1) 1}
+#art.glitching .gl1{animation:glsplit1 1.3s steps(1) 1}
+#art.glitching .gl2{animation:glsplit2 1.3s steps(1) 1}
+#art.glitching .glscan{animation:glscan 1.3s linear 1}
+#art.glitchbig img,#art.glitchbig .gl1,#art.glitchbig .gl2,#art.glitchbig .glscan{animation-duration:2.6s}
+@keyframes glflick{0%{filter:brightness(.25)}6%{filter:brightness(1.5) hue-rotate(160deg)}10%{filter:brightness(.4)}16%{filter:none;transform:translateX(-8px)}22%{transform:translateX(6px) skewX(4deg)}28%{filter:brightness(.15);transform:none}34%{filter:brightness(1.3) contrast(1.4)}44%{filter:none}58%{filter:brightness(.5)}62%{filter:none;transform:translateX(3px)}70%{transform:none}86%{filter:brightness(1.2)}100%{filter:none}}
+@keyframes glsplit1{0%{opacity:0}6%{opacity:.75;transform:translate(-14px,0);clip-path:inset(10% 0 62% 0)}14%{opacity:.6;transform:translate(10px,0);clip-path:inset(48% 0 30% 0)}24%{opacity:.8;transform:translate(-20px,2px);clip-path:inset(70% 0 8% 0)}34%{opacity:0}52%{opacity:.6;transform:translate(12px,0);clip-path:inset(22% 0 55% 0)}60%{opacity:0}80%{opacity:.5;transform:translate(-6px,0);clip-path:inset(5% 0 80% 0)}88%,100%{opacity:0}}
+@keyframes glsplit2{0%{opacity:0}8%{opacity:.5;transform:translate(16px,0);clip-path:inset(35% 0 45% 0)}18%{opacity:.6;transform:translate(-12px,0);clip-path:inset(60% 0 20% 0)}30%{opacity:0}46%{opacity:.5;transform:translate(9px,-2px);clip-path:inset(12% 0 70% 0)}56%,100%{opacity:0}}
+@keyframes glscan{0%,100%{opacity:0}5%{opacity:1}40%{opacity:.7}70%{opacity:.35}}
+.holo-p.flick{animation:hpflick 1.3s steps(1) 1}
+@keyframes hpflick{0%{opacity:.2}8%{opacity:1;transform:translateX(-5px)}14%{opacity:.35}20%{opacity:1;transform:translateX(4px)}30%{opacity:.6;transform:none}40%,100%{opacity:1}}
+#auto.on{border-color:var(--gh-nominal);color:#fff}

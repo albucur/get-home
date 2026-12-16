@@ -17,6 +17,8 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 
 - **M5 navigation: done.** Main Deck (`assets/js/kit/deck.js`, words in `data/deck.js`); the navigation trail and control strip live in `assets/js/core/app.js` (`GH.back()`, `backInfo()`, `strip()`). Add a new leg as an entry in `GH_DECK.chapters` with its build numbers. Player-facing word is **Leg**, never "leg" (code identifiers keep "leg"). Player name: `GH.NAME`, write `{P}` in data. Test `tests/m5.test.mjs`.
 
+- **M6 intro feel: done.** Auto-play, skip, PAUSE and per-beat sounds live in `chapters/intro/intro.js` (`onLine`, `schedule`, the beat-id sound table); glitch and wipe-nudge styles at the end of `intro.css`. Sounds: `python3 tools/sfx/make_sfx.py` rebuilds `assets/audio/sfx/`. Play one with `GH.audio.sfx(name)`. Test `tests/m6.test.mjs`.
+
 ## How to work (Gerry's hard rules)
 - Propose a short milestone plan before big builds; one milestone at a time.
 - Code, test, build and screenshot on the box from this working copy; release from a clean clone. Cloud agents never write features.

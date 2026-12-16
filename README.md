@@ -17,6 +17,8 @@ A Mars survival game where a 14-year-old engineers his way home. Plain HTML, CSS
 | `chapters/intro/` | The intro (M2): `beats.js` (every line and step, as data), `intro.js` (beat player, hands-on widgets, KAY's sol holo panel), `intro.css` |
 | `chapters/hab/` | Leg 1 (the hab) (M3): `builds.js` (every stage of builds 1 and 2, as data), `hab.js` (stage player, one renderer per stage kind, the fan sim), `hab.css` |
 | `assets/art/` | Existing art only (title background and patch, KAY, Comet story panels, hab deck). Nothing new was generated for M1, M2 or M3; `assets/art/hab/` and `assets/art/story/` hold reused swatches and the five hab stories' panels; `assets/art/intro/` holds reused teaser frames and inventory tiles |
+| `tests/m6.test.mjs` | M6 intro feel: wipe nudge, KAY glitch, auto-play/skip/PAUSE, sounds per beat, mute |
+| `assets/js/core/audio.js`, `assets/audio/sfx/`, `tools/sfx/make_sfx.py` | Sound engine (Web Audio, iOS unlock, mute) and the synthesized CC0 sound effects |
 | `tests/m5.test.mjs` | M5 navigation: deck tabs, leg filtering, libraries, every Back/Close returns to its origin, Next on last screens, MAIN DECK on every screen and overlay, player name |
 | `tests/m4.test.mjs` | M4 layout: full width at 1180x820 and 1180x740, fonts, icons, bars, art sizes, scrolling panels, MAIN DECK on every screen and overlay; `--shots` writes `shots/m4/` |
 | `tests/m3.test.mjs` | Plays builds 1 and 2, every branch; `--shots` writes `shots/m3/` |
