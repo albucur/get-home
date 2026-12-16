@@ -1,5 +1,12 @@
 # STATUS · GET HOME app
 
+## Published v0.4 (BUILD 0.4.0 · M7), Tue Dec 15 2026, 8:25 PM ET
+- Live: https://albucur.github.io/get-home/ (main = staging = 059a44a before this note).
+- Clean clone of staging: all suites pass (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15). Secret scan clean.
+- Archive: archives/site-v04.tar.gz (+ .sha256, verified), also in the bot store; site-v02 dropped (keep last 2). Backup branch: backup/main-7927b46.
+- Live checks: version string, voice and sound files, new gauge (old t_gauge_v2 gone, 404), and the m4 to m7 suites run against the live site over https: all pass.
+
+
 Updated Tue Dec 15 2026, Eastern Time. Version on screen: BUILD 0.4.0 (M4 to M7 batch in progress on staging).
 
 ## Batch in progress: Gerry's iPad playtest fixes (M4 to M7)
