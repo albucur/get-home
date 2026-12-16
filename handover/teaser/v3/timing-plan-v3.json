@@ -1,0 +1,671 @@
+{
+ "plan": [
+  {
+   "name": "s00",
+   "frame": "beat00_title.png",
+   "lines": [],
+   "starts": [],
+   "ev": [],
+   "sfx": [],
+   "L": 0.1,
+   "n": 3,
+   "t0": 0.0
+  },
+  {
+   "name": "s02",
+   "frame": "beat02-03_black.png",
+   "lines": [],
+   "starts": [],
+   "ev": [],
+   "sfx": [
+    "bang"
+   ],
+   "L": 3.2,
+   "n": 96,
+   "t0": 0.1
+  },
+  {
+   "name": "s03",
+   "frame": "beat02-03_black.png",
+   "lines": [
+    [
+     "beat03_habsystem_1",
+     "Hab system",
+     "Crew revival overdue. Please respond."
+    ]
+   ],
+   "starts": [
+    0.3
+   ],
+   "ev": [
+    [
+     0.3,
+     3.671833,
+     4.632
+    ]
+   ],
+   "sfx": [
+    "alarm"
+   ],
+   "L": 6.266666666666667,
+   "n": 188,
+   "t0": 2.6
+  },
+  {
+   "name": "s01",
+   "frame": "beat02-03_black.png",
+   "lines": [
+    [
+     "beat01_narrator_1",
+     "Narrator",
+     "Mars. Nostos Base. You're fourteen, and you're about to wake up alone."
+    ]
+   ],
+   "starts": [
+    0.3
+   ],
+   "ev": [
+    [
+     0.3,
+     4.530417,
+     4.728
+    ]
+   ],
+   "sfx": [],
+   "L": 6.366666666666666,
+   "n": 191,
+   "t0": 8.166666666666666
+  },
+  {
+   "name": "s04",
+   "frame": "beat04_pod.jpg",
+   "lines": [
+    [
+     "beat04_avi_1",
+     "Avi",
+     "Okay. That's not the welcome party."
+    ]
+   ],
+   "starts": [
+    0.3
+   ],
+   "ev": [
+    [
+     0.3,
+     1.950042,
+     2.28
+    ]
+   ],
+   "sfx": [
+    "alarm"
+   ],
+   "L": 3.933333333333333,
+   "n": 118,
+   "t0": 13.833333333333334
+  },
+  {
+   "name": "s05",
+   "frame": "beat05_kay_teen.jpg",
+   "lines": [
+    [
+     "beat05_kay_1",
+     "KAY",
+     "Pod four. Heart rate one-forty. Hello, Avi."
+    ],
+    [
+     "beat05_kay_2",
+     "KAY",
+     "I'm KAY, flight engineering. Currently about forty percent of me."
+    ],
+    [
+     "beat05_kay_3",
+     "KAY",
+     "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch."
+    ]
+   ],
+   "starts": [
+    0.3,
+    4.590083,
+    9.195291000000001
+   ],
+   "ev": [
+    [
+     0.3,
+     4.090083,
+     4.416
+    ],
+    [
+     4.590083,
+     4.405208,
+     4.752
+    ],
+    [
+     9.195291000000001,
+     5.652875,
+     6.0
+    ]
+   ],
+   "sfx": [
+    "emitter"
+   ],
+   "L": 16.533333333333335,
+   "n": 496,
+   "t0": 17.066666666666666
+  },
+  {
+   "name": "s06",
+   "frame": "beat06_gauge.jpg",
+   "lines": [
+    [
+     "beat06_avi_1",
+     "Avi",
+     "Eighty-eight."
+    ],
+    [
+     "beat06_kay_1",
+     "KAY",
+     "Good. You'll be doing that a lot."
+    ]
+   ],
+   "starts": [
+    0.3,
+    1.042125
+   ],
+   "ev": [
+    [
+     0.3,
+     0.542125,
+     1.872
+    ],
+    [
+     1.042125,
+     1.838042,
+     2.184
+    ]
+   ],
+   "sfx": [
+    "tap"
+   ],
+   "L": 4.566666666666666,
+   "n": 137,
+   "t0": 32.9
+  },
+  {
+   "name": "s07",
+   "frame": "beat07_pods.jpg",
+   "lines": [
+    [
+     "beat07_avi_1",
+     "Avi",
+     "Rest of the crew?"
+    ],
+    [
+     "beat07_kay_1",
+     "KAY",
+     "They're alive. Asleep, and holding."
+    ],
+    [
+     "beat07_kay_2",
+     "KAY",
+     "The revival gear is wrecked."
+    ]
+   ],
+   "starts": [
+    0.3,
+    1.221417,
+    4.21025
+   ],
+   "ev": [
+    [
+     0.3,
+     0.721417,
+     1.872
+    ],
+    [
+     1.221417,
+     2.788833,
+     3.12
+    ],
+    [
+     4.21025,
+     1.649792,
+     1.992
+    ]
+   ],
+   "sfx": [],
+   "L": 7.566666666666666,
+   "n": 227,
+   "t0": 36.766666666666666
+  },
+  {
+   "name": "s08",
+   "frame": "beat08_kestrel.jpg",
+   "lines": [
+    [
+     "beat08_kay_1",
+     "KAY",
+     "That's Kestrel, our ride back to orbit. It's had a bad day."
+    ],
+    [
+     "beat08_avi_1",
+     "Avi",
+     "Join the club."
+    ]
+   ],
+   "starts": [
+    0.3,
+    4.543292
+   ],
+   "ev": [
+    [
+     0.3,
+     4.043292,
+     4.392
+    ],
+    [
+     4.543292,
+     0.654958,
+     1.872
+    ]
+   ],
+   "sfx": [],
+   "L": 7.766666666666667,
+   "n": 233,
+   "t0": 43.63333333333333
+  },
+  {
+   "name": "s09",
+   "frame": "beat09_seam.jpg",
+   "lines": [
+    [
+     "beat09_habsystem_1",
+     "Hab system",
+     "Pressure loss alert. Two kilopascals per minute."
+    ],
+    [
+     "beat09_kay_1",
+     "KAY",
+     "In about twenty minutes the air in here is as thin as Everest base camp."
+    ]
+   ],
+   "starts": [
+    1.1,
+    5.660875
+   ],
+   "ev": [
+    [
+     1.1,
+     4.060875,
+     5.016
+    ],
+    [
+     5.660875,
+     4.922708,
+     5.28
+    ]
+   ],
+   "sfx": [
+    "alert",
+    "hiss"
+   ],
+   "L": 12.3,
+   "n": 369,
+   "t0": 50.7
+  },
+  {
+   "name": "s10",
+   "frame": "beat10_comms.jpg",
+   "lines": [
+    [
+     "beat10_avi_0",
+     "Avi",
+     "Can we call Earth?"
+    ],
+    [
+     "beat10_kay_1",
+     "KAY",
+     "Earth is eleven light-minutes away. Ask them anything, the answer is twenty-two minutes out."
+    ],
+    [
+     "beat10_avi_1",
+     "Avi",
+     "So, no."
+    ]
+   ],
+   "starts": [
+    0.3,
+    1.319917,
+    7.431167
+   ],
+   "ev": [
+    [
+     0.3,
+     0.819917,
+     1.872
+    ],
+    [
+     1.319917,
+     5.91125,
+     6.336
+    ],
+    [
+     7.431167,
+     0.570125,
+     1.872
+    ]
+   ],
+   "sfx": [
+    "send"
+   ],
+   "L": 10.666666666666666,
+   "n": 320,
+   "t0": 62.3
+  },
+  {
+   "name": "s11",
+   "frame": "beat11_tape.jpg",
+   "lines": [
+    [
+     "beat11_kay_1",
+     "KAY",
+     "Tape. Humanity's oldest aerospace technology. It buys us hours, not sols."
+    ]
+   ],
+   "starts": [
+    0.3
+   ],
+   "ev": [
+    [
+     0.3,
+     5.974417,
+     6.336
+    ]
+   ],
+   "sfx": [
+    "tape",
+    "hiss"
+   ],
+   "L": 8.0,
+   "n": 240,
+   "t0": 72.26666666666667
+  },
+  {
+   "name": "s12",
+   "frame": "beat12_tradeoff.jpg",
+   "lines": [
+    [
+     "beat12_kay_1",
+     "KAY",
+     "Three ways to fix a wall. Each one costs something you'll need later."
+    ],
+    [
+     "beat12_avi_1",
+     "Avi",
+     "Pick the one that doesn't."
+    ],
+    [
+     "beat12_kay_2",
+     "KAY",
+     "There isn't one."
+    ]
+   ],
+   "starts": [
+    0.3,
+    4.524208,
+    5.890458
+   ],
+   "ev": [
+    [
+     0.3,
+     4.024208,
+     4.344
+    ],
+    [
+     4.524208,
+     1.16625,
+     1.872
+    ],
+    [
+     5.890458,
+     1.182542,
+     1.872
+    ]
+   ],
+   "sfx": [],
+   "L": 9.1,
+   "n": 273,
+   "t0": 79.56666666666666
+  },
+  {
+   "name": "s13",
+   "frame": "beat13_window.jpg",
+   "lines": [
+    [
+     "beat13_kay_1",
+     "KAY",
+     "Before you touch anything. The wall split along its length, not around it. Tell me why."
+    ],
+    [
+     "beat13_avi_1",
+     "Avi",
+     "And if I'm wrong?"
+    ],
+    [
+     "beat13_kay_2",
+     "KAY",
+     "Then we test it before the air does."
+    ]
+   ],
+   "starts": [
+    0.3,
+    6.440792,
+    7.413459
+   ],
+   "ev": [
+    [
+     0.3,
+     5.940792,
+     6.264
+    ],
+    [
+     6.440792,
+     0.772667,
+     1.872
+    ],
+    [
+     7.413459,
+     2.046,
+     2.376
+    ]
+   ],
+   "sfx": [],
+   "L": 11.133333333333333,
+   "n": 334,
+   "t0": 87.96666666666667
+  },
+  {
+   "name": "s14",
+   "frame": "beat14_title.png",
+   "lines": [
+    [
+     "beat14_narrator_1",
+     "Narrator",
+     "The only way home is the one you build."
+    ]
+   ],
+   "starts": [
+    0.3
+   ],
+   "ev": [
+    [
+     0.3,
+     2.398792,
+     2.544
+    ]
+   ],
+   "sfx": [],
+   "L": 5.833333333333333,
+   "n": 175,
+   "t0": 98.4
+  }
+ ],
+ "caps": [
+  [
+   2.9,
+   8.13,
+   "Hab system",
+   "Crew revival overdue. Please respond."
+  ],
+  [
+   8.47,
+   13.79,
+   "Narrator",
+   "Mars. Nostos Base. You're fourteen, and you're about to wake up alone."
+  ],
+  [
+   14.13,
+   17.01,
+   "Avi",
+   "Okay. That's not the welcome party."
+  ],
+  [
+   17.37,
+   21.61,
+   "KAY",
+   "Pod four. Heart rate one-forty. Hello, Avi."
+  ],
+  [
+   21.66,
+   26.21,
+   "KAY",
+   "I'm KAY, flight engineering. Currently about forty percent of me."
+  ],
+  [
+   26.26,
+   32.86,
+   "KAY",
+   "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch."
+  ],
+  [
+   33.2,
+   33.89,
+   "Avi",
+   "Eighty-eight."
+  ],
+  [
+   33.94,
+   36.73,
+   "KAY",
+   "Good. You'll be doing that a lot."
+  ],
+  [
+   37.07,
+   37.94,
+   "Avi",
+   "Rest of the crew?"
+  ],
+  [
+   37.99,
+   40.93,
+   "KAY",
+   "They're alive. Asleep, and holding."
+  ],
+  [
+   40.98,
+   43.57,
+   "KAY",
+   "The revival gear is wrecked."
+  ],
+  [
+   43.93,
+   48.13,
+   "KAY",
+   "That's Kestrel, our ride back to orbit. It's had a bad day."
+  ],
+  [
+   48.18,
+   50.65,
+   "Avi",
+   "Join the club."
+  ],
+  [
+   51.8,
+   56.31,
+   "Hab system",
+   "Pressure loss alert. Two kilopascals per minute."
+  ],
+  [
+   56.36,
+   62.24,
+   "KAY",
+   "In about twenty minutes the air in here is as thin as Everest base camp."
+  ],
+  [
+   62.6,
+   63.57,
+   "Avi",
+   "Can we call Earth?"
+  ],
+  [
+   63.62,
+   69.68,
+   "KAY",
+   "Earth is eleven light-minutes away. Ask them anything, the answer is twenty-two minutes out."
+  ],
+  [
+   69.73,
+   72.2,
+   "Avi",
+   "So, no."
+  ],
+  [
+   72.57,
+   79.5,
+   "KAY",
+   "Tape. Humanity's oldest aerospace technology. It buys us hours, not sols."
+  ],
+  [
+   79.87,
+   84.04,
+   "KAY",
+   "Three ways to fix a wall. Each one costs something you'll need later."
+  ],
+  [
+   84.09,
+   85.41,
+   "Avi",
+   "Pick the one that doesn't."
+  ],
+  [
+   85.46,
+   87.93,
+   "KAY",
+   "There isn't one."
+  ],
+  [
+   88.27,
+   94.36,
+   "KAY",
+   "Before you touch anything. The wall split along its length, not around it. Tell me why."
+  ],
+  [
+   94.41,
+   95.33,
+   "Avi",
+   "And if I'm wrong?"
+  ],
+  [
+   95.38,
+   98.36,
+   "KAY",
+   "Then we test it before the air does."
+  ],
+  [
+   98.7,
+   101.84,
+   "Narrator",
+   "The only way home is the one you build."
+  ]
+ ],
+ "total": 104.23333333333333
+}
