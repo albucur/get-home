@@ -38,7 +38,7 @@ async function check(tag,kindShot){const h=await hk();if(h)ok(tag+': lines fit',
 await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.goto(URL0+'#/deck');await p.evaluate(()=>document.fonts.ready);await wait(400);
 await p.evaluate(()=>{location.hash='#/deck/hab'});await p.waitForTimeout(500);ok('deck: Leg 1 page plays build 1',!!(await p.$('.chplay a[href="#/hab/1/1"]')));
 /* the intro hands off to build 1 */
-await go('#/intro/10',500);await p.evaluate(()=>{for(let i=0;i<30;i++){const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()}});await wait(400);
+await go('#/intro/10',500);for(let i=0;i<30;i++){if(await p.$('a[href="#/hab/1/1"]'))break;await p.evaluate(()=>{const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()});await wait(250)}await wait(400);
 ok('intro beat 10 hands off to build 1',!!(await p.$('a[href="#/hab/1/1"]')));await p.click('a[href="#/hab/1/1"]');await wait(400);
 let h=await hk();ok('hand-off opens build 1, stage 1',h&&h.b===1&&h.s===1);
 
@@ -150,7 +150,7 @@ await go('#/hab/2/9');await check('b2 drawing','14-drawing');await p.click('#od'
 const svgA=await p.evaluate(()=>{const s=document.querySelector('#fig svg');if(!s)return 0;const r=s.getBoundingClientRect();return Math.round(r.width*r.height)});ok('draw hyst: renders',svgA>40000,{svgA});
 await layout('draw hyst');await green('draw hyst');if(SHOTS){await p.screenshot({path:OUT+'15-draw-hyst.png'})}
 await p.click('#ghstrip [data-act=back]');await wait(400);ok('draw hyst: BACK TO BUILD returns to stage 9',(await hk()).s===9);
-await go('#/code/d_hyst',500);ok('THE CODE: hysteresis drawing card exists',await p.evaluate(()=>!!document.querySelector('#sc-body a.seeit')||!!document.querySelector('#sc-detail.on')));await layout('card d_hyst');
+await p.evaluate(()=>{PW_STORE.done(1);PW_STORE.done(2)});await go('#/code/d_hyst',500);ok('THE CODE: hysteresis drawing card exists',await p.evaluate(()=>!!document.querySelector('#sc-body a.seeit')||!!document.querySelector('#sc-detail.on')));await layout('card d_hyst');
 /* decrypt build 2 */
 for(const d of ['A','B','C']){await setState(2,{scrub:d,guess:'line',decrypted:null},'#/hab/2/10');ok('b2 laws '+d+': branch lines',(await lines()).includes('Two builds, two laws of air'))}
 await p.click('#dc');await wait(600);const holo=await p.evaluate(()=>[...document.querySelectorAll('#sc-holo .mc b')].map(b=>b.textContent));ok('b2 decrypt: laws of air + hysteresis filed',holo.length>=4&&holo.some(t=>/Hysteresis/.test(t)),holo);await layout('b2 law decrypted');await p.click('#sc-file');await wait(900);await check('b2 laws');

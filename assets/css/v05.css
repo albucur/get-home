@@ -75,3 +75,6 @@ button.unit:focus-visible{outline:2px solid var(--gh-orange)}
 .reads b.un{text-transform:none}
 .mem.dimcorrupt{opacity:.55}.mem.dimcorrupt .scr2{font-size:18px;letter-spacing:.1em}
 .fansv text.glab{font-size:13px;stroke:none!important;stroke-dasharray:none!important}
+/* M12: two-line titles fit inside a code card at the v05 text size */
+.sc-card b{margin:3px 0 4px;line-height:1.15}
+.sc-card .ce{padding:.35em 0}

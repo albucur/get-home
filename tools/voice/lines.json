@@ -355,8 +355,58 @@
   "step": 4,
   "who": "k",
   "speaker": "KAY",
-  "text": "Then we get all four of you home. The return ship is in orbit. The ride up to it is outside.",
-  "say": "Then we get all four of you home. The return ship is in orbit. The ride up to it is outside.",
+  "text": "Then we get all four of you home. The Argo is still up in orbit, waiting for us. The ride up to it is outside.",
+  "say": "Then we get all four of you home. The Argo is still up in orbit, waiting for us. The ride up to it is outside.",
+  "named": false
+ },
+ {
+  "id": "b6_05",
+  "beat": 6,
+  "step": 5,
+  "who": "a",
+  "speaker": "Avi",
+  "text": "Argo. Like Jason and the Argonauts?",
+  "say": "Argo. Like Jason and the Argonauts?",
+  "named": false
+ },
+ {
+  "id": "b6_06",
+  "beat": 6,
+  "step": 6,
+  "who": "k",
+  "speaker": "KAY",
+  "text": "Same name. Jason sailed out, grabbed his prize, and sailed home.",
+  "say": "Same name. Jason sailed out, grabbed his prize, and sailed home.",
+  "named": false
+ },
+ {
+  "id": "b6_07",
+  "beat": 6,
+  "step": 7,
+  "who": "k",
+  "speaker": "KAY",
+  "text": "We signed up for that story. Turns out we’re in the Odyssey.",
+  "say": "We signed up for that story. Turns out we’re in the Odyssey.",
+  "named": false
+ },
+ {
+  "id": "b6_08",
+  "beat": 6,
+  "step": 8,
+  "who": "a",
+  "speaker": "Avi",
+  "text": "The one where it takes ten years to get home.",
+  "say": "The one where it takes ten years to get home.",
+  "named": false
+ },
+ {
+  "id": "b6_09",
+  "beat": 6,
+  "step": 9,
+  "who": "k",
+  "speaker": "KAY",
+  "text": "Let’s beat that.",
+  "say": "Let’s beat that.",
   "named": false
  },
  {
@@ -490,9 +540,9 @@
   "named": false
  },
  {
-  "id": "b10_04",
+  "id": "b10_05",
   "beat": 10,
-  "step": 4,
+  "step": 5,
   "who": "k",
   "speaker": "KAY",
   "text": "Tape. It buys us hours, not sols.",
@@ -500,9 +550,9 @@
   "named": false
  },
  {
-  "id": "b10_05",
+  "id": "b10_06",
   "beat": 10,
-  "step": 5,
+  "step": 6,
   "who": "k",
   "speaker": "KAY",
   "text": "Before you touch anything else. The wall split along its length, not around it. Tell me why.",

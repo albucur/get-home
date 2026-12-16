@@ -51,10 +51,12 @@ window.GH=(function(){
  function back(){const t=trail();if(t.length<2){location.hash='#/deck';return}t.pop();setTrail(t);navBack=true;const h=t[t.length-1].h;if(location.hash===h){navBack=false;route()}else location.hash=h}
  /* where a story/drawing was opened from, if that was a build (kept for older screens) */
  function ret(){const p=prevEntry();return p&&fam(p.h)==='hab'?p.h:null}
- function track(h){let t=trail();const f=fam(h);let reopened=null;
+ /* linkNav: the change came from an in-app link or button (forward), so never read it as the browser's Back (v05 fix) */
+ let linkNav=false;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){linkNav=true;setTimeout(()=>{linkNav=false},400)}},true);
+ function track(h){let t=trail();const f=fam(h);let reopened=null;const ln=linkNav;linkNav=false;
   if(navBack){navBack=false;if(!t.length||t[t.length-1].h!==h)t.push({h});reopened=t[t.length-1].card||null;if(reopened)delete t[t.length-1].card;setTrail(t);return reopened}
   if(f==='home')t=[{h}];
-  else if(t.length>=2&&t[t.length-2].h===h){t.pop();reopened=t[t.length-1].card||null;if(reopened)delete t[t.length-1].card}
+  else if(!ln&&t.length>=2&&t[t.length-2].h===h){t.pop();reopened=t[t.length-1].card||null;if(reopened)delete t[t.length-1].card}
   else if(t.length&&fam(t[t.length-1].h)===f&&f!=='home')t[t.length-1]={h};
   else t.push({h});
   setTrail(t);return reopened}

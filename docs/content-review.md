@@ -1,18 +1,49 @@
 # GET HOME: Content Review (master file)
 
-For Gerry's review. Tuesday, Dec 15, 2026 (ET). **This is the one master file for the project.** It is built on the structure of the Draft 7 Page ("GET HOME: content review"), which Gerry knows, and merges in everything from Draft 8 (the Word outline) and from Draft 6 ("mission map") where Draft 7 had left detail out. Where a newer decision disagrees with older text, the newer decision is used and the conflict is logged in section 27, Open questions.
+For Gerry's review. Revision 2, Tuesday, Dec 15, 2026 (ET). **This is the one master file for the project.** It is built on the structure of the Draft 7 Page ("GET HOME: content review"), which Gerry knows, and merges in everything from Draft 8 (the Word outline) and from Draft 6 ("mission map") where Draft 7 had left detail out. Where a newer decision disagrees with older text, the newer decision is used and the conflict is logged in section 27, Open questions.
 
 It covers the premise, the cast, the world and its look, the intro, all 14 builds and the resupply with their teaching threads and stories, the full branch walk, the problems found, the fact checks, the Fermi and orbit map, the game systems, the clue trail, the Plants and Payoffs ledger, and how the work is produced.
 
 Status words: **Live** means built and on the live site. **Decided** means Gerry has settled it. **Proposed** means suggested but not yet approved. **Open** means it waits on Gerry. Anything not verified is marked "to verify".
 
-Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
+Live site: https://albucur.github.io/get-home/ (BUILD 0.5.0 · M13).
 
 [[TOC]]
 
+## What's new in revision 2 (v05)
+
+Revision 2 folds in the changes Gerry approved on Dec 15 (the pending list) and the v05 patch list (items 1 to 22, plus M13, Avi's Notes). Everything below is **Live** in BUILD 0.5.0 unless marked.
+
+**Approved story and voice changes**
+- **The Argo is the one ship.** It carried the family from Earth to Mars, waits in Mars orbit, and is the ship they dock with to go home. The placeholder "Homeward" and "the return ship" are gone. **Kestrel** stays the name of the lander (their ride from the surface up to the Argo).
+- **The Argo pun, intro beat 6.** KAY names the ship first, right after "Then we get all four of you home":
+  - KAY: "The Argo is still up in orbit, waiting for us. The ride up to it is outside."
+  - AVI: "Argo. Like Jason and the Argonauts?"
+  - KAY: "Same name. Jason sailed out, grabbed his prize, and sailed home."
+  - KAY: "We signed up for that story. Turns out we're in the Odyssey."
+  - AVI: "The one where it takes ten years to get home."
+  - KAY: "Let's beat that."
+  It plants the Odyssey thread that pays off in build 5's Odysseus and Nostos gag (plant 16).
+- **Avi.** The hero is Avi in dialogue and as the default player name; "Avi (Avram)" appears once, in Characters. "Yo" for Yohan in Avi's lines where natural: Leg 1 has no lines about Yohan yet, so there was no natural place; it applies from Leg 2.
+- **Final voice cast, wired in.** Narrator Kokoro am_michael (speed 1.0); Mom Edge Michelle (-3%, -2 Hz); hab system Edge Aria (-6%, -2 Hz); Dad Kokoro am_santa (speed 0.88, ready, no Dad lines yet); KAY and Avi unchanged. All 56 intro clips regenerated.
+- **Kestrel name beat (Proposed, not built).** Gerry kept Kestrel and asked for a beat explaining it. A kestrel is a small falcon that hangs dead still facing into the wind, then drops onto its target, which is a lander's job. Draft, for the window beat or the first walk out to the lander:
+  - AVI: "Why Kestrel?"
+  - KAY: "Small falcon. It hangs dead still in the wind, then drops right on target."
+  - AVI: "Well, it dropped."
+  - KAY: "The hanging-still part needed better radar."
+  The radar line nods to the descent-log mystery (plant 17).
+
+**v05 patch list (Live)**
+- **Text and instructions (M8).** Body text one point larger; the Stories panel size is the standard for every right-hand box, pop-up and law card. The bottom bar is the instructions board: the current step shows there with an orange Go ring and a gentle pulse (still for players who turn motion off). Any tap target on the art is orange and pulses, and the bar repeats it. After the five-step order, the next prompt asks for the interlock logic (AND or OR). The leftover "Next Beat" label is now NEXT. Every back button carries ◂ (◂ MAIN DECK, ◂ BACK TO BUILD).
+- **Pop-ups, navigation and progress (M9).** One pop-up standard with an orange ✕ CLOSE (and Escape), including the logic-gate card. A law opened from anywhere closes back to where it was opened. "File It" became **ADD TO THE CODE**, and the card flies into the drawer. Orange marks the next step only: finished Legs and builds show COMPLETED with a big check, and the orange moves on. The scrubber field test ends with KAY's result and a validation pop-up before Stories.
+- **Teaching fixes (M10).** A **Units** section in THE CODE (Pa, kPa, MPa, N, kg, J, W, ppm, mm, sol), and every unit in running text is tappable for a short explanation. Formulas always sit on their own line. Hoop stress uses σ<sub>h</sub> consistently. The scrubber chart labels no longer overlap. The hysteresis card is offered during the fan fix, where the word first appears. Lost Memories show only what the player has reached; later files appear dimmed and marked CORRUPTED.
+- **Tool and parts picker (M11).** A reusable "pick your tool or part" pop-up, filled from what each build has. First use: what to seal the tear with, in intro beat 10. Wrong picks get KAY's reason and the picker stays open.
+- **Fixes (M12).** A new game starts with nothing decrypted. Back and Close now follow the actual path after in-app links (going back to a build from a blueprint no longer skips a step).
+- **Avi's Notes (M13).** See section 19 and plants 18 and 19.
+
 ## 1. What changed since Draft 7
 
-- **Ending.** The mission ends with a docking in Mars orbit with the return ship (the Gemini 4 rendezvous and the Gemini 8 stuck-thruster stories), then the trip back, then a meeting with a shuttle in low Earth orbit that takes them down. There is no Earth reentry in the game. The blue-marble arrival is the finale image.
+- **Ending.** The mission ends with a docking in Mars orbit with the Argo, the one ship that brought them out (the Gemini 4 rendezvous and the Gemini 8 stuck-thruster stories), then the trip back, then a meeting with a shuttle in low Earth orbit that takes them down. There is no Earth reentry in the game. The blue-marble arrival is the finale image.
 - **Landing legs.** Whether the ascent vehicle's legs fold or are dropped is decided inside build 11 (Every Gram Counts), where the buckling card also lives. The exact build for buckling is written here as "ascent build (11 or 13, to confirm)".
 - **Oxygen gap.** Build 7's oxygen gap applies only when the hydrogen comes from Earth. Hydrogen made from Mars ice brings its own oxygen.
 - **Resupply.** There is one resupply ship. It is ordered after build 5 and lands about build 11, whatever speed he picks. The speed choice changes only how much cargo fits. This settles Draft 7's open question about arrival timing.
@@ -26,7 +57,7 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 - **Nostos** is cultivated throughout: headers, the "Nostos Base" callsign, the patch, KAY and Mom lines, the Log, and the build 5 Odysseus gag (decided for build 5).
 - **Libraries.** THE CODE, Blueprints, Origin Stories and KAY's Lost Memories open from wide drawers at the bottom of Main Deck. A fifth library, Avi's Log, is planned for the next plan.
 - **Top control strip.** Always shows MAIN DECK. Save/Restore and Demo Mode are planned for it.
-- **Voices and sound.** The intro has 14 sound effects and all 51 spoken lines voiced with edge-tts. It auto-plays.
+- **Voices and sound.** The intro has 14 sound effects and all its spoken lines voiced (56 since v05) with the final cast: KAY and Avi on Edge voices, the narrator and Dad on Kokoro, Mom and the hab system on Edge. It auto-plays.
 - **Layout.** Full-width stage, bigger fonts, icons and bars, no page scrolling, and all new art generated once at the sizes in the layout spec.
 - **Teaser vs trailer.** The recommendation is to make both, teaser first. Waiting on Gerry.
 - **Live state.** BUILD 0.4.0 · M7: title, intro, and Leg 1 (builds 1 and 2).
@@ -65,7 +96,7 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 
 **What happened (setup).** The crew of four flew for seven months in torpor. Wake-up was scheduled for after landing, in the hab. With the crew asleep, the go to descend was made ahead of time. KAY flagged rising dust and a degraded radar and asked for one more orbit. The reply: "Noted. Proceed with landing." Dust fooled the radar. Kestrel, the lander, came down hard, folded a leg and tore the hab seam. KAY's reference banks shook loose; her reasoning survived. The impact interrupted revival: three pods dropped into safe-hold, and Avi's kicked into early wake-up. The revival gear is wrecked, and the surgeon is one of the sleepers. What's left: a crippled lander, a leaking hab, a short inventory of parts and scrap, a locked launch-critical crate, and a fuel plant 4 km away that went quiet months before they arrived.
 
-**Goal and clock.** Get everyone up to the return ship in orbit: rebuild Kestrel's ascent stage, make its propellant on Mars, fly it to orbit, dock. The pods fly as payload and are never on the cut list. The best departure is about 480 sols away; leaving late is possible but costs propellant, so the deadline is soft. No crewed ship can come in time: the next normal Earth window is over a year out.
+**Goal and clock.** Get everyone up to the Argo in orbit: rebuild Kestrel's ascent stage, make its propellant on Mars, fly it to orbit, dock. The pods fly as payload and are never on the cut list. The best departure is about 480 sols away; leaving late is possible but costs propellant, so the deadline is soft. No crewed ship can come in time: the next normal Earth window is over a year out.
 
 **Tone, and The Martian.** Wry, tense, warm. Funny in the gaps, never grim. Danger is felt through gauges and budgets. The Martian is the obvious influence, and the game says so with a nameless nod in the intro, then twists it: Watney waited to be rescued; Avi is carrying people and builds the ride himself. Dialogue is punchy but plainly readable. Text is cheap, so stories are told fully, without making screens dense.
 
@@ -73,7 +104,7 @@ Live site: https://albucur.github.io/get-home/ (BUILD 0.4.0 · M7).
 
 | Who | Who they are |
 |---|---|
-| **Avi (Avram)** | 14, blue hair, black hoodie. Quick and cocky, quiet when it counts; theatrical when goofing; hates being told things; would rather try it than read about it. The mission's youngest passenger, with a junior job logging the hab's systems. Interests for scenes and puns: ice hockey, drums, volleyball; loves manga. His name is one setting (default Avi) that all text uses, so it can later be the player's name. The art stays Avram. |
+| **Avi (Avram)** | 14, blue hair, black hoodie. Quick and cocky, quiet when it counts; theatrical when goofing; hates being told things; would rather try it than read about it. The mission's youngest passenger, with a junior job logging the hab's systems. Interests for scenes and puns: ice hockey, drums, volleyball; loves manga. His name is one setting (default Avi) that all text uses, so it can later be the player's name. The art stays Avi. |
 | **KAY** | The mission's flight-engineering AI, now a teen hologram, about 15, so Avi can relate. Named after Katherine Johnson, whom John Glenn asked to check the new computer's numbers by hand. Cyan, human, dry, precise, Socratic. Her reasoning survived the crash; her memory banks did not, so she asks instead of tells. Gets steadier, and a little warmer, as banks come back. |
 | **Mom** | The Commander, in a pod in safe-hold. Her recorded reminders play through a broken scheduler: caring nags. |
 | **Dad** | The pilot, in a pod. His recorded lines are SEAL sayings, pilot sayings and quotes he credits to Aristotle; they turn out motivating, and KAY corrects the misattributions. |
@@ -193,10 +224,10 @@ Ten beats, about 4 minutes. KAY starts offline and Avi brings her back. The desc
 | Beat | What happens | Key lines |
 |---|---|---|
 | 1 Title | The title card (night horizon v2, smaller patch). Tap to start. | One low note. |
-| 2 Wake, alone | Inside the frosted pod; a hand sweeps across the glass with WIPE THE GLASS until he rubs. | AVI: "Okay. That's not the welcome party." · SCHEDULER (Mom, recorded): "Remember to stretch. You'll thank me when you're older." |
-| 3 The pods | Three pods with amber lights, one open fourth pod. Labels COMMANDER (MOM) · PILOT (DAD) · SURGEON · SAFE-HOLD. | AVI: "They're asleep. All three." |
+| 2 Wake, alone | Inside the frosted pod; a hand sweeps across the glass with WIPE THE GLASS until he rubs. | AVRAM: "Okay. That's not the welcome party." · SCHEDULER (Mom, recorded): "Remember to stretch. You'll thank me when you're older." |
+| 3 The pods | Three pods with amber lights, one open fourth pod. Labels COMMANDER (MOM) · PILOT (DAD) · SURGEON · SAFE-HOLD. | AVRAM: "They're asleep. All three." |
 | 4 Bring KAY back | A small panel schematic: POWER, BREAKER, KAY CORE. He resets the tripped breaker or reroutes power. Step zero of the electrical ladder: a circuit needs a closed path. | SCREEN: KAY CORE: NO POWER · BREAKER K-2: TRIPPED |
-| 5 KAY boots | Glitchy first reveal, the prime check, the Martian nod, and the gauge. | KAY: "…Kay. KAY online. Mostly." · "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19... 91." · "No. 91 is 7 times 13. Not prime." · "You are… Avi? Probably Avi. Not the botanist. I helped him off this planet last time." · "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch." · AVI: "Eighty-eight." |
+| 5 KAY boots | Glitchy first reveal, the prime check, the Martian nod, and the gauge. | KAY: "…Kay. KAY online. Mostly." · "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19... 91." · "No. 91 is 7 times 13. Not prime." · "You are… Avi? Probably Avi. Not the botanist. I helped him off this planet last time." · "Cabin pressure: ninety-eight kilopascals. Don't believe me. There's a dial by the hatch." · AVRAM: "Eighty-eight." |
 | 6 The pods, with KAY | Why he can't wake them; the goal. | KAY: "The revival gear is wrecked." · "Then we get all four of you home." |
 | 7 The window | Dawn through the viewport, Kestrel tilted outside. Drag the dust off the glass. | KAY: "Kestrel. Our ride back to orbit. It's had a bad day." |
 | 8 Calling Earth | The light delay. | KAY: "Eleven minutes there. Eleven back. Say something worth twenty-two minutes." |
@@ -273,7 +304,7 @@ Sources: Wheeler, NASA (2015), https://ntrs.nasa.gov/api/citations/20150022488/d
 
 **The Leg 2 reveal (working direction, first-pass script drafted in chat).** Someone buzzes the airlock.
 - KAY: "I count… five heartbeats. I had four."
-- AVI: "Yo?! Where have you been?"
+- AVRAM: "Yohan?! Where have you been?"
 - YOHAN: "Playing outside. Mama said come back when she calls. She never called."
 - To a 9-year-old, "outside" means the pressurized rover parked on the surface. He has been living in it.
 - YOHAN: "Not outside outside. In the rover. It has snacks."
@@ -281,7 +312,7 @@ Sources: Wheeler, NASA (2015), https://ntrs.nasa.gov/api/citations/20150022488/d
 
 The "why didn't it run out" line ties back to build 2's scrubber and gives the Leg its first Fermi ballpark. The intro's "all four of you" becomes a clue.
 
-**The Martian friend (hook, payoff not placed).** Yohan says he wasn't alone: "My Martian friend told me when to sleep and when to eat." · AVI: "Yo. There are no Martians." · YOHAN: "She talks like KAY. But slower. And she's a grown-up." · KAY: "…Show me the rover." The friend is the archived adult KAY, running on the rover's backup system. She kept him alive by rationing the scrubber and power. Her memory might hold what teen KAY lost, maybe even a descent-log clue.
+**The Martian friend (hook, payoff not placed).** Yohan says he wasn't alone: "My Martian friend told me when to sleep and when to eat." · AVRAM: "Yohan. There are no Martians." · YOHAN: "She talks like KAY. But slower. And she's a grown-up." · KAY: "…Show me the rover." The friend is the archived adult KAY, running on the rover's backup system. She kept him alive by rationing the scrubber and power. Her memory might hold what teen KAY lost, maybe even a descent-log clue.
 
 **His build ties (proposed, folded into existing builds).**
 - Mechanical: he leans on the wrong side of a railing or hangs off the winch cable. Loads in a direction nobody designed for, then safety factor as the cushion for the unknown.
@@ -603,7 +634,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Clue trail.** The finale: the trail resolves before launch, timed so Avi faces the same kind of call, trust the machine or overrule it.
 
 ### The ending
-The ascent climbs to Mars orbit and docks with the return ship. The docking carries the Gemini 4 rendezvous idea and a Gemini 8 moment: in March 1966 a thruster stuck open while docked to an Agena, the obvious fix (undocking) made the spin worse, and Armstrong stopped it with the reentry thrusters. Then the return trip, and a meeting in low Earth orbit with a shuttle (maybe Starship) that takes them down. No Earth reentry. The blue-marble shot is the finale image. Return ship and docking art exists from swatches round 6; the Gemini 8 tumble frame needs another pass (it docks to the side instead of the nose port).
+The ascent climbs to Mars orbit and docks with the Argo. The docking carries the Gemini 4 rendezvous idea and a Gemini 8 moment: in March 1966 a thruster stuck open while docked to an Agena, the obvious fix (undocking) made the spin worse, and Armstrong stopped it with the reentry thrusters. Then the return trip, and a meeting in low Earth orbit with a shuttle (maybe Starship) that takes them down. No Earth reentry. The blue-marble shot is the finale image. Return ship and docking art exists from swatches round 6; the Gemini 8 tumble frame needs another pass (it docks to the side instead of the nose port).
 
 ## 17. Teaching ladders
 
@@ -700,12 +731,14 @@ Every planted clue or setup: where it is planted, where it pays off, and its sta
 | 7 | Yohan's reveal: KAY's heartbeat count goes from four to five; he has been living in the rover | Leg 2, at the airlock | The fifth survivor joins the story | Planned (first-pass script drafted in chat), not built |
 | 8 | Yohan's "Martian friend" is the archived adult KAY on the rover's backup system; she rationed the scrubber and the power | Leg 2, with Yohan | Her memory may hold what teen KAY lost | Planted idea; payoff not placed yet |
 | 9 | The scheduler bug: Mom's nag lines and Dad's misattributed quotes | Intro (Mom's recorded stretch reminder) and later scheduler lines | Build 12: Avi finds the bug | Plant live in the intro (beat 2); payoff planned, not built |
-| 10 | The Odysseus / Nostos gag | Mission name NOSTOS (title card with the patch, top bars) | Build 5 | Planned, not built |
+| 10 | The Odysseus / Nostos gag | Mission name NOSTOS (title card with the patch, top bars), and the Argo pun (plant 16) | Build 5 | Planned, not built; linked to plant 16 |
 | 11 | Resupply ordered | After build 5 | Lands about build 11 | Planned, not built |
 | 12 | Musk's engineering steps unlock one at a time | Build 1 (step 1: question every requirement, live in the design review) | Further steps at builds 3, 8, 10, 13 and 14 | Step 1 live (build 1); the rest planned |
 | 13 | The deliberate 98 kPa line | Teaser and intro beat 5: KAY says ninety-eight kilopascals | The hatch gauge reads 88 kPa; the player learns to check KAY | Live in the intro (beat 5, gauge reads about 88) |
 | 14 | "Then we get all four of you home." | Intro beat 6 | Becomes a clue once Yohan makes five, at the Leg 2 airlock reveal | Live in the intro; payoff planned, not built |
 | 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avi face the same kind of call | Proposal from Draft 6; ties to the descent-log trail |
+| 16 | The Argo / Odyssey pun: "We signed up for that story. Turns out we're in the Odyssey." | Intro beat 6 (KAY names the Argo, the one ship) | Build 5's Odysseus and Nostos gag ("Nostos" means homecoming) | **Live** in the intro (v05); payoff planned, not built |
+| 17 | Kestrel name beat: the falcon that hangs still in the wind; "the hanging-still part needed better radar" | Window beat or the first walk to the lander (to confirm) | The descent-log mystery (the degraded radar) | Proposed draft, not built |
 
 ## 22. Stories and Evening Stream
 
@@ -830,7 +863,7 @@ Settled since Draft 7 and removed from this list: resupply arrival vs speed; cod
 - Title logotype (waits on question 4).
 - Lander as found: redraw so the teaser and trailer frames match.
 - Reverse-angle hand on the pod glass (missing; a fallback exists).
-- Solar wings and radiators on the return ship look small for a family trip; a quick power check before the design is locked.
+- Solar wings and radiators on the Argo look small for a family trip; a quick power check before the design is locked.
 - Teaser frames: swap in the brighter v2 frames, teen KAY and the Nostos patch (see section 23).
 
 ## 29. Sources

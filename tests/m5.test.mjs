@@ -36,7 +36,7 @@ ok('THE CODE: grid scrolls inside its panel (no pages)',await p.evaluate(()=>{co
 await go('#/blueprints');ok('BLUEPRINTS: lists the drawing cards',(await p.evaluate(()=>GH_HOOKS.blueprints.n))>=5);await spill('blueprints');
 await go('#/stories');ok('ORIGIN STORIES: all five',(await p.evaluate(()=>GH_HOOKS.stories.n))===5);await spill('stories');
 await p.evaluate(()=>localStorage.setItem('gh.v1','{"ch":{}}'));await go('#/deck');await go('#/memories');let m=await p.evaluate(()=>GH_HOOKS.memories);ok('LOST MEMORIES: entries, two corrupted, none recovered yet',m.n>=10&&m.corrupt===2&&m.rec===0,m);
-await p.evaluate(()=>PW_SC_ORDER.forEach(n=>PW_STORE.done(n)));await go('#/deck');await go('#/memories');m=await p.evaluate(()=>GH_HOOKS.memories);ok('LOST MEMORIES: recovered after builds',m.rec>=10,m);
+await p.evaluate(()=>{PW_SC_ORDER.forEach(n=>PW_STORE.done(n));localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1},b2:{decrypted:1}}))});await go('#/deck');await go('#/memories');m=await p.evaluate(()=>GH_HOOKS.memories);ok('LOST MEMORIES: recovered after builds',m.rec>=10,m);
 ok('LOST MEMORIES: stamps RECOVERED and CORRUPTED',await p.evaluate(()=>/RECOVERED/.test(document.body.innerText)&&/CORRUPTED/.test(document.body.innerText)));await spill('memories');await shot('03-lost-memories.png');
 /* 3 trail: SEE IT WORK from the airlock */
 await go('#/deck');await go('#/hab/1/4',800);await go('#/draw/gate',1500);ok('airlock SEE IT WORK: big BACK TO BUILD',/BACK TO BUILD/.test(await backLabel()),await backLabel());await deckOnTop('draw gate');await shot('04-drawing-back-to-build.png');
