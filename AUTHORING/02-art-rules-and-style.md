@@ -27,4 +27,4 @@
 
 ## Where art lives
 - In the game: assets/art/ (title, intro, kay, hab, story).
-- All generated art, used and unused, with where each goes: art-src/ and art-src/ART-MAP.md (added in a later commit if not present yet).
+- All generated art, used and unused, with where each goes: art-src/ and art-src/ART-MAP.md.

@@ -165,7 +165,7 @@ More patches may follow.
 | PLANTS.md | Plants and payoffs |
 | AUTHORING/ | Authoring guides, character kit with reference images, exported Pages |
 | handover/ | Supporting files: plans, review packs, voice samples and picks, milestone notes, scripts, test logs, UI kit |
-| art-src/ | All generated art, used and unused, with ART-MAP.md (added next) |
+| art-src/ | All generated art, used and unused, with ART-MAP.md |
 | PATCH-LIST.md | Patches to reused/vendored code; planned items |
 
 ## 15. Earlier online Pages (Gerry's Library)

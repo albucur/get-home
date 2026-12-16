@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><clipPath id="patch"><circle cx="256" cy="256" r="232"/></clipPath></defs>
+<circle cx="256" cy="256" r="246" fill="#d8d1c2"/>
+<circle cx="256" cy="256" r="239" fill="#0a1222"/>
+<circle cx="256" cy="256" r="232" fill="#0c1730"/>
+<g clip-path="url(#patch)">
+<circle cx="256" cy="770" r="396" fill="#b8705a" fill-opacity="0.55"/>
+<circle cx="256" cy="770" r="392" fill="#8f4b3a"/>
+<polygon points="68.00,299.73 256.00,203.94 444.00,299.73 444.00,355.85 256.00,260.06 68.00,355.85" fill="#070d1a" stroke="#070d1a" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="68.00,299.73 256.00,203.94 444.00,299.73 444.00,355.85 256.00,260.06 68.00,355.85" fill="#e4ddcf" stroke-linejoin="miter"/>
+<circle cx="256" cy="148" r="48" fill="#070d1a"/>
+<circle cx="256" cy="148" r="42" fill="#4f8fd0"/>
+<clipPath id="ec"><circle cx="256" cy="148" r="42"/></clipPath>
+<circle cx="295.9" cy="187.9" r="42.8" fill="#1f4a82" fill-opacity="0.5" clip-path="url(#ec)"/>
+<ellipse cx="242.6" cy="132.9" rx="15.1" ry="9.2" transform="rotate(-35 242.6 132.9)" fill="#e3f0fc" fill-opacity="0.7"/>
+</g>
+</svg>
