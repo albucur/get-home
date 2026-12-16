@@ -66,7 +66,7 @@ await p.evaluate(()=>PW_SCX.mathTool('hoop'));await wait(250);{const h=await p.$
 const bal=await p.evaluate(()=>{const d=document.getElementById('sc-tool');PW_SCX.closeTool();PW_SCX.mathTool('bal_sab');const e=document.getElementById('sc-tool');e._set([1,4,1,2]);return e._get()});ok('pop-up balance: 1,4,1,2 balances Sabatier',bal.balanced);
 await p.evaluate(()=>PW_SCX.closeTool());
 /* decrypt hologram */
-await go('#/code',500);await p.click('#reset');await wait(200);await p.click('#next');await wait(700);ok('decrypt: hologram shows',!!(await p.$('#sc-holo')));await shot('08-decrypt.png');await layout('decrypt');
+await go('#/deck/bench',500);await p.click('#treset');await wait(200);await p.click('#tnext');await wait(700);ok('decrypt: hologram shows',!!(await p.$('#sc-holo')));await shot('08-decrypt.png');await layout('decrypt');
 await p.click('#sc-file');await wait(900);
 /* 4 drawing cards */
 for(const d of ['beam','hydraulic','circuit','gate']){await go('#/draw/'+d,300);await p.waitForFunction(()=>GH_HOOKS.draw&&GH_HOOKS.draw.ready,null,{timeout:15000}).catch(()=>{});await wait(500);

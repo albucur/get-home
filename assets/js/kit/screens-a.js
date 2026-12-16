@@ -23,13 +23,15 @@
   ['kay','KAY HOLO PANEL','States, boot, self-check'],['blocks','CODE BLOCKS','Drag the airlock rule together'],['typed','TYPED CODE','Hidden checks, run in the browser'],['calc','ROCKET EQ CALCULATOR','Mass ratio in, delta-v out']];
  const POPS=[['hoop','HOOP'],['kt','HOLE'],['dalton','PARTIAL P'],['bal_lioh','BALANCE LiOH'],['bal_photo','BALANCE GARDEN'],['bal_sab','BALANCE SABATIER'],['sin','SINE'],['ln','LN'],['vec','VECTOR'],['ellipse','ELLIPSE'],['rocket','ROCKET EQ']];
  GH.benchHTML=function(){return '<div class="eyebrow sec">TOOL BENCH \u00b7 EACH SCREEN AND POP-UP ONCE</div><div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
+   '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">TESTING \u00b7 LAW DECRYPTION</span><b>Decrypt the next build\u2019s laws, or reset</b><div class="row" style="gap:8px"><button class="b" id="tnext" type="button">FINISH NEXT BUILD (TEST)</button><button class="b" id="treset" type="button">RESET (TEST)</button></div></div>'+
    '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:34px">'+p[1]+'</button>').join('')+'</div></div></div>'};
- GH.wireBench=function(root){root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool))};
+ GH.wireBench=function(root){root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
+  const tn=root.querySelector('#tnext'),tr=root.querySelector('#treset');if(tn)tn.onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;PW_STORE.done(nx);PW_SCX.decrypted(nx,1)};if(tr)tr.onclick=()=>PW_STORE.reset()};
  /* THE CODE: Build the Suit's vault logic. Law cards only (drawings live in BLUEPRINTS); the grid scrolls inside its panel */
  GH.screen('code',{render(stage,args){
   const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=1e9;
   const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 MAIN DECK',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',home:false,
-   bar:'<span class="mono">TESTING</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><span class="mono" id="pg"></span><span style="width:70px"></span>'});
+   bar:'<span class="mono" id="pg"></span><div class="grow"></div><button class="xclose" type="button" id="cclose">\u2715 CLOSE</button><span style="width:70px"></span>'});
   F.body.style.flexDirection='column';F.body.style.gap='10px';
   F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('code')+'<div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
   stage.appendChild(F.root);
@@ -53,8 +55,7 @@
   function show(c){if(!c)return;GH.openCard(c.id)}
   function hide(){GH.closeCard()}
   
-  $('#next').onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;fresh=nx;PW_STORE.done(nx);render();X.decrypted(nx,1)};
-  $('#reset').onclick=()=>{PW_STORE.reset();fresh=null;render()};
+  $('#cclose').onclick=()=>{if(GH.backInfo())GH.back();else location.hash='#/deck'};
   const onMode=()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)};window.addEventListener('pw-scmode',onMode);
   render();
   if(args[0]){const c=PW_SC.find(x=>x.id===args[0]);if(c&&X.unlocked(c,PW_STORE.get()))show(c)}

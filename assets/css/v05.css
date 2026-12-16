@@ -39,3 +39,30 @@
 .katex.eqline{display:block;margin:8px 0 8px 14px;text-align:left}
 .reads b.eqb sub,.reads b sub{font-size:.72em}
 #sc-tool .cutline .katex-display{margin:8px 0 2px;text-align:left}
+/* M9 the pop-up standard (GH.dialog) */
+.gh-dlg{position:fixed;inset:0;z-index:900;background:rgba(5,9,18,.72);display:flex;align-items:center;justify-content:center}
+.gh-dlg .dlg{width:min(760px,92vw);max-height:88vh;overflow:auto;background:var(--gh-panel);border:1px solid var(--gh-line);border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.gh-dlg.wide .dlg{width:min(1000px,94vw)}
+.gh-dlg .dhd{display:flex;align-items:flex-start;gap:14px}.gh-dlg .dhd>div{flex:1}.gh-dlg .dtt{font-size:26px;font-weight:600;margin-top:4px}
+.gh-dlg .dft{justify-content:flex-end;gap:10px}
+.gh-dlg .reads{margin-top:4px}
+/* M11 picker */
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pk-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border:1.5px solid var(--gh-line);border-radius:10px;background:var(--gh-raised);color:var(--gh-text);cursor:pointer;font-family:var(--gh-sans)}
+.pk-it img{width:150px;height:150px;object-fit:cover;border-radius:6px}
+.pk-it .pk-ico{width:150px;height:150px;display:flex;align-items:center;justify-content:center;font:700 54px var(--gh-mono);color:var(--gh-rust);border:1px dashed var(--gh-line);border-radius:6px}
+.pk-it b{font-size:19px}.pk-it small{font:500 14px var(--gh-mono);color:var(--gh-dim);letter-spacing:.1em}
+.pk-it.wrong{opacity:.45;border-color:var(--gh-amber)}.pk-it.right{border-color:var(--gh-orange);box-shadow:var(--gh-glow-orange)}
+/* passive toast */
+.ghtoast{margin-left:12px;color:var(--gh-text)!important;opacity:1;transition:opacity .6s}.ghtoast.gone{opacity:0}
+/* M9 progress: completed and next */
+.chtile.done{border-color:var(--gh-line)}.chtile .donechk,.bdone{font:700 15px var(--gh-mono);letter-spacing:.12em;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.chtile .donechk i,.bigchk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gh-raised);border:2px solid var(--gh-text);font-style:normal;font-size:20px}
+.chtile.next{border-color:var(--gh-orange)!important;box-shadow:var(--gh-glow-orange)}
+.chtile .nextchip{font:700 13px var(--gh-mono);letter-spacing:.14em;color:var(--gh-on-orange);background:var(--gh-orange);border-radius:3px;padding:3px 6px;align-self:flex-start}
+.chplay .b.donebtn{opacity:.85}
+/* M9 law card flies into THE CODE drawer */
+#sc-holo.fly .holo{animation:ghFlyDrawer .8s ease-in forwards!important}
+@keyframes ghFlyDrawer{0%{transform:none;opacity:1}100%{transform:translate(38vw,-44vh) scale(.06) rotate(6deg);opacity:.2}}
+.flydrawer{position:fixed;right:18px;top:80px;z-index:1001;padding:10px 16px;border-radius:8px;background:var(--gh-raised);border:2px solid var(--gh-orange);color:#fff;font:700 16px var(--gh-mono);letter-spacing:.14em;box-shadow:var(--gh-glow-orange);transition:opacity .4s}
+@media (prefers-reduced-motion: reduce){#sc-holo.fly .holo{animation:none!important}}

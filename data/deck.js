@@ -3,10 +3,10 @@ window.GH_DECK={
  chapters:[
   {id:'intro',kicker:'PROLOGUE',title:'Wake, alone',sub:'Ten short scenes, about 4 minutes',builds:[],
    blurb:'Pod 4 opens nine hours early. Everyone else is asleep, KAY is dark, and the hab is about to spring a leak.',
-   play:[{label:'PLAY THE INTRO',href:'#/intro/2'},{label:'TITLE CARD',href:'#/intro/1'}]},
+   play:[{label:'PLAY THE INTRO',href:'#/intro/2',intro:1},{label:'TITLE CARD',href:'#/intro/1',alt:1}]},
   {id:'hab',kicker:'LEG 1 \u00b7 THE HAB',title:'Hull Breach, then Breathe',sub:'Builds 1 and 2',builds:[1,2],
    blurb:'Seal a split hab wall that wants to run its whole length, then stop a scrubber fan that can\u2019t make up its mind.',
-   play:[{label:'BUILD 1 \u00b7 HULL BREACH',href:'#/hab/1/1'},{label:'BUILD 2 \u00b7 BREATHE',href:'#/hab/2/1'}]},
+   play:[{label:'BUILD 1 \u00b7 HULL BREACH',href:'#/hab/1/1',build:1},{label:'BUILD 2 \u00b7 BREATHE',href:'#/hab/2/1',build:2}]},
   {id:'power',soon:true,kicker:'LEG 2',title:'Keep the Lights On',sub:'Build 3 \u00b7 not built yet',builds:[3]}
  ],
  intro:{

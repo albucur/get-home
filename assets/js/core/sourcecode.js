@@ -373,7 +373,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   const o=document.createElement('div');o.id='sc-holo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Law decrypted');
   o.innerHTML='<div class="holo"><div class="scan"></div><div class="hd1">LAW DECRYPTED</div><div class="sub">'+cards.length+' new file'+(cards.length>1?'s':'')+' for THE CODE</div>'+
    '<div class="hbody"><div class="mini"></div><p class="vera"><b>KAY</b>'+esc((PW_SC_KAY||{})[n+'.'+k]||'Decrypted.')+'</p></div><div class="morehint" aria-hidden="true">MORE BELOW ▾</div>'+
-   '<div class="row"><a class="btn" href="#/code/'+cards[0].id+'">OPEN THE CODE</a><button class="btn primary" type="button" id="sc-file">FILE IT</button></div></div>';
+   '<div class="row"><a class="btn" href="#/code/'+cards[0].id+'">OPEN THE CODE</a><button class="btn primary" type="button" id="sc-file">ADD TO THE CODE</button></div></div>';
   document.body.appendChild(o);
   const mini=o.querySelector('.mini');
   cards.forEach(c=>{const d=document.createElement('div');d.className='mc k-'+c.kind;d.innerHTML='<span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><b>'+esc(c.title)+'</b><div class="me"></div>';
@@ -383,8 +383,10 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   const unlock=()=>{document.documentElement.style.overflow=lock};
   o.querySelector('#sc-file').onclick=()=>{
    const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   unlock();if(rm){o.remove();return}
-   o.classList.add('fly');setTimeout(()=>o.remove(),750)};
+   unlock();const fd=document.createElement('div');fd.className='flydrawer';fd.setAttribute('role','status');fd.textContent='+'+cards.length+' IN THE CODE · MAIN DECK';
+   const show=()=>{document.body.appendChild(fd);setTimeout(()=>{fd.style.opacity='0'},1400);setTimeout(()=>fd.remove(),1900)};
+   if(rm){o.remove();show();return}
+   o.classList.add('fly');setTimeout(show,450);setTimeout(()=>o.remove(),800)};
  }
  function watch(){
   const lk=buildKey();if(!lk||!window.PW_STORE)return;

@@ -219,13 +219,15 @@
     st.runs=(st.runs||0)+1;if(why!=='pass')st.fails=(st.fails||0)+1;save();
     $('#rr').textContent='FAN SWITCHED '+r.sw+' TIMES \u00b7 PEAK '+fmt(Math.round(r.max))+' ppm';$('#rr').className='mono'+(why==='pass'?'':' warn');
     addLines([{t:'k',x:why==='pass'?X.pass:X[why]}]);
-    if(X.mode===1||why==='pass'){st.ok=1;save();ok()}
+    if(X.mode===1||why==='pass'){st.ok=1;save();ok();if(X.mode===2)hyst()}
     if(X.mode===2&&why!=='pass'&&st.fails>=3&&X.kayVals)kv();hk();return res};
+   /* hysteresis: the word is first used here, so its card is offered here (M10) */
+   function hyst(){if($('#hy'))return;$('#kv').insertAdjacentHTML('beforeend','<a class="b pri h-tool" id="hy" href="#/draw/hyst">WHAT IS HYSTERESIS? SEE THE CARD \u25b8</a>');GH.hook('hyst',{offered:true})}
    function kv(){$('#kv').innerHTML='<button class="b h-tool" id="kvb" type="button">STUCK? TRY KAY\u2019S NUMBERS</button>';$('#kvb').onclick=()=>A.useKay()}
    A.useKay=()=>{Object.entries(X.kayVals).forEach(([k,v])=>A.set(k,v));vs();addLines([{t:'k',x:'Try '+fmt(X.kayVals.FAN_ON_AT)+' and '+fmt(X.kayVals.FAN_OFF_AT)+'. Then work out why they work.'}])};
    A.vals=()=>Object.assign({},vals);
    $('#rn').onclick=()=>A.run();code();vs();graph(null);
-   if(st.ok)ok();else prompt(X.mode===1?'SET THE NUMBER AND RUN':'SET BOTH NUMBERS AND RUN');if(X.mode===2&&(st.fails||0)>=3&&!st.ok)kv()};
+   if(st.ok){ok();if(X.mode===2)hyst()}else prompt(X.mode===1?'SET THE NUMBER AND RUN':'SET BOTH NUMBERS AND RUN');if(X.mode===2&&(st.fails||0)>=3&&!st.ok)kv()};
 
   /* FIELD TEST (build 2): faults and fixes, 48 hours of CO2 */
   K.field=()=>{const X=S.field,on=st.f=st.f||{};
@@ -242,10 +244,17 @@
     $$('[data-f]').forEach(b=>b.onclick=()=>A.toggle(b.dataset.f));return r}
    A.toggle=k=>{on[k]=!on[k];save();const r=draw();if(!r.holds)st.tipped=1;
     const all3=X.faults.every(f=>on[f.k]);
-    if(all3&&r.holds){if(!done){addLines([{t:'k',x:X.pass}]);st.ok=1;save();ok('FIELD TEST PASSED')}}
+    if(all3&&r.holds){if(!done){addLines([{t:'k',x:X.pass}]);st.ok=1;save();ok('FIELD TEST PASSED');resBtn();A.result()}}
     else if(!r.holds){const L=$('#hl');if(!L.dataset.said){addLines([{t:'k',x:r.blind?X.stuck:X.tip}]);L.dataset.said=1}}
     hk();return r};
-   A.sim=()=>sim();draw();if(st.ok)ok();else prompt('SWITCH ON ALL THREE FAULTS, THEN FIX IT')};
+   /* closing beat (M9): KAY's result and a validation pop-up before the stories */
+   function resBtn(){if($('#frb'))return;$('#rd').insertAdjacentHTML('afterend','<div class="row" style="margin-top:10px"><button class="b pri" id="frb" type="button">FIELD TEST RESULT</button></div>');$('#frb').onclick=()=>A.result()}
+   A.result=()=>{const Cl=X.close,scr=(load().b2||{}).scrub||st.scrub,T=S.trade,opt=(B.stages.find(x=>x.kind==='trade')||{}).trade,o=opt&&opt.options.find(x=>x.k===scr);
+    const fx=X.fixes.filter(f=>on[f.k]).map(f=>E(f.x));
+    GH.dialog({id:'fieldresult',kicker:Cl.kicker,title:Cl.title,kay:Cl.kay,
+     html:'<div class="reads"><span>faults survived</span><b>'+X.faults.filter(f=>on[f.k]).length+' of '+X.faults.length+'</b><span>backups that saved it</span><b>'+(fx.join('<br>')||'none')+'</b><span>your scrubber</span><b>'+(o?E(o.name):'not picked yet')+'</b><span>CO₂ over 48 hours</span><b>stays under the alarm</b></div><p class="lead" style="margin-top:10px">'+E(Cl.why)+'</p>',
+     buttons:[{label:Cl.next+' ▸',pri:true,onClick:()=>{location.hash=nextHref()}}]})};
+   A.sim=()=>sim();draw();if(st.ok){ok();resBtn()}else prompt('SWITCH ON ALL THREE FAULTS, THEN FIX IT')};
 
   (K[S.kind]||K.watch)();hk();
   return {leave(){timers.forEach(clearTimeout)}};
