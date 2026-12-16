@@ -77,6 +77,11 @@ Title card, demo deck, THE CODE (now 15 cards: 10 law cards and 5 drawing cards)
 10. Tap each video link (opens YouTube in a new tab).
 11. Earlier milestones: the intro (visor, breaker, tape), the deck, THE CODE, pop-up knobs, the circuit and gate drawings, code blocks and typed code.
 
+## Content Review: THE master file (Tue Dec 15 2026, late evening ET)
+- **docs/content-review.docx is THE master file** (content-review.md is the same text for bots). Gerry asked for one master file after Draft 8 turned out to have a different structure and to have dropped Draft 7 content, the branch walk above all. Content Review is built on the Draft 7 structure, keeps the full branch walk, and merges in every Draft 8 decision. 51 pages, with a contents list.
+- Draft 8 is superseded: a note at the top of docs/outline-draft-8.md says so. The file is kept.
+- Planning only; no app change, nothing published.
+
 ## Outline Draft 8 (Tue Dec 15 2026, evening ET)
 - Master project outline Draft 8 written for Gerry's review: docs/outline-draft-8.docx (and .md for bots). Planning only; no app change, nothing published.
 - PLANTS.md: Leg 2 wording, new plant 14 ("Then we get all four of you home.").

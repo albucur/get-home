@@ -1,3 +1,5 @@
+> **Superseded.** Draft 8 is no longer the master file. The one master file is **Content Review** (content-review.docx for Gerry, content-review.md for bots), built on the Draft 7 structure with everything from Draft 8 merged in. This file is kept for the record.
+
 # GET HOME: master project outline, Draft 8
 
 For Gerry's review. Tuesday, Dec 15, 2026 (ET). This is the whole project in one file: the premise, the cast, the world and its look, the intro, every Leg and builds 1 to 14 with their teaching threads and stories, the game systems, the clue trail, and how the work is produced. It replaces Draft 7 ("GET HOME: content review") as the master outline and brings back the full detail of Draft 6 ("mission map") that Draft 7 left out.
