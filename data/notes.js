@@ -1,0 +1,18 @@
+/* AVI'S NOTES (M13): sticky notes Avi files at key moments, in his own voice. Two kinds:
+   clue: something he noticed that doesn't add up yet (only plants the player has actually seen, never later ones);
+   take: one plain line per key idea, filed when the build that teaches it is done.
+   at: when the note is filed. {leave:'#/intro/5'} when the player leaves that screen, {enter:'#/memories'} when they open it, {build:n} when build n is done.
+   leg: which Leg (code: chapter id) the note belongs to. The Leg's recap (data/deck.js recap.from) pins them. */
+window.GH_NOTES=[
+ {id:'c_mom',leg:'intro',kind:'clue',at:{leave:'#/intro/2'},text:'Mom\u2019s stretch reminder played in the middle of an alarm. Who schedules a stretch nag for that? Something\u2019s off with the scheduler.'},
+ {id:'c_mem',leg:'intro',kind:'clue',at:{leave:'#/intro/5'},text:'KAY: memory scrambled, pieces missing at random, reasoning fine. So trust her math. Check her facts.'},
+ {id:'c_98',leg:'intro',kind:'clue',at:{leave:'#/intro/5'},text:'KAY said 98 kPa. The dial by the hatch says 88. She told me to check her, and she was off by ten.'},
+ {id:'c_four',leg:'intro',kind:'clue',at:{leave:'#/intro/6'},text:'KAY\u2019s promise: \u201call four of you home.\u201d Mom, Dad, the surgeon, me. Holding her to it.'},
+ {id:'c_req',leg:'hab',kind:'clue',at:{leave:'#/hab/1/9'},text:'Design review, step 1: question every requirement. REQ-HAB-004 says 88 kPa. Owner: blank. Who picked 88?'},
+ {id:'c_log',leg:'hab',kind:'clue',at:{enter:'#/memories'},text:'Two descent log fragments in KAY\u2019s memory, both corrupted. One is a voice. She can\u2019t tell who\u2019s talking.'},
+ {id:'t_hoop',leg:'hab',kind:'take',at:{build:1},text:'Pressure walls split along their length: hoop stress is twice axial.'},
+ {id:'t_corner',leg:'hab',kind:'take',at:{build:1},text:'Sharp corners multiply stress. Cut round holes, bond round patches.'},
+ {id:'t_and',leg:'hab',kind:'take',at:{build:1},text:'Airlock logic is AND, not OR: inner door shut AND pressure equal. Then the outer door opens.'},
+ {id:'t_hyst',leg:'hab',kind:'take',at:{build:2},text:'A fan that flips on and off needs a gap: on high, off low, gap wider than the sensor\u2019s wobble. That\u2019s hysteresis.'},
+ {id:'t_pp',leg:'hab',kind:'take',at:{build:2},text:'Each gas in the air pushes for itself. That\u2019s partial pressure.'}
+];

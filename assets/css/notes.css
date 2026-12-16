@@ -1,0 +1,24 @@
+/* AVI'S NOTES (M13): paper notes in muted amber and rust on navy, slightly rotated, handwritten-style text. No green. */
+.nboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:22px 20px;padding:10px 6px 18px}
+.anote{position:relative;padding:22px 18px 16px;border-radius:3px;color:#1d2436;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 -14px 18px rgba(0,0,0,.06);min-height:120px}
+.anote.take{background:linear-gradient(175deg,#e3c387,#d4ac68)}
+.anote.clue{background:linear-gradient(175deg,#dba383,#c98a68)}
+.anote p{margin:6px 0 0;font:500 20px/1.32 'Bradley Hand','Segoe Print','Patrick Hand','Comic Neue','Chalkboard SE',cursive;letter-spacing:.005em}
+.anote .nk{font:800 11px var(--gh-mono,ui-monospace,monospace);letter-spacing:.14em;color:#4a3524;opacity:.85}
+.anote .pin{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0c9a8,#9a4e2c 70%);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.nempty{margin:30px 6px;font-size:var(--gh-body,21px);color:var(--gh-faint)}
+.nrecap{color:var(--gh-text);text-decoration:underline}
+.rcwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;height:100%;min-height:0;padding:6px 4px}
+.rcboard{display:flex;flex-wrap:wrap;gap:18px 16px;align-content:flex-start;align-items:flex-start;overflow-y:auto;padding:12px 10px;min-height:0;background:rgba(10,18,36,.55);border:1.5px solid var(--gh-line,#2a3a5f);border-radius:12px}
+.rcboard .anote{flex:none;width:calc(50% - 8px);box-sizing:border-box;min-height:96px;padding:18px 14px 12px}.rcboard .anote p{font-size:18px}
+.rcpanel{overflow-y:auto;min-height:0;padding:14px 18px;background:linear-gradient(160deg,var(--gh-raised,#16223d),var(--gh-panel,#0e1830));border:1.5px solid var(--gh-line,#2a3a5f);border-radius:12px}
+.rcavi{font-size:var(--gh-body,21px);line-height:1.4;margin:8px 0}
+.rcq,.rcpast{margin-top:14px;padding-top:10px;border-top:1px solid var(--gh-hair,#22314f)}
+.rcpast{opacity:.75}
+.rcqq{font-size:var(--gh-body,21px);font-weight:600;margin:6px 0 10px}
+.rcopts{display:flex;flex-direction:column;gap:8px}
+.rcopt{text-align:left;justify-content:flex-start;font-size:19px}
+.rcopt.no{border-color:#e0a040!important;color:#e0a040!important}
+.rcopt.yes{border-color:var(--gh-text,#dfe7f5)!important}
+.rcfb{font-size:19px;margin:10px 0 0;min-height:1.3em}.rcfb.warn{color:#e0a040}.rcfb.good{color:var(--gh-text,#dfe7f5)}
+.rcdone{margin-top:16px}

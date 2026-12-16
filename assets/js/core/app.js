@@ -41,10 +41,10 @@ window.GH=(function(){
  const TK='gh.trail';let navBack=false;
  function trail(){try{return JSON.parse(sessionStorage.getItem(TK))||[]}catch(e){return []}}
  function setTrail(t){try{sessionStorage.setItem(TK,JSON.stringify(t.slice(-40)))}catch(e){}}
- const LIBS={code:'THE CODE',blueprints:'BLUEPRINTS',stories:'ORIGIN STORIES',memories:'LOST MEMORIES'};
+ const LIBS={code:'THE CODE',blueprints:'BLUEPRINTS',stories:'ORIGIN STORIES',memories:'LOST MEMORIES',notes:'NOTES'};
  function fam(h){const id=(h||'').replace(/^#\/?/,'').split('/')[0]||'title';
   if(id==='title'||id==='deck')return 'home';if(LIBS[id])return 'lib';return id}
- const BACKLABEL={hab:'BACK TO BUILD',intro:'BACK TO INTRO',story:'BACK TO STORY',draw:'BACK TO BLUEPRINT',lib:'BACK TO LIBRARY',home:'BACK TO DECK'};
+ const BACKLABEL={recap:'BACK TO RECAP',hab:'BACK TO BUILD',intro:'BACK TO INTRO',story:'BACK TO STORY',draw:'BACK TO BLUEPRINT',lib:'BACK TO LIBRARY',home:'BACK TO DECK'};
  function prevEntry(){const t=trail();return t.length>=2?t[t.length-2]:null}
  function backInfo(){const p=prevEntry();if(!p)return null;const f=fam(p.h);let label=BACKLABEL[f]||'BACK';
   if(f==='lib'){const id=p.h.replace(/^#\/?/,'').split('/')[0];label='BACK TO '+LIBS[id]}return {h:p.h,label}}

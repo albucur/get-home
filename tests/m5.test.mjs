@@ -28,7 +28,7 @@ ok('deck: no Demo anywhere',!/demo/i.test(await p.evaluate(()=>document.body.inn
 await go('#/deck/hab');d=await p.evaluate(()=>GH_HOOKS.deck);
 const hab=await p.evaluate(()=>({mini:document.querySelectorAll('.chpage .mini').length,stories:[...document.querySelectorAll('.chpage .stile2')].map(a=>a.getAttribute('href')),lib:document.querySelectorAll('.libbar .drawer').length,builds:[...document.querySelectorAll('.chpage .mini.locked b')].map(b=>b.textContent)}));
 ok('chapter hab: only its stories (5)',hab.stories.length===5,hab.stories);ok('chapter hab: laws and blueprints of builds 1-2 only',hab.mini>=8&&hab.builds.every(t=>/build (1|2) /.test(t)),hab);
-ok('chapter hab: four wide library buttons',hab.lib===4);await spill('chapter hab');await shot('01-main-deck-hab.png');
+ok('chapter hab: five wide library buttons',hab.lib===5);await spill('chapter hab');await shot('01-main-deck-hab.png');
 await go('#/deck/intro');ok('chapter intro: no stories listed',await p.evaluate(()=>!document.querySelector('.chpage .stile2')));
 /* 2 libraries */
 await go('#/code',800);let c=await p.evaluate(()=>GH_HOOKS.code);ok('THE CODE: law cards only, one scrolling list',c&&c.pages===1&&c.shown===c.total&&await p.evaluate(()=>![...document.querySelectorAll('#cards .sc-card')].some(e=>e.classList.contains('k-draw'))),c);

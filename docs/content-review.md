@@ -687,11 +687,11 @@ The ascent climbs to Mars orbit and docks with the Argo. The docking carries the
 
 | Library | What it holds | Status |
 |---|---|---|
-| **THE CODE** | Law cards tagged "Engineering from first principles": an equation (KaTeX) with a basic functional diagram. One scrolling list. LITE / DEEP switch as in Build the Suit. | Live; law cards only, since M5 moved the drawings to Blueprints |
+| **THE CODE** | A Units section (Pa, kPa, MPa, N, kg, J, W, ppm, mm, sol; every unit in running text is tappable, v05). Law cards tagged "Engineering from first principles": an equation (KaTeX) with a basic functional diagram. One scrolling list. LITE / DEEP switch as in Build the Suit. | Live; law cards only, since M5 moved the drawings to Blueprints |
 | **Blueprints** | Drawing cards: basic engineering drawings such as force on a plate, pressure in a hydraulic line, circuits and logic gates, with live diagrams. | Live |
 | **Origin Stories** | Real engineering stories on the story slider, each with sources. | Live (five Leg 1 stories) |
 | **KAY's Lost Memories** (on screen LOST MEMORIES) | Sources, footnotes and links, and the Evening Stream videos, each stamped RECOVERED as it unlocks. Descent-log clues sit in the same collection in amber, marked corrupted. | Live, with two placeholder corrupted fragments |
-| **Avi's Log** (follows the player-name variable) | End-of-Leg recaps of what was figured out, such as "Leg 1 · Pressure" or "Gate Logic": the learning outcomes, never called that. Written for the player, short, in Avi's voice. Each page starts blank and fills in after 2 or 3 quick checks (recall, a ballpark, which law). Later KAY pop-quizzes old pages when a new build needs them. | Planned for the next plan; room left for the fifth drawer |
+| **AVI'S NOTES** (fifth drawer; follows the player-name variable) | A sticky-note board of slightly rotated paper notes (muted amber and rust on navy, handwritten style) in Avi's voice. Two kinds: **clue notes** ("DOESN'T ADD UP": only plants the player has actually seen) and **take-away notes** ("GOT IT": one plain line per key idea). Notes file themselves at key moments with a quiet bottom-bar note, "Avi filed a note" (no orange, no pulse), and are kept in the save. | **Live** (v05, M13) |
 
 **Navigation.** Every Back and Close returns exactly where the player came from. Big ◀ BACK TO BUILD where needed, and a big ✕ CLOSE on every pop-up. The last panel of a story, and the last stage of a build, offers what comes next. "Demo" and "Beat" are gone from the screens; "Watch before tomorrow" is now **Evening Stream**.
 
@@ -701,7 +701,11 @@ The ascent climbs to Mars orbit and docks with the Argo. The docking carries the
 
 **Player name.** One setting, default Avi, used by every line that names him. The name prompt is not built yet.
 
-**Sticky-note clue board (idea, not decided).** A board in Avi's bunk where clues are pinned as they are found, so players can piece the mystery together. The interface kit has a paper reminder-note style that could serve.
+**Avi's Notes: what gets filed, and when (Live, M13).** Leg 1 and the prologue file eleven notes:
+- Clue notes: Mom's stretch reminder playing mid-alarm (leaving intro beat 2); KAY's scrambled memory, and 98 kPa said vs 88 on the dial (leaving beat 5); "all four of you home" (leaving beat 6); the design review's "question every requirement", REQ-HAB-004 with a blank owner (leaving build 1's review); the two corrupted descent-log fragments (opening Lost Memories). The heartbeat count is not shown in Leg 1, so it is not a note.
+- Take-away notes (filed when the build is done): hoop stress is twice axial, so walls split along their length; sharp corners multiply stress; the airlock interlock is AND, not OR; hysteresis, a gap wider than the sensor's wobble; partial pressure, each gas pushes for itself.
+
+**End-of-Leg recap (Live, M13).** When a Leg's builds are done, its tile offers LEG 1 RECAP as the orange next step. The recap pins that Leg's notes (Leg 1 also pins the prologue's), gives Avi's short recap in his own words, then two quick tap checks (which way a pressure tank splits; how wide the fan's gap should be). A wrong tap gets an amber hint and stays; when both are right the Leg shows COMPLETED with the big check, and the Main Deck moves the orange on. The recap is data-driven (a recap field on each Leg), so every later Leg gets one by adding its words.
 
 ## 20. The descent-log mystery
 
@@ -739,6 +743,8 @@ Every planted clue or setup: where it is planted, where it pays off, and its sta
 | 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avi face the same kind of call | Proposal from Draft 6; ties to the descent-log trail |
 | 16 | The Argo / Odyssey pun: "We signed up for that story. Turns out we're in the Odyssey." | Intro beat 6 (KAY names the Argo, the one ship) | Build 5's Odysseus and Nostos gag ("Nostos" means homecoming) | **Live** in the intro (v05); payoff planned, not built |
 | 17 | Kestrel name beat: the falcon that hangs still in the wind; "the hanging-still part needed better radar" | Window beat or the first walk to the lander (to confirm) | The descent-log mystery (the degraded radar) | Proposed draft, not built |
+| 18 | AVI'S NOTES clue notes: the prologue and Leg 1 plants (scheduler, scrambled memory, 98 vs 88, "all four", REQ-HAB-004 owner blank, the corrupted descent log) are filed as "DOESN'T ADD UP" notes | Intro beats 2, 5 and 6; build 1's design review; Lost Memories | Each note's own payoff (plants 1, 9, 12, 13, 14); the board lets the player piece the mystery together | **Live** (v05, M13) |
+| 19 | End-of-Leg recaps: the notes are pinned and two quick checks close the Leg | Leg 1 recap | Every later Leg gets its own recap; old notes can come back when a new build needs them | **Live** for Leg 1 (v05, M13) |
 
 ## 22. Stories and Evening Stream
 
@@ -835,7 +841,7 @@ A section-by-section check that nothing from the Draft 7 Page was lost in the me
 3) **88 kPa vs Earth pressure for the doubler.** The plan said the doubler is tested at "Earth pressure"; the app tests it at cabin pressure, 88 kPa, and the design review asks "Who asked for 88?" Is that OK?
 4) **Logotype.** Which type style for the title logotype?
 5) **Closing Mom line.** Which Mom line closes the trailer?
-6) **Sticky-note clue board.** Build it, or keep clues only in Lost Memories?
+6) **Sticky-note clue board.** Settled: built as AVI'S NOTES (v05). Should later Legs also pin KAY's quiz questions on old notes, as once planned for the Log?
 7) **Teaser vs trailer.** Both, teaser first, as recommended?
 8) **Buckling build.** Landing legs and the buckling card: ascent build 11 or 13?
 9) **Sleepers.** Use the real range (about 20–30% less than resting) as a given value, or round it to one number?

@@ -8,10 +8,10 @@
  GH.isSeen=k=>!!seen()[k];
  const TABS=[['deck','LEGS'],['code','THE CODE'],['blueprints','BLUEPRINTS'],['stories','ORIGIN STORIES'],['memories','LOST MEMORIES']];
  GH.tabs=function(cur){return '<nav class="dtabs" role="tablist">'+TABS.map(t=>'<a class="dtab'+(t[0]===cur?' on':'')+'" role="tab" aria-selected="'+(t[0]===cur)+'" href="#/'+t[0]+'" data-tab="'+t[0]+'">'+t[1]+'</a>').join('')+'<span class="grow"></span><span class="dmission"><img src="assets/art/title/patch.png" alt="Nostos mission patch"><span>MISSION NOSTOS</span></span></nav>'};
- /* the drawers: a bottom row of wide library entry points. Built for five: a player's log of end-of-leg take-aways is planned as the fifth (not built). */
+ /* the drawers: a bottom row of wide library entry points. The fifth is AVI'S NOTES (M13, notes.js), named after the player. */
  GH.libButtons=function(){const st=PW_STORE.get(),laws=PW_SC.filter(c=>c.kind!=='draw'),bps=PW_SC.filter(c=>c.kind==='draw'),M=GH.memories();
   const n=(L)=>L.filter(c=>PW_SCX.unlocked(c,st)).length+' of '+L.length+' decrypted';
-  const D=[['code','THE CODE','All the laws \u00b7 '+n(laws)],['blueprints','BLUEPRINTS','Live drawings \u00b7 '+n(bps)],['stories','ORIGIN STORIES',Object.keys(GH_STORIES).length+' true stories'],['memories','LOST MEMORIES',M.filter(m=>m.rec).length+' of '+M.length+' recovered']];
+  const D=[['code','THE CODE','Laws \u00b7 '+n(laws).replace(' decrypted','')],['blueprints','BLUEPRINTS','Drawings \u00b7 '+n(bps).replace(' decrypted','')],['stories','ORIGIN STORIES',Object.keys(GH_STORIES).length+' true stories'],['memories','LOST MEMORIES',M.filter(m=>m.rec).length+' of '+M.length+' recovered'],['notes',GH.NAME.toUpperCase()+'\u2019S NOTES',(GH.notesFiled?GH.notesFiled().length:0)+' notes filed']];
   return '<div class="libbar" role="navigation" aria-label="Libraries">'+D.map(t=>'<a class="drawer" href="#/'+t[0]+'" data-drawer="'+t[0]+'"><span class="dh"></span><b>'+t[1]+'</b><small>'+E(t[2])+'</small></a>').join('')+'</div>'};
  const unlocked=c=>PW_SCX.unlocked(c,PW_STORE.get());
  /* progress (M9): a build is done when its laws are decrypted in play; the prologue when the intro hands off; a leg when all its builds are done
