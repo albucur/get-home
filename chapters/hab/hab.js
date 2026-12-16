@@ -30,20 +30,22 @@
   function prompt(x){$('#prompt').textContent=x||''}
   function ok(p){done=true;$('#next').disabled=false;prompt(p||'');hk()}
   /* shared pieces */
-  const art=a=>a?'<div class="art h-art" style="width:'+a.w+'px;height:'+a.h+'px"><img src="'+a.src+'" alt=""><span class="tg">'+E(a.tag||'')+'</span></div>':'';
+  /* art: big=true sizes it to the display area (landscape fills the 640 px column, portrait 560 px tall); source art is 1152-1280 px, so nothing is upscaled past its pixels */
+  const art=(a,big)=>{if(!a)return '';if(big){const cap=big==='q'?400:big==='s'?200:big==='t'?300:560,k=Math.min(a.h>a.w?cap/a.h:640/a.w,cap/a.h);a=Object.assign({},a,{w:Math.round(a.w*k),h:Math.round(a.h*k)})}return '<div class="art h-art'+(big?' big':'')+'" style="width:'+a.w+'px;height:'+a.h+'px"><img src="'+a.src+'" alt=""><span class="tg">'+E(a.tag||'')+'</span></div>'};
   const bars=pv=>'<div class="h-bars" id="hbars">'+GH.bars(GH.state(),pv||null,LAB)+'</div>';
+  /* the dialogue panel scrolls inside itself (MORE cue at the bottom) and sticks to the newest line */
   function addLines(arr){const L=$('#hl');if(!L)return;arr.forEach(b=>L.insertAdjacentHTML('beforeend',GH.line(b)));fit()}
-  function fit(){const L=$('#hl');if(!L)return;for(const fs of [18,17,16,15]){L.style.fontSize=fs+'px';if(L.scrollHeight<=L.clientHeight+1)return}
-   let k=0;while(L.scrollHeight>L.clientHeight+1&&L.querySelectorAll('.ln').length>2){L.querySelector('.ln').remove();k++}
-   if(k&&!L.querySelector('.h-more'))L.insertAdjacentHTML('afterbegin','<p class="h-more mono">EARLIER LINES ABOVE \u00b7 BACK REPLAYS THE STAGE</p>')}
-  function layout(leftHTML,rightHTML,o){o=o||{};F.body.innerHTML='<div class="h-left'+(o.wide?' wide':'')+'">'+leftHTML+'</div><div class="h-right">'+(o.bars?bars():'')+(o.rtop||'')+'<div class="h-lines" id="hl"></div>'+(rightHTML||'')+'</div>'}
+  function fit(){const L=$('#hl');if(!L)return;GH.scroller(L).toEnd()}
+  function layout(leftHTML,rightHTML,o){o=o||{};const L='<div class="h-lines" id="hl"></div>';
+   F.body.innerHTML=o.linesLeft?'<div class="h-left'+(o.wide?' wide':'')+'">'+leftHTML+L+'</div><div class="h-right">'+(o.bars?bars():'')+(rightHTML||'')+'</div>'
+    :'<div class="h-left'+(o.wide?' wide':'')+'">'+leftHTML+'</div><div class="h-right">'+(o.bars?bars():'')+(o.rtop||'')+L+(rightHTML||'')+'</div>'}
   function chips(id,opts,cur,label){return '<div class="h-chips" id="'+id+'">'+(label?'<div class="eyebrow">'+E(label)+'</div>':'')+opts.map(o=>'<button class="chipbtn'+(String(cur)===String(o.k)?' on':'')+'" type="button" data-k="'+E(String(o.k))+'"'+(cur!=null?' disabled':'')+'>'+E(o.x)+'</button>').join('')+'</div>'}
   function hk(){GH.hook('hab',{b:bn,s:sn,n:N,kind:S.kind,id:S.id,done,get state(){return JSON.parse(JSON.stringify(st))},get budget(){return GH.state()},next:()=>$('#next').click(),back:()=>{location.hash=backHref()},do:A,
-   get overflow(){const L=$('#hl');return L?L.scrollHeight-L.clientHeight:0}})}
+   get overflow(){const L=$('#hl');return L&&!L.classList.contains('scrollp')?L.scrollHeight-L.clientHeight:0},get scrolls(){const L=$('#hl');return !!(L&&L.classList.contains('scrollp'))}})}
 
   const K={};
   /* TALK: lines, then a Socratic multiple choice with KAY. Every answer is logged and the story goes on. */
-  K.talk=()=>{const Q=S.ask;layout(art(S.art),'<div id="qa"></div>');addLines(S.lines);
+  K.talk=()=>{const Q=S.ask;layout(art(S.art,'q')+'<div id="qa" class="h-qa"></div>','');addLines(S.lines);
    const draw=()=>{$('#qa').innerHTML='<p class="h-q">'+E(Q.q)+'</p>'+chips('ch',Q.opts,st[Q.save]);$$('#ch [data-k]').forEach(b=>b.onclick=()=>A.pick(b.dataset.k))};
    A.pick=k=>{if(st[Q.save]!=null)return;const o=Q.opts.find(x=>String(x.k)===String(k));st[Q.save]=o.k;save();draw();addLines([{t:'a',x:o.x},{t:'k',x:o.r}].concat(Q.after?[{t:'k',x:Q.after}]:[]));ok()};
    draw();if(st[Q.save]!=null){const o=Q.opts.find(x=>String(x.k)===String(st[Q.save]));addLines([{t:'a',x:o.x},{t:'k',x:o.r}]);ok()}else prompt('PICK AN ANSWER')};
@@ -74,7 +76,7 @@
 
   /* FERMI: ballpark first, then the working */
   K.fermi=()=>{const X=S.fermi;
-   layout('<div class="pnl"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:6px">'+E(X.q)+'</p></div><div class="fopts" id="fo"></div><div class="pnl fwork" id="fw"></div><div id="tl"></div>','',{rtop:art(S.art)});
+   layout('<div class="h-frow">'+art(S.art,'s')+'<div class="pnl"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:6px">'+E(X.q)+'</p></div></div><div class="fopts" id="fo"></div><div class="pnl fwork" id="fw"></div><div id="tl"></div>','');
    addLines(S.lines);
    const near=v=>Math.abs(Math.log10(v/X.answer))<0.5;
    const draw=()=>{const g=st.fermi;$('#fo').innerHTML=X.opts.map(v=>'<button class="fopt'+(g===v?' on':'')+(g!=null&&near(v)?' right':'')+'" type="button" data-v="'+v+'"'+(g!=null?' disabled':'')+'>~ '+fmt(v)+' '+E(X.unit)+'</button>').join('');
@@ -130,8 +132,8 @@
 
   /* TRADE-OFF: three designs, each costing time and materials. Change your mind any time; the cost is refunded. */
   K.trade=()=>{const T=S.trade;let pick=st[T.save]?T.options.find(o=>o.k===st[T.save]):null;
-   layout(art(S.art)+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:'Pick one, then commit. You can change your mind; the bars give the cost back.','kay_neutral.jpg')+'</div><div class="row"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><span class="mono" id="cmm"></span></div>',
-    '<div class="opts h-opts" id="opts"></div>',{bars:true});
+   layout(art(S.art,'t')+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:'Pick one, then commit. You can change your mind; the bars give the cost back.','kay_neutral.jpg')+'</div><div class="row"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><span class="mono" id="cmm"></span></div>',
+    '<div class="opts h-opts" id="opts"></div>',{bars:true,linesLeft:true});GH.scroller($('#opts'));
    addLines(S.lines);let sel=pick;
    function draw(){const pv=sel&&sel!==pick?{time:sel.time-(pick?pick.time:0),mat:sel.mat-(pick?pick.mat:0)}:null;$('#hbars').innerHTML=GH.bars(GH.state(),pv,LAB);
     $('#opts').innerHTML=T.options.map(o=>'<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">LATER: '+E(o.later)+'</p></button>').join('');
@@ -186,16 +188,16 @@
 
   /* DESIGN REVIEW + LAW DECRYPTED: lines follow the branch the player took */
   K.decrypt=()=>{const choice=(bn===1?st.design:st.scrub)||'A',G=S.guessBack[st.guess];
-   layout(art(S.art)+(G?'<div class="pnl"><div class="eyebrow">YOUR FIRST GUESS, LOGGED ON SOL '+bn+'</div><p class="lead" style="margin-top:4px">'+E(G)+'</p></div>':''),
+   layout(art(S.art,true)+(G?'<div class="pnl"><div class="eyebrow">YOUR FIRST GUESS, LOGGED ON SOL '+bn+'</div><p class="lead" style="margin-top:4px">'+E(G)+'</p></div>':''),
     (S.unlock?'<div class="unlock">'+E(S.unlock)+'</div>':'')+'<div class="row"><button class="b pri" id="dc" type="button">DECRYPT THE LAWS</button><span class="mono" id="dm"></span></div>');
    addLines(S.lines[choice]||S.lines.A);
    A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dm').textContent='FILED IN THE CODE';ok('LAWS FILED IN THE CODE')};
    $('#dc').onclick=()=>A.decrypt();if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
 
-  /* WATCH BEFORE TOMORROW: real, checked links only; an empty slot says TBD */
+  /* EVENING STREAM: the night picture large on the left; real, checked links only; an empty slot says TBD */
   K.watch=()=>{const V=S.videos||[];
-   layout('<div class="pnl"><div class="eyebrow">WATCH BEFORE TOMORROW</div><div class="vids">'+(V.length?V.map(v=>'<a class="vid" href="'+E(v.href)+'" target="_blank" rel="noopener"><span class="pl">\u25b6</span><span><b>'+E(v.title)+'</b><small>'+E(v.site)+' \u00b7 YOUTUBE</small></span></a>').join(''):'<div class="vid tbd"><b>VIDEO SLOT \u00b7 TBD</b><small>No checked link yet.</small></div>')+'</div>'+(S.verified?'<p class="mono" style="margin-top:8px">'+E(S.verified)+'</p>':'')+'</div>'+
-    '<div class="row"><a class="b pri" href="'+S.next.href+'">'+E(S.next.label)+' \u25b8</a><a class="b" href="#/code">THE CODE</a><a class="b" href="#/deck">DEMO DECK</a></div>','',{rtop:art(S.art)});
+   layout(art(S.art,true),'<div class="pnl h-watch"><div class="eyebrow">EVENING STREAM</div><div class="vids">'+(V.length?V.map(v=>'<a class="vid" href="'+E(v.href)+'" target="_blank" rel="noopener"><span class="pl">\u25b6</span><span><b>'+E(v.title)+'</b><small>'+E(v.site)+' \u00b7 YOUTUBE</small></span></a>').join(''):'<div class="vid tbd"><b>VIDEO SLOT \u00b7 TBD</b><small>No checked link yet.</small></div>')+'</div>'+(S.verified?'<p class="mono" style="margin-top:8px">'+E(S.verified)+'</p>':'')+'</div>'+
+    '<div class="row"><a class="b" href="#/code">OPEN THE CODE</a></div>');
    addLines(S.lines);ok()};
 
   /* IF / ELSE with named numbers (the fan rule). Mode 1 always chatters; mode 2 passes with a gap wider than the wobble. */

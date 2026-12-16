@@ -19,8 +19,8 @@ const lines=()=>p.evaluate(()=>[...document.querySelectorAll('#hl .ln')].map(e=>
 async function layout(tag){const r=await p.evaluate(()=>{const out={doc:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],scrollers:[],spill:[],clip:[]};
   const vis=e=>{const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0};
   [document.getElementById('stage'),document.getElementById('sc-tool'),document.getElementById('sc-holo')].filter(Boolean).forEach(root=>root.querySelectorAll('*').forEach(e=>{if(!vis(e)||e.closest('.katex,svg'))return;const cs=getComputedStyle(e),r=e.getBoundingClientRect();if(!r.width&&!r.height)return;
-   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.scrollers.push(e.id||e.className+'');
-   if(r.bottom>822||r.right>1182||r.top<-2||r.left<-2)out.spill.push((e.id||e.className)+':'+Math.round(r.bottom)+'/'+Math.round(r.right));
+   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&!e.classList.contains('scrollp')&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.scrollers.push(e.id||e.className+'');
+   if(!e.closest(".scrollp")&&(r.bottom>822||r.right>1182||r.top<-2||r.left<-2))out.spill.push((e.id||e.className)+':'+Math.round(r.bottom)+'/'+Math.round(r.right));
    if(cs.overflowY==='hidden'&&e.scrollHeight>e.clientHeight+3&&e.children.length&&!/\b(art|scr|holo-p|i-art|h-art|tile|stile|h-lines)\b/.test(e.className+'')&&e.id!=='stage')out.clip.push((e.id||e.className)+':'+(e.scrollHeight-e.clientHeight))}));
   ['scrollers','spill','clip'].forEach(k=>out[k]=out[k].slice(0,4));return out});
  ok(tag+': no scroll',r.doc[0]<=1180&&r.doc[1]<=820&&!r.scrollers.length,r.scrollers.length?r.scrollers:undefined);
@@ -54,7 +54,7 @@ await p.click('#c-along');await wait(100);ok('b1 why: CUT ALONG shows sigma = p 
 h=await hk();ok('b1 why: a vertical knife drag cuts around, both cuts done',h.state.cuts.around&&h.state.cuts.along&&h.done);
 ok('b1 why: around gives half: p r / 2t',(await p.$eval('#cr',e=>e.innerText)).includes('p r / 2t'));
 await check('b1 why','02-cut');
-await p.click('#tool');await wait(500);ok('b1 why: hoop stress pop-up opens',!!(await p.$('#sc-tool')));await layout('b1 hoop pop-up');await p.evaluate(()=>{const x=document.querySelector('#sc-tool [data-x]');if(x)x.click();else document.getElementById('sc-tool').remove()});await wait(300);
+await p.click('#tool');await wait(500);ok('b1 why: hoop stress pop-up opens',!!(await p.$('#sc-tool')));await layout('b1 hoop pop-up');await p.evaluate(()=>{const x=document.querySelector('#sc-tool .xbig');if(x)x.click();else document.getElementById('sc-tool').remove()});await wait(300);
 /* 3 fermi: every option; 70,000 N is the right ballpark */
 for(const v of [700,7000,70000,700000]){await setState(1,{fermi:null},'#/hab/1/3');await p.click('.fopt[data-v="'+v+'"]');await wait(120);const L=await lines();ok('b1 fermi: '+v+' N gets the '+(v===70000?'right':'wrong')+' verdict',(await hk()).done&&(v===70000?L.includes('Right order of magnitude'):L.includes('factor of ten')))}
 ok('b1 fermi: the check shows 69,000 N and 7 tonnes',(await p.$eval('#fw',e=>e.innerText)).includes('69,000 N'));await check('b1 fermi','03-fermi');
@@ -70,7 +70,7 @@ await p.click('[data-l="OR"]');await wait(120);ok('b1 airlock: OR is rejected, s
 await p.click('[data-l="AND"]');await wait(150);ok('b1 airlock: AND completes the interlock',(await hk()).done);await check('b1 airlock','04-sequence');
 await p.click('#seeit');await wait(600);await p.waitForFunction(()=>GH_HOOKS.draw&&GH_HOOKS.draw.ready,null,{timeout:15000}).catch(()=>{});
 ok('b1 airlock: SEE IT WORK opens the AND drawing card',await p.evaluate(()=>document.body.dataset.screen==='draw'&&GH_HOOKS.draw.id==='gate'));
-ok('drawing card shows a BUILD return button',!!(await p.$('a[data-act="ret"][href="#/hab/1/4"]')));await p.click('a[data-act="ret"]');await wait(400);h=await hk();ok('BUILD button returns to the airlock stage',h.b===1&&h.s===4&&h.done);
+ok('drawing card shows a big BACK TO BUILD button',/BACK TO BUILD/.test(await p.evaluate(()=>(document.querySelector('#ghstrip [data-act=back]')||{}).textContent||'')));await p.click('#ghstrip [data-act=back]');await wait(400);h=await hk();ok('BUILD button returns to the airlock stage',h.b===1&&h.s===4&&h.done);
 /* 5 hint ladder: every rung, light delay cost, both yield picks */
 await fresh('#/hab/1/5');const t0=(await hk()).budget.time;
 for(const id of ['ask','card','value','coupon']){await p.click('[data-h="'+id+'"]');await wait(80)}
@@ -117,7 +117,7 @@ await check('b1 watch','11-watch');await p.click('#next');await wait(400);h=awai
 for(const k of ['motor','sensor','line']){await fresh('#/hab/2/1');await p.click('#ch [data-k="'+k+'"]');await wait(100);ok('b2 crisis: answer '+k+' reconverges',(await hk()).done&&(await hk()).state.guess===k)}
 await check('b2 crisis');
 for(const v of [3,30,300,3000]){await setState(2,{fermi:null},'#/hab/2/2');await p.click('.fopt[data-v="'+v+'"]');await wait(100);const L=await lines();ok('b2 fermi: '+v+' kg gets the '+(v===30?'right':'wrong')+' verdict',(await hk()).done&&(v===30?L.includes('Right ballpark'):L.includes('Off by ten')))}
-await p.click('#tool');await wait(500);ok('b2 fermi: balance-the-atoms pop-up opens',!!(await p.$('#sc-tool')));await layout('b2 LiOH pop-up');await p.evaluate(()=>{const x=document.querySelector('#sc-tool [data-x]');if(x)x.click();else document.getElementById('sc-tool').remove()});await wait(300);await check('b2 fermi');
+await p.click('#tool');await wait(500);ok('b2 fermi: balance-the-atoms pop-up opens',!!(await p.$('#sc-tool')));await layout('b2 LiOH pop-up');await p.evaluate(()=>{const x=document.querySelector('#sc-tool .xbig');if(x)x.click();else document.getElementById('sc-tool').remove()});await wait(300);await check('b2 fermi');
 /* IF/ELSE, one number: always chatters */
 await go('#/hab/2/3');await p.fill('[data-v="FAN_AT"]','4800');await p.dispatchEvent('[data-v="FAN_AT"]','input');await wait(60);ok('b2 one number: slider sets FAN_AT',(await D('vals')).FAN_AT===4800);
 await p.click('#rn');await wait(150);ok('b2 one number: it chatters, and NEXT opens',(await lines()).includes('One number can')&&(await hk()).done&&+(await p.$eval('#rr',e=>e.textContent)).match(/(\d+) TIMES/)[1]>100);await check('b2 one number','12-ifelse');
@@ -149,7 +149,7 @@ await go('#/hab/2/9');await check('b2 drawing','14-drawing');await p.click('#od'
 {const g=await p.evaluate(()=>{GH_HOOKS.draw.set(4600,4000);const a=GH_HOOKS.draw.get();GH_HOOKS.draw.set(4500,4450);const b=GH_HOOKS.draw.get();return {a,b}});ok('draw hyst: 600 ppm gap quiet, 50 ppm gap chatters',g.a.quiet&&!g.b.quiet,g)}
 const svgA=await p.evaluate(()=>{const s=document.querySelector('#fig svg');if(!s)return 0;const r=s.getBoundingClientRect();return Math.round(r.width*r.height)});ok('draw hyst: renders',svgA>40000,{svgA});
 await layout('draw hyst');await green('draw hyst');if(SHOTS){await p.screenshot({path:OUT+'15-draw-hyst.png'})}
-await p.click('a[data-act="ret"]');await wait(400);ok('draw hyst: BUILD returns to stage 9',(await hk()).s===9);
+await p.click('#ghstrip [data-act=back]');await wait(400);ok('draw hyst: BACK TO BUILD returns to stage 9',(await hk()).s===9);
 await go('#/code/d_hyst',500);ok('THE CODE: hysteresis drawing card exists',await p.evaluate(()=>!!document.querySelector('#sc-body a.seeit')||!!document.querySelector('#sc-detail.on')));await layout('card d_hyst');
 /* decrypt build 2 */
 for(const d of ['A','B','C']){await setState(2,{scrub:d,guess:'line',decrypted:null},'#/hab/2/10');ok('b2 laws '+d+': branch lines',(await lines()).includes('Two builds, two laws of air'))}

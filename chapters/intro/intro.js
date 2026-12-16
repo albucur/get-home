@@ -47,7 +47,7 @@
   if(n===1){GH.screens.title.render(stage,['intro']);GH.hook('intro',{beat:1,i:0,pending:null,next(){location.hash='#/intro/2'},act(){}});return}
   const beat=B[n-1],st={i:0,shown:[],pending:null,kay:'glitch',done:{},timers:[]};
   const F=GH.frame({id:'intro',kicker:'NOSTOS HAB A \u00b7 SOL 1',title:'INTRO \u00b7 '+beat.name.toUpperCase(),kayLinked:n>=5,
-   right:'<span class="mono">BEAT '+n+' OF '+B.length+'</span><span class="idots">'+B.map((b,k)=>'<i class="'+(k<n?'on':'')+'"></i>').join('')+'</span>',
+   right:'<span class="mono ibeat">'+n+'/'+B.length+'</span><span class="idots">'+B.map((b,k)=>'<i class="'+(k<n?'on':'')+'"></i>').join('')+'</span>',
    bar:'<a class="b" href="#/intro/'+(n-1)+'" id="back">\u25c0 BACK</a><span class="mono" id="prompt"></span><div class="grow"></div><button class="b pri" id="next" type="button">NEXT \u203a</button><span style="width:70px"></span>'});
   const wide=beat.widget==='breaker'||beat.widget==='call'||beat.widget==='inventory';
   F.body.innerHTML=wide?'<div class="i-left wide" id="wl"></div><div class="i-right"><div id="smallart"></div><div class="i-lines" id="lines"></div><div class="i-chips" id="chips"></div></div>':
@@ -56,13 +56,9 @@
   const setArt=(src,tag)=>{const a=$('#art');if(!a)return;a.querySelector('img')?a.querySelector('img').src=src:a.insertAdjacentHTML('afterbegin','<img alt="" src="'+src+'">');let t=a.querySelector('.tg');if(!t){a.insertAdjacentHTML('beforeend','<span class="tg"></span>');t=a.querySelector('.tg')}t.textContent=tag||'HAB A'};
   if(beat.art&&ART[beat.art])setArt(ART[beat.art],{pod:'POD 4 \u00b7 INSIDE',pods:'SLEEP BAY',window:'VIEWPORT 2',seam:'HAB A \u00b7 SEAM 3'}[beat.art]);
   if(beat.art==='kay')setArt(ART.meet,'HAB A \u00b7 KAY EMITTER');
-  if(wide&&beat.widget==='breaker')$('#smallart').innerHTML='<div class="art" style="width:240px;height:320px"><img alt="Avram at the power panel" src="'+ART.panel+'"><span class="tg">POWER PANEL</span></div>';
+  if(wide&&beat.widget==='breaker')$('#smallart').innerHTML='<div class="art" style="width:270px;height:360px"><img alt="Avram at the power panel" src="'+ART.panel+'"><span class="tg">POWER PANEL</span></div>';
   /* ---------- lines ---------- */
-  function renderLines(){const L=$('#lines');L.innerHTML=st.shown.map(GH.line).join('');let fs=19;const set=()=>L.querySelectorAll('.ln').forEach(p=>p.style.fontSize=fs+'px');set();
-   while(L.scrollHeight>L.clientHeight+1&&fs>16){fs-=0.5;set()}
-   while(L.scrollHeight>L.clientHeight+1&&L.children.length>2){L.removeChild(L.firstElementChild)}
-   if(L.children.length<st.shown.length)L.insertAdjacentHTML('afterbegin','<p class="mono i-more">EARLIER LINES ABOVE \u00b7 BACK REPLAYS THE BEAT</p>');
-   while(L.scrollHeight>L.clientHeight+1&&L.children.length>2)L.removeChild(L.children[1]);hk()}
+  function renderLines(){const L=$('#lines');L.innerHTML=st.shown.map(GH.line).join('');GH.scroller(L).toEnd();hk()}
   /* ---------- widgets ---------- */
   const W={};
   W.visor=()=>{const art=$('#art');art.classList.add('frosty');st.er=eraser(art,'frost',()=>finish('visor'));$('#wl').innerHTML='<div class="pnl i-vitals"><div class="eyebrow">POD 4 VITALS</div><div class="reads"><span>heart</span><b id="hr">58</b><span>body temp</span><b>36.4 \u00b0C</b><span>pod status</span><b class="warn">REVIVAL STOPPED EARLY</b></div></div>';
@@ -89,7 +85,7 @@
   W.kay=()=>{$('#wl').innerHTML='<div class="i-kay"><div class="holo-p sm glitch" id="hp"><img id="kimg" alt="KAY"><div class="scan"></div></div><div class="pnl" style="flex:1"><div class="eyebrow">KAY BOOT LOG</div><pre class="bootlog" id="bl"></pre></div></div>';setKay('glitch')};
   const LOG=['NOSTOS CORE ......... POWER OK','MEMORY BANKS ........ 61% READABLE','REASONING ........... SELF-TEST','SENSORS ............. HAB A ONLINE','COMMS ............... EARTH LINK IDLE'];
   function setKay(m){st.kay=m;const im=$('#kimg');if(im){im.src='assets/art/kay/'+KAYIMG[m];$('#hp').classList.toggle('glitch',m==='glitch');$('#hp').classList.toggle('alarm',m==='alarmed')}const bl=$('#bl');if(bl)bl.textContent=LOG.slice(0,Math.min(LOG.length,1+Math.floor(st.i/3))).join('\n')}
-  W.gauge=()=>{setArt(I().ART.gauge,'HATCH \u00b7 PRESSURE DIAL');$('#art').insertAdjacentHTML('beforeend','<button class="i-tap" id="dial" type="button" style="left:30%;top:50%" aria-label="Read the dial">TAP</button>');
+  W.gauge=()=>{setArt(I().ART.gauge,'HATCH \u00b7 PRESSURE DIAL');$('#art').insertAdjacentHTML('beforeend','<button class="i-tap" id="dial" type="button" style="left:36%;top:43%" aria-label="Read the dial">TAP</button>');
    $('#dial').onclick=()=>{$('#dial').remove();$('#art').insertAdjacentHTML('beforeend','<div class="i-readout">'+I().PRESSURE+' kPa</div>');finish('gauge')}};
   W.call=()=>{const one=DIST/C,mm=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');st.msg=null;
    $('#wl').innerHTML='<div class="eyebrow">COMMS \u00b7 EARTH LINK</div><svg viewBox="0 0 560 170" class="ldsv big"><circle cx="50" cy="85" r="26" class="mars"/><text class="tk" x="30" y="135">MARS</text><circle cx="510" cy="85" r="22" class="earth"/><text class="tk" x="490" y="135">EARTH</text><line class="beam" x1="80" y1="85" x2="486" y2="85"/><circle class="pulse2" cy="85" r="6" cx="80"/><text class="tk" x="190" y="160">'+Math.round(DIST/1e6)+' MILLION KM TODAY</text></svg>'+
@@ -102,6 +98,7 @@
    $('#wl').innerHTML='<div id="ibars"></div><div class="inv">'+items.map(it=>'<div class="it"><img alt="" src="'+T[it[0]]+'"><b>'+it[1]+'</b><small>'+it[2]+'</small></div>').join('')+'<div class="it locked"><div class="lk">LOCKED</div><b>CRATE L-1</b><small>LAUNCH-CRITICAL</small></div></div>'+
     '<div class="pnl"><div class="eyebrow">PANELS SET ASIDE FOR REPAIRS: <b id="asv">0</b></div><input id="aside" class="rng" type="range" min="0" max="6" step="1" value="0" aria-label="Panels set aside"></div>'+
     '<button class="kaybtn" type="button" id="kayb"><img src="assets/art/kay/kay_neutral.jpg" alt=""><span><b>KAY</b>TAP FOR HER HOLO PANEL</span></button>';
+   {const sa=$('#smallart');sa.classList.add('i-invside');[...$('#wl').querySelectorAll(':scope>.pnl,:scope>.kaybtn')].forEach(n=>sa.appendChild(n))}
    const bars=()=>{$('#ibars').innerHTML=GH.bars(base,st.aside?{mat:st.aside}:null,{time:'TIME \u00b7 SOLS',mat:'MATERIALS \u00b7 PANELS'})};bars();
    $('#aside').oninput=e=>{st.aside=+e.target.value;$('#asv').textContent=st.aside;bars();if(st.pending==='setaside'&&st.aside>0)finish('setaside')};
    $('#kayb').onclick=()=>{PW_SCX.mathTool('sol');st.holoOpened=1;const iv=setInterval(()=>{if(!document.getElementById('sc-tool')){clearInterval(iv);if(st.pending==='holo')finish('holo')}},200);st.timers.push(iv)}};
@@ -115,7 +112,7 @@
     if(!sealed&&hi-lo>=566*0.85&&st.pending==='tape'){sealed=true;$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};
    sv.addEventListener('pointerdown',e=>{if(st.pending!=='tape')return;on=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}f(e);e.preventDefault()});sv.addEventListener('pointermove',e=>{if(on)f(e)});['pointerup','pointercancel'].forEach(k=>sv.addEventListener(k,()=>on=false));
    st.tapeAll=()=>{lo=0;hi=566;tp.setAttribute('x',0);tp.setAttribute('width',566);if(!sealed){sealed=true;$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};st.getP=()=>p};
-  W.handoff=()=>{$('#wl').innerHTML='<div class="pnl i-hand"><div class="eyebrow">NEXT \u00b7 BUILD 01 \u00b7 HULL BREACH</div><p class="lead" style="margin:6px 0 10px">The wall split along its length, not around it. Build 1 starts with why.</p><div class="row"><a class="b pri" href="#/hab/1/1">START BUILD 1 \u25b8</a><a class="b" href="#/deck">DEMO DECK</a><a class="b" href="#/intro/1">REPLAY INTRO</a></div></div>';finish('handoff');$('#next').disabled=true;$('#next').textContent='INTRO DONE'};
+  W.handoff=()=>{$('#wl').innerHTML='<div class="pnl i-hand"><div class="eyebrow">NEXT \u00b7 BUILD 01 \u00b7 HULL BREACH</div><p class="lead" style="margin:6px 0 10px">The wall split along its length, not around it. Build 1 starts with why.</p><div class="row"><a class="b pri" href="#/hab/1/1">START BUILD 1 \u25b8</a><a class="b" href="#/deck">MAIN DECK</a><a class="b" href="#/intro/1">REPLAY INTRO</a></div></div>';finish('handoff');$('#next').disabled=true;$('#next').textContent='INTRO DONE'};
   /* ---------- step machine ---------- */
   function finish(a){st.done[a]=1;if(st.pending===a){st.pending=null;$('#prompt').textContent='';$('#next').disabled=false;if(a!=='handoff')next()}else hk()}
   function next(){
@@ -140,7 +137,7 @@
    if(a==='holo'){$('#kayb').click();setTimeout(()=>PW_SCX.closeTool(),50);return}
    if(a==='tape'){st.tapeAll();return}}
   function hk(){GH.hook('intro',{beat:n,i:st.i,steps:beat.steps.length,pending:st.pending,shown:st.shown.length,done:Object.keys(st.done),next,act,get brk(){return st.brk&&Object.assign({},st.brk)},flip:st.flip,
-   overflow:(()=>{const L=$('#lines');return L?L.scrollHeight-L.clientHeight:0})(),get pressure(){return st.getP?st.getP():null},end:n===B.length&&st.i>=beat.steps.length})}
+   overflow:(()=>{const L=$('#lines');return L&&!L.classList.contains('scrollp')?L.scrollHeight-L.clientHeight:0})(),get pressure(){return st.getP?st.getP():null},end:n===B.length&&st.i>=beat.steps.length})}
   $('#next').onclick=next;$('#lines').onclick=()=>{if(!$('#next').disabled)next()};
   if(beat.widget&&W[beat.widget])W[beat.widget]();
   next();hk();

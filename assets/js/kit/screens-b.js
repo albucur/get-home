@@ -4,10 +4,10 @@
  /* TRADE-OFF CHOICE with time and materials bars */
  GH.screen('tradeoff',{render(stage){
   const T=GH_TRADEOFF;let st=GH.state(),pick=null,done=null;
-  const F=GH.frame({id:'tradeoff',title:'BUILD 01 \u00b7 '+T.title.toUpperCase(),right:'<span id="bars"></span>',
+  const F=GH.frame({id:'tradeoff',title:'BUILD 01 \u00b7 '+T.title.toUpperCase(),
    bar:'<button class="b" id="rst" type="button">RESET BARS</button><div class="grow"></div><span class="mono" id="msg">PICK A DESIGN</span><button class="b pri" id="go" type="button" disabled>COMMIT DESIGN</button><span style="width:70px"></span>'});
-  F.body.innerHTML='<div style="width:540px;flex:none;display:flex;flex-direction:column;gap:12px"><div class="art" style="width:540px;height:304px"><img src="assets/art/hab/art_hab_deck.jpg" alt="The hab deck"><span class="tg">HAB A \u00b7 SEAM 3</span></div>'+
-   '<p class="lead">'+E(T.ask)+'</p><div id="ky">'+GH.kay(T.kay,'kay_neutral.jpg')+'</div></div><div class="opts" id="opts"></div>';
+  F.body.innerHTML='<div style="width:640px;flex:none;display:flex;flex-direction:column;gap:10px"><div class="art" style="width:640px;height:480px"><img src="assets/art/hab/art_hab_deck.jpg" alt="The hab deck"><span class="tg">HAB A \u00b7 SEAM 3</span></div>'+
+   '<p class="lead">'+E(T.ask)+'</p><div id="ky">'+GH.kay(T.kay,'kay_neutral.jpg')+'</div></div><div class="t-right"><div id="bars" class="h-bars"></div><div class="opts" id="opts"></div></div>';
   stage.appendChild(F.root);const $=s=>F.root.querySelector(s);
   function render(){$('#bars').innerHTML=GH.bars(st,pick&&!done?{time:pick.time,mat:pick.mat}:null);
    $('#opts').innerHTML=T.options.map(o=>'<button class="opt'+(pick===o?' on':'')+(done&&done!==o?' dim':'')+'" type="button" data-k="'+o.k+'"'+(done?' disabled':'')+'><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span></div>'+
@@ -23,11 +23,11 @@
  const C=299792.458,SOLMIN=1479.6;
  GH.screen('hint',{render(stage){
   const H=GH_HINTS;let st=GH.state(),km=H.distKm.now,used={};
-  const F=GH.frame({id:'hint',title:'HELP \u00b7 WHAT A HINT COSTS',right:'<span id="bars"></span>',bar:'<span class="mono">KAY ANSWERS AT ONCE. EARTH IS RIGHT, BUT FAR AWAY.</span><div class="grow"></div><a class="b pri" href="#/deck">BACK TO DECK</a><span style="width:70px"></span>'});
+  const F=GH.frame({id:'hint',title:'HELP \u00b7 WHAT A HINT COSTS',bar:'<span class="mono">KAY ANSWERS AT ONCE. EARTH IS RIGHT, BUT FAR AWAY.</span><div class="grow"></div><a class="b pri" href="#/deck">BACK TO DECK</a><span style="width:70px"></span>'});
   F.body.innerHTML='<div style="width:470px;flex:none;display:flex;flex-direction:column;gap:12px"><div class="pnl"><div class="eyebrow">THE QUESTION</div><p class="lead" style="margin-top:6px">'+E(H.q)+'</p></div>'+
    '<div class="pnl"><div class="eyebrow">LIGHT DELAY TODAY</div><svg viewBox="0 0 420 70" class="ldsv"><circle cx="30" cy="35" r="12" class="mars"/><circle class="earth" cy="35" r="10"/><line class="beam" x1="44" y1="35" y2="35"/><circle class="pulse" cy="35" r="4"/></svg>'+
    '<div class="reads"><span>distance</span><b id="dk"></b><span>one way</span><b id="d1"></b><span>a question and its answer</span><b id="d2"></b></div><input id="dist" class="rng" type="range" min="54" max="401" step="1" aria-label="Earth to Mars distance in millions of kilometres"><div class="mono">DRAG: CLOSEST 55 MILLION KM, FARTHEST 401 MILLION KM</div></div>'+
-   '<div id="log"></div></div><div class="ladder" id="lad"></div>';
+   '<div id="log"></div></div><div class="t-right"><div id="bars" class="h-bars"></div><div class="ladder" id="lad"></div></div>';
   stage.appendChild(F.root);const $=s=>F.root.querySelector(s);
   const oneWay=()=>km/C/60;
   function costOf(h){return h.light?h.time+2*oneWay()/SOLMIN:h.time}

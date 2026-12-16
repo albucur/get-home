@@ -4,7 +4,7 @@
    {chips:[...]} = reply choices (all routes converge); {art:'file'} = swap the art. Art is existing art only (see ART below). */
 window.GH_INTRO={status:'M2',
  ART:{pod:'assets/art/intro/t_pod_pov_v2.jpg',pods:'assets/art/intro/t_pods_v2.jpg',panel:'assets/art/intro/pose_panel.jpg',meet:'assets/art/intro/t_kay_meet_v3.jpg',
-  gauge:'assets/art/intro/t_gauge_v2.jpg',window:'assets/art/intro/t_window_avram_v2.jpg',seam:'assets/art/intro/t_seam_v2.jpg',
+  gauge:'assets/art/intro/t_gauge.jpg',window:'assets/art/intro/t_window_avram_v2.jpg',seam:'assets/art/intro/t_seam_v2.jpg',
   tiles:{sealant:'assets/art/intro/tile_sealant.jpg',plate:'assets/art/intro/tile_plate.jpg',clamps:'assets/art/intro/tile_clamps.jpg',kevlar:'assets/art/intro/tile_kevlar.jpg',cartridge:'assets/art/intro/tile_cartridge.jpg',tool:'assets/art/intro/tile_tool.jpg'}},
  PRESSURE:88,
  beats:[

@@ -15,3 +15,6 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 | P9 | assets/css/kit.css (override of the vault engine's sourcecode.css) | `#sc-holo` LAW DECRYPTED panel: 940 px wide, cards in two columns, no internal scroll; JSXGraph info box hidden | Build 1 decrypts six cards at once; nothing may scroll |
 | P10 | assets/js/engines/drawings.js, data/drawings.js, data/code-cards.js | New drawing card d_hyst (hysteresis, JSXGraph), decrypted with build 2 | Build 2's drawing card |
 | P11 | chapters/intro/intro.js | Beat 10 hand-off now opens build 1 (`#/hab/1/1`) | M3 |
+| P12 | assets/css/*.css (incl. vendor-derived sourcecode.css, components.css) | Every font size +2 px (rem sizes +0.125rem), M4 | Gerry: fonts too small on the iPad |
+| P13 | assets/js/core/app.js | Stage width follows the screen; control strip; navigation trail replaces gh.ret (P7 retired); PW_TOOL_LAYOUT adds a big ✕ CLOSE and hides the old small CLOSE | M4/M5 navigation |
+| P14 | assets/js/engines/drawings.js | The drawing's left column scrolls inside (GH.scroller) | Bigger fonts must not spill |

@@ -17,8 +17,8 @@ async function layout(tag){const r=await p.evaluate(()=>{const out={docScroll:[d
   const vis=e=>{const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0};
   const roots=[document.getElementById('stage'),document.getElementById('sc-tool'),document.querySelector('#sc-detail.on'),document.getElementById('sc-holo')].filter(Boolean);
   roots.forEach(root=>root.querySelectorAll('*').forEach(e=>{if(!vis(e)||e.closest('.katex,svg,.jxgbox'))return;const cs=getComputedStyle(e),r=e.getBoundingClientRect();if(!r.width&&!r.height)return;
-   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&e.tagName!=='TEXTAREA')out.scrollers.push((e.id||e.className||e.tagName)+'');
-   if(r.bottom>822||r.right>1182||r.top<-2||r.left<-2)out.spill.push((e.id||e.className||e.tagName)+':'+Math.round(r.bottom));
+   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&!e.classList.contains('scrollp')&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&e.tagName!=='TEXTAREA')out.scrollers.push((e.id||e.className||e.tagName)+'');
+   if(!e.closest(".scrollp")&&(r.bottom>822||r.right>1182||r.top<-2||r.left<-2))out.spill.push((e.id||e.className||e.tagName)+':'+Math.round(r.bottom));
    if(cs.overflowY==='hidden'&&e.scrollHeight>e.clientHeight+3&&e.children.length&&!/tile|art|sc-card|stage|jx|holo-p|dc-fig|ckt|lg|scr\b|^scr$/.test(e.className+'')&&e.id!=='stage')out.clip.push((e.id||e.className)+':'+(e.scrollHeight-e.clientHeight))}));
   out.scrollers=out.scrollers.slice(0,5);out.spill=out.spill.slice(0,5);out.clip=out.clip.slice(0,5);return out});
  ok(tag+': no scroll',r.docScroll[0]<=1180&&r.docScroll[1]<=820&&!r.scrollers.length,r.scrollers.length?r.scrollers:undefined);

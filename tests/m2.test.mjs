@@ -13,8 +13,8 @@ const wait=ms=>p.waitForTimeout(ms);const hook=()=>p.evaluate(()=>{const h=GH_HO
 async function layout(tag){const r=await p.evaluate(()=>{const out={doc:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],scrollers:[],spill:[],clip:[]};
   const vis=e=>{const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0};
   [document.getElementById('stage'),document.getElementById('sc-tool')].filter(Boolean).forEach(root=>root.querySelectorAll('*').forEach(e=>{if(!vis(e)||e.closest('.katex,svg'))return;const cs=getComputedStyle(e),r=e.getBoundingClientRect();if(!r.width&&!r.height)return;
-   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.scrollers.push(e.id||e.className+'');
-   if(r.bottom>822||r.right>1182||r.top<-2||r.left<-2)out.spill.push((e.id||e.className)+':'+Math.round(r.bottom)+'/'+Math.round(r.right));
+   if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&!e.classList.contains('scrollp')&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.scrollers.push(e.id||e.className+'');
+   if(!e.closest(".scrollp")&&(r.bottom>822||r.right>1182||r.top<-2||r.left<-2))out.spill.push((e.id||e.className)+':'+Math.round(r.bottom)+'/'+Math.round(r.right));
    if(cs.overflowY==='hidden'&&e.scrollHeight>e.clientHeight+3&&e.children.length&&!/\b(art|scr|holo-p|i-art|tile)\b/.test(e.className+'')&&e.id!=='stage')out.clip.push((e.id||e.className)+':'+(e.scrollHeight-e.clientHeight))}));
   ['scrollers','spill','clip'].forEach(k=>out[k]=out[k].slice(0,4));return out});
  ok(tag+': no scroll',r.doc[0]<=1180&&r.doc[1]<=820&&!r.scrollers.length,r.scrollers.length?r.scrollers:undefined);
@@ -52,7 +52,7 @@ while(guard++<400){const h=await hook();{const key=h.beat+":"+h.i+":"+h.pending;
    const pa=a.pressure;await wait(1300);ok('beat 10: sealed, pressure holds',(await hook()).pressure===pa)}
   else if(h.pending==='holo'){await p.click('#kayb');await wait(400);ok('beat 9: KAY holo panel opens',!!(await p.$('#sc-tool svg.solsv')));await layout('beat 9 holo');
    if(SHOTS)await p.screenshot({path:OUT+'beat09b-holo.png'});const v0=await p.$eval('#sc-tool .val',e=>e.innerText);
-   await drag('#sc-tool svg.solsv',[[.5,.06],[.85,.3],[.85,.7]]);ok('beat 9: holo dial drags',v0!==await p.$eval('#sc-tool .val',e=>e.innerText));await p.click('#sc-tool [data-x]');await wait(400)}
+   await drag('#sc-tool svg.solsv',[[.5,.06],[.85,.3],[.85,.7]]);ok('beat 9: holo dial drags',v0!==await p.$eval('#sc-tool .val',e=>e.innerText));await p.click('#sc-tool .xbig');await wait(400)}
   else if(h.pending==='setaside'){const r=await p.$('#aside');await r.evaluate(e=>{e.value=3;e.dispatchEvent(new Event('input'))});await wait(150);ok('beat 9: slider previews 3 panels on the materials bar',!!(await p.$('#ibars .bar1[data-bar="mat"] .pv')))}
   else if(h.pending==='gauge'){await p.click('#dial');await wait(200);ok('beat 5: dial reads 88 kPa',(await p.$eval('.i-readout',e=>e.textContent)).startsWith('88'))}
   else if(h.pending==='call'){await p.click('#msg');await p.click('#callb');await wait(200);ok('beat 8: light delay 11:24 there, 22:48 back',(await p.$eval('#arr',e=>e.textContent))==='11:24'&&(await p.$eval('#rep',e=>e.textContent))==='22:48')}

@@ -9,7 +9,7 @@
    bar:'<a class="b" href="#/code/'+D.card+'">\u25c0 THE CODE</a><span class="mono">'+Object.keys(GH_DRAWINGS).map(k=>'<a class="chip'+(k===id?' amb':'')+'" style="margin-right:6px;text-decoration:none" href="#/draw/'+k+'">'+k+'</a>').join('')+'</span><div class="grow"></div>'});
   F.body.innerHTML='<div class="dc-left"><div class="eyebrow">'+GH.esc(D.eyebrow)+'</div><div class="pnl" style="display:flex;flex-direction:column;gap:10px"><p class="lead">'+GH.esc(D.blurb)+'</p><div class="dc-eq" id="dceq"></div><div id="ctl"></div></div><div class="pnl" id="rd"></div>'+GH.kay(D.kay,'kay_neutral.jpg')+'</div>'+
    '<div class="dc-fig"><div class="cap"><span class="eyebrow">'+GH.esc(D.fig)+'</span><span class="chip" id="eng">'+D.engine.toUpperCase()+'</span></div><div class="stage" id="fig"><span class="mono">LOADING DRAWING\u2026</span></div></div>';
-  stage.appendChild(F.root);
+  stage.appendChild(F.root);GH.scroller(F.body.querySelector('.dc-left'));
   if(D.eq)katex.render(D.eq,F.body.querySelector('#dceq'),{displayMode:true,throwOnError:false});
   const hook=GH.hook('draw',{id,ready:false});
   GH.engine(D.engine).then(()=>{const fig=F.body.querySelector('#fig');fig.innerHTML='';R[id](F.body,fig,D,hook)}).catch(e=>{console.error(e);F.body.querySelector('#fig').innerHTML='<span class="mono warn">DRAWING ENGINE DID NOT LOAD</span>'});

@@ -1,6 +1,13 @@
 # STATUS · GET HOME app
 
-Updated Tue Dec 15 2026 4:05 PM ET. Version on screen: BUILD 0.3.0 · M3.
+Updated Tue Dec 15 2026, Eastern Time. Version on screen: BUILD 0.4.0 (M4 to M7 batch in progress on staging).
+
+## Batch in progress: Gerry's iPad playtest fixes (M4 to M7)
+Progress notes (for a bot taking over after a crash): work is on `staging`; each finished milestone is committed and pushed there. Resume from the last "M<n>:" commit.
+- **M4 layout and readability: done.** The stage fills the screen width (no black side stripes; 820 logical px tall, wider when Safari's toolbars show). All fonts +2 px. Intro and build art about half the width (640 px column). Inventory icons about 2.3x (4 across). Big budget bars. Text panels scroll inside with a fade and ▼ MORE. Build screens with art and a question put the question under the art; dialogue gets the full right height. Evening Stream (was "Watch before tomorrow") shows its picture large. "Demo" and "Beat" removed. Permanent control strip top right on every screen and over every overlay: ◀ BACK TO <where you came from>, MAIN DECK, sound. Every pop-up has one big ✕ CLOSE. New art: `assets/art/hab/art_hab_deck.jpg` regenerated once at 1280x960 for the 640x480 slot on Pick a design (original kept in the store, `get-home/art-backup/`). Intro gauge swapped to `assets/art/intro/t_gauge.jpg` (reads about 88 kPa). Layout rules for future art: LAYOUT-SPEC.md.
+- M5 navigation: next.
+- M6 intro feel: waiting.
+- M7 intro voices: waiting.
 
 ## What's live
 M1 (foundation), M2 (intro) and M3 (the hab chapter, builds 1 and 2) are finished and verified on the box, archived as site-v02 and site-v03 (box and bot store, SHA-256 verified) and pushed to GitHub albucur/get-home.

@@ -1,10 +1,10 @@
-/* Kit screens part 1: title, deck (demo index), THE CODE vault, story slider. */
+/* Kit screens part 1: title, Main Deck, THE CODE vault, story slider. */
 (function(){
  const E=GH.esc;
  /* budget bars: time and materials, with a hatched preview of a pending cost */
  GH.bars=function(st,pv,lab){pv=pv||{};const B=GH_BUDGET;
   const one=(k,u)=>{const b=B[k],now=st[k],p=pv[k]||0,w=Math.max(0,now)/b.max*100,pw=Math.min(p,Math.max(0,now))/b.max*100,low=now/b.max<.25;
-   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+' '+u+'</b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
+   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+'<span class="u">'+u+'</span></b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
   return '<div class="bars">'+one('time','sols')+one('mat','panels')+'</div>'};
  GH.state=function(){try{return JSON.parse(localStorage.getItem('gh.budget'))||{time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}catch(e){return {time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}};
  GH.saveState=s=>{try{localStorage.setItem('gh.budget',JSON.stringify(s))}catch(e){}};
@@ -13,7 +13,7 @@
  GH.screen('title',{render(stage){
   const f=GH.el('<div class="scr ttlcard" data-screen="title"><div class="bg"></div><div class="sh"></div>'+
    '<div class="lock"><img src="assets/art/title/patch.png" alt="Mission patch"><div class="vb"></div><div><div class="ticks"><i></i><i class="s"></i><i class="s"></i><i></i><b></b></div><h1><span>GET</span><span>HOME</span></h1><div class="rule"><svg width="34" height="14" viewBox="0 0 34 14"><path d="M1 10.5 L17 2 L33 10.5" fill="none" stroke="rgba(188,208,238,.8)" stroke-width="1.6"/></svg></div><div class="sub">NOSTOS</div></div></div>'+
-   '<div class="foot">MISSION 01 \u00b7 MARS</div><a class="b q deckb" href="#/deck">DEMO DECK</a><button class="b pri start" type="button">TAP TO START</button><span class="ver">'+GH.VERSION+'</span></div>');
+   '<div class="foot">MISSION 01 \u00b7 MARS</div><a class="b q deckb" href="#/deck">MAIN DECK</a><button class="b pri start" type="button">TAP TO START</button><span class="ver">'+GH.VERSION+'</span></div>');
   f.addEventListener('click',e=>{if(e.target.closest('.deckb'))return;location.hash='#/intro/2'});stage.appendChild(f);GH.hook('title',{ok:true});
  }});
 
@@ -23,7 +23,7 @@
   ['kay','KAY HOLO PANEL','States, boot, self-check'],['blocks','CODE BLOCKS','Drag the airlock rule together'],['typed','TYPED CODE','Hidden checks, run in the browser'],['calc','ROCKET EQ CALCULATOR','Mass ratio in, delta-v out']];
  const POPS=[['hoop','HOOP'],['kt','HOLE'],['dalton','PARTIAL P'],['bal_lioh','BALANCE LiOH'],['bal_photo','BALANCE GARDEN'],['bal_sab','BALANCE SABATIER'],['sin','SINE'],['ln','LN'],['vec','VECTOR'],['ellipse','ELLIPSE'],['rocket','ROCKET EQ']];
  GH.screen('deck',{render(stage){
-  const F=GH.frame({id:'deck',title:'DEMO DECK \u00b7 FOUNDATION',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">EVERY CARD AND TOOL TYPE, ONE WORKING EXAMPLE EACH</span><div class="grow"></div>'});
+  const F=GH.frame({id:'deck',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">EVERY CARD AND TOOL TYPE, ONE WORKING EXAMPLE EACH</span><div class="grow"></div>'});
   F.body.innerHTML='<div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
    '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:30px">'+p[1]+'</button>').join('')+'</div></div>'+
    '<a class="tile" href="#/intro/1" data-go="intro"><span class="eyebrow">CHAPTER \u00b7 INTRO</span><b>Intro: ten beats</b><small>Waking alone to the breach. About 4 minutes</small></a>'+
@@ -36,7 +36,7 @@
  GH.screen('code',{render(stage,args){
   const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=12;
   const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 THE CODE',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',
-   bar:'<span class="mono">DEMO</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><button class="b" id="pv" type="button" aria-label="Previous page">\u2039</button><span class="mono" id="pg"></span><button class="b" id="pn" type="button" aria-label="Next page">\u203a</button><span style="width:70px"></span>'});
+   bar:'<span class="mono">TESTING</span><button class="b pri" id="next" type="button">FINISH NEXT BUILD</button><button class="b" id="reset" type="button">RESET</button><div class="grow"></div><button class="b" id="pv" type="button" aria-label="Previous page">\u2039</button><span class="mono" id="pg"></span><button class="b" id="pn" type="button" aria-label="Next page">\u203a</button><span style="width:70px"></span>'});
   F.body.style.flexDirection='column';F.body.style.gap='10px';
   F.body.innerHTML='<div class="row" style="flex-wrap:nowrap">'+GH.kay('The laws this hab runs on. They were running long before anyone wrote them down. Finish a build and its laws decrypt here.','kay_neutral.jpg')+'</div><div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
   stage.appendChild(F.root);

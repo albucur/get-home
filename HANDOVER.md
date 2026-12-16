@@ -11,6 +11,10 @@ Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspok
 - **Published** once after M3 (see STATUS). Next publish only when Gerry asks, same steps: clean clone, all suites, secret scan, backup branch, fast-forward main.
 - **Next: build 3** (Keep the Lights On). Add it as a third entry in `GH_HAB.builds`; the player needs no changes for the existing stage kinds.
 
+- **M4 layout: done** (Tue Dec 15 2026). Full-width stage, +2 px fonts, 640 px art column, scrolling text panels, control strip (top right on every screen and overlay), big bars and icons, Evening Stream. Art slot sizes and render sizes: **LAYOUT-SPEC.md** (all future art is generated once at those sizes). Test `tests/m4.test.mjs`.
+
+- **Story bookkeeping:** every planted clue and its payoff is tracked in **PLANTS.md** (update it whenever a plant or payoff moves).
+
 ## How to work (Gerry's hard rules)
 - Propose a short milestone plan before big builds; one milestone at a time.
 - Code, test, build and screenshot on the box from this working copy; release from a clean clone. Cloud agents never write features.
