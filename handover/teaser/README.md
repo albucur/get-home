@@ -7,3 +7,7 @@
 ## v3 (Dec 16 2026)
 - teaser-v3.mp4 (104 s): bigger opening bang, 88 kPa gauge (t_gauge.jpg), burned-in speaker captions, new Avi/Hab lines, glow-line curtain transitions, 3 s exit hold.
 - teaser-script-v3.docx; v3/frames, v3/voices (+lines.csv), v3/sfx, v3/render3.py, v3/timing-plan-v3.json.
+
+## v4 (Dec 16 2026)
+- teaser-v4.mp4 (105.1 s): no exit-card caption, smaller captions with digits, shorter holds after Kestrel and Earth call, Avi "So... no, then.", KAY "Everything is a trade-off."
+- teaser-script-v4.docx; v4/voices (new clips + lines.csv), v4/render4.py, v4/timing-plan-v4.json. Frames unchanged from v3.
