@@ -2,6 +2,14 @@
 
 Owner: Gerry (Eastern Time). The player is a 14-year-old. Teaching is the unspoken goal; it must stay engaging, true to the Get Home world, nothing cartoonish.
 
+## v0.5 (M8 to M13), published Wed Dec 16 2026 as BUILD 0.5.0 · M13
+- **M8:** text-size standard, instructions board (GH.instr, Go ring, orange active state), orange on-art taps. Styles in assets/css/v05.css (loaded last).
+- **M9:** pop-up standard GH.dialog and GH.toast in assets/js/kit/ui.js; progress helpers GH.buildDone(n), GH.legDone(c), GH.setLegDone(id) (localStorage gh.legs), GH.nextLeg() in deck.js.
+- **M10:** GH_UNITS (data/units.js), GH.units / GH.unitPop, formula lines (GH_EQLINES).
+- **M11:** GH.picker (ui.js), items in data/parts.js.
+- **M12:** tools/voice/make_voices.mjs renders the narrator and Dad with Kokoro (tools/voice/kokoro_render.py). Fresh save: PW_STORE starts with an empty ch. Trail: in-app link clicks set linkNav, so forward moves are never read as Back.
+- **M13 Avi's Notes:** data data/notes.js (GH_NOTES: kind clue|take, leg, at = leave a route | enter a route | build n done). Logic assets/js/kit/notes.js: watches hashchange, files into localStorage gh.notes, shows the passive toast "Avi filed a note". Board route #/notes (fifth drawer in GH.libButtons). Recap route #/recap/<leg>, words in data/deck.js chapters[].recap {label,title,from,avi,checks:[{q,o,a,why,hint}]}. A Leg with a recap is done only when its builds are done and gh.legs[id] is set by the recap. Styles assets/css/notes.css. Test tests/m13.test.mjs. Give each new Leg its own notes and a recap field.
+
 ## Milestones
 - **M1 foundation: done** (Tue Dec 15 2026 3:10 PM ET). Shell, interface kit, THE CODE, drawing cards, pop-ups, every tool type once.
 - **M2 intro: done** (Tue Dec 15 2026 3:40 PM ET). Engine `chapters/intro/intro.js`, words `chapters/intro/beats.js`, styles `chapters/intro/intro.css`, art `assets/art/intro/` (all reused frames). The breaker is a drawn SVG in intro.js, not the UI kit's `.gh-breaker`. Hook `GH_HOOKS.intro` (`next()`, `act()` does the pending hands-on step, `flip(k)`, `brk`, `pressure`). Test `tests/m2.test.mjs`.

@@ -1,5 +1,41 @@
 # STATUS · GET HOME app
 
+## Published v0.5 (BUILD 0.5.0 · M13), Wed Dec 16 2026, 12:40 AM ET
+- Live: https://albucur.github.io/get-home/ . Live version string checked: BUILD 0.5.0 · M13.
+- Fresh clean clone of staging, with screenshots: all suites pass (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42). Secret scan clean.
+- Live checks: every suite m1 to m13 run against the live site over https, all pass.
+- Archive: archives/site-v05.tar.gz (+ .sha256, verified), also in the bot store. site-v03 dropped, so v04 and v05 remain. Backups of the previous live versions: two kept.
+
+## What changed in v0.5 (M8 to M13)
+- **M8 text and instructions:** bigger body text as one standard; the bottom bar is the instructions board with an orange Go ring and pulse; tap targets on the art are orange and pulse; interlock prompt after the five-step order; NEXT instead of NEXT BEAT; ◂ on every back button.
+- **M9 pop-ups, navigation, progress:** one pop-up style with an orange ✕ CLOSE; a law closes back to where it was opened; ADD TO THE CODE with the card flying into the drawer; COMPLETED checks, orange on the next step only; the scrubber field test ends with KAY's result pop-up.
+- **M10 teaching fixes:** Units section in THE CODE and tap-to-explain units; formulas on their own line; sigma with subscript h; scrubber chart labels fixed; hysteresis card offered in the fan fix; Lost Memories show only what you have reached.
+- **M11 picker:** reusable tool and parts picker; first use: what to seal the tear with (intro beat 10).
+- **M12 story and voices:** Avi rename; final voice cast (narrator and Dad on Kokoro, Mom Michelle, hab system Aria); the Argo pun in intro beat 6 (KAY names the one ship first); a new game starts with nothing decrypted; Back and Close follow the real path after in-app links.
+- **M13 Avi's Notes:** fifth Main Deck drawer "AVI'S NOTES"; notes file themselves at key moments with a quiet "Avi filed a note"; the Leg 1 recap pins the notes, asks two quick checks, then marks Leg 1 COMPLETED. Drawer subtitles shortened so none are cut off.
+
+## Please test on the iPad (landscape)
+1. Start a new game: THE CODE and the drawers should show nothing decrypted.
+2. Play the intro. Watch for "Avi filed a note" in the bottom bar after beats 2, 5 and 6. Beat 6: KAY names the Argo, then the Jason and Odyssey lines. Beat 10: pick what to seal the tear with.
+3. Listen to the new voices: narrator, Mom's reminder and the hab system.
+4. Bottom bar: is the instruction clear, with the orange Go ring? Any "tap" on the art should be orange.
+5. Pop-ups: every one should have an orange ✕ CLOSE, and Close should take you back to where you came from.
+6. Open AVI'S NOTES (fifth drawer). Are the notes easy to read, and is every drawer subtitle fully visible?
+7. Finish builds 1 and 2, then open LEG 1 RECAP from the Leg 1 tile. Answer the two checks (try a wrong one first). Leg 1 should then show COMPLETED.
+8. Tap a unit such as kPa or ppm in running text: a short explanation should pop up.
+9. Open Lost Memories before doing anything: later files should look dimmed and corrupted.
+10. Anything cut off, too small, or scrolling when it shouldn't.
+
+## Waits on Gerry
+- Feedback on the please-test list.
+- The Kestrel name beat (falcon draft in the Content Review) is proposed, not built.
+- "Yo" for Yohan in Avi's lines: no natural place in Leg 1; applies from Leg 2.
+- Earlier open questions are in the Content Review, section 27.
+
+---
+
+# STATUS · GET HOME app
+
 ## Published v0.4 (BUILD 0.4.0 · M7), Tue Dec 15 2026, 8:25 PM ET
 - Live: https://albucur.github.io/get-home/ (main = staging = 059a44a before this note).
 - Clean clone of staging: all suites pass (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15). Secret scan clean.

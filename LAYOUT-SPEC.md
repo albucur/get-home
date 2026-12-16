@@ -31,3 +31,12 @@ For bots that make screens or art. Written from the finished M4 layout (BUILD 0.
 
 ## Colours (unchanged)
 Navy, rust for Mars; orange only for primary actions; amber warnings; red critical; cyan only for KAY; no green.
+
+## v0.5 standards (BUILD 0.5.0)
+- Body text standard 21 px for right-hand text boxes, pop-ups and law cards.
+- Bottom bar = instructions board: the current step with an orange Go ring (#ff7a1a) and pulse when it needs the player; plain when passive. Passive notes ("Avi filed a note") use GH.toast: no orange, no pulse.
+- Orange means the next or active action, and CLOSE. Every pop-up has an orange CLOSE.
+- Back buttons carry the left triangle symbol.
+- Drawer subtitles must fit whole: keep them short ("Laws · 0 of 10"). Five drawers fit in the bottom row.
+- Avi's notes: paper notes, muted amber (take-aways) and rust (clues) on navy, slightly rotated, handwritten-style text at 20 px (18 px on the recap). No green.
+- Formulas sit on their own line.

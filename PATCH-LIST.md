@@ -22,8 +22,12 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 | P16 | chapters/intro/intro.js, intro.css | M6: wipe nudge, bigger KAY glitch, auto-play with tap-to-skip and PAUSE, per-beat sound effects | Gerry's intro feedback |
 | P17 | assets/js/core/audio.js (new), assets/audio/sfx/ (new), tools/sfx/make_sfx.py (new) | M6: Web Audio engine (iOS unlock, mute), synthesized CC0 sound effects | Intro needs sound |
 | P18 | chapters/intro/voice.js (new, generated), assets/audio/voice/ (new), tools/voice/make_voices.mjs (new) | M7: intro voice clips (Edge neural TTS), synced to auto-play | Gerry: voices for the intro |
+| P19 | assets/js/core/app.js | v0.5: instructions board, units in running text, formula lines, trail fix for in-app links, back labels, notes library back label | Gerry's v05 patch list |
+| P20 | assets/js/core/store.js | Fresh save starts with nothing decrypted | Gerry: fresh saves, yes |
+| P21 | tools/voice/make_voices.mjs, tools/voice/kokoro_render.py (new) | Final cast; Kokoro for the narrator and Dad | Gerry's voice picks |
+| P22 | chapters/intro/beats.js | Argo pun at beat 6; picker step at beat 10 | Argo is the one ship |
 
 ## Planned (not built)
-- **Player's log drawer.** A fifth drawer in the Main Deck's bottom row (`.libbar` in deck.js / kit.css is a grid that takes a fifth item at equal width): the player's end-of-leg take-aways. Not built; no placeholder drawer.
+- **Fifth drawer: built in v0.5 as AVI'S NOTES** (M13), with end-of-leg recaps.
 - **Control strip: Save/Restore button** (upcoming). Goes in `#ghstrip` (app.js `strip()`), which is a flex row sized to its buttons; the top bar reserves its measured width (`--stripw`), so two more buttons fit. Today the strip is about 330 px with BACK showing; keep Save and Demo as compact icon buttons (about 56 px each) so the busiest top bar (intro: title, 10 dots, KAY) still fits at 1180 px.
 - **Control strip: Demo Mode button** (upcoming): unlock everything, Show Answer and "Plug Them In" on every challenge, gated by a password or magic link. Same strip.
