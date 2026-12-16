@@ -30,7 +30,7 @@
 
  GH.screen('deck',{render(stage,args){
   const C=GH_DECK.chapters;let cur=args[0]||(function(){try{return localStorage.getItem('gh.chapter')}catch(e){return null}})()||'intro';if(cur!=='bench'&&!C.find(c=>c.id===cur))cur='intro';
-  const F=GH.frame({id:'deck',kicker:'NOSTOS \u00b7 HOME',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c0 TITLE</a><span class="mono">PICK A LEG OF THE MISSION. ITS LAWS, BLUEPRINTS AND STORIES SHOW HERE</span><div class="grow"></div>'});
+  const F=GH.frame({id:'deck',kicker:'NOSTOS \u00b7 HOME',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c2 TITLE</a><span class="mono">PICK A LEG OF THE MISSION. ITS LAWS, BLUEPRINTS AND STORIES SHOW HERE</span><div class="grow"></div>'});
   F.body.classList.add('deckbody');
   const list='<div class="chlist">'+C.map(c=>c.soon?'<div class="chtile soon"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small></div>':
    '<a class="chtile'+(c.id===cur?' on':'')+'" href="#/deck/'+c.id+'"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small></a>').join('')+
@@ -52,7 +52,7 @@
 
  /* library screens share the tab strip and scroll inside */
  function lib(id,title,inner,after){GH.screen(id,{render(stage){
-  const F=GH.frame({id:id,kicker:'NOSTOS \u00b7 MAIN DECK',title:title,home:false,bar:'<a class="b" href="#/deck">\u25c0 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
+  const F=GH.frame({id:id,kicker:'NOSTOS \u00b7 MAIN DECK',title:title,home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
   F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs(id)+'<div class="libpage" id="lp">'+inner()+'</div>';stage.appendChild(F.root);GH.scroller(F.root.querySelector('#lp'));wire(F.root);if(after)after(F.root)}})}
  lib('blueprints','BLUEPRINTS VAULT',()=>{const L=PW_SC.filter(c=>c.kind==='draw');return '<p class="lead libintro">'+E(GH_DECK.intro.blueprints)+'</p><div class="minis big">'+L.map(c=>{const u=unlocked(c);return u?'<div class="bp"><b>'+E(c.title)+'</b><small>'+E(c.b)+'</small><div class="row"><a class="b pri" href="#/draw/'+c.draw+'">OPEN THE BLUEPRINT \u25b8</a><button class="b" type="button" data-cardonly="'+c.id+'">THE CARD</button></div></div>':'<div class="bp locked"><span class="kind">ENCRYPTED</span><b>Finish build '+E(c.ch)+' to decrypt</b></div>'}).join('')+'</div>'},
   r=>{r.querySelectorAll('[data-cardonly]').forEach(b=>b.onclick=()=>GH.openCard(b.dataset.cardonly));GH.hook('blueprints',{n:r.querySelectorAll('.bp').length})});

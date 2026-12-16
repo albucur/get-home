@@ -21,6 +21,12 @@ window.GH=(function(){
  const nm=s=>typeof s==='string'?s.split('{P}').join(NAME):s;
  function applyName(o,seen){if(!o||typeof o!=='object')return;seen=seen||new Set();if(seen.has(o))return;seen.add(o);
   for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string'){if(v.indexOf('{P}')>=0)o[k]=nm(v)}else if(v&&typeof v==='object')applyName(v,seen)}}
+ /* ---------- the instructions board (bottom bar #prompt): GH.instr(node, text, act). act=true: the player must do something (Go ring, orange, pulse);
+   act=false: a passive hint (dim, no colour, no pulse). The same text also goes to GH_HOOKS.instr for tests. ---------- */
+ const GORING='<svg class="gor" viewBox="0 0 48 48" aria-hidden="true"><circle class="ring" cx="24" cy="24" r="21" fill="none" stroke="#ff7a1a" stroke-width="2" opacity=".45"/><circle cx="24" cy="24" r="15" fill="#ff7a1a"/><path d="M20 15 L32 24 L20 33 Z" fill="#0b1424"/></svg>';
+ function instr(node,text,act){if(!node)return;text=text||'';node.classList.add('instr');const a=!!(act&&text);node.classList.toggle('act',a);
+  node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.innerHTML=(a?GORING:'')+'<span class="ins-t">'+(a?'<span class="sr">ACTION REQUIRED: </span>':'')+esc(text)+'</span>';
+  hooks.instr={text,act:a}}
  /* KAY's line, cyan only for her */
  function kay(text,img){return '<div class="kayline"><img src="assets/art/kay/'+(img||'kay_neutral.jpg')+'" alt="KAY"><div class="t"><b>KAY</b>'+esc(nm(text))+'</div></div>'}
  function line(b){const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
@@ -74,8 +80,8 @@ window.GH=(function(){
    Back to wherever you came from (when there is somewhere), MAIN DECK (always), sound. Room is left for more permanent controls. */
  function strip(){let s=document.getElementById('ghstrip');if(!s){s=el('<div id="ghstrip" class="gh" role="toolbar" aria-label="Always here"></div>');document.body.appendChild(s)}
   const bi=backInfo(),here=fam(location.hash),showBack=bi&&here!=='intro'&&here!=='hab'&&here!=='home'&&fam(bi.h)!==here&&fam(bi.h)!=='home';
-  s.innerHTML=(showBack?'<button class="b navb backb" type="button" data-act="back">\u25c0 '+esc(bi.label)+'</button>':'')+
-   '<a class="b navb deckb'+(here==='home'&&/deck/.test(location.hash)?' here':'')+'" href="#/deck" data-act="deck">MAIN DECK</a>'+muteBtn();
+  s.innerHTML=(showBack?'<button class="b navb backb" type="button" data-act="back">\u25c2 '+esc(bi.label)+'</button>':'')+
+   (here==='home'&&/deck/.test(location.hash)?'<a class="b navb deckb here" href="#/deck" data-act="deck">MAIN DECK</a>':'<a class="b navb deckb" href="#/deck" data-act="deck">\u25c2 MAIN DECK</a>')+muteBtn();
   document.documentElement.style.setProperty('--stripw',Math.ceil(s.getBoundingClientRect().width/(+s.dataset.k||1))+'px')}
  /* a text panel that scrolls inside itself: fade and MORE cue at the bottom, arrow controls, sticks to the newest line */
  function scroller(node){if(!node)return ()=>{};if(node._scu)return node._scu;
@@ -117,7 +123,7 @@ window.GH=(function(){
   const x=document.getElementById('sc-x');if(x){x.innerHTML='\u2715 CLOSE';x.classList.add('xbig');x.onclick=closeCard}
   const dl=document.getElementById('sc-detail');if(dl)dl.addEventListener('click',e=>{if(e.target===dl)closeCard()});
   strip();addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
+ return {instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */
@@ -126,9 +132,11 @@ window.PW_TOOL_LAYOUT=function(d){const box=d.querySelector('.box');if(!box||box
  [...box.children].forEach(ch=>{if(ch.classList.contains('hd2'))return;const vis=!ch.classList.contains('eqd')&&(ch.tagName.toLowerCase()==='svg'||ch.querySelector&&ch.querySelector('svg')||ch.classList.contains('val')||ch.classList.contains('sl')||ch.classList.contains('props')||ch.classList.contains('cue'));(vis?A:B).appendChild(ch)});
  box.appendChild(A);box.appendChild(B);box.classList.add('two');
  const hd=box.querySelector('.hd2');if(hd&&!box.querySelector('.xbig')){const x=document.createElement('button');x.type='button';x.className='btn xbig';x.textContent='\u2715 CLOSE';x.onclick=()=>PW_SCX.closeTool();hd.appendChild(x)}
- box.querySelectorAll('button').forEach(b=>{if(!b.classList.contains('xbig')&&/^\s*CLOSE\s*$/i.test(b.textContent))b.style.display='none'})};
+ box.querySelectorAll('button').forEach(b=>{if(!b.classList.contains('xbig')&&/^\s*CLOSE\s*$/i.test(b.textContent))b.style.display='none'});GH_EQLINES(box)};
+/* formulas always sit on their own line: an inline formula with an equals sign inside running text becomes a block */
+window.GH_EQLINES=function(root){if(!root)return;root.querySelectorAll('p .katex, li .katex').forEach(k=>{if(k.closest('.katex-display')||k.classList.contains('eqline'))return;if(/=|\u2248/.test(k.textContent))k.classList.add('eqline')})};
 /* Card detail: two columns (law left, example and history right); drawing cards get a SEE IT WORK button */
 window.PW_DETAIL_LAYOUT=function(box,c){const pnl=box.closest('.pnl');if(pnl)pnl.classList.add('two');const b=box.querySelector('.dbody');if(!b)return;
  const kids=[...b.children],i=kids.findIndex(k=>k.tagName==='H3');const A=document.createElement('div'),B=document.createElement('div');A.className='colA';B.className='colB';
  kids.forEach((k,j)=>(i<0||j<i?A:B).appendChild(k));b.appendChild(A);b.appendChild(B);
- if(c.draw){const a=document.createElement('a');a.className='b pri seeit';a.href='#/draw/'+c.draw;a.textContent='SEE IT WORK \u203a';A.appendChild(a)}};
+ if(c.draw){const a=document.createElement('a');a.className='b pri seeit';a.href='#/draw/'+c.draw;a.textContent='SEE IT WORK \u203a';A.appendChild(a)}GH_EQLINES(box)};

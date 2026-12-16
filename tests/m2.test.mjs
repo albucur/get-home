@@ -59,7 +59,7 @@ while(guard++<400){const h=await hook();{const key=h.beat+":"+h.i+":"+h.pending;
   else {await p.evaluate(()=>GH_HOOKS.intro.act())}
   await wait(250);continue}
  const nb=await p.$eval('#next',e=>e.textContent);
- if(h.i>=h.steps&&nb.includes('NEXT BEAT')){await closeBeat(h.beat)}
+ if(h.i>=h.steps&&h.beat<10){await closeBeat(h.beat)}
  await p.click('#next');await wait(h.i>=h.steps?500:120)}
 await closeBeat(10);
 ok('whole intro walked, beats 1-10',seen.size===10,[...seen]);ok('ends at the build 1 hand-off',(await hook()).done.includes('handoff')&&!!(await p.$('a[href="#/hab/1/1"]')));

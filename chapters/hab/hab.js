@@ -27,8 +27,8 @@
   function backHref(){if(sn>1)return '#/hab/'+bn+'/'+(sn-1);if(bn>1)return '#/hab/'+(bn-1)+'/'+H.builds[bn-2].stages.length;return '#/intro/10'}
   function nextHref(){if(sn<N)return '#/hab/'+bn+'/'+(sn+1);return S.next?S.next.href:'#/deck'}
   $('#next').onclick=()=>{if(!done)return;location.hash=nextHref()};
-  function prompt(x){$('#prompt').textContent=x||''}
-  function ok(p){done=true;$('#next').disabled=false;prompt(p||'');hk()}
+  function prompt(x,passive){GH.instr($('#prompt'),x,!passive)}
+  function ok(p){done=true;$('#next').disabled=false;prompt(p||'',true);hk()}
   /* shared pieces */
   /* art: big=true sizes it to the display area (landscape fills the 640 px column, portrait 560 px tall); source art is 1152-1280 px, so nothing is upscaled past its pixels */
   const art=(a,big)=>{if(!a)return '';if(big){const cap=big==='q'?400:big==='s'?200:big==='t'?300:560,k=Math.min(a.h>a.w?cap/a.h:640/a.w,cap/a.h);a=Object.assign({},a,{w:Math.round(a.w*k),h:Math.round(a.h*k)})}return '<div class="art h-art'+(big?' big':'')+'" style="width:'+a.w+'px;height:'+a.h+'px"><img src="'+a.src+'" alt=""><span class="tg">'+E(a.tag||'')+'</span></div>'};
@@ -62,7 +62,7 @@
     $('#ha').innerHTML=dir==='along'?'<g class="arr">'+[120,180,240,300,360].map(x=>'<line x1="'+x+'" y1="92" x2="'+x+'" y2="62"/>').join('')+'</g><g class="hold"><line x1="78" y1="62" x2="78" y2="92"/><line x1="402" y1="62" x2="402" y2="92"/></g>':
      '<g class="arr">'+[65,80,95,110,125].map(y=>'<line x1="242" y1="'+y+'" x2="272" y2="'+y+'"/>').join('')+'</g><g class="hold"><line x1="300" y1="47" x2="270" y2="47"/><line x1="300" y1="143" x2="270" y2="143"/></g>';
     $('#hb').setAttribute('class','hb '+dir);
-    $('#cr').innerHTML='<div class="reads"><span>air pushes</span><b>'+E(D.push)+'</b><span>wall holds</span><b>'+E(D.hold)+'</b><span>so</span><b>'+E(D.res)+'</b><span>at 88 kPa, 2 m, 3 mm</span><b>'+E(D.val)+'</b></div>'}
+    const sg=s=>E(s).replace(/\u03c3([ha])/g,'\u03c3<sub>$1</sub>');$('#cr').innerHTML='<div class="reads"><span>air pushes</span><b>'+sg(D.push)+'</b><span>wall holds</span><b>'+sg(D.hold)+'</b><span>so</span><b class="eqb">'+sg(D.res)+'</b><span class="gk">at 88 kPa, 2 m, 3 mm</span><b>'+E(D.val)+'</b></div>'}
    A.cut=dir=>{cuts[dir]=1;st.cuts=cuts;save();show(dir);$('#cn').textContent=Object.keys(cuts).length+' OF 2 CUTS';check()};
    function check(){if(st[Q.save]!=null&&cuts.along&&cuts.around&&!done){addLines([{t:'k',x:X.done},{t:'k',x:X.kay}]);
      $('#tl').innerHTML='<button class="b pri h-tool" id="tool" type="button">OPEN THE HOOP STRESS POP-UP</button>';$('#tool').onclick=()=>A.tool();ok()}
@@ -105,12 +105,12 @@
     const tick=()=>{k++;vis(k);const row=$('.srow[data-i="'+(k-1)+'"]');if(row)row.classList.add(!r.ok&&k===upto?'bad':'good');
      if(k<upto){timers.push(setTimeout(tick,260))}else{running=false;finish(r)}};tick();return r};
    function finish(r){st.seqOk=st.seqOk||r.ok;save();$('#rr').textContent=r.ok?'CYCLE COMPLETE':'STOPPED AT STEP '+(r.at+1);$('#rr').className='mono'+(r.ok?'':' warn');
-    addLines(r.ok?[{t:'k',x:X.pass}]:[{t:'s',x:r.msg},{t:'k',x:'Fix the order and run it again.'}]);if(r.ok)inter();hk()}
+    addLines(r.ok?[{t:'k',x:X.pass}]:[{t:'s',x:r.msg},{t:'k',x:'Fix the order and run it again.'}]);if(r.ok){inter();if(st.lock!=='AND')prompt(X.interlock.prompt)}hk()}
    function inter(){const I=X.interlock;$('#il').innerHTML='<div class="pnl"><div class="eyebrow">THE INTERLOCK</div><p class="h-q" style="margin-top:6px">'+E(I.q)+'</p><div class="row" id="ilb">'+I.opts.map(o=>'<button class="b'+(st.lock===o.k?' on':'')+'" type="button" data-l="'+o.k+'">'+o.k+'</button>').join('')+
      '<div class="grow"></div>'+(st.lock==='AND'?'<a class="b pri" href="#/draw/'+I.draw+'" id="seeit">SEE IT WORK \u25b8</a>':'')+'</div></div>';$$('[data-l]').forEach(b=>b.onclick=()=>A.lock(b.dataset.l))}
    A.lock=k=>{const I=X.interlock,o=I.opts.find(x=>x.k===k);if(!st.seqOk)return;if(st.lock==='AND')return;if(k==='AND'){st.lock='AND';save()}addLines([{t:'k',x:o.r}]);inter();if(k==='AND')ok('SEE IT WORK OPENS THE DRAWING CARD')};
    $('#run').onclick=()=>A.run();draw();vis(0);
-   if(st.seqOk){vis(order.length);inter();if(st.lock==='AND')ok()}else prompt('PUT THE FIVE STEPS IN ORDER, THEN RUN')};
+   if(st.seqOk){vis(order.length);inter();if(st.lock==='AND')ok();else prompt(X.interlock.prompt)}else prompt('PUT THE FIVE STEPS IN ORDER, THEN RUN')};
 
   /* HINT LADDER with the light-delay cost (same rules as the kit screen) */
   K.hints=()=>{const HD=S.hints==='b1'?GH_HINTS:H.hints[S.hints];const used=st.used=st.used||{};let km=GH_HINTS.distKm.now;

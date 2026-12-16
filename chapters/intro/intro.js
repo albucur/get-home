@@ -50,7 +50,7 @@
   const beat=B[n-1],st={i:0,shown:[],pending:null,kay:'glitch',done:{},timers:[]};
   const F=GH.frame({id:'intro',kicker:'NOSTOS HAB A \u00b7 SOL 1',title:'INTRO \u00b7 '+beat.name.toUpperCase(),kayLinked:n>=5,
    right:'<span class="mono ibeat">'+n+'/'+B.length+'</span><span class="idots">'+B.map((b,k)=>'<i class="'+(k<n?'on':'')+'"></i>').join('')+'</span>',
-   bar:'<a class="b" href="#/intro/'+(n-1)+'" id="back">\u25c0 BACK</a><button class="b" id="auto" type="button" aria-pressed="true">\u275a\u275a PAUSE</button><span class="mono" id="prompt"></span><div class="grow"></div><button class="b pri" id="next" type="button">NEXT \u203a</button><span style="width:70px"></span>'});
+   bar:'<a class="b" href="#/intro/'+(n-1)+'" id="back">\u25c2 BACK</a><button class="b" id="auto" type="button" aria-pressed="true">\u275a\u275a PAUSE</button><span class="mono" id="prompt"></span><div class="grow"></div><button class="b pri" id="next" type="button">NEXT \u203a</button><span style="width:70px"></span>'});
   const wide=beat.widget==='breaker'||beat.widget==='call'||beat.widget==='inventory';
   F.body.innerHTML=wide?'<div class="i-left wide" id="wl"></div><div class="i-right"><div id="smallart"></div><div class="i-lines" id="lines"></div><div class="i-chips" id="chips"></div></div>':
    '<div class="i-left"><div class="art i-art" id="art"></div><div class="i-widget" id="wl"></div></div><div class="i-right"><div class="i-lines" id="lines"></div><div class="i-chips" id="chips"></div></div>';
@@ -133,17 +133,17 @@
    st.tapeAll=()=>{lo=0;hi=566;tp.setAttribute('x',0);tp.setAttribute('width',566);if(!sealed){sealed=true;$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};st.getP=()=>p};
   W.handoff=()=>{$('#wl').innerHTML='<div class="pnl i-hand"><div class="eyebrow">NEXT \u00b7 BUILD 01 \u00b7 HULL BREACH</div><p class="lead" style="margin:6px 0 10px">The wall split along its length, not around it. Build 1 starts with why.</p><div class="row"><a class="b pri" href="#/hab/1/1">START BUILD 1 \u25b8</a><a class="b" href="#/deck">MAIN DECK</a><a class="b" href="#/intro/1">REPLAY INTRO</a></div></div>';finish('handoff');$('#next').disabled=true;$('#next').textContent='INTRO DONE'};
   /* ---------- step machine ---------- */
-  function finish(a){st.done[a]=1;if(st.pending===a){st.pending=null;$('#prompt').textContent='';$('#next').disabled=false;if(a!=='handoff')next()}else hk()}
+  function finish(a){st.done[a]=1;if(st.pending===a){st.pending=null;GH.instr($('#prompt'),'',false);$('#next').disabled=false;if(a!=='handoff')next()}else hk()}
   function next(){
    if(st.pending)return;
    if(st.i>=beat.steps.length){if(n<B.length)location.hash='#/intro/'+(n+1);return}
    const s=beat.steps[st.i++];
-   if(s.chips){$('#next').disabled=true;$('#prompt').textContent='PICK A REPLY';st.pending='chips';
+   if(s.chips){$('#next').disabled=true;GH.instr($('#prompt'),'PICK A REPLY',true);st.pending='chips';
     $('#chips').innerHTML=s.chips.map((c,k)=>'<button class="chipbtn" type="button" data-c="'+k+'">'+E(c)+'</button>').join('');
-    F.root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.shown.push({t:'a',x:s.chips[+b.dataset.c]});$('#chips').innerHTML='';st.pending=null;$('#prompt').textContent='';$('#next').disabled=false;renderLines();next()});hk();return}
-   if(s.act){st.pending=s.act;$('#next').disabled=true;$('#prompt').textContent=s.p||'';if(W[s.act]&&s.act!==beat.widget)W[s.act]();if(st.done[s.act]){finish(s.act)}hk();return}
+    F.root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.shown.push({t:'a',x:s.chips[+b.dataset.c]});$('#chips').innerHTML='';st.pending=null;GH.instr($('#prompt'),'',false);$('#next').disabled=false;renderLines();next()});hk();return}
+   if(s.act){st.pending=s.act;$('#next').disabled=true;GH.instr($('#prompt'),s.p||'',true);if(W[s.act]&&s.act!==beat.widget)W[s.act]();if(st.done[s.act]){finish(s.act)}hk();return}
    st.shown.push(s);if(s.kay)setKay(s.kay);renderLines();onLine(s,st.i-1);
-   if(st.i>=beat.steps.length)$('#next').textContent=n<B.length?'NEXT BEAT \u203a':'NEXT \u203a';
+   if(st.i>=beat.steps.length)$('#next').textContent=n<B.length?'NEXT \u203a':'NEXT \u203a';
   }
   function act(){const a=st.pending;if(!a)return;
    if(a==='chips'){F.root.querySelector('[data-c]').click();return}

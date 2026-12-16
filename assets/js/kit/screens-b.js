@@ -12,10 +12,11 @@
   function render(){$('#bars').innerHTML=GH.bars(st,pick&&!done?{time:pick.time,mat:pick.mat}:null);
    $('#opts').innerHTML=T.options.map(o=>'<button class="opt'+(pick===o?' on':'')+(done&&done!==o?' dim':'')+'" type="button" data-k="'+o.k+'"'+(done?' disabled':'')+'><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span></div>'+
     '<p>'+E(o.what)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">LATER: '+E(o.later)+'</p></button>').join('');
-   F.root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=T.options.find(o=>o.k===b.dataset.k);$('#go').disabled=false;$('#msg').textContent='COSTS '+pick.time+' SOLS AND '+pick.mat+' PANELS';render()});
+   F.root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=T.options.find(o=>o.k===b.dataset.k);$('#go').disabled=false;GH.instr($('#msg'),'COSTS '+pick.time+' SOLS AND '+pick.mat+' PANELS: COMMIT IT',true);render()});
    GH.hook('tradeoff',{pick:pick&&pick.k,done:done&&done.k,st:Object.assign({},st),choose:k=>F.root.querySelector('.opt[data-k="'+k+'"]').click(),commit:()=>$('#go').click()})}
-  $('#go').onclick=()=>{if(!pick||done)return;done=pick;st={time:st.time-pick.time,mat:st.mat-pick.mat};GH.saveState(st);$('#go').disabled=true;$('#msg').textContent='DESIGN '+pick.k+' COMMITTED';$('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');render()};
-  $('#rst').onclick=()=>{st={time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now};GH.saveState(st);pick=null;done=null;$('#go').disabled=true;$('#msg').textContent='PICK A DESIGN';$('#ky').innerHTML=GH.kay(T.kay,'kay_neutral.jpg');render()};
+  $('#go').onclick=()=>{if(!pick||done)return;done=pick;st={time:st.time-pick.time,mat:st.mat-pick.mat};GH.saveState(st);$('#go').disabled=true;GH.instr($('#msg'),'DESIGN '+pick.k+' COMMITTED',false);$('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');render()};
+  GH.instr($('#msg'),'PICK A DESIGN',true);
+  $('#rst').onclick=()=>{st={time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now};GH.saveState(st);pick=null;done=null;$('#go').disabled=true;GH.instr($('#msg'),'PICK A DESIGN',true);$('#ky').innerHTML=GH.kay(T.kay,'kay_neutral.jpg');render()};
   render();
  }});
 

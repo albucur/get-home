@@ -337,7 +337,7 @@ TOOLS.cos={title:'cosine',fn:Math.cos,def:'\\cos\\theta=\\dfrac{\\htmlClass{mt-a
   if(c.eq&&deep&&hasF)note='<div class="deepnote"><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+'</b>'+(c.deepBonus?' <span class="dbon">BONUS</span>':'')+(c.fullNote?' '+prose(c.fullNote):'')+'<div class="litewas">LITE: <span class="lw"></span></div></div>';
   else if(c.eq&&deep)note='<div class="samenote">Same in LITE and '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+': this law has no deeper notation.</div>';
   else if(c.eq&&hasF)note='<div class="samenote deepoffer"><button type="button" class="btn deepbtn">SEE THIS CARD IN '+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' \u203a</button><span>Only this card; your switch stays on LITE.</span></div>';
-  if(box._peek)note='<div class="peekbar"><span><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' PREVIEW</b> this card only; you are still in LITE</span><button type="button" class="btn peekback">\u25c0 BACK TO LITE CARD</button></div>'+note;
+  if(box._peek)note='<div class="peekbar"><span><b>'+esc(window.PW_SC_FULL_LABEL||'DEEP CODE')+' PREVIEW</b> this card only; you are still in LITE</span><button type="button" class="btn peekback">\u25c2 BACK TO LITE CARD</button></div>'+note;
   box.innerHTML='<div class="dtop"><div class="dh"><span class="kind k-'+c.kind+'">'+KIND[c.kind]+'</span><span class="tp">'+esc(c.topic)+' \u00b7 '+(c.b||('BUILD '+c.ch))+'</span></div>'+
    '<h2>'+esc(c.title)+'</h2>'+(c.kind==='dep'?'<div class="stamp">DEPRECATED</div>':'')+'</div><div class="dbody">'+
    '<p class="plain">'+prose(c.plain)+'</p>'+

@@ -1,0 +1,41 @@
+/* GET HOME v05 UI standards (M8-M13). Loaded last, so these win.
+   1. TEXT SIZE: the Stories panel (21 px dialogue) is the standard for body text in right-hand panels, pop-ups and law cards.
+   2. INSTRUCTIONS BOARD: the bottom bar's #prompt. .instr.act = the player must do something: Go-ring icon, orange, gentle pulse.
+      Passive hints (.instr without .act) stay dim, no colour, no pulse. Use GH.instr(node, text, true|false).
+   3. ORANGE = the active / next step, and every Close button. Amber = warnings, red = critical, cyan = KAY only. No green. */
+:root{--gh-body:21px;--gh-body-sm:19px;--gh-go:#ff7a1a}
+/* 1. text size */
+.lead{font-size:var(--gh-body)}
+.kayline .t{font-size:var(--gh-body)}
+#log .kayline .t{font-size:var(--gh-body-sm)}
+.ln.sys{font-size:19px}
+.opt p,.h-opts .opt p{font-size:18px}.opt p.lt{font-size:17px}.opt .oh b{font-size:21px}
+.rung b,.h-lad .rung b{font-size:19px}.h-lad .mono{font-size:14px}.rung small{font-size:17px}
+#sc-tool p.int,#sc-tool .cutline,#sc-tool .val{font-size:var(--gh-body)!important}
+#sc-tool p.int.sm{font-size:18px!important}#sc-tool p.cue{font-size:18px!important}
+#sc-detail p.plain{font-size:var(--gh-body)!important}#sc-detail .dbody p{font-size:19px}#sc-detail .symmsg{font-size:18px}
+.dc-left .lead{font-size:var(--gh-body)}
+/* 2. instructions board */
+.instr{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.instr .gor{display:none;flex:none;width:34px;height:34px}
+.instr.act{color:var(--gh-go)!important;font-weight:700}
+.instr.act .gor{display:block}
+.instr.act .ins-t{animation:ghPulse 1.5s ease-in-out infinite}
+.instr.act .gor .ring{animation:ghRing 1.5s ease-in-out infinite;transform-origin:24px 24px}
+@keyframes ghPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes ghRing{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+/* on-art tap targets: orange and pulsing, always repeated in the bottom bar */
+.i-tap{border-color:var(--gh-go)!important;color:var(--gh-go)!important;font-weight:700!important;background:rgba(11,20,38,.7)!important;box-shadow:0 0 0 6px rgba(255,122,26,.25),0 0 18px rgba(255,122,26,.45)!important}
+.wh-txt{background:var(--gh-go)!important;color:#0B1426!important}
+/* 3. close buttons: one standard, orange */
+.xbig,.xclose{background:var(--gh-orange)!important;border:2px solid var(--gh-orange-hi)!important;color:var(--gh-on-orange)!important;box-shadow:var(--gh-glow-orange)!important}
+.xclose{height:44px;padding:0 20px;border-radius:6px;font:700 17px/1 var(--gh-sans);letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+/* the active (next) navigation is orange; the strip's back and deck buttons are not "you are here" */
+#ghstrip .navb.backb{white-space:nowrap}
+/* sigma and other Greek letters keep their case inside upper-case labels */
+.gk{text-transform:none!important;letter-spacing:0!important}
+@media (prefers-reduced-motion: reduce){.instr.act .ins-t,.instr.act .gor .ring,.i-tap,.wh-txt{animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.katex.eqline{display:block;margin:8px 0 8px 14px;text-align:left}
+.reads b.eqb sub,.reads b sub{font-size:.72em}
+#sc-tool .cutline .katex-display{margin:8px 0 2px;text-align:left}

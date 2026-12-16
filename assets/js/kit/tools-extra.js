@@ -43,8 +43,8 @@
     arrows(q('.harr'),H);const La=6+sa/4.2;arrows(q('.aarr'),[[186,98,186-La,98],[186,142,186-La,142],[306,98,306+La,98],[306,142,306+La,142]].map(a=>a.concat('ax2')));
     q('.crk').style.opacity=sh>=Y?1:0;q('.cutA').style.opacity=cut==='along'?1:0;q('.cutB').style.opacity=cut==='across'?1:0;
     at(q('.hdl'),{cy:py(p)});at(q('.pt'),{cy:py(p)});
-    d.querySelector('.val').innerHTML=h.texHTML('\\sigma_h='+p+'\\text{ kPa}\\times 2\\text{ m}\\div '+t.toFixed(1)+'\\text{ mm}\\approx '+sh.toFixed(0)+'\\text{ MPa}',false)+' \u00b7 axial '+sa.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sh>=Y?'PAST YIELD: the seam tears lengthwise':sh>=ALLOW?'over the safety line':'holds with margin')+'</b>';
-    d.querySelector('.cutline').textContent=cut==='along'?'CUT ALONG: pressure \u00d7 2r \u00d7 length is held by 2 \u00d7 t \u00d7 length of wall. The lengths cancel: \u03c3 = pr / t.':'CUT ACROSS: pressure \u00d7 \u03c0r\u00b2 is held by 2\u03c0r \u00d7 t of wall. One r cancels: \u03c3 = pr / 2t, half as much.';
+    d.querySelector('.val').innerHTML=h.texHTML('\\sigma_h='+p+'\\text{ kPa}\\times 2\\text{ m}\\div '+t.toFixed(1)+'\\text{ mm}\\approx '+sh.toFixed(0)+'\\text{ MPa}',true)+'<div class="vtail">axial '+sa.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sh>=Y?'PAST YIELD: the seam tears lengthwise':sh>=ALLOW?'over the safety line':'holds with margin')+'</b></div>';
+    d.querySelector('.cutline').innerHTML=cut==='along'?'CUT ALONG: pressure \u00d7 2r \u00d7 length is held by 2 \u00d7 t \u00d7 length of wall. The lengths cancel:'+h.texHTML('\\sigma_h=\\dfrac{p\\,r}{t}',true):'CUT ACROSS: pressure \u00d7 \u03c0r\u00b2 is held by 2\u03c0r \u00d7 t of wall. One r cancels, so it is half as much:'+h.texHTML('\\sigma_a=\\dfrac{p\\,r}{2t}',true);
     d.querySelectorAll('.cutbtn').forEach(b=>b.classList.toggle('on',b.dataset.cut===cut));inp.value=Math.round(t*10)}
    dragY(s,250,y=>{p=Math.round(Math.max(0,Math.min(101.3,(220-y)/180*101.3)));draw()});
    inp.addEventListener('input',()=>{t=+inp.value/10;draw()});
