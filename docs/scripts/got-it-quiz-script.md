@@ -38,7 +38,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 
 ## Notes
 
-- **Change from the Build 2 script.** The Build 2 script's beat 20 phrases the right answer as "Give a switch two lines...". This file uses the Master File's fundamental wording instead, and the combined file carries that change into the Build 2 section.
+- **Build 2 right answer.** Uses the Master File's fundamental wording, the same as Build 2 script beat 20.
 - **Proposed new plants:** none. All quizzes use plant 29 (Got It notes as the frame for the quiz).
 - **Conflict 1, Road Mapping quiz.** The Master File says the quiz comes after every build and doesn't say whether the interlude gets one. One quiz is proposed here.
 - **Conflict 2, Build 1 choices.** They are the Master File's own example for Build 1, unchanged.
