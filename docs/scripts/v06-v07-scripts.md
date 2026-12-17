@@ -1,6 +1,6 @@
-# GET HOME: v06 scripts (combined, draft for Gerry)
+# GET HOME: v06–v07 scripts (combined, draft for Gerry)
 
-Get Home, Thursday Dec 17, 2026 (ET). One combined file: each new script is appended at the end, and fixes go into the earlier parts, so this file always has the latest of everything. Script only: no art, no code, no app changes.
+Get Home, Thursday Dec 17, 2026 (ET). One combined file for all of v06 and v07 (patches, UI changes and features, and new content), scripted block by block: each new script is appended at the end, and fixes go into the earlier parts, so this file always has the latest of everything. Script only: no art, no code, no app changes.
 
 ---
 
@@ -170,3 +170,26 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 - **Proposed new plants:** none. All quizzes use plant 29 (Got It notes as the frame for the quiz).
 - **Conflict 1, Road Mapping quiz.** The Master File says the quiz comes after every build and doesn't say whether the interlude gets one. One quiz is proposed here.
 - **Conflict 2, Build 1 choices.** They are the Master File's own example for Build 1, unchanged.
+
+---
+
+# Part 5 · Block list for the v06 and v07 code work (ordered)
+
+Status of each block: scripted means a script for it is in this file; not scripted yet means it still needs a script or spec block. Source: the v06 list in the Master File, STATUS and PATCH-LIST, plus Gerry's later decisions (Q27, Q28, patch 17).
+
+1. **Title page and Main Deck UI** (v06 1, 3): green Completed label and check; title art up 10–15% with a black bottom strip. Not scripted yet.
+2. **Units tappable or hoverable everywhere** (v06 2). Not scripted yet.
+3. **Top bar lamps, patch and Earth** (v06 10, 11): red Master Warning, amber Master Caution, white Message lamp with the "Dad says" tag (Q28 decided); "All systems nominal"; mission patch top-left; bigger Earth with the light delay. Not scripted yet as its own block; the lamps appear in the build scripts.
+4. **Intro materials and workbench text** (patch 17, Q27 decided): keep "everything costs parts" and the parts bar; workbench text "we haven't really looked at everything we have, but here's what's on your workbench now". Not scripted yet.
+5. **Build 1 opening alarm and Dad beat** (v06 6, 9): leak alarm, "Pressure loss alert. Two kilopascals per minute.", "Work the problem". Scripted (Part 1, beat 1).
+6. **Seal the Seam, Risk Log and Build 1 ending** (v06 4, 5, 7, 15): TRADE-OFF wording, one option at a time, commit, amber Risk card, finish, "All systems nominal", finish effect. Scripted (Part 1, beats 2–11).
+7. **Got It quizzes** (v06 13): Build 1, Road Mapping, Build 2. Scripted (Part 4).
+8. **Three-foot world and the bridge to the scrubber** (Build 1). Scripted (Part 1, beats 13–17).
+9. **Road Mapping interlude, parts counter and Legs roadmap**: inventory, shortfall such as -1, Dad's "Prioritize and execute", four tools, roadmap, hand-off to Build 2. Scripted (Part 2).
+10. **Build 2 rewrite** (v06 8): sleepers line, garden eureka and plant Fermi, scrubber pick treatment, new ending, bridge to Build 3, second sensor parts count. Scripted (Part 3).
+11. **Notes drawer tabs and fundamentals wording** (v06 12). Not scripted yet.
+12. **Remove the "optional" note in Origin Stories** (v06 14). Not scripted yet.
+13. **KAY's US flag arm patch and boot-pose patch edits** (v06 16). Not scripted yet.
+14. **Finish effects for later builds** (v06 15, beyond builds 1 and 2). Not scripted yet.
+15. **v07 content**: no v07 list is written in the Master File, STATUS or PATCH-LIST yet. To be added when Gerry sets it.
+16. **Master File, STATUS and PATCH-LIST update**: record Q27 and Q28 as decided, patch 17, and the proposed plants P-A, P-B and P-C; rerun the review loops. Not done yet.
