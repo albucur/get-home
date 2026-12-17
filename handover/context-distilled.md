@@ -29,7 +29,7 @@ Owner: Gerry (pilot; dictates, so expect mis-transcriptions: "Danny"=Then, "Abra
 - Videos: only verified real YouTube URLs. Never invent facts, sources or videos.
 - Story bank test: shows an important principle AND is memorable.
 - Methods: Fermi ballparks, Socratic brainstorm, orbital mechanics woven in, Avi–KAY banter.
-- Every clue/plant/setup logged in Content Review's Plants and Payoffs AND PLANTS.md.
+- Every clue/plant/setup logged in the Master File's Plants and Payoffs AND PLANTS.md.
 - Cultivate the mission name Nostos throughout. Physics reach-backs: flag and point to Build the Suit (sister app) or a refresher.
 
 ## Art and screens
@@ -44,7 +44,7 @@ Owner: Gerry (pilot; dictates, so expect mis-transcriptions: "Danny"=Then, "Abra
 
 ## Story and decisions
 - Premise: Mars "GET HOME", built from local resources; launch and alloys contracted out. Europa and planetary defense rejected.
-- Currencies: time and materials; hints cost light-delay time. One resupply, ordered after build 5, lands ~build 11; speed changes cargo mass only. 2–3 designs per build; branches reconverge.
+- Currencies: time and materials; hints cost light-delay time. One resupply, ordered after build 5, lands ~build 11; arrival is fixed and speed moves the departure date (Master File rev 3). 2–3 designs per build; branches reconverge.
 - Ending: Mars-orbit docking (Gemini 4 and 8 stories), then the LEO shuttle. No Earth reentry. Landing legs at build 11.
 - Ships: Argo = the ONE orbital ship (Earth→Mars, waits in Mars orbit, flies them home). Kestrel = the Mars lander (kept). Argo pun at intro beat 6 (Jason/Argonauts → "we're in the Odyssey"). Kestrel falcon beat drafted, NOT built (awaiting Gerry).
 - Hero Avi (Avram), 14, awake alone at start; interests ice hockey, drums, volleyball, manga. KAY: teen cyan hologram ~15, Socratic, scrambled memory; Musk's steps unlock at builds 1, 3, 8, 10, 13 (+14). Adult KAY archived on the rover backup system = Yohan's "Martian friend".
@@ -86,3 +86,8 @@ Note: "answers prefilled" report was an old v04 save in the browser, not a bug (
 ## Online pages (Gerry's Library, viewable by link)
 https://cursor.com/canvas/store-5f025835-dcb6-4c2b-9584-53e6ea5b2d8f/<id>: Hub 1c1a091d-4a08-4ff6-983f-c43313352915; Draft 7 da89adb3-dfad-4e35-b349-81d0cc84088c; Story bank 1b983356-bcd0-4dd0-9119-12a802687dc6; Reminder bank 3e00a2de-c75e-431a-87f7-ae4f8be7cace; Interface kit 484f93ee-9ea1-4026-8acc-5b6144471923; Teaser 8afd0f9c-e293-4de0-9cfb-184ddf65a933; Hab story panels 0479090e-1750-4437-84cd-a01a2be4b72b; Bolt-ins 31d254c2-debf-4b58-b272-9011f129baf6; Tracks 3dac1979-b8e6-49c1-b65c-b9d24ba62519; Inventory/trailer e5865c70-c61d-42c5-93f9-73528116c167; Setup a23905fc-c387-49f7-918d-76790576ceca; Draft 6 aea81e07-2976-44f5-a984-85f8446430d6.
 Sister app: Build the Suit (separate repo/bot).
+
+## Master File revision 3 (Dec 17 2026)
+- "Content Review" is renamed **Master File**: docs/MASTER-FILE.docx (Gerry) and docs/MASTER-FILE.md (bots). It is an evolving record; when a build departs from it, rerun its review loops (content vs teaching objectives, constraints, plants and payoffs, coherence and branch walk) and update it.
+- Decided Dec 16–17: light delay varies about 3–22 min; a two-week conjunction blackout around builds 10–11; resupply arrival fixed, speed moves the departure date; the resupply lander is a black box; cargo damage; the override was a real Flight Director clearance sent earlier and played as if live; Road Mapping interlude after build 1 with the parts counter; score = sols to home (shortfalls cost sols, crate drives); Risk Log; disguised Got It quiz, notes as fundamentals, drawer tabs; three-foot world; Dad's sayings as Avi's memories (AUTHORING/dad-sayings-v1.docx); eye candy; top bar lamps (dark panel, "All systems nominal" line); KAY's US flag; first full Fermi in build 2.
+- v06 (approved, not built, waits on Gerry's go): 16 patches, listed in STATUS.md and PATCH-LIST.md.

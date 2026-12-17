@@ -1,7 +1,7 @@
 # Plants and payoffs
 
 Every clue, plant and setup MUST be logged in two places:
-1. The master file, docs/content-review.md, section 21 "Plants and Payoffs" (and the .docx).
+1. The master file, docs/MASTER-FILE.md, section 21 "Plants and Payoffs" (and the .docx).
 2. [PLANTS.md](PLANTS.md) in this folder (copy of the repo root PLANTS.md, which is the live log).
 
 ## Rules

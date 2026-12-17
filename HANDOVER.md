@@ -30,6 +30,8 @@ Teaching is the unspoken objective: super-engaging, true to the world, slick, li
 - Publish only finished, verified milestones, and only when Gerry says "publish". Never publish partial work. After a clean publish, don't report SHAs or branch names to Gerry.
 - Secrets: never in chat, files or the repo. The Demo Mode password is NEVER written anywhere; only its hash lives in code.
 
+- The Master File is an evolving record, not a binding spec. Whenever a build departs from it, rerun its review loops for that change (content vs teaching objectives, constraints, plants and payoffs, coherence and branch walk) and update the file to match.
+
 ## 4. Publish procedure (step by step)
 1. Gerry says "publish". Work must be finished and verified.
 2. Fresh clone of `staging` into a temp folder; `cd tests && npm install`; run all suites m1 to m13 (see README). All must pass. Run a secret scan (`git grep -n -i -E "password|token|secret"` and review hits; the Demo password must not appear).
@@ -60,7 +62,7 @@ Teaching is the unspoken objective: super-engaging, true to the world, slick, li
 - Fundamentals fold into the big story problems; apply the feasibility test. Anything that can't be done well is cut or becomes a video.
 - Story bank test: a story must show an important principle AND be memorable.
 - Methods: pepper in Fermi ballparks, use the Socratic brainstorm, weave in orbital mechanics, pepper in Avi–KAY banter.
-- Every clue, plant and setup MUST be logged in Content Review's Plants and Payoffs section AND in PLANTS.md.
+- Every clue, plant and setup MUST be logged in the Master File's Plants and Payoffs section AND in PLANTS.md.
 - Cultivate the mission name **Nostos** throughout.
 - Physics reach-backs: flag them and point to Build the Suit or a refresher.
 
@@ -81,10 +83,11 @@ Teaching is the unspoken objective: super-engaging, true to the world, slick, li
 - Text standard = the Stories panel size, 21 px, for right-hand text boxes, pop-ups and law cards.
 - Every pop-up uses GH.dialog with an orange ✕ CLOSE and closes back to where it was opened. Back buttons carry ◂.
 - Drawer subtitles must fit whole. Formulas sit on their own line.
+- Top bar (decided, v06 patch 10): dark panel, nothing broken means no lights. Red Master Warning flashes when an alarm starts, shows "muted" once muted, stays lit until the build clears it. Amber Master Caution for things that can wait a little. White Message lamp when the hab system, Mom or Dad speaks. No steady nominal light; "All systems nominal" is spoken and shown as a text line after each fix. Mission patch top-left, a bigger Earth beside the Sol and parts counters showing today's light delay.
 
 ## 8. Story and decisions
 - Premise: Mars "GET HOME", built from local resources; launch and alloys contracted out. Europa and planetary defense were rejected.
-- Currencies: time and materials; hints cost light-delay time. One resupply, ordered after build 5, lands around build 11; speed changes cargo mass only. 2–3 designs per build; branches reconverge.
+- Currencies: time and materials; hints cost light-delay time. One resupply, ordered after build 5, lands around build 11, inside the conjunction blackout. Arrival is fixed by the landing site's light and dust season; speed moves the departure date (rev 3, replaces "speed changes cargo mass only"). The score is sols to home: a parts shortfall costs sols (rover drives to crates), never the game. 2–3 designs per build; branches reconverge.
 - Ending: Mars-orbit docking (Gemini 4 and 8 stories), then the LEO shuttle. No Earth reentry. Landing legs at build 11.
 - Ships: **Argo** = the ONE orbital ship (Earth→Mars, waits in Mars orbit, flies them home). **Kestrel** = the Mars lander (kept). Argo pun at intro beat 6 (Jason/Argonauts → "we're in the Odyssey"). Kestrel falcon beat drafted, NOT built (awaiting Gerry).
 - Hero **Avi (Avram)**, 14, awake alone at start; interests ice hockey, drums, volleyball, manga.
@@ -97,6 +100,7 @@ Teaching is the unspoken objective: super-engaging, true to the world, slick, li
 - "Evening Stream" replaces "Watch before tomorrow". Drawing engines: JSXGraph, netlistsvg + elkjs, logidrom. Prefer diagram plug-ins.
 - Intro: the breaker brings KAY back, 91 = 7×13 check, Martian nod, "Noted. Proceed with landing." The descent log is out of the opening.
 - Fixed lines: "In about twenty minutes the air in here is as thin as Everest base camp." / "The wall split along its length, not around it. Tell me why." Cabin 88 kPa. Facts: Comet 3,057 cycles; Biosphere 2 8,370 m², O₂ fell to 14.5%; BIOS-3 1972–73.
+- **Master File revision 3 decisions (Dec 16–17 2026)**, all in docs/MASTER-FILE.md, "Changes in revision 3": Earth light delay varies about 3–22 min; a two-week conjunction blackout around builds 10–11; the resupply lander as a black box; cargo damage; the override reveal (a real Flight Director clearance, sent around deorbit or entry interface and played by the computer as if live; teaches checking where data comes from, and command authority); the Road Mapping interlude after build 1 (inventory, parts counter, work breakdown, critical path, decision tree, risk grid); the Risk Log; the disguised Got It quiz and notes as fundamentals with drawer tabs; the three-foot world; Dad's sayings as Avi's memories (pool: AUTHORING/dad-sayings-v1.docx; pilot sayings to come); eye candy for crises and finishes; top bar lamps; KAY's US flag; the first full Fermi in build 2.
 - A new game starts with nothing decrypted (v0.5). A report that "answers are already given from the airlock on" turned out to be an old v04 save in the browser, not a bug.
 
 ## 9. Teaching threads
@@ -134,7 +138,7 @@ Sound effects: `python3 tools/sfx/make_sfx.py` rebuilds assets/audio/sfx/.
 - Queued v06 patches (section 13): build only on Gerry's go.
 - Teaser vs trailer call (recommend both, teaser first). Teaser fixes: beats 2 and 14 spoilers; beat 7 → "The revival gear is wrecked."; beat 5 teen KAY; MERIDIAN → Nostos; patch overlay; brighter frames.
 - Kestrel falcon beat approval.
-- Who signed the override.
+- Settled Dec 17: who signed the override (Master File section 20). New, from the revision 3 review loops: who was awake for the landing; a launch window for the slow resupply ship; parts counter vs the materials bar; whether the Message lamp lights for Dad's memories; pilot sayings to come (Master File section 27, questions 25–29).
 - Leg grouping for builds 4–14, and which build has Yohan's reveal.
 - Build 2 scrubber numbers. Doubler at 88 kPa vs Earth pressure.
 - Logotype; closing Mom line; Nostoi bonus placement.
@@ -147,11 +151,24 @@ Sound effects: `python3 tools/sfx/make_sfx.py` rebuilds assets/audio/sfx/.
 - `backup/main-<sha>` branches: snapshots of previous live versions. Keep only the last two.
 - Release archives site-v04.tar.gz and site-v05.tar.gz (about 77 MB and 97 MB) are too big for git. Their .sha256 files are committed in archives/. The archives live on the previous bot's computer and store, which another account cannot reach; everything needed to rebuild the site is in git history (each release is a commit on main), so a missing archive can be rebuilt from the release commit with `git archive`.
 
-## 13. Queued for v06 (not started, build only on Gerry's go)
-1. Main Deck: "Completed" label + checkmark in GREEN (explicit exception to the no-green rule).
-2. Units: tap-to-explain for every unit except kg, m and s (N, Pa/kPa/MPa, J, W, K, etc.).
-3. Title page: no redraw; slide the art up about 10–15% so the horizon is about mid-page, fill the bottom strip black (already near-black) so the buttons sit clear of the rover.
-More patches may follow.
+## 13. Queued for v06 (approved, not built; build only on Gerry's go)
+The list as of Dec 17 2026. Show a proposal or samples first and wait for his go, since he may bundle more in. Details: STATUS.md and docs/MASTER-FILE.md ("Changes in revision 3").
+1. **Main Deck: "Completed" and its checkmark in green.** The one approved exception to the no-green rule, only for this label and checkmark.
+2. **Every unit tappable or hoverable wherever it appears.** The unit cards already exist (data/units.js).
+3. **Title page:** no redraw. Slide the art up 10–15% so the horizon sits at about mid-page, and fill the bottom strip with black so the buttons sit on dark ground.
+4. **Seal the Seam: TRADE-OFF wording.** The "LATER:" label becomes "TRADE-OFF", and each option is reworded in-world. A: "Uses 3 panels. Those are the same panels the fuel tanks are built from." B: "The liner is also our storm shelter. Use it here and the dust storm hits harder." C: "Cheapest now. The oxygen-rich air raises the fire risk all the way to launch." (chapters/hab/builds.js around lines 56–60, data/kit.js lines 10–12.)
+5. **Seal the Seam pacing:** KAY walks through the options one at a time, each with a Socratic question, then a side-by-side compare, then "Commit to A?" with KAY reacting. No new art.
+6. **Dad beat in build 1:** "Work the problem" as Avi's memory in Dad's voice (Kokoro am_santa 0.88), kept as a card.
+7. **Risk Log**, first used at the Seal the Seam commit: the chosen option's downside becomes an amber Risk card that carries forward.
+8. **Build 2 brought up to the Master File:** Avi's garden eureka plus the plant-area Fermi (830 g O2 a day, 12–94 m² per person, BIOS-3 8 m², Biosphere 2 at 14.5%; a garden helps but can't replace the scrubbers). Fix the sleepers line: torpor cuts only 20–30%, so three sleepers are about two resting adults, and the current "Slowly. Mostly it's you." is wrong. Give the scrubber pick the same TRADE-OFF wording, pacing and Risk Log. Replace the generic breathe ending.
+9. **The teaser's leak alarm** sound plus the hab line "Pressure loss alert. Two kilopascals per minute." in build 1.
+10. **Top bar lamps:** Master Warning (red), Master Caution (amber) and Message (white). No steady nominal light; an "All systems nominal" line after fixes.
+11. **Mission patch top-left and a bigger Earth** showing the light delay.
+12. **Notes drawer tabs** (Got It, Doesn't Add Up, Clues and so on), with notes reworded as fundamentals, including the airlock note.
+13. **Got It quiz for builds 1 and 2.**
+14. **Remove the "optional" note** in Origin Stories.
+15. **Finish effect** when a build completes.
+16. **KAY's US flag arm patch**, and edit the boot-sequence poses that show the old patch. All six kt poses and kay_neutral.jpg show a plain crescent-moon chest patch: edit them, don't regenerate.
 
 ## 14. Docs map
 | File | What |
@@ -159,7 +176,7 @@ More patches may follow.
 | README.md | Read me first: run, test, folder map, reading order |
 | HANDOVER.md | This guide |
 | STATUS.md | Live build, tests, waiting on Gerry, please-test, queued patches |
-| docs/content-review.docx / .md | THE master content file (Draft 7 structure, branch walk, fact checks, Plants and Payoffs, open questions) |
+| docs/MASTER-FILE.docx / .md | THE master content file (formerly Content Review; Draft 7 structure, branch walk, fact checks, Plants and Payoffs, open questions, revision 3 review loops) |
 | docs/outline-draft-8.docx / .md | Superseded outline, kept for the record |
 | LAYOUT-SPEC.md | Layout, art slot sizes, render sizes, v0.5 UI standards |
 | PLANTS.md | Plants and payoffs |
@@ -217,8 +234,8 @@ Paths under /workspace/... in this appendix were on the previous bot's computer;
 - All five hab stories are in the app. Stories for builds 3 onward are not written yet.
 
 ## Master file
-- **docs/content-review.docx is THE master file** ("GET HOME: Content Review"; content-review.md is the same text for bots). It follows the Draft 7 structure and includes the full branch walk, problems found, fact checks, garden check, Fermi and orbit map, per-build detail, and all decisions since Draft 7. Open questions and open art items are near the end. Copies are in the store get-home/.
-- docs/outline-draft-8.docx (Draft 8) is superseded and kept for the record. Do not edit content there; update Content Review.
+- **docs/MASTER-FILE.docx is THE master file** ("GET HOME: Master File", called Content Review until revision 3 on Dec 17 2026; MASTER-FILE.md is the same text for bots). It follows the Draft 7 structure and includes the full branch walk, problems found, fact checks, garden check, Fermi and orbit map, per-build detail, and all decisions since Draft 7. Open questions and open art items are near the end. Copies are in the store get-home/.
+- docs/outline-draft-8.docx (Draft 8) is superseded and kept for the record. Do not edit content there; update the Master File.
 
 ## Earlier outline (superseded)
 - docs/outline-draft-8.docx is the master project outline (Draft 8): premise, cast, intro, Legs and builds 1-14, ladders, libraries, clue trail, Plants and Payoffs, open questions. docs/outline-draft-8.md is the same text for bots.

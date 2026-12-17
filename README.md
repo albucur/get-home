@@ -5,7 +5,7 @@ A Mars survival game in which Avi (Avram), 14, wakes alone in a damaged hab and 
 **New here, taking over from another bot? Read in this order:**
 1. **HANDOVER.md**: the complete zero-start guide (Gerry's working rules, hard workflow and publish steps, story and decisions, art and voice rules, open questions, queued patches).
 2. **STATUS.md**: what is live, test results, what waits on Gerry, the please-test list, queued patches.
-3. **docs/content-review.docx** (same text in docs/content-review.md): THE master content file.
+3. **docs/MASTER-FILE.docx** (same text in docs/MASTER-FILE.md): THE master content file (called Content Review until Dec 17 2026). It is an evolving record: when a build departs from it, rerun its review loops and update it.
 4. **LAYOUT-SPEC.md**: screen layout and the exact pixel size to make new art at.
 5. **PLANTS.md**: every planted clue and its payoff. **PATCH-LIST.md**: patches to reused code, and planned items.
 6. **AUTHORING/README.md**: how to write dialogue, make art, use the character kit, story bank, plants, voices and UI standard, plus markdown exports of the earlier online Pages.
@@ -39,7 +39,7 @@ Every suite prints PASS/FAIL lines and a total. Release checks (v0.5): m1 169, m
 | LAYOUT-SPEC.md | Layout, art slots, render sizes, UI standards |
 | PLANTS.md | Plants and payoffs |
 | PATCH-LIST.md | Patches to reused code; planned items |
-| docs/ | Content Review (master, .docx + .md); outline Draft 8 (superseded, kept for the record) |
+| docs/ | Master File (MASTER-FILE.docx + .md, formerly Content Review); outline Draft 8 (superseded, kept for the record) |
 | index.html, assets/, chapters/, data/ | The app (see below) |
 | tests/ | Playwright test suites m1 to m13 |
 | tools/ | Voice generation (tools/voice), sound effects (tools/sfx), layout and patch helpers |

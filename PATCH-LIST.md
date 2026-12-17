@@ -32,8 +32,21 @@ Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 - **Control strip: Save/Restore button** (upcoming). Goes in `#ghstrip` (app.js `strip()`), which is a flex row sized to its buttons; the top bar reserves its measured width (`--stripw`), so two more buttons fit. Today the strip is about 330 px with BACK showing; keep Save and Demo as compact icon buttons (about 56 px each) so the busiest top bar (intro: title, 10 dots, KAY) still fits at 1180 px.
 - **Control strip: Demo Mode button** (upcoming): unlock everything, Show Answer and "Plug Them In" on every challenge, gated by a password or magic link. Same strip.
 
-## Queued for v06 (not started, build only on Gerry's go)
-1. **Main Deck: "Completed" and its checkmark in GREEN.** The one approved exception to the no-green rule, only for this label and checkmark.
-2. **More unit explanations:** tap-to-explain for every unit except kg, m and s (newton, pascal, kPa, MPa, joule, watt, kelvin and so on).
-3. **Title page:** no redraw. Slide the art up about 10–15% so the horizon sits about mid-page instead of below it; fill the bottom strip with black (it is already near-black) so the buttons sit on dark ground, clear of the rover.
-More patches may follow. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug; Gerry said to ignore it.
+## Queued for v06 (approved, not built; build only on Gerry's go)
+The list as of Thu Dec 17 2026 (ET). Nothing is built. Show a proposal or samples and wait for his go.
+1. **Main Deck: "Completed" and its checkmark in green.** The one approved exception to the no-green rule, only for this label and checkmark.
+2. **Every unit tappable or hoverable wherever it appears.** The unit cards already exist (data/units.js).
+3. **Title page:** no redraw. Slide the art up 10–15% so the horizon sits at about mid-page, and fill the bottom strip with black so the buttons sit on dark ground.
+4. **Seal the Seam: TRADE-OFF wording.** The "LATER:" label becomes "TRADE-OFF", and each option is reworded in-world. A: "Uses 3 panels. Those are the same panels the fuel tanks are built from." B: "The liner is also our storm shelter. Use it here and the dust storm hits harder." C: "Cheapest now. The oxygen-rich air raises the fire risk all the way to launch." (chapters/hab/builds.js around lines 56–60, data/kit.js lines 10–12.)
+5. **Seal the Seam pacing:** KAY walks through the options one at a time, each with a Socratic question, then a side-by-side compare, then "Commit to A?" with KAY reacting. No new art.
+6. **Dad beat in build 1:** "Work the problem" as Avi's memory in Dad's voice (Kokoro am_santa 0.88), kept as a card.
+7. **Risk Log**, first used at the Seal the Seam commit: the chosen option's downside becomes an amber Risk card that carries forward.
+8. **Build 2 brought up to the Master File:** Avi's garden eureka plus the plant-area Fermi (830 g O2 a day, 12–94 m² per person, BIOS-3 8 m², Biosphere 2 at 14.5%; a garden helps but can't replace the scrubbers). Fix the sleepers line: torpor cuts only 20–30%, so three sleepers are about two resting adults, and the current "Slowly. Mostly it's you." is wrong. Give the scrubber pick the same TRADE-OFF wording, pacing and Risk Log. Replace the generic breathe ending.
+9. **The teaser's leak alarm** sound plus the hab line "Pressure loss alert. Two kilopascals per minute." in build 1.
+10. **Top bar lamps:** Master Warning (red), Master Caution (amber) and Message (white). No steady nominal light; an "All systems nominal" line after fixes.
+11. **Mission patch top-left and a bigger Earth** showing the light delay.
+12. **Notes drawer tabs** (Got It, Doesn't Add Up, Clues and so on), with notes reworded as fundamentals, including the airlock note.
+13. **Got It quiz for builds 1 and 2.**
+14. **Remove the "optional" note** in Origin Stories.
+15. **Finish effect** when a build completes.
+16. **KAY's US flag arm patch**, and edit the boot-sequence poses that show the old patch. All six kt poses and kay_neutral.jpg show a plain crescent-moon chest patch: edit them, don't regenerate.

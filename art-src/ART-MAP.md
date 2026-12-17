@@ -6,6 +6,8 @@ Status: **in game** = shown in BUILD 0.5.0; **spare** = kept, not used; **reject
 
 Descriptions come from file and folder names, and placement from the game code; treat "spare" placements as indicative. Display sizes: LAYOUT-SPEC.md.
 
+**Dec 17 2026 update.** The "What it shows" descriptions are inferred from file and folder names where they read like the file name (for example "seam good b" or "pose gauge v2"); look at the image before relying on one. The section at the end, "Additions, Dec 17 2026", covers images the earlier map missed.
+
 | File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
 |---|---|---|---|---|---|---|
 | assets/art/hab/art_hab_deck.jpg | 1280x960 | art hab deck | Leg 1 builds 1-2 | build art slot, see LAYOUT-SPEC.md | in game | app/assets/art/hab/art_hab_deck.jpg; diag/v04/assets/art/hab/art_hab_deck.jpg; pubcheck/assets/art/hab/art_hab_deck.jpg; store: get-home/art/art_hab_deck_1280x960.jpg |
@@ -303,3 +305,62 @@ Descriptions come from file and folder names, and placement from the game code; 
 | art-src/title/title_C_stencil.png | 1920x1080 | Title page option: title C stencil | Title page option, not chosen | title 2360x1640 | rejected / not chosen | title/title_C_stencil.png |
 | art-src/ui-kit/action-icon/icons.png | 1180x470 | action icon mock (Go ring options): icons | Review only, not game art | n/a | screenshot/composite | ui-kit/action-icon/icons.png; store: get-home/ui-kit-action-icon/icons.png |
 | art-src/ui-kit/assets/art_hab_deck.jpg | 640x360 | Hab deck art: art hab deck | Pick a design / hab deck | 1280x960 | spare (earlier or alternate version) | ui-kit/assets/art_hab_deck.jpg; store: get-home/art-backup/art_hab_deck_orig_640x360.jpg |
+
+## Additions, Dec 17 2026 (zero-start art check)
+
+Images that were not listed above. Duplicate copies kept in two places are listed with the copy already mapped under "Sources".
+
+### Mission patch vector files (SVG)
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| art-src/emblems-svg/nostos_hero_final.svg | vector (SVG) | Mission patch SVG: nostos hero final (final Nostos patch, vector master (same design as assets/art/title/patch.png)) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (vector master of the in-game patch) | art-src/emblems-svg/nostos_hero_final.svg |
+| art-src/emblems-svg/nostos_hero_final_1024.svg | vector (SVG) | Mission patch SVG: nostos hero final 1024 (final Nostos patch, vector master (same design as assets/art/title/patch.png)) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (vector master of the in-game patch) | art-src/emblems-svg/nostos_hero_final_1024.svg |
+| art-src/emblems-svg/nostos_hero_final_512.svg | vector (SVG) | Mission patch SVG: nostos hero final 512 (final Nostos patch, vector master (same design as assets/art/title/patch.png)) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (vector master of the in-game patch) | art-src/emblems-svg/nostos_hero_final_512.svg |
+| art-src/emblems-svg/nostos_icon_flat_white.svg | vector (SVG) | Mission patch SVG: nostos icon flat white (final Nostos icon, flat white) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare | art-src/emblems-svg/nostos_icon_flat_white.svg |
+| art-src/emblems-svg/v1_112deg_flat.svg | vector (SVG) | Mission patch SVG: v1 112deg flat (earlier patch concept) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (patch concept) | art-src/emblems-svg/v1_112deg_flat.svg |
+| art-src/emblems-svg/v2_126deg_flat.svg | vector (SVG) | Mission patch SVG: v2 126deg flat (earlier patch concept) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (patch concept) | art-src/emblems-svg/v2_126deg_flat.svg |
+| art-src/emblems-svg/v3_118deg_gradient.svg | vector (SVG) | Mission patch SVG: v3 118deg gradient (earlier patch concept) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (patch concept) | art-src/emblems-svg/v3_118deg_gradient.svg |
+| art-src/emblems-svg/v4_118deg_earth_nested.svg | vector (SVG) | Mission patch SVG: v4 118deg earth nested (earlier patch concept) | Vector source for the Nostos patch; scales to any size (title page; top-left patch in v06 patch 11) | scalable | spare (patch concept) | art-src/emblems-svg/v4_118deg_earth_nested.svg |
+
+### Character kit in AUTHORING (15 images; the 18 files in the folder include 3 text files)
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| AUTHORING/character-kit/avram/canonical/avram-arena-drums.png | 960x720 | Character reference: Avi (Avram), avram arena drums (canonical reference; always pass both for Avi images) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/canonical/avram-arena-drums.png |
+| AUTHORING/character-kit/avram/canonical/avram-bunk-stretch.png | 432x235 | Character reference: Avi (Avram), avram bunk stretch (canonical reference; always pass both for Avi images) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/canonical/avram-bunk-stretch.png |
+| AUTHORING/character-kit/avram/canonical/avram-ref-earlier-supporting.png | 432x235 | Character reference: Avi (Avram), avram ref earlier supporting (canonical reference) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/canonical/avram-ref-earlier-supporting.png |
+| AUTHORING/character-kit/avram/variations/avram-bunk-relaxed.png | 960x720 | Character reference: Avi (Avram), avram bunk relaxed (variation) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/variations/avram-bunk-relaxed.png |
+| AUTHORING/character-kit/avram/variations/avram-closeup-smile.png | 960x720 | Character reference: Avi (Avram), avram closeup smile (variation) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/variations/avram-closeup-smile.png |
+| AUTHORING/character-kit/avram/variations/avram-kit-practice.png | 960x720 | Character reference: Avi (Avram), avram kit practice (variation) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/variations/avram-kit-practice.png |
+| AUTHORING/character-kit/avram/variations/avram-standing-sticks.png | 960x720 | Character reference: Avi (Avram), avram standing sticks (variation) | Reference for generating Avi (Avram) art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/avram/variations/avram-standing-sticks.png |
+| AUTHORING/character-kit/both/avram-yohan-canonical-bunkbed.jpg | 1152x864 | Character reference: Avi and Yohan, avram yohan canonical bunkbed (canonical reference) | Reference for generating Avi and Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/both/avram-yohan-canonical-bunkbed.jpg |
+| AUTHORING/character-kit/yohan/canonical/yohan-hockey.png | 726x590 | Character reference: Yohan, yohan hockey (canonical reference) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/canonical/yohan-hockey.png |
+| AUTHORING/character-kit/yohan/canonical/yohan-laughing.png | 550x340 | Character reference: Yohan, yohan laughing (canonical reference) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/canonical/yohan-laughing.png |
+| AUTHORING/character-kit/yohan/canonical/yohan-ski-fav.png | 452x312 | Character reference: Yohan, yohan ski fav (face lock for Yohan; never draw the ski jacket or goggles) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/canonical/yohan-ski-fav.png |
+| AUTHORING/character-kit/yohan/variations/yohan-bunk-guitar.png | 960x720 | Character reference: Yohan, yohan bunk guitar (variation) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/variations/yohan-bunk-guitar.png |
+| AUTHORING/character-kit/yohan/variations/yohan-closeup-navy.png | 960x720 | Character reference: Yohan, yohan closeup navy (variation) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/variations/yohan-closeup-navy.png |
+| AUTHORING/character-kit/yohan/variations/yohan-standing-guitar.png | 960x720 | Character reference: Yohan, yohan standing guitar (variation) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/variations/yohan-standing-guitar.png |
+| AUTHORING/character-kit/yohan/variations/yohan-strat-front.png | 960x720 | Character reference: Yohan, yohan strat front (variation) | Reference for generating Yohan art; rules in AUTHORING/character-kit/README.md | reference image | reference | same bytes as art-src/refs-character-kit/yohan/variations/yohan-strat-front.png |
+
+### Images from the exported Pages (AUTHORING/pages/img-kit)
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| AUTHORING/pages/img-kit/IMGS_art_hab_deck.jpg | 560x315 | Page image: art hab deck | Shown inside the earlier Interface kit Page | n/a | reference (small Page copy of the hab deck art) | Page export |
+| AUTHORING/pages/img-kit/IMGS_kay_glitch.jpg | 224x280 | Page image: kay glitch | Shown inside the earlier Interface kit Page | n/a | duplicate | same bytes as assets/art/kay/kay_glitch.jpg |
+| AUTHORING/pages/img-kit/IMGS_kay_neutral.jpg | 224x280 | Page image: kay neutral | Shown inside the earlier Interface kit Page | n/a | duplicate | same bytes as assets/art/kay/kay_neutral.jpg |
+
+### UI kit mock in handover
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| handover/ui-kit/action-icon/icons.png | 1180x470 | Action icon mock (Go ring options) | Review only, not game art; the chosen Go ring is option A | n/a | screenshot/composite | same bytes as art-src/ui-kit/action-icon/icons.png |
+
+### Teaser frames (one group row per folder)
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| handover/teaser/frames/ | 1280x720 each | Teaser frames: teaser v2 frame set, 13 frames | Teaser; beat-by-beat list with source art: handover/teaser/teaser-script-v5.md, "Art inventory" | 1280x720 | teaser (earlier cut) | handover/teaser/frames/ |
+| handover/teaser/v3/frames/ | 1280x720 each | Teaser frames: teaser v3 and v4 frame set, 13 frames; beat06_gauge.jpg is the 88 kPa gauge | Teaser; beat-by-beat list with source art: handover/teaser/teaser-script-v5.md, "Art inventory" | 1280x720 | teaser (v3 and v4) | handover/teaser/v3/frames/ |
+| handover/teaser/cut-v4/frames/ | 1280x720 each | Teaser frames: re-cut kit frame set, 13 frames, identical to v3/frames | Teaser; beat-by-beat list with source art: handover/teaser/teaser-script-v5.md, "Art inventory" | 1280x720 | teaser (used by cut-v4/render.py) | handover/teaser/cut-v4/frames/ |
+
+### Test screenshots
+| File | Pixels | What it shows | Where it goes | Display size | Status | Sources |
+|---|---|---|---|---|---|---|
+| shots/m1/ to shots/m13/ | various | Test screenshots of the app's screens, one folder per milestone (93 images) | Test record only, not game art; written by the test suites with --shots | n/a | screenshot/composite | shots/ |

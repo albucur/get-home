@@ -1,5 +1,11 @@
 # STATUS · GET HOME app
 
+## Docs updated, Thu Dec 17 2026 (ET): no app change
+- Live is unchanged: BUILD 0.5.0 · M13. No app code, data or art changed; nothing rebuilt or published.
+- **Content Review is now the Master File:** docs/MASTER-FILE.docx (for Gerry) and docs/MASTER-FILE.md (for bots), revision 3. It folds in the old pending list (retired) and Gerry's decisions of Dec 16–17, with the review loops rerun for each change and the results recorded. New plants 20–30 are in both the Master File and PLANTS.md.
+- v06 patch list set (16 items, below), approved and waiting on Gerry's go.
+- ART-MAP gaps filled; the teaser re-cut kit in handover/teaser/ made self-contained; trailer script v5 with an art inventory (handover/teaser/teaser-script-v5.docx).
+
 ## Published v0.5 (BUILD 0.5.0 · M13), Wed Dec 16 2026, 12:40 AM ET
 - Live: https://albucur.github.io/get-home/ . Live version string checked: BUILD 0.5.0 · M13.
 - Fresh clean clone of staging, with screenshots: all suites pass (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42). Secret scan clean.
@@ -25,20 +31,32 @@
 8. Tap a unit such as kPa or ppm in running text: a short explanation should pop up.
 9. Open Lost Memories before doing anything: later files should look dimmed and corrupted.
 10. Anything cut off, too small, or scrolling when it shouldn't.
+11. Wording check (on Gerry's list): is axial vs longitudinal clear, in the text and in the Pressure Balloon toy? Same check for the fan wording in build 2.
 
 ## Waits on Gerry
 - Feedback on the please-test list.
-- The Kestrel name beat (falcon draft in the Content Review) is proposed, not built.
+- The Kestrel name beat (falcon draft in the Master File) is proposed, not built.
 - "Yo" for Yohan in Avi's lines: no natural place in Leg 1; applies from Leg 2.
-- Earlier open questions are in the Content Review, section 27.
+- Open questions are in the Master File, section 27. New from revision 3: who was awake for the landing; a launch window for the slow resupply ship; parts counter vs the materials bar; whether the Message lamp lights for Dad's memories; pilot sayings to come.
 
-## Queued for v06 (not started, build only on Gerry's go)
-Gerry's patches from Dec 16 2026. Nothing is built yet. Show a proposal or samples and wait for his go, since he may bundle more changes in.
-1. **Main Deck: "Completed" and its checkmark in GREEN.** The one approved exception to the no-green rule, only for this label and checkmark.
-2. **More unit explanations:** tap-to-explain for every unit except kg, m and s (newton, pascal, kPa, MPa, joule, watt, kelvin and so on).
-3. **Title page:** no redraw. Slide the art up about 10–15% so the horizon sits about mid-page instead of below it; fill the bottom strip with black (it is already near-black) so the buttons sit on dark ground, clear of the rover.
-More patches may follow. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug; Gerry said to ignore it.
-
+## Queued for v06 (approved, not built; build only on Gerry's go)
+The list as of Thu Dec 17 2026 (ET). Nothing is built yet. Show a proposal or samples first and wait for his go, since he may bundle more in. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug.
+1. **Main Deck: "Completed" and its checkmark in green.** The one approved exception to the no-green rule, only for this label and checkmark.
+2. **Every unit tappable or hoverable wherever it appears.** The unit cards already exist (data/units.js).
+3. **Title page:** no redraw. Slide the art up 10–15% so the horizon sits at about mid-page, and fill the bottom strip with black so the buttons sit on dark ground.
+4. **Seal the Seam: TRADE-OFF wording.** The "LATER:" label becomes "TRADE-OFF", and each option is reworded in-world. A: "Uses 3 panels. Those are the same panels the fuel tanks are built from." B: "The liner is also our storm shelter. Use it here and the dust storm hits harder." C: "Cheapest now. The oxygen-rich air raises the fire risk all the way to launch." (chapters/hab/builds.js around lines 56–60, data/kit.js lines 10–12.)
+5. **Seal the Seam pacing:** KAY walks through the options one at a time, each with a Socratic question, then a side-by-side compare, then "Commit to A?" with KAY reacting. No new art.
+6. **Dad beat in build 1:** "Work the problem" as Avi's memory in Dad's voice (Kokoro am_santa 0.88), kept as a card.
+7. **Risk Log**, first used at the Seal the Seam commit: the chosen option's downside becomes an amber Risk card that carries forward.
+8. **Build 2 brought up to the Master File:** Avi's garden eureka plus the plant-area Fermi (830 g O2 a day, 12–94 m² per person, BIOS-3 8 m², Biosphere 2 at 14.5%; a garden helps but can't replace the scrubbers). Fix the sleepers line: torpor cuts only 20–30%, so three sleepers are about two resting adults, and the current "Slowly. Mostly it's you." is wrong. Give the scrubber pick the same TRADE-OFF wording, pacing and Risk Log. Replace the generic breathe ending.
+9. **The teaser's leak alarm** sound plus the hab line "Pressure loss alert. Two kilopascals per minute." in build 1.
+10. **Top bar lamps:** Master Warning (red), Master Caution (amber) and Message (white). No steady nominal light; an "All systems nominal" line after fixes.
+11. **Mission patch top-left and a bigger Earth** showing the light delay.
+12. **Notes drawer tabs** (Got It, Doesn't Add Up, Clues and so on), with notes reworded as fundamentals, including the airlock note.
+13. **Got It quiz for builds 1 and 2.**
+14. **Remove the "optional" note** in Origin Stories.
+15. **Finish effect** when a build completes.
+16. **KAY's US flag arm patch**, and edit the boot-sequence poses that show the old patch. All six kt poses and kay_neutral.jpg show a plain crescent-moon chest patch: edit them, don't regenerate.
 
 ---
 
@@ -122,6 +140,7 @@ Title card, demo deck, THE CODE (now 15 cards: 10 law cards and 5 drawing cards)
 11. Earlier milestones: the intro (visor, breaker, tape), the deck, THE CODE, pop-up knobs, the circuit and gate drawings, code blocks and typed code.
 
 ## Content Review: THE master file (Tue Dec 15 2026, late evening ET)
+- (Renamed the Master File on Dec 17 2026: docs/MASTER-FILE.docx and .md.)
 - **docs/content-review.docx is THE master file** (content-review.md is the same text for bots). Gerry asked for one master file after Draft 8 turned out to have a different structure and to have dropped Draft 7 content, the branch walk above all. Content Review is built on the Draft 7 structure, keeps the full branch walk, and merges in every Draft 8 decision. 51 pages, with a contents list.
 - Draft 8 is superseded: a note at the top of docs/outline-draft-8.md says so. The file is kept.
 - Planning only; no app change, nothing published.

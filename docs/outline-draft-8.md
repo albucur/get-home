@@ -1,4 +1,4 @@
-> **Superseded.** Draft 8 is no longer the master file. The one master file is **Content Review** (content-review.docx for Gerry, content-review.md for bots), built on the Draft 7 structure with everything from Draft 8 merged in. This file is kept for the record.
+> **Superseded.** Draft 8 is no longer the master file. The one master file is the **Master File** (docs/MASTER-FILE.docx for Gerry, docs/MASTER-FILE.md for bots; called Content Review until Dec 17 2026), built on the Draft 7 structure with everything from Draft 8 merged in. This file is kept for the record.
 
 # GET HOME: master project outline, Draft 8
 

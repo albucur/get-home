@@ -1,6 +1,6 @@
-# GET HOME: Content Review (master file)
+# GET HOME: Master File
 
-For Gerry's review. Revision 2, Tuesday, Dec 15, 2026 (ET). **This is the one master file for the project.** It is built on the structure of the Draft 7 Page ("GET HOME: content review"), which Gerry knows, and merges in everything from Draft 8 (the Word outline) and from Draft 6 ("mission map") where Draft 7 had left detail out. Where a newer decision disagrees with older text, the newer decision is used and the conflict is logged in section 27, Open questions.
+For Gerry's review. Revision 3, Thursday, Dec 17, 2026 (ET). Until revision 3 this file was called "Content Review"; it is now the **Master File** (docs/MASTER-FILE.docx for Gerry, docs/MASTER-FILE.md for bots). **This is the one master file for the project.** It is an evolving record, not a binding spec: whenever a build departs from it, the review loops (content vs teaching objectives, constraints, plants and payoffs, coherence and branch walk) are run again for that change, and this file is updated to match. It is built on the structure of the Draft 7 Page ("GET HOME: content review"), which Gerry knows, and merges in everything from Draft 8 (the Word outline) and from Draft 6 ("mission map") where Draft 7 had left detail out. Where a newer decision disagrees with older text, the newer decision is used and the conflict is logged in section 27, Open questions. Revision 2 (Dec 15) text is kept as it was; where revision 3 changes it, the new text says "rev 3".
 
 It covers the premise, the cast, the world and its look, the intro, all 14 builds and the resupply with their teaching threads and stories, the full branch walk, the problems found, the fact checks, the Fermi and orbit map, the game systems, the clue trail, the Plants and Payoffs ledger, and how the work is produced.
 
@@ -9,6 +9,61 @@ Status words: **Live** means built and on the live site. **Decided** means Gerry
 Live site: https://albucur.github.io/get-home/ (BUILD 0.5.0 · M13).
 
 [[TOC]]
+
+## Changes in revision 3 (Dec 16–17, 2026)
+
+Revision 3 renames the file from Content Review to **Master File**, folds in the pending list, and locks in Gerry's decisions of Dec 16 and 17. Every change below went through the review loops; the results are in the table at the end of this section, and anything they raised is in section 27.
+
+**The pending list is folded in and retired.** content-review-pending.md items 1 (the Argo), 2 (Avi), 3 and 5 (the final voice cast) and 4 and 6 (Kestrel and its name beat) were already in revision 2. Item 7 (variable light delay and the conjunction blackout) and item 8 (the Seal the Seam rework) are folded in here. Nothing is left pending, so the file is retired; git history keeps it.
+
+**Decisions locked (Dec 16–17)**
+
+| Decision | In short | Where in this file | Status |
+|---|---|---|---|
+| Earth light delay varies | About 3 to 22 minutes one way, set by where the planets are; used as a difficulty dial | 18, 19, 13, 14 | Decided |
+| Conjunction blackout | About 2 weeks with no Earth contact, its own small crisis, around builds 10–11, so the resupply lands inside it | 16 (The blackout), 18 | Decided |
+| Resupply speed | Arrival is fixed by the landing site's light and dust season. Speed moves the departure date: a slow ship launches now with shelf stock and more mass; a fast ship launches later with less mass but room for custom parts | 16 (Resupply), 8, 12, 13, 15 | Decided; replaces the rev 2 hand-wave |
+| The lander as a black box | Avi takes the resupply lander apart for a part or system, inferring how closed units work; Earth can't send plans in the blackout | 16 (Resupply, build 11) | Decided |
+| Cargo damage | A radiation storm en route, a hard landing, or both | 16 (Resupply) | Decided |
+| Override reveal | "Noted. Proceed with landing." was real, from the Flight Director, sent earlier and played as if live | 20, 21 (plants 2, 6, 15) | Decided; closes the old open question 1 |
+| Road Mapping | A short interlude after build 1: inventory, the parts counter, then prioritize and execute; the result is the Legs roadmap | 16 (Road Mapping), 8, 19 | Decided |
+| The score is sols to home | A parts shortfall never fails the game; it costs sols (rover drives to crates) | 18, 12, 13 | Decided |
+| Risk Log | Each committed trade-off logs its downside as an amber Risk card, paid off in a later build | 18, 16 (builds 1, 2) | Decided; first used in v06 |
+| Got It quiz | A disguised recap after every build, built on the Got It notes; notes become fundamentals; the notes drawer gets tabs | 18, 19 | Decided; builds 1–2 in v06 |
+| Three-foot world | Each build ends with everyday Earth examples of the same engineering | 18, 16 | Decided |
+| Dad beats | Dad's sayings come back as Avi's memories in Dad's voice and are kept as cards | 4, 18, 16 (build 1) | Decided; the first is in v06 |
+| Eye candy | An effect for every crisis, and an exit effect for every completed build | 18 | Decided; the finish effect is in v06 |
+| Top bar lamps | Dark panel: red Master Warning, amber Master Caution, white Message lamp, no nominal light; "All systems nominal" said after each fix; patch top-left; bigger Earth with the light delay | 19 | Decided; in v06 |
+| KAY's flag | A discreet US flag patch on her arm; the boot poses' old chest patch gets edited, not regenerated | 4, 28 | Decided; in v06 |
+| First real Fermi | Build 2 (the lithium hydroxide estimate plus the garden check) | 15, 16 | Decided |
+
+**The v06 patch list (approved, not built, waiting on Gerry's go).** The full list is in STATUS.md and PATCH-LIST.md: (1) green Completed label and check; (2) every unit tappable or hoverable; (3) title art up 10–15%, black bottom strip; (4) Seal the Seam TRADE-OFF wording; (5) Seal the Seam one-at-a-time pacing with a commit step; (6) Dad beat "Work the problem"; (7) Risk Log; (8) build 2 brought to this file; (9) the teaser's leak alarm and hab line; (10) top bar lamps and "All systems nominal"; (11) mission patch top-left and a bigger Earth; (12) notes drawer tabs and notes as fundamentals; (13) Got It quiz for builds 1 and 2; (14) remove the "optional" note in Origin Stories; (15) finish effect; (16) KAY's flag and the boot-pose patch edit.
+
+### Review loops, revision 3
+
+Each change was checked against the teaching objectives, the constraints (iPad screen, no page scroll, math tops out at logs, dialogue rules, art rules, colors, no invented facts), the plants and payoffs, and coherence with the story and the branch walk.
+
+| Change | Teaching objectives | Constraints | Plants and payoffs | Coherence and branch walk |
+|---|---|---|---|---|
+| Variable light delay | Pass: orbits become something felt; feeds Kepler at build 5 | Pass: the value is given, not computed | Plant 20 (build 5 says Mars can hide behind the Sun) | Flag: bank lines with a fixed 22 minutes must follow the live value (section 13). The teaser's "eleven light-minutes" fits, since it is one moment |
+| Conjunction blackout at 10–11 | Pass: working alone, deciding without a check | Pass | Plant 20 pays off here | Moved from build 5 in the curveball list to 10–11. Watch: no must-verify step may fall inside it (no-lockout check) |
+| Resupply: arrival fixed, departure moves | Pass, and stronger: a real energy-vs-time trade | Pass if the curve is a given-value visual (heavy math flag) | Plant 26 | Flag: a ship that "launches now" needs a launch window; the outline said "outside the normal window". Open question 26 |
+| Black-box lander | Pass: reverse engineering, inference from function | Pass | Plant 27 | Pass: same on every path; also a fallback source of parts |
+| Cargo damage | Pass: improvisation | Pass | Plant 28 | Watch: damage must never remove a launch-critical path without a fallback |
+| Override reveal | Pass: data provenance, command authority | Pass: no spoilers before the finale; nothing in the teaser | Closes plant 6 (answer logged as plant 21); pays off plants 2 and 15 | Flag: the crew "saturated with workload" means they were awake for the landing, which meets the "pilot Dad asleep for the landing" problem head on. Open question 25 |
+| Road Mapping interlude | Pass: work breakdown, critical path, decision tree, risk grid as Got It notes | Pass: multiplication only (likelihood × impact on 1–3 scales) | Plants 24, 30 | Flag: the parts counter overlaps the intro's materials bar (open question 27). The roadmap must not spoil Yohan or the resupply. It forces an answer to open question 21 (Leg grouping) |
+| Sols-to-home score, crates | Pass | Pass | Plants 24, 25 | Eases both red flags: mass closure (11) and materials drain (1, 2, 5 → 8). The power → fuel → time chain still needs a cap so a very long stay stays fun |
+| Risk Log | Pass: trade-offs over time | Pass: amber cards, our warning color | Plant 22 | Pass: it is the visible form of the existing risk ledger |
+| Got It quiz | Pass: principles, not formulas | Watch: "always one goofy" must stay dry, not cartoonish; never a gate | Plant 29 (notes feed the quiz and the Leg recaps) | Watch: Socratic fatigue; one quiz per build, a wrong pick gets KAY's reason and another try |
+| Three-foot world | Pass: transfer to Earth life | Pass if every example is checked (no invented facts) | Plant 23 (Dad's saying hands it over) | Pass |
+| Dad beats | Pass: method habits (stay calm, break it down) | Pass: lines written fresh, not read from the pool | Plant 23 | Flag: memories must look and sound different from the scheduler's recorded Dad lines (plant 9). Should the white Message lamp light for a memory? Open question 28 |
+| Eye candy | Pass | Watch: honor the motion-off setting, keep effects short | — | Pass |
+| Top bar lamps | Pass | Pass: red and amber already mean critical and warning; white is new but allowed | — | Pass: the dark panel means no lamp at rest |
+| KAY's flag | — | Art rule: edit the existing poses, no regeneration | — | Checked: all six kt poses and kay_neutral.jpg show a plain crescent-moon chest patch, and no arm is visible in them. The flag goes where her arm shows (t_kay_meet_v3 and later art) |
+| First real Fermi in build 2 | Pass | Pass | — | Build 1's hatch force stays as a quick ballpark |
+
+**What the loops flagged** (also in section 27): who was awake for the landing (Q25); the launch window for a slow ship that "launches now" (Q26); the parts counter vs the materials bar (Q27); the Message lamp for Dad's memories (Q28); bank lines with a fixed light delay; no must-verify step inside the blackout; cargo damage needs a fallback; the quiz's goofy answer must stay dry.
+
 
 ## What's new in revision 2 (v05)
 
@@ -105,9 +160,9 @@ Revision 2 folds in the changes Gerry approved on Dec 15 (the pending list) and 
 | Who | Who they are |
 |---|---|
 | **Avi (Avram)** | 14, blue hair, black hoodie. Quick and cocky, quiet when it counts; theatrical when goofing; hates being told things; would rather try it than read about it. The mission's youngest passenger, with a junior job logging the hab's systems. Interests for scenes and puns: ice hockey, drums, volleyball; loves manga. His name is one setting (default Avi) that all text uses, so it can later be the player's name. The art stays Avi. |
-| **KAY** | The mission's flight-engineering AI, now a teen hologram, about 15, so Avi can relate. Named after Katherine Johnson, whom John Glenn asked to check the new computer's numbers by hand. Cyan, human, dry, precise, Socratic. Her reasoning survived the crash; her memory banks did not, so she asks instead of tells. Gets steadier, and a little warmer, as banks come back. |
+| **KAY** | The mission's flight-engineering AI, now a teen hologram, about 15, so Avi can relate. Named after Katherine Johnson, whom John Glenn asked to check the new computer's numbers by hand. Cyan, human, dry, precise, Socratic. Her reasoning survived the crash; her memory banks did not, so she asks instead of tells. Gets steadier, and a little warmer, as banks come back. Rev 3: a discreet US flag patch on her arm. |
 | **Mom** | The Commander, in a pod in safe-hold. Her recorded reminders play through a broken scheduler: caring nags. |
-| **Dad** | The pilot, in a pod. His recorded lines are SEAL sayings, pilot sayings and quotes he credits to Aristotle; they turn out motivating, and KAY corrects the misattributions. |
+| **Dad** | The pilot, in a pod. His recorded lines (played by the broken scheduler) are SEAL sayings, pilot sayings and quotes he credits to Aristotle; they turn out motivating, and KAY corrects the misattributions. Rev 3: his sayings also come back as Avi's memories, in Dad's voice, kept as cards (section 18). |
 | **The surgeon** | The third sleeper. The pods are a power load he can never shed and a payload he can never cut. |
 | **Yohan** | Avi's younger brother, about 9. Revealed in Leg 2 at the airlock. Curious and fearless, not a brat: every break he causes exposes a real flaw. See section 11. |
 | **Adult KAY** | The archived grown-up KAY. Recycled for another role: currently Yohan's "Martian friend" on the rover's backup system. Her exact role is still open. |
@@ -147,7 +202,7 @@ Revision 2 folds in the changes Gerry approved on Dec 15 (the pending list) and 
 - Mars as desaturated rust in scenery, about 30%.
 - Bright orange only for primary actions and key highlights, about 10%.
 - Amber for warnings, red for critical, reserved for the risk thread.
-- Cyan is KAY's alone. No green.
+- Cyan is KAY's alone. No green, except the Main Deck's Completed label and its checkmark (approved Dec 16).
 - Interiors bright enough that a human eye sees the prompted detail: moody, not dark.
 - Night exteriors shot with a Hollywood day-for-night look: cool blue fill, terrain and structures readable.
 - Small UI accent ornaments keep the atmosphere. Changing borders or backgrounds between hab and outside is parked as later polish.
@@ -200,11 +255,11 @@ At build 14 Avi runs all five unprompted, and the review plants one ownerless ru
 | Build | Fermi estimate | Orbit math |
 |---|---|---|
 | Intro | None; Nostos named, light delay felt | None |
-| 1 | Force on a 1 m hatch: kilograms, tonnes or hundreds of tonnes? | None |
-| 2 | Safe CO2 level; plant area to scrub one person | None |
+| 1 | Quick ballpark only: force on a 1 m hatch, kilograms, tonnes or hundreds of tonnes? | None |
+| 2 | The first full Fermi (rev 3): lithium hydroxide for 30 sols; plant area to scrub one person; safe CO2 level | None |
 | 3 | Panel area for one night | Mars sunlight from distance (inverse square) |
 | 5 | None | Kepler: where Earth is today, the aim, the light delay |
-| R | None | Transfer speed vs cargo (curve) |
+| R | None | Departure date vs cargo mass (curve); arrival fixed about build 11 (rev 3) |
 | 6 | Ice needed for the propellant | None |
 | 7 | Tonnes of propellant for the ride home | None |
 | 8 | Gas vs liquid tank size; kg boiled off per night | None |
@@ -255,18 +310,19 @@ Based on Draft 6 and the setup and Hab Page, with Draft 7's additions updated to
 | # | Build | Crisis | Core ideas | Options | Changes and additions |
 |---|---|---|---|---|---|
 | Intro | Wake-up | Hard landing; Avi wakes early. Mom (Commander), Dad (pilot) and the surgeon stay in safe-hold. KAY is offline. | Bring KAY back with the breaker; check the AI; the light delay; the stakes. | Reply chips only; everything converges. | Approved and live, ten beats. The scheduler's first reminder ("Remember to stretch"). Prime check and Martian nod. Descent log out of the opening. Nostos patch on the title card; the Odysseus gag is in build 5. |
-| 1 | Hull Breach | The seam splits lengthwise; the airlock controller is fried. | Pressure, hoop vs axial stress, corners; sequence; AND/OR gates; compounding odds. | Doubler patch / reshape toward a sphere / light patch at lower pressure. | One Fermi: the force on a hatch, in tonnes, before the real number. Live. |
-| 2 | Breathe | CO2 alarm; the scrubber fan chatters. | Partial pressure, scrubber chemistry, rates, hysteresis, variables and IF/ELSE, p² redundancy. | LiOH canisters / regenerable bed / living loop (algae or a garden). | Socratic brainstorm: the garden eureka, then a Fermi on plant area per person. Fermi on the safe CO2 limit. Sleeper numbers from the torpor check (section 14). Clue trail step 1. Live. |
+| 1 | Hull Breach | The seam splits lengthwise; the airlock controller is fried. | Pressure, hoop vs axial stress, corners; sequence; AND/OR gates; compounding odds. | Doubler patch / reshape toward a sphere / light patch at lower pressure. | One quick ballpark: the force on a hatch, in tonnes, before the real number. Live. Rev 3: the first full Fermi is build 2. |
+| RM | Road Mapping (interlude) | The seam holds. Now what? | Inventory; work breakdown, critical path, decision tree, likelihood × impact risk grid. | None; everything converges on the Legs roadmap. | Rev 3, decided. Creates the parts counter; the roadmap becomes the Legs map. Not a full Leg. |
+| 2 | Breathe | CO2 alarm; the scrubber fan chatters. | Partial pressure, scrubber chemistry, rates, hysteresis, variables and IF/ELSE, p² redundancy. | LiOH canisters / regenerable bed / living loop (algae or a garden). | Socratic brainstorm: the garden eureka, then a Fermi on plant area per person. Fermi on the safe CO2 limit. Sleeper numbers from the torpor check (section 14). Clue trail step 1. Live. Rev 3: the first full Fermi; v06 brings the app up to this file. |
 | 3 | Keep the Lights On | Long night, fading batteries, the power manager crashes in a storm. | Power vs energy, inverse square, storage, state machines; wire loss; RTG efficiency. | Big solar / salvaged RTG / oversized batteries. | Mars gets about 43% of Earth's sunlight (1/1.52²): the first taste of orbit numbers. The three pods are a fixed load. Leg 2 starts here; Yohan's reveal is in Leg 2. |
 | 4 | Don't Freeze | Night far below Antarctic cold; the thermostat sticks on. | Conduction, convection, radiation; heat capacity; insulation buys time; sensors lie. | Thick insulation / electric heaters / RTG waste heat. | Brighter interiors land here first (art). |
 | 5 | Phone Home | The transmitter won't switch on; Earth is minutes away. | Speed of light, inverse square, beam width vs gain; transistor as switch; loops. | Big dish / relay orbiter / weak link. | Orbit math: Kepler places Earth to aim the dish and gives today's light delay. Prerequisite: Kepler (Build the Suit pointer). Odysseus gag. Clue trail step 2. |
-| R | Resupply | Earth offers one cargo ship, outside the normal window. | Deciding under uncertainty; knapsack and greedy packing. | Spares / performance / consumables, plus the ship's speed. | Ordered after build 5, lands about build 11 whatever speed he picks. Speed changes only cargo mass. |
+| R | Resupply | Earth offers one cargo ship (launch window: question 26). | Deciding under uncertainty; knapsack and greedy packing; energy vs time. | Spares / performance / consumables, plus the departure date. | Rev 3: ordered after build 5; arrival fixed about build 11, inside the blackout. A slow ship leaves now with shelf stock and more mass; a fast one leaves later with less mass and custom parts. Cargo damage; the lander is a black box. |
 | 6 | Find Water | Ice under the dust; a crater lift; a backwards-wired battery. | Electrolysis, moles; cable tension, torque, gears, work; trig; diodes; expected value. | Far ice / bake soil / drain lander tanks. | Fermi on ice needed. The water choice still sets build 7's oxygen gap; the gap applies only if the hydrogen comes from Earth. BFS moves to 7. |
 | 7 | Fuel Factory | Tons of methane and oxygen; the plant site is far. | Sabatier, the oxygen gap, search (BFS, Dijkstra, A*), Bayes from runs. | More electrolysis / MOXIE-style unit / lander oxidizer plus resupply gear. | Fermi: how many tonnes of propellant, before the Atom Kitchen. |
 | 8 | Cold Storage | Boil-off every night; a leak alarm, real or false? | Hoop stress again, brittleness, stress–strain, safety factor, gas law, latent heat, base rates. | Stainless / aluminum / composite. | Fermi: tank size as gas vs liquid; kg boiled off per night. Clue trail step 3. |
 | 9 | Light the Fire | First firing lights, then rattles. | Combustion, exhaust speed, nozzles; test-stand truss and beam; resonance. | Hot and lean / cooler / big nozzle. | Audit additions only. |
-| 10 | Feed the Beast | The engine wants propellant faster than tanks can push. | Pascal and hydraulics, pressure head, pressure drop, pumps and cavitation; reliability chains. | Pressure-fed / electric pump / turbopump. | Draft 7 kept it light on purpose; the audit makes it the fluids build. |
-| 11 | Every Gram Counts | Can't lift it all; the resupply has landed. | The rocket equation (logs: the math ceiling), staging, landing legs and buckling, sample run (traveling salesman). | One stage / two stages / cut payload. | Reuses the resupply curve's rocket equation. Fermi: a propellant-fraction ballpark. |
+| 10 | Feed the Beast | The engine wants propellant faster than tanks can push. | Pascal and hydraulics, pressure head, pressure drop, pumps and cavitation; reliability chains. | Pressure-fed / electric pump / turbopump. | Draft 7 kept it light on purpose; the audit makes it the fluids build. Rev 3: the conjunction blackout begins around here. |
+| 11 | Every Gram Counts | Can't lift it all; the resupply has landed. | The rocket equation (logs: the math ceiling), staging, landing legs and buckling, sample run (traveling salesman). | One stage / two stages / cut payload. | Reuses the resupply curve's rocket equation. Fermi: a propellant-fraction ballpark. Rev 3: the resupply lands inside the blackout; cargo damage; the black-box lander; crate drives are the guaranteed fallback. |
 | 12 | Keep It Upright | A test hop; one sensor disagrees. | Feedback (P, PD, then I), vectors and trig, two-of-three voting, sensor sampling. | Aggressive / gentle / extra sensors. | Avi finds the scheduler bug and chooses whether to fix it. Fermi: why Earth can't fly it (reaction time vs light delay). |
 | 13 | Climb to Orbit | The ride home is in orbit, and its orbit slipped. | Orbit as falling and missing, gravity turn, rendezvous; closed-loop guidance. | Steep / shallow / big reserve. | Orbit math reused: phasing for the rendezvous, and the roughly 480-sol departure window from the same Kepler model. First typed-code peak. |
 | 14 | Go / No-Go | Launch morning; one sensor reads cold. | Margins, fault trees, deciding under pressure. | Go / wait / partial fix. | The window again: what leaving late costs. Final parent reminders land here. Clue trail finale. Then the docking finale (section 16). |
@@ -328,7 +384,7 @@ The "why didn't it run out" line ties back to build 2's scrubber and gives the L
 
 ## 12. Branch walk: every build, every option
 
-Lockout means a path that could no longer launch. Flags only; nothing fixed here. This is Draft 7's full walk, kept whole, with two updates: the resupply's speed now changes only cargo mass, and build 6's BFS moved to 7 (the audit), which does not change its branches.
+Lockout means a path that could no longer launch. Flags only; nothing fixed here. This is Draft 7's full walk, kept whole, with updates: build 6's BFS moved to 7 (the audit), which does not change its branches; and in revision 3 the resupply's speed moves its departure date (arrival fixed), and crate drives make every parts shortfall cost sols, never the mission.
 
 | Build | Options | Lockout | Teaching goals | Engagement / effort | Carries forward |
 |---|---|---|---|---|---|
@@ -337,13 +393,13 @@ Lockout means a path that could no longer launch. Flags only; nothing fixed here
 | 3 | Solar / RTG / batteries | Red flag | Met | High / small | Power caps 7; pods and garden are fixed loads |
 | 4 | Insulation / heaters / RTG heat | Safe | Met | Medium / small | Option C only exists if 3 took the RTG |
 | 5 | Dish / relay / weak link | Watch | Met if Kepler is a given-value visual | High / medium | Sets Earth-check cost; opens the manifest |
-| R | Cargo mix + speed | Watch | Met | Very high / medium | Speed changes cargo mass only; arrival stays about build 11 |
+| R | Cargo mix + departure date | Watch | Met | Very high / medium | Departure date sets the mass and whether custom parts come; arrival fixed about build 11, inside the blackout (rev 3) |
 | 6 | Far ice / soil / lander tanks | Watch | Met | High / medium | Sets the oxygen gap; lander tanks are also 7C's source |
 | 7 | Electrolysis / MOXIE / lander + resupply | Red flag | Met | High / medium | Propellant and time: the biggest lever |
 | 8 | Steel / Al / composite | Safe | Met | High / small | Tank mass to 11 |
 | 9 | Hot / cool / big nozzle | Safe | Met | High / medium | Exhaust speed to 11 |
 | 10 | Pressure / electric / turbo | Safe | Met (video covers every cycle) | Medium / small | Tank mass, reliability |
-| 11 | One / two stages / cut payload | Red flag | Met | High / small | Sums everything; needs a guaranteed closer |
+| 11 | One / two stages / cut payload | Watch (was red; rev 3) | Met | High / small | Sums everything; the guaranteed fallback is a crate drive that costs sols |
 | 12 | Aggressive / gentle / sensors; fix bug or not | Safe | Met | High / medium | Risk, wasted propellant; scheduler state to 13–14 |
 | 13 | Steep / shallow / reserve | Safe | Met if orbit numbers stay given values | Very high / medium-large | Reserve from 11 |
 | 14 | Go / wait / partial | Safe | Met | Very high / medium | Ending; replays choices |
@@ -361,13 +417,13 @@ Every build ends the same way whichever design he picked: the stress test, the s
 | 3 | Big solar array: materials, cleaning time | Salvaged RTG: small, steady, waste heat helps build 4 | Oversized batteries: heavy, weak in the cold | All three power the hab and go on to build 4. Total power caps how fast the fuel factory (7) runs, which is the red-flag chain power → fuel → time. |
 | 4 | Thick insulation: mass | Electric heaters: power | RTG waste heat: free, ties the layout to the RTG | All three keep the hab warm and go on to build 5. C only exists if build 3 took the RTG, so that path has one fewer choice, but still two good ones. |
 | 5 | Big direct dish: materials, pointing work | Relay via an orbiter: cheap, only during passes | Weak link: free, every Earth check costs more | All three restore contact and open the resupply manifest. Better comms makes later Earth checks cheaper. |
-| R | Spares: insurance, buys down risk | Performance: extra panels, a bigger electrolyzer, saves sols | Consumables: food, canisters, seeds; slow choices hurt less | One manifest, one ship, landing about build 11 on every path. Speed changes only the cargo mass. The ship is never required to finish. |
+| R | Spares: insurance, buys down risk | Performance: extra panels, a bigger electrolyzer, saves sols | Consumables: food, canisters, seeds; slow choices hurt less | One manifest, one ship, landing about build 11 on every path, inside the blackout. The departure date (rev 3) sets the mass and whether custom parts come. Cargo damage and the black-box lander apply on every path. The ship is never required to finish. |
 | 6 | Dig ice far away: time and power | Bake water from nearby soil: more power | Drain the lander's tanks: quick, finite | All three supply water and go on to build 7. The choice decides where the hydrogen comes from, and so whether build 7 has an oxygen gap. C draws on the lander reserves that 7C may also want. |
 | 7 | Electrolyze more Mars water: exact, costs ice and power | MOXIE-style unit: no extra water, power-hungry, slow | Drain the lander's oxidizer and order oxygen gear on the resupply: quick, finite | All three make propellant and go on to build 8. This sets propellant and time, the biggest lever on launch day. |
 | 8 | Stainless: heavy, tough when cold | Aluminum: lighter, fussier | Composite: lightest, microcrack risk | All three store the propellant and go on to build 9. Tank mass flows into the rocket equation (11). |
 | 9 | Hot and lean: performance, shorter life | Cooler: reliable, more propellant | Big nozzle: efficient up high, heavy | All three give a working engine and go on to build 10. Exhaust speed sets how much propellant the launch needs. |
 | 10 | Pressure-fed: simplest, heavy tanks | Electric pump: reuses the power system | Turbopump: best performance, most parts | All three feed the engine and go on to build 11. Changes tank mass and engine reliability. |
-| 11 | One stage: simple, more propellant | Two stages: lighter, more parts | Cut payload: leave samples behind | All three must close the speed change; this is where every earlier choice is summed, so it needs a guaranteed closing lever. |
+| 11 | One stage: simple, more propellant | Two stages: lighter, more parts | Cut payload: leave samples behind | All three must close the speed change; this is where every earlier choice is summed. Rev 3: if it still won't close, a rover drive to a crate buys the missing parts for sols, so the worst case is a later homecoming. |
 | 12 | Aggressive: fast, twitchy | Gentle: smooth, slow | Extra sensors: safer, more mass and power | All three fly the test hop and go on to build 13. Controller quality cuts risk and wasted propellant. The scheduler choice (fix or not) carries to 13–14. |
 | 13 | Steep: less drag, more gravity loss | Shallow: efficient, longer exposure | Big reserve: safer, heavier | All three reach orbit and go on to build 14. The reserve comes from the build 11 budget. |
 | 14 | Go now: carry the risk | Wait and fix: costs time | Partial fix | The ending replays his choices. Then the docking finale. |
@@ -378,13 +434,15 @@ Other branches Draft 6 walked: KAY trust (trust her / check with Earth / test it
 
 | Flag | Where | Problem | Proposed fix |
 |---|---|---|---|
-| Red flag | Power → fuel → time (3, 7) | Low-power choices can stack into a very long stay; a hard deadline would make it a lockout. Heavier now: three pods are a permanent load, and a garden or regenerable bed adds more. | Soft deadline, an RTG power floor that covers pods plus life support on every path, catch-up options at a cost. |
-| Red flag | Mass closure (11) | The worst heavy combination may not close the speed change. A fast resupply that arrives with less cargo makes the worst combination worse. | A guaranteed closing lever (cut payload, add a stage, more propellant days), checked with a budget sim over every combination. The sim doesn't exist yet. |
-| Red flag | Materials drain (1, 2, 5 → 8) | Early choices can use up the scrap the tanks need. | A locked launch-critical crate, plus salvage from the lander at a time cost. |
+| Red flag | Power → fuel → time (3, 7) | Low-power choices can stack into a very long stay; a hard deadline would make it a lockout. Heavier now: three pods are a permanent load, and a garden or regenerable bed adds more. | Soft deadline, an RTG power floor that covers pods plus life support on every path, catch-up options at a cost. Rev 3: with sols as the score, a long stay is a worse score, not a lockout, but it still needs a cap so it stays fun. |
+| Red flag | Mass closure (11) | The worst heavy combination may not close the speed change. A fast resupply that arrives with less cargo makes the worst combination worse. | A guaranteed closing lever (cut payload, add a stage, more propellant days), checked with a budget sim over every combination. The sim doesn't exist yet. Rev 3: crate drives that cost sols are the guaranteed fallback; the sim still tunes them. |
+| Red flag | Materials drain (1, 2, 5 → 8) | Early choices can use up the scrap the tanks need. | A locked launch-critical crate, plus salvage from the lander at a time cost. Rev 3: crate drives and the black-box lander add more, each costing sols. |
 | Watch | KAY's bad answers | She hands over values she can't fully vouch for. | A wrong given value is always caught at the stress test before it locks in, and every design review flags unverified values for one free Earth check. Worst case: lost margin. |
 | Watch | Over- or under-trusting her | If Earth checks are too cheap she's pointless; if she's too wrong she's ignored. | Tune both in the budget sim. |
 | Watch | Socratic fatigue | Too many questions become a gate. | At most one question per design step, always skippable with "I've got it", never a gate. |
 | Watch | Unlock moments on every branch | A Musk-step bite must fire whatever he chose. | Each pump option carries a deletable part, each tank option a mergeable wall. Checked in the budget sim. |
+| Watch | The blackout (10–11, rev 3) | No Earth checks for about two weeks, so KAY's unverified values can't be checked. | Place no must-verify step inside it; the stress test still catches a wrong value. |
+| Watch | Cargo damage (R, 11, rev 3) | Damage could remove something launch-critical. | Damage hits replaceable items, or the crates and the black box cover it. |
 | Rule | Learn all, choose one | No branch may skip a teaching goal. | Every toy covers all options before the choice. |
 
 ## 13. Problems found
@@ -393,24 +451,29 @@ Draft 7's list, highest severity first, with a status column added for what has 
 
 | Severity | Problem | Why it matters | Where | Status now |
 |---|---|---|---|---|
-| High | Mass closure at 11 is still unproven | The "guaranteed closer" rests on a budget sim that doesn't exist yet. A fast resupply arrives with less cargo, so the worst combination got worse. | R, 3, 7, 11 | Still open |
-| High | Resupply arrival vs speed choice | Build 11's hook says the ship "just landed". If speed changed arrival time, a slow choice would land after 11. | R, 11 | **Settled:** one resupply, ordered after build 5, lands about build 11 whatever speed he picks; speed changes only cargo mass |
+| High | Mass closure at 11 is still unproven | The "guaranteed closer" rests on a budget sim that doesn't exist yet. A fast resupply arrives with less cargo, so the worst combination got worse. | R, 3, 7, 11 | **Eased, rev 3:** crate drives that cost sols are the guaranteed fallback; the budget sim is still needed to tune them |
+| High | Resupply arrival vs speed choice | Build 11's hook says the ship "just landed". If speed changed arrival time, a slow choice would land after 11. | R, 11 | **Settled, rev 3:** arrival is fixed by the landing site's light and dust season; speed moves the departure date (same arrival, later departure, more energy, less mass). Replaces the rev 2 hand-wave |
 | High | Power chain got heavier | Power → fuel → time was already red. Three pods are a permanent load, and a garden or regenerable bed in build 2 adds more. The RTG power floor must cover pods plus life support on every path. | 2, 3, 7 | Still open |
 | High | Code load is over the agreed 8 of 14 | Code rungs sat in 9 builds, and build 12 adds debugging the scheduler. | Code ladder | **Settled:** Gerry said 9 instead of 8 is fine |
 | Medium | Lander reserves counted twice | Build 6 option C drains the lander's tanks and build 7 option C drains its oxidizer. Without one shared budget, a player can spend the same tanks twice. | 6, 7 | Open |
-| Medium | Sleepers' breathing is modest, not huge | Real data supports roughly 20–30% less oxygen at hypothermia temperatures. Build 2 has to scrub for about three adults' worth, not one. | 2 | Open (range or one number) |
+| Medium | Sleepers' breathing is modest, not huge | Real data supports roughly 20–30% less oxygen at hypothermia temperatures. Build 2 has to scrub for about three adults' worth, not one. | 2 | **Decided, rev 3:** three sleepers are about two resting adults (20–30% less); the app's wrong line is fixed in v06 patch 8 |
 | Medium | CO2 limits are partial pressures | NASA's limit is 3 mmHg, not a ppm. If build 1 lowered cabin pressure, the same partial pressure is a higher ppm. Good teaching beat, but build 2's numbers become branch-dependent. | 1, 2 | Open |
 | Medium | Kepler is heavy math | Kepler's equation can't be solved with logs. It must arrive as a visual model and given values, and Build the Suit may not cover Kepler. | 5, 13, 14 | Open |
 | Medium | Fixing the scheduler can delete the ending's lines | Several reminder lines are placed in 13 and 14 ("Love you. See you in the morning"). Fixing the bug has to keep them, for example by playing them on time. | 12–14 | Open |
-| Medium | Pilot Dad asleep for the landing | With a pilot parent in a pod, and a pilot designing the game, the "why wasn't he awake?" question gets louder. | Setup | Open |
+| Medium | Pilot Dad asleep for the landing | With a pilot parent in a pod, and a pilot designing the game, the "why wasn't he awake?" question gets louder. | Setup | Open; rev 3's override reveal puts the crew awake for the landing (question 25) |
 | Medium | Teen KAY needs an in-world reason | A flight-engineering AI rendered as a 15-year-old needs a one-line why. Lines written for an adult mentor need a tone pass. | All | Open |
 | Medium | Build 1 is crowded | Eight rungs plus the intro, KAY, the light delay, the scheduler and the Nostos gag. The audit also adds sequence cards (C0). | Intro, 1 | Eased: the Odysseus gag moved to build 5. Still the busiest build. |
 | Medium | Socratic fatigue | Over-used, the brainstorm becomes a gate. It needs a cap and the "I've got it" skip. | All | Open |
 | Medium | Yohan adds a passenger | His 30 kg joins the rocket mass budget (11), and his build ties add small steps to several builds. | Leg 2 onward, 11 | New since Draft 7; check in the budget sim |
 | Low | RTG-dependent option in 4 | Build 4's option C only exists if build 3 took the RTG. | 3, 4 | Open, low |
 | Low | Broccoli line still in the reminder bank | Mom's "Something green" line has Avi answer about broccoli, which the decision rules out. | Bank | Open |
-| Low | Fixed light delay in bank lines | "Grandma is 22 light-minutes away" and Dad's 22-minute line fix a delay that the Kepler model will make vary (4–24 min). | Bank, 5 | Open |
-| Low | Interiors brighter: old frames | Teaser and round 1–2 interiors predate the brighter look. | Art | Partly done: brighter v2 frames exist; the teaser still needs them swapped in |
+| Low | Fixed light delay in bank lines | "Grandma is 22 light-minutes away" and Dad's 22-minute line fix a delay that now varies (rev 3: about 3–22 min). | Bank, 5 | Open: rewrite them to follow the live value |
+| Low | Interiors brighter: old frames | Teaser and round 1–2 interiors predate the brighter look. | Art | Done for the teaser (v4 uses the brighter frames, teen KAY and the 88 kPa gauge) |
+| Medium | Launch window for the slow ship (rev 3) | A ship that launches now needs an open window; real windows come about every 26 months. | R | Open (question 26) |
+| Medium | The crew awake for the landing (rev 3) | The override reveal needs a saturated crew; the setup has the adults in pods. | Setup, 20 | Open (question 25) |
+| Low | Parts counter vs materials bar (rev 3) | Two counters for the same thing would confuse. | Intro, Road Mapping | Open (question 27) |
+| Low | Dad's memories vs the scheduler's Dad lines (rev 3) | Both use Dad's voice; players must tell a memory from a recording. | 1 onward, 12 | Open (question 28) |
+| Low | Quiz fatigue (rev 3) | A quiz after every build could feel like a test. | All | Watch: well disguised, one per build, never a gate |
 
 ## 14. Fact checks
 
@@ -424,6 +487,14 @@ Draft 7's list, highest severity first, with a status column added for what has 
 
 Sources: SpaceWorks torpor paper (IAC 2016), https://sei.aero/archive/IAC-16-B3.7.10-Human-Stasis-vFinal.pdf · 7% per degree study, https://researchers.mq.edu.au/en/publications/ba9db01c-edcd-456b-a715-db201614caeb · Overnight vs basal metabolic rate, https://pubmed.ncbi.nlm.nih.gov/3378547/ · JPL: the cat video explained, https://www.jpl.nasa.gov/edu/resources/teachable-moment/the-nasa-cat-video-explained/ · NASA SVS, https://svs.gsfc.nasa.gov/31275/ · The Space Review on the Atlas collapse, https://www.thespacereview.com/article/1326/1 · The clip, https://www.youtube.com/watch?v=imkdz63agHY · Bellman naming history, https://www.geschichte-der-informatik.de/articles/richard_bellman_and_dynamic_programming/ · NASA CO2 brief, https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-004-carbon-dioxide.pdf · NIOSH CO2 IDLH, https://www.cdc.gov/niosh/idlh/124389.html · Wisconsin DHS, https://www.dhs.wisconsin.gov/chemical/carbondioxide.htm
 
+**Rev 3 checks.**
+
+| Question | Verdict | What the sources say | What it means for us |
+|---|---|---|---|
+| How long is the Earth–Mars light delay? | About 3 to 22 minutes one way | The figure Gerry set; matches the usual range quoted for the closest and farthest Earth–Mars distances (exact source to verify before it goes on screen) | The Earth icon shows today's value; bank lines must not fix one number |
+| How long is the conjunction blackout? | About two weeks, about every two years | NASA, 2023: the Mars missions pause commanding for about two weeks during solar conjunction, https://www.nasa.gov/solar-system/planets/mars/nasas-mars-fleet-will-still-conduct-science-while-lying-low/ | Its own small crisis around builds 10–11 |
+| For the same arrival, does a later departure cost more energy? | Yes, in general | A shorter transfer than the low-energy one needs more launch energy, which is what porkchop plots show (standard orbital mechanics; the curve's numbers are to verify when built) | The resupply's departure-date choice; shown as a given-value curve |
+
 ## 15. Fermi and orbit map
 
 Suggested, at most one or two per build. Several builds are left empty on purpose so the habit doesn't become a chore.
@@ -431,12 +502,12 @@ Suggested, at most one or two per build. Several builds are left empty on purpos
 | Build | Fermi estimate (guess first, then the real value) | Orbit math |
 |---|---|---|
 | Intro | None | Nostos named; light delay felt, not computed |
-| 1 | Force on a 1 m hatch: kilograms, tonnes or hundreds of tonnes? | None |
-| 2 | Safe CO2 level; plant area to scrub one person | None |
+| 1 | Quick ballpark only: force on a 1 m hatch, kilograms, tonnes or hundreds of tonnes? | None |
+| 2 | The first full Fermi (rev 3): lithium hydroxide for 30 sols; plant area to scrub one person; safe CO2 level | None |
 | 3 | Panel area for one night | Mars sunlight from distance (inverse square) |
 | 4 | None | None |
 | 5 | None | Kepler: where Earth is today, the aim, the light delay |
-| R | None | Transfer speed vs cargo (curve); arrival fixed about build 11 |
+| R | None | Departure date vs cargo mass (curve); arrival fixed about build 11 (rev 3) |
 | 6 | Ice needed for the propellant; the crater lift starts with weight vs mass | None |
 | 7 | Tonnes of propellant for the ride home | None |
 | 8 | Gas vs liquid tank size; kg boiled off per night | None |
@@ -468,6 +539,34 @@ Each build lists its crisis, the first principles, the toy and stress test, the 
 - **Stories (live).** The Comet: they drowned an airliner to find the crack. Finding a space station leak with tea leaves (split the search in half each time).
 - **Carries forward.** Scrap used here is gone when tanks are built (8). Lower pressure adds risk and shifts build 2's CO2 numbers.
 - **Prerequisite.** Force and pressure; balanced forces.
+- **Rev 3 additions (v06 patches 4–7, 9, 10, 13, 15; Decided).**
+  - **The alarm.** The teaser's leak alarm sound, then the hab system: "Pressure loss alert. Two kilopascals per minute." The red Master Warning flashes, shows "muted" once muted, and stays lit until the seam holds.
+  - **Dad beat: "Work the problem."** When the seam alarm goes off, Avi remembers Dad, in Dad's voice (Kokoro am_santa, 0.88). Draft:
+    - DAD (memory): "Don't fight the whole thing. Work the problem. What's the next step?"
+    - AVI: "Next step. Find the leak."
+    The saying is kept as a card (plant 23).
+  - **Seal the Seam: TRADE-OFF.** The "LATER:" label becomes "TRADE-OFF", reworded in-world. A: "Uses 3 panels. Those are the same panels the fuel tanks are built from." B: "The liner is also our storm shelter. Use it here and the dust storm hits harder." C: "Cheapest now. The oxygen-rich air raises the fire risk all the way to launch."
+  - **Seal the Seam: one at a time.** KAY walks through the options one by one, each with one Socratic question, then a side-by-side compare, then "Commit to A?" with her reaction. Draft questions: A: "Three panels. What else did we need panels for?" B: "That liner is our storm shelter. What happens when the dust comes?" C: "Cheapest today. What does oxygen-rich air do to a spark?"
+  - **Risk Log, first use.** Committing logs the option's downside as an amber Risk card: A, fewer panels for the tanks (build 8); B, a weaker storm shelter (the build 3 dust storm); C, fire risk until launch (build 9, Light the Fire). Each card is paid off in that build (plant 22).
+  - **Finish.** The seam holds: the hiss dies, the lights steady, Master Warning goes out, and the hab says "All systems nominal." A short exit effect plays.
+  - **Got It quiz** (see section 18), then the **three-foot world**: frozen water pipes split along their length for the same reason as the hab; airliner windows have rounded corners because of the Comet; the brace under the chair you're sitting on turns a weak corner into a stiff triangle.
+  - **Fermi.** The hatch force stays a quick ballpark. The first full Fermi is build 2.
+
+### Road Mapping (interlude after build 1, Decided rev 3)
+Not a full Leg: a short interlude once the seam holds and before build 2. It answers "Leg 1.5?" with no; it sits between builds, at the point the Main Deck calls Road Mapping.
+- **Inventory.** KAY prompts a count of everything they have. The count becomes the **mission parts counter** on the top bar, beside the Sol counter (plant 24). The old manifest also lists crates pre-positioned at another mission's landing site, a drive away (plant 25).
+- **Prioritize and execute.** Dad's saying "Prioritize and execute" fits here as a memory beat. KAY then walks Avi through four standard engineering tools, cut down for a 14-year-old. Each becomes a Got It note.
+
+| Tool (standard name) | Plain version | What Avi does | Got It note (draft) |
+|---|---|---|---|
+| Work breakdown | Break the big goal into jobs small enough to start | Splits "get home" into air, power, warmth, comms, water, fuel, tanks, engine, pumps, mass, control, climb and the final go | "Break a big goal into jobs you can start today." |
+| Critical path | The longest chain of jobs that must happen in order sets the finish date | Draws arrows (power before the fuel factory, fuel before the tanks are filled) and finds the longest chain | "The longest chain of must-come-first jobs sets the date." |
+| Decision tree | Write down the what-ifs before they happen | Branches for a failed dish, a late resupply, a storm | "Decide what you'll do before the surprise, not during it." |
+| Likelihood × impact grid | Rate each risk 1–3 for how likely and 1–3 for how bad; deal with the top corner first | Places dust storm, leaks, fire and cargo damage on a 3 × 3 grid; the top risks go into the Risk Log | "Handle the likely, bad risks first." |
+
+- **Where it comes from.** These are the usual project tools: a work breakdown structure, the critical path method, decision trees, and the likelihood-and-consequence risk matrix used in NASA's systems engineering practice (NASA's is larger; ours is 3 × 3 to stay light). The improvement for the game: the plan is a living tool. The blackout and cargo damage around builds 10–11 scramble it, and Avi re-runs the critical path (plant 30).
+- **The result is the Legs roadmap** on the Main Deck. It shows broad jobs only, never story beats, so it spoils nothing (no Yohan, no resupply details).
+- **Math.** Multiplication only.
 
 ### Build 2 · Breathe (Leg 1, live)
 - **Crisis.** The CO2 alarm trips, then the scrubber fan starts flicking on and off every few seconds.
@@ -482,6 +581,12 @@ Each build lists its crisis, the first principles, the toy and stress test, the 
 - **Risk.** Two scrubbers in parallel fail together with odds p², not p.
 - **Stories (live).** Apollo 13's mailbox: square peg, round hole. BIOS-3: six months breathing Siberian algae. Biosphere 2: plants everywhere, and the oxygen still fell.
 - **Clue trail.** Step 1: the descent log surfaces, corrupted (planned, early build 2).
+- **Rev 3 additions (v06 patch 8; Decided).** Bring the app's build 2 up to this file:
+  - **The first full Fermi:** the lithium hydroxide estimate (about 33 kg for 30 sols, live) plus Avi's garden eureka and the plant-area check (830 g of oxygen a day; 12 to 94 m² of crops per person; BIOS-3's 8 m² of algae; Biosphere 2 falling to 14.5%). The garden helps but can't replace the scrubbers.
+  - **The sleepers line.** The live "Slowly. Mostly it's you." is wrong. Torpor cuts oxygen use only about 20–30%, so three sleepers breathe about as much as two people resting. Draft, KAY: "Three sleepers still breathe about as much as two people resting."
+  - **The scrubber pick** gets the Seal the Seam treatment: TRADE-OFF wording, one option at a time, a commit step, and a Risk card. Drafts: A: "Simple. Every canister used is one we can't make again." B: "Reusable. It needs power the long night will want." C: "Slow and fragile. It also makes food, if it lives." (Costs stay DEMO tuning.)
+  - **The ending.** The generic ending is replaced: the fan goes quiet, the CO2 line falls, the amber Master Caution clears, "All systems nominal", a short exit effect, the Got It quiz, and the three-foot world (a home thermostat waits for a gap before it switches, for the same reason as the fan). Dad beat candidate: "Two is one and one is none" with the p² redundancy idea.
+  - **Got It notes as fundamentals:** see section 19.
 
 ### Leg 2 begins: build 3, and Yohan
 Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Exactly which build it opens is not fixed.
@@ -524,10 +629,15 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Story.** The Nostos / Odysseus gag (decided for build 5). Top pick: Venera 7, the signal found weeks later. Back: Galileo's antenna that wouldn't open. Forward: lasers from deep space.
 - **Clue trail.** Step 2: Earth's copy of the log arrives, and its timestamps show the override came seconds after KAY's call, too fast for Earth.
 - **After build 5.** The resupply is ordered.
+- **Rev 3.** The first-principles line "Mars can hide behind the Sun" plants the conjunction blackout (plant 20).
 
 ### Resupply (R)
-- One ship, mostly for the thrill of watching it land. After build 5, Earth offers a fixed number of cargo slots. Avi fills the manifest under uncertainty. It lands about build 11, whatever speed he picks.
-- **Choices.** Spares (insurance) · performance (saves sols) · consumables (slow choices hurt less) · the ship's speed: faster costs more fuel, so less cargo fits (transfer orbit plus the rocket equation, a given-value curve). Speed changes cargo mass only.
+- One ship, mostly for the thrill of watching it land. After build 5, Earth offers a fixed number of cargo slots. Avi fills the manifest under uncertainty.
+- **Arrival is fixed (Decided rev 3).** The landing slot is set by the landing site's light and dust season, so the ship lands about build 11 on every path, inside the conjunction blackout.
+- **Speed moves the departure date, not the arrival (Decided rev 3).** A slow ship launches now with whatever is on the shelf, and more mass fits. A fast ship launches weeks later with less mass, but there is time to build and pack the custom parts Avi asks for. This is real orbital mechanics: for the same arrival date, a later departure means a shorter, faster transfer, which costs more launch energy, so less cargo fits (a given-value curve). It replaces the revision 2 hand-wave in which speed changed only the cargo mass (plant 26).
+- **Choices.** Spares (insurance) · performance (saves sols) · consumables (slow choices hurt less) · the departure date: shelf stock and more mass, or custom parts and less mass.
+- **Cargo damage (Decided rev 3).** A radiation storm on the way, a hard landing, or both, damage part of the cargo. A space-weather alert while Earth can still talk plants it (plant 28); what was hit shows when the crates are opened. It forces improvisation, and never removes a launch-critical path without a fallback (the crates, the black box).
+- **The lander as a black box (Decided rev 3).** The resupply lander itself becomes a source of parts. Earth can't send its plans during the blackout, so Avi works out what each closed unit must do from what goes in and out (power, heat, fluids, signals) and takes out the part or system he needs. Teaches reverse engineering: inferring how a closed system works from how it has to work (plant 27).
 - **Code (audit).** Knapsack: he picks a packing rule (most valuable first, lightest first, best value per kg). On the planted manifest, greedy misses the best load by one item. 30 items is about a billion combinations (2³⁰).
 - Real timing: launch windows open about every 26 months; Perseverance took about seven months (NASA). The ship is never required to finish.
 
@@ -588,8 +698,14 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Story.** Turbinia: the fastest ship, beaten by bubbles. Back: the V-2's steam-powered pump. Forward: full-flow vs battery pumps.
 - **Method.** Musk step 4 unlocks.
 
+### The blackout (around builds 10–11, Decided rev 3)
+- **Crisis.** Mars slips behind the Sun as seen from Earth: about two weeks with no Earth contact. KAY and the kids are on their own, and the resupply lands in the middle of it.
+- **Real basis.** Solar conjunction comes about every two years; NASA pauses commanding its Mars missions for about two weeks (NASA, 2023). Build 5 plants it ("Mars can hide behind the Sun", plant 20).
+- **What it does.** No Earth checks while it lasts, so no must-verify step is placed inside it. The black-box lander and the cargo damage land here. The road map gets scrambled and Avi re-runs the critical path (plant 30).
+- **Eye candy (proposed).** The Earth icon on the top bar goes dark, with a countdown to contact.
+
 ### Build 11 · Every Gram Counts
-- **Crisis.** The numbers say you can't lift all this. The rover still has to fetch the last samples, and the resupply ship has landed.
+- **Crisis.** The numbers say you can't lift all this. The rover still has to fetch the last samples, and the resupply ship has landed. Rev 3: it landed inside the blackout, some cargo is damaged, and the lander itself is a black box worth taking apart.
 - **First principles.** The rocket equation: propellant grows exponentially with the speed change; staging; margin.
 - **Toy.** Stack Builder, plus the sample-run map.
 - **Landing legs.** The ascent vehicle's legs fold or are dropped at launch: no drag on Mars to beat, but inertia and mass against mechanical complexity. The audit adds buckling: longer legs need fatter tubes, because strength falls as 1/L² (Euler as a given curve). Written as the ascent build (11 or 13, to confirm).
@@ -600,7 +716,7 @@ Leg 2 starts at build 3 on the deck. Yohan's airlock reveal happens in Leg 2. Ex
 - **Yohan tie (proposed).** His 30 kg in the rocket mass budget.
 - **Story.** Moon landers had no seats. Back: the tank they stopped painting. Forward: Don Pettit on the tyranny of the rocket equation. New candidate (facts to verify): Quebec Bridge, 1907, buckling.
 - **Method.** Avi chairs the design review for the first time.
-- **Risk.** Mass closure is still unproven; it needs a budget sim over every combination and a guaranteed closing lever.
+- **Risk.** Mass closure is still unproven; it needs a budget sim over every combination and a guaranteed closing lever. Rev 3: the guaranteed fallback is a crate drive that costs sols.
 
 ### Build 12 · Keep It Upright
 - **Crisis.** A rocket is a pencil balanced on a jet. On a test hop, one sensor disagrees with the other two.
@@ -675,11 +791,31 @@ The ascent climbs to Mars orbit and docks with the Argo. The docking carries the
 
 **Budgets.** Time in sols and materials, shown as big bars. Choices cost both and carry forward. Risk is a running ledger; illustrative curves in Draft 6 show a greedy path dipping lower than a cautious one.
 
-**Risk ledger and curveballs.** Dust storm (3) · solar conjunction blackout (5) · catalyst fading (7) · leak alarm (8) · hard start (9) · one sensor disagrees (12) · orbit slip (13) · the cold reading (14). Curveballs come from what the player built, so testing and redundancy pay off. None ends the mission; the worst is a scrub and lost sols.
+**Risk ledger and curveballs.** Dust storm (3) · solar conjunction blackout (10–11, rev 3) · cargo damage (R, 11, rev 3) · catalyst fading (7) · leak alarm (8) · hard start (9) · one sensor disagrees (12) · orbit slip (13) · the cold reading (14). Curveballs come from what the player built, so testing and redundancy pay off. None ends the mission; the worst is a scrub and lost sols.
 
-**Branch check (Draft 7).** No option skips a teaching goal, and every path reconverges. Red flags: power → fuel → time (3, 7), mass closure (11). Watch: builds 1, 2, 5, R and 6. Fixes proposed: a soft deadline, an RTG power floor, a locked launch-critical crate, salvage from the lander at a time cost, and a guaranteed closing lever at 11.
+**Branch check (Draft 7).** No option skips a teaching goal, and every path reconverges. Red flags: power → fuel → time (3, 7), mass closure (11). Watch: builds 1, 2, 5, R and 6. Fixes proposed: a soft deadline, an RTG power floor, a locked launch-critical crate, salvage from the lander at a time cost, and a guaranteed closing lever at 11. Rev 3: sols to home is the score and crate drives are the fallback, which eases both red flags.
 
 **Story presentation.** One panel at a time: art on the left, that panel's dialogue on the right, bigger arrows, swipe and side-taps. Stories are told fully, punchy but readable. The build or version number stays discreet at the bottom right.
+
+**Sols to home: the one score (Decided rev 3).** The final score is the number of sols until the family gets home. Running short of parts never fails the game; it costs sols instead. A shortfall sends Avi on a rover drive to a crate pre-positioned at another mission's landing site: a drive across the Martian landscape (eye candy) with Odysseus detour jokes. This gives build 11's mass-closure red flag its guaranteed fallback.
+
+**The parts counter (Decided rev 3).** Created by the inventory in Road Mapping, after build 1. It sits on the top bar beside the Sol counter and goes up or down with every choice, salvage, crate and damage.
+
+**The Risk Log (Decided rev 3).** When Avi commits to a trade-off option, its downside is logged as an amber Risk card in a running Risk Log. Cards carry forward and are paid off in a later build, when the risk comes due. Trade-offs over time is a teaching thread through every build. The Road Mapping risk grid feeds it too.
+
+**Earth light delay (Decided rev 3).** The one-way delay changes with the orbits, about 3 to 22 minutes, and the Earth icon on the top bar shows today's value. It is a difficulty dial: Earth checks and hints cost more time when Earth is far. The conjunction blackout (about two weeks, around builds 10–11) is the extreme.
+
+**The Got It quiz (Decided rev 3).** Well disguised, after every build. KAY: "So, what goes in your Got It notes?" Four choices: the right principle, one that is true but beside the point, one close but no cigar, and always one goofy one (dry, never cartoonish). It tests principles, not formulas, for example "Don't trust me, read the gauge." A wrong pick gets KAY's reason and another try; it is never a gate. The right one is filed as the Got It note. Example for build 1:
+- Right: "Find the direction that's pulled hardest. That's where it splits."
+- True but beside the point: "Aluminum is about a third as dense as steel."
+- Close but no cigar: "A thicker wall is always the safer fix."
+- Goofy: "Tape fixes everything. Done."
+
+**The three-foot world (Decided rev 3).** Each build ends with everyday Earth examples of the same engineering, starting with what's within reach: the brace on the chair you're sitting on. Dad hands the idea over through his saying "Focus on your three-foot world." Every example is checked before it goes in.
+
+**Dad's sayings (Decided rev 3).** Dad is out cold in his pod, so his sayings come back as Avi's memories, in Dad's voice, at fitting moments: "Work the problem" when an alarm goes off, "Win or learn" after a failed try, "Finish strong" on a last step. Each is kept as a card. The pool is AUTHORING/dad-sayings-v1.docx: its titles and explanations are only a starting point, and every line is written fresh in Dad's voice. Pilot sayings from Gerry will join later for mix and match. The first is "Work the problem" in build 1. Memories must look and sound different from the scheduler's recorded Dad lines (plant 9).
+
+**Eye candy (Decided rev 3).** Every crisis gets an effect: an explosion, vibration, lights out. Every completed build gets an exit effect when the thing is fixed. Effects are short and follow the motion-off setting.
 
 ## 19. Libraries, Main Deck and navigation (live unless marked)
 
@@ -692,6 +828,27 @@ The ascent climbs to Mars orbit and docks with the Argo. The docking carries the
 | **Origin Stories** | Real engineering stories on the story slider, each with sources. | Live (five Leg 1 stories) |
 | **KAY's Lost Memories** (on screen LOST MEMORIES) | Sources, footnotes and links, and the Evening Stream videos, each stamped RECOVERED as it unlocks. Descent-log clues sit in the same collection in amber, marked corrupted. | Live, with two placeholder corrupted fragments |
 | **AVI'S NOTES** (fifth drawer; follows the player-name variable) | A sticky-note board of slightly rotated paper notes (muted amber and rust on navy, handwritten style) in Avi's voice. Two kinds: **clue notes** ("DOESN'T ADD UP": only plants the player has actually seen) and **take-away notes** ("GOT IT": one plain line per key idea). Notes file themselves at key moments with a quiet bottom-bar note, "Avi filed a note" (no orange, no pulse), and are kept in the save. | **Live** (v05, M13) |
+
+**Top bar (Decided rev 3, v06).** Dark-panel philosophy: nothing broken, no lights.
+- **Master Warning (red).** Flashes when an alarm starts, shows "muted" once muted, and stays lit until the build clears the problem.
+- **Master Caution (amber).** For things that need attention, but not right away.
+- **Message (white).** Lights when the hab system, Mom or Dad speaks.
+- **No steady nominal light.** Instead, "All systems nominal" is spoken and shown as a text line after each fix.
+- **Mission patch top-left** (the Nostos patch, no lettering), replacing the tiny Earth there. **A bigger Earth** sits beside the Sol and parts counters and shows today's light delay in minutes.
+
+**Avi's Notes, rev 3 (Decided; v06 patches 12 and 13).** The drawer gets tabs like THE CODE: GOT IT, DOESN'T ADD UP, CLUES and so on, so each kind can be opened alone and the board never becomes a forest. Got It notes become fundamentals, not details, and the Got It quiz (section 18) files them. Non-concept notes ("Doesn't add up", clues) stay as they are. Proposed rewording of the five live Got It notes:
+
+| Live note | Fundamental version (draft) |
+|---|---|
+| Hoop stress is twice axial, so walls split along their length | Find the direction that's pulled hardest. That's where it splits. |
+| Sharp corners multiply stress | Sharp corners pile up stress. Round them off. |
+| The airlock interlock is AND, not OR (too specific) | A safety lock allows the risky step only when every condition is true. |
+| Hysteresis: a gap wider than the sensor's wobble | A switch needs a gap wider than the wobble, or it chatters. |
+| Partial pressure: each gas pushes for itself | In a mix, each gas pushes on its own. Count the one that matters. |
+| New, from the 98 vs 88 beat | Don't trust me, read the gauge. |
+| New, from Seal the Seam | Every fix costs something later. Pick the cost you can afford. |
+
+**Origin Stories (v06 patch 14).** The "optional" note on stories is removed. Nothing forces a click-through, and nothing needs to say so.
 
 **Navigation.** Every Back and Close returns exactly where the player came from. Big ◀ BACK TO BUILD where needed, and a big ✕ CLOSE on every pop-up. The last panel of a story, and the last stage of a build, offers what comes next. "Demo" and "Beat" are gone from the screens; "Watch before tomorrow" is now **Evening Stream**.
 
@@ -713,38 +870,53 @@ During the landing, KAY flagged rising dust and a degraded radar and asked for o
 
 **Clue trail (sketch, not built).**
 1) Early build 2: a KAY memory fragment surfaces the log. KAY called a wave-off, someone wrote "Noted. Proceed with landing.", and the signature is corrupted.
-2) Build 5, the dish: Earth's copy of the log arrives, and its timestamps show the override came seconds after KAY's call. With twenty-plus minutes of light delay it can't have come from Earth, so someone on board made that call. The log labels the reply as coming from Earth, which sharpens the clue.
+2) Build 5, the dish: Earth's copy of the log arrives, and its timestamps show the override came seconds after KAY's call. Even at the closest, Earth is about 3 light-minutes away, so it can't have been a live reply from Earth. The log labels the reply as coming from Earth, which sharpens the clue. (Rev 3: this is the clue the finale explains.)
 3) About build 8: the descent sensor data shows why KAY called the abort, and the reading looks suspect. Maybe the override was right, which flips the question from "who" to "who was right".
 4) A checksum build (not placed): he repairs the corrupted signature with parity and checksum bits and recovers part of the name.
 5) The final Go/No-Go: the full reveal.
 
-The setup page once proposed that the log names Earth's Flight Director. Gerry has not settled who signed it, so it stays an open question.
+**The answer (Decided Dec 17, rev 3).** The clearance "Noted. Proceed with landing." was real. It came from Earth's Flight Director, but it was sent earlier, around deorbit or entry interface, as the reply to KAY's earlier dust flag (plant 15). The computer queued it and played it right after KAY's wave-off call, as if it were live. The crew should have caught that a real-time clearance from Earth was impossible, but they were saturated with landing workload and took it at face value. Step 2's timestamps are the proof, and step 4's repaired signature names the Flight Director.
+
+What it teaches, beyond engineering: check where data comes from and when it was sent ("Don't trust me, read the gauge" is the matching Got It note), and command authority: the people on the spot hold the call, and an old clearance is not a live order. Both become Got It notes at the finale. It is never shown before the finale, and the teaser stays clear of it.
+
+This closes the old open question "who signed the override". It raises a new one: the crew were awake for the landing, which bears on the "pilot Dad asleep for the landing" problem (open question 25).
 
 ## 21. Plants and Payoffs
 
-Every planted clue or setup: where it is planted, where it pays off, and its status. Copied from PLANTS.md in the repo, brought up to date for this Content Review. Nothing here is built unless the status says so.
+Every planted clue or setup: where it is planted, where it pays off, and its status. Copied from PLANTS.md in the repo, brought up to date for this Master File. Nothing here is built unless the status says so.
 
 | # | Plant (setup) | Where it is planted | Where it pays off | Status |
 |---|---|---|---|---|
 | 1 | Descent-log clue trail, step 1: the log is corrupted | Early build 2 (first fragment found) | Leads to steps 2 to 5 | Planned. Placeholder "corrupted" entries exist in Lost Memories (M5); no story text yet |
-| 2 | Descent-log clue trail, step 2: Earth's copy of the log carries impossible timestamps | Build 5 | Proves the on-board log was altered or replayed | Planned, not built |
+| 2 | Descent-log clue trail, step 2: Earth's copy of the log carries impossible timestamps | Build 5 | Proves the reply was not live: it was a replay (rev 3, plant 21) | Planned, not built |
 | 3 | Descent-log clue trail, step 3 | About build 8 | Narrows down when the override was entered | Planned, not built |
 | 4 | Descent-log clue trail, step 4: a checksum build | Build not chosen yet | Shows which copy of the log is genuine | Planned, build not placed yet |
 | 5 | Descent-log clue trail, finale | The final Go/No-Go | The trail resolves before launch | Planned, not built |
-| 6 | Who signed the override: "Noted. Proceed with landing." | The line itself is found later, never in the intro | Not placed yet | **Open question** |
+| 6 | Who signed the override: "Noted. Proceed with landing." | The line itself is found later, never in the intro | The finale: the Flight Director, sent earlier and played as if live (plant 21) | **Decided rev 3** |
 | 7 | Yohan's reveal: KAY's heartbeat count goes from four to five; he has been living in the rover | Leg 2, at the airlock | The fifth survivor joins the story | Planned (first-pass script drafted in chat), not built |
 | 8 | Yohan's "Martian friend" is the archived adult KAY on the rover's backup system; she rationed the scrubber and the power | Leg 2, with Yohan | Her memory may hold what teen KAY lost | Planted idea; payoff not placed yet |
 | 9 | The scheduler bug: Mom's nag lines and Dad's misattributed quotes | Intro (Mom's recorded stretch reminder) and later scheduler lines | Build 12: Avi finds the bug | Plant live in the intro (beat 2); payoff planned, not built |
 | 10 | The Odysseus / Nostos gag | Mission name NOSTOS (title card with the patch, top bars), and the Argo pun (plant 16) | Build 5 | Planned, not built; linked to plant 16 |
-| 11 | Resupply ordered | After build 5 | Lands about build 11 | Planned, not built |
+| 11 | Resupply ordered | After build 5 | Lands about build 11, inside the blackout; arrival fixed, the departure date moves (rev 3) | Planned, not built |
 | 12 | Musk's engineering steps unlock one at a time | Build 1 (step 1: question every requirement, live in the design review) | Further steps at builds 3, 8, 10, 13 and 14 | Step 1 live (build 1); the rest planned |
 | 13 | The deliberate 98 kPa line | Teaser and intro beat 5: KAY says ninety-eight kilopascals | The hatch gauge reads 88 kPa; the player learns to check KAY | Live in the intro (beat 5, gauge reads about 88) |
 | 14 | "Then we get all four of you home." | Intro beat 6 | Becomes a clue once Yohan makes five, at the Leg 2 airlock reveal | Live in the intro; payoff planned, not built |
-| 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avi face the same kind of call | Proposal from Draft 6; ties to the descent-log trail |
+| 15 | KAY's quiet stake (Draft 6): before landing she flagged the dust risk and was logged as "noted" | Early, placement not fixed | Go/No-Go, where she watches Avi face the same kind of call; rev 3: the Flight Director's "Noted" was the reply to this flag (plant 21) | Proposal from Draft 6; ties to the descent-log trail |
 | 16 | The Argo / Odyssey pun: "We signed up for that story. Turns out we're in the Odyssey." | Intro beat 6 (KAY names the Argo, the one ship) | Build 5's Odysseus and Nostos gag ("Nostos" means homecoming) | **Live** in the intro (v05); payoff planned, not built |
 | 17 | Kestrel name beat: the falcon that hangs still in the wind; "the hanging-still part needed better radar" | Window beat or the first walk to the lander (to confirm) | The descent-log mystery (the degraded radar) | Proposed draft, not built |
 | 18 | AVI'S NOTES clue notes: the prologue and Leg 1 plants (scheduler, scrambled memory, 98 vs 88, "all four", REQ-HAB-004 owner blank, the corrupted descent log) are filed as "DOESN'T ADD UP" notes | Intro beats 2, 5 and 6; build 1's design review; Lost Memories | Each note's own payoff (plants 1, 9, 12, 13, 14); the board lets the player piece the mystery together | **Live** (v05, M13) |
 | 19 | End-of-Leg recaps: the notes are pinned and two quick checks close the Leg | Leg 1 recap | Every later Leg gets its own recap; old notes can come back when a new build needs them | **Live** for Leg 1 (v05, M13) |
+| 20 | Conjunction foreshadow: Mars can hide behind the Sun | Build 5 (first principles, the dish) | The two-week blackout around builds 10–11 | Decided rev 3, not built |
+| 21 | The override answer: a real Flight Director clearance, sent around deorbit or entry interface and played as if live | Clue steps 2 (timestamps) and 4 (signature); KAY's dust flag (plant 15) | The finale reveal; Got It notes on checking where data comes from and on command authority | Decided rev 3, not built |
+| 22 | Risk Log: each committed trade-off logs its downside as an amber Risk card | Every trade-off commit, first at Seal the Seam (build 1) | The build where that risk comes due (for Seal the Seam: tanks at 8, dust storm at 3, fire at 9) | Decided rev 3; first use in v06 (not built) |
+| 23 | Dad's sayings as Avi's memories, kept as cards; "Focus on your three-foot world" hands over the Earth examples | Build 1 ("Work the problem") and fitting moments after | Not placed yet; candidates: Avi says one himself at Go/No-Go, or to Dad when he wakes | Decided rev 3; first beat in v06 (not built) |
+| 24 | The inventory creates the mission parts counter | Road Mapping, after build 1 | Every shortfall from then on; the sols-to-home score | Decided rev 3, not built |
+| 25 | Crates pre-positioned at another mission's landing site, on the old manifest | Road Mapping inventory | Rover drives when parts run short (sols, landscape, Odysseus detour jokes) | Decided rev 3, not built |
+| 26 | The resupply departure choice: shelf stock and more mass, or custom parts and less mass | Resupply (after build 5) | What is in the crates at build 11 | Decided rev 3, not built |
+| 27 | The resupply lander as a black box | The lander lands in the blackout, build 11 | Avi takes out a part or system by inferring how it works | Decided rev 3, not built |
+| 28 | Cargo damage: a space-weather alert while Earth can still talk | During the resupply's cruise, before the blackout | The crates opened at build 11 (radiation storm, hard landing, or both) | Decided rev 3, not built |
+| 29 | Got It notes as the frame for the disguised quiz | Every build's end | Leg recaps, and later builds that bring an old note back | Decided rev 3; builds 1–2 in v06 (not built) |
+| 30 | The road map with its critical path | Road Mapping, after build 1 | The re-plan when the blackout and cargo damage scramble it (builds 10–11) | Decided rev 3, not built |
 
 ## 22. Stories and Evening Stream
 
@@ -771,7 +943,9 @@ Other checked facts (Draft 7): the laser cat video from Psyche (Dec 11, 2023) is
 
 ## 23. Teaser vs trailer
 
-Recommendation (teaser-vs-trailer.docx): make both, teaser first. Waiting on Gerry.
+Recommendation (teaser-vs-trailer.docx): make both, teaser first.
+
+**Rev 3 state.** The teaser is made: teaser-v4.mp4 (105.1 s), with every problem in the table below fixed (no descent log or override, Nostos, teen KAY, the 88 kPa gauge). Everything needed to re-cut it is in handover/teaser/ (see its README). Script v5 (handover/teaser/teaser-script-v5.docx) checks it against revision 3 and maps each beat's art. The trailer still waits on a settled interface.
 
 | | Teaser | Trailer |
 |---|---|---|
@@ -783,7 +957,7 @@ Whatever is fixed in the teaser also builds most of the trailer's story footage.
 
 ## 24. Current live state
 
-**BUILD 0.4.0 · M7**, published Tue Dec 15 2026, 8:25 PM ET, at https://albucur.github.io/get-home/.
+**BUILD 0.5.0 · M13**, published Wed Dec 16 2026, 12:40 AM ET, at https://albucur.github.io/get-home/. The v06 patch list (approved, not built) is in "Changes in revision 3".
 
 | Milestone | What it delivered |
 |---|---|
@@ -794,8 +968,14 @@ Whatever is fixed in the teaser also builds most of the trailer's story footage.
 | M5 navigation | Main Deck with Legs tabs and drawers, Back and Close return to origin, control strip, player-name setting, Leg and Nostos naming |
 | M6 intro feel | Wipe nudge, bigger KAY glitch, auto-play with skip and pause, sound effects and mute |
 | M7 intro voices | All 51 intro lines voiced and synced with auto-play |
+| M8 text and instructions | Bigger body text; the instructions board with the orange Go ring |
+| M9 pop-ups and progress | One pop-up style with ✕ CLOSE; ADD TO THE CODE; COMPLETED checks |
+| M10 teaching fixes | Units section and tap-to-explain units; formula lines; Lost Memories by progress |
+| M11 picker | Reusable tool and parts picker (intro beat 10) |
+| M12 story and voices | Avi rename; final voice cast; the Argo pun; fresh saves start empty |
+| M13 Avi's Notes | Fifth drawer, notes filed at key moments, the Leg 1 recap |
 
-Tests from a clean clone before publishing: m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, all passing, plus live checks. Next build to make: build 3.
+Tests from a clean clone before publishing: m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42, all passing, plus live checks. Next: the v06 patch batch on Gerry's go, then build 3.
 
 ## 25. Production and workflow
 
@@ -803,7 +983,7 @@ Tests from a clean clone before publishing: m1 169, m2 75, m3 325, m4 88, m5 69,
 - Conservative milestones; a short milestone plan before big builds. Every milestone and every art file is kept in two places: the persistent store and GitHub, with work on the staging branch.
 - Publish only finished, verified batches, and only when Gerry says to: numbered archive with SHA-256, a backup branch, verify, push, update STATUS.md, live checks. Keep only the last one or two backups.
 - STATUS.md, README.md, HANDOVER.md, PATCH-LIST.md, PLANTS.md and LAYOUT-SPEC.md stay current enough for a bot with no background to take over. No secrets in chat, files or repos.
-- Review files and briefs go to Gerry as Word (.docx), with .md only for bots. This Content Review is the master file.
+- Review files and briefs go to Gerry as Word (.docx), with .md only for bots. This Master File (called Content Review until revision 3) is the master file. When a build departs from it, rerun its review loops for that change and update it.
 - Toys are lightweight HTML and Canvas sims that run offline in Safari on the iPad, as in Build the Suit. Reuse: the pressure toy becomes the Tank Lab; String Builder carries series, parallel and diodes; one rover grid serves the search and the sample run; Newton's cannon returns for the climb.
 - THE CODE engine and the math pop-ups are Build the Suit's, redressed in the Get Home look. Drawings use existing diagram plug-ins where possible.
 
@@ -831,21 +1011,26 @@ A section-by-section check that nothing from the Draft 7 Page was lost in the me
 - **Odysseus gag.** Draft 7 left it between the intro and build 5. Decided later: build 5, with the patch on the title card. Newer used.
 - **Build 10.** Draft 7 kept it "light on purpose"; the approved audit makes it the fluids build. Newer used.
 - **Build 6 code.** Draft 7 listed BFS at build 6; the audit moved BFS to build 7. Newer used.
-- **Who signed the override.** The setup page proposed that the log names Earth's Flight Director. Gerry has not settled it. Kept open.
+- **Who signed the override.** Settled Dec 17 (rev 3): Earth's Flight Director, sent earlier and played as if live (section 20).
 - **Build 1 option A name.** Draft 7 calls it a "thick patch"; the live app calls it the "doubler". Same design; both names appear here.
 - **Plant 3 wording.** PLANTS.md says step 3 "narrows down when the override was entered"; the clue-trail sketch says the descent sensor data shows why KAY called the abort. Both kept; to align when the trail is written.
+- **Resupply speed (rev 3).** Revision 2 said speed changes only the cargo mass. Revision 3: arrival fixed, speed moves the departure date. Newer used.
+- **Blackout placement (rev 3).** The curveball list had the conjunction at build 5; it now sits around builds 10–11, with build 5 planting it. Newer used.
+- **Light delay range (rev 3).** Section 13 said 4–24 min; Gerry's figure is about 3–22 min. Newer used.
+- **Build 1 Fermi (rev 3).** The hatch force was listed as build 1's Fermi; it stays as a quick ballpark and the first full Fermi is build 2. Newer used.
+- **Dad's lines (rev 3).** Section 4 had Dad's sayings only as scheduler recordings; they now also come back as Avi's memories. Both kept, and kept distinct.
 
 **Still open:**
-1) **Who signed the override** "Noted. Proceed with landing.", and what the reveal says.
+1) **Settled (rev 3): who signed the override.** See section 20.
 2) **Build 2 scrubber numbers.** The scrubber costs (sols and panels) and fan rates are DEMO numbers. Keep them, or give real ones?
 3) **88 kPa vs Earth pressure for the doubler.** The plan said the doubler is tested at "Earth pressure"; the app tests it at cabin pressure, 88 kPa, and the design review asks "Who asked for 88?" Is that OK?
 4) **Logotype.** Which type style for the title logotype?
 5) **Closing Mom line.** Which Mom line closes the trailer?
-6) **Sticky-note clue board.** Settled: built as AVI'S NOTES (v05). Should later Legs also pin KAY's quiz questions on old notes, as once planned for the Log?
+6) **Sticky-note clue board.** Settled: built as AVI'S NOTES (v05). Should later Legs also pin KAY's quiz questions on old notes, as once planned for the Log? Rev 3: the Got It quiz after every build uses the notes.
 7) **Teaser vs trailer.** Both, teaser first, as recommended?
 8) **Buckling build.** Landing legs and the buckling card: ascent build 11 or 13?
-9) **Sleepers.** Use the real range (about 20–30% less than resting) as a given value, or round it to one number?
-10) **Pilot Dad asleep through the landing.** Believable, or does the setup need a reason the pilot wasn't awake?
+9) **Sleepers.** Use the real range (about 20–30% less than resting) as a given value, or round it to one number? Rev 3: settled; use the range, three sleepers are about two resting adults.
+10) **Pilot Dad asleep through the landing.** Believable, or does the setup need a reason the pilot wasn't awake? See question 25.
 11) **Why is KAY a teen?** An avatar chosen for Avi, a training persona, or never explained?
 12) **Build 2 living loop.** Should the garden replace the algae option, or sit beside it?
 13) **CO2 limits.** Teach partial pressure (tied to build 1's low-pressure option), or stay in ppm?
@@ -856,12 +1041,17 @@ A section-by-section check that nothing from the Draft 7 Page was lost in the me
 18) **Mom's broccoli line** in the reminder bank: replace it with another caring nag?
 19) **Adult KAY's role.** Beyond the rover hook, which role, if any?
 20) **Draft 6 items still open.** KAY going quiet at Go/No-Go; naming and crediting Musk's algorithm in-world; the method fading pace; a soft deadline; resupply cargo slots and honest or fuzzy odds; the proposed threads (keep or cut each).
-21) **Leg grouping.** How builds 4 to 14 group into Legs, and which build opens Yohan's reveal.
+21) **Leg grouping.** How builds 4 to 14 group into Legs, and which build opens Yohan's reveal. Rev 3: Road Mapping produces the Legs roadmap, so this needs settling before it is built.
 22) **Avi's background line.** Where to say he is 14 and the Commander's son, since the Martian nod replaced it in the intro.
 23) **Breaker cause.** What tripped KAY's power: a brownout trip or a feed that needed rerouting?
 24) **Nostoi bonus (Draft 7).** Where does the Nostoi bonus land? No later decision found.
+25) **Who was awake for the landing?** (Rev 3.) The override reveal says the crew were saturated with landing workload, so they were awake. Were all three adults awake and then put into safe-hold after the crash, or only some? This also answers question 10.
+26) **A launch window for the slow ship.** (Rev 3.) "Launches now" needs an open window; real windows open about every 26 months, and the outline called the resupply "outside the normal window". Time the story so a window is open after build 5, or accept a hand-wave?
+27) **Parts counter vs the materials bar.** (Rev 3.) The intro already shows a materials bar (panels). Does Road Mapping's parts counter replace it, or sit beside it?
+28) **Message lamp and memories.** (Rev 3.) Should the white Message lamp light for Dad's memory beats, or only for recorded playback (hab system, Mom's and Dad's scheduler lines)? Lighting it only for playback keeps memories distinct from the scheduler gag.
+29) **Pilot sayings.** (Rev 3.) Gerry will send pilot sayings to mix with the Dad pool; which builds get which saying is set when they arrive.
 
-Settled since Draft 7 and removed from this list: resupply arrival vs speed; code in 9 builds vs 8; the Odysseus gag placement.
+Settled since Draft 7 and removed from this list: resupply arrival vs speed; code in 9 builds vs 8; the Odysseus gag placement. Settled in rev 3: who signed the override; the sleepers' number.
 
 ## 28. Open art items
 
@@ -870,7 +1060,10 @@ Settled since Draft 7 and removed from this list: resupply arrival vs speed; cod
 - Lander as found: redraw so the teaser and trailer frames match.
 - Reverse-angle hand on the pod glass (missing; a fallback exists).
 - Solar wings and radiators on the Argo look small for a family trip; a quick power check before the design is locked.
-- Teaser frames: swap in the brighter v2 frames, teen KAY and the Nostos patch (see section 23).
+- Teaser frames: done in teaser v3 and v4 (brighter frames, teen KAY, the 88 kPa gauge).
+- **KAY's chest patch (rev 3, v06 patch 16).** All six teen poses (assets/art/kay/kt01_neutral_listening.jpg, kt02_dry_smirk.jpg, kt04_grudging_approval.jpg, kt05_alarmed.jpg, kt06_glitch_confused.jpg, kt11_thinking.jpg, shown in the boot log panel and KAY's lines) and kay_neutral.jpg (the holo-panel button) show an old plain crescent-moon chest patch. Edit each one to the Nostos patch (no lettering); do not regenerate. Her arm is not visible in these poses, so the discreet US flag goes on her arm wherever it shows: t_kay_meet_v3.jpg (also the teaser's beat05_kay_teen.jpg) and any new KAY art.
+- **New art for later builds (rev 3, not briefed yet).** The rover drive across the landscape, the crates at the other landing site, the resupply lander and its opened units, cargo damage, the blackout. Briefs at exact display size when those builds are planned.
+- **Top bar Earth and lamps.** Drawn in code (UI), not generated art. The mission patch is the existing assets/art/title/patch.png.
 
 ## 29. Sources
 
@@ -879,3 +1072,5 @@ Settled since Draft 7 and removed from this list: resupply arrival vs speed; cod
 - curriculum-audit.md (fundamentals audit), intro-beats.docx, review-pack-v04.md, teaser-vs-trailer.docx, story-panels/scripts.md.
 - Repo: PLANTS.md, LAYOUT-SPEC.md, PATCH-LIST.md, STATUS.md, HANDOVER.md, data/deck.js.
 - Main conversation with Gerry, Dec 15, 2026, for decisions made after Draft 7.
+- Gerry's decisions of Dec 16–17, 2026 (revision 3). Dad's sayings pool: AUTHORING/dad-sayings-v1.docx.
+- NASA, 2023, on the solar conjunction pause: https://www.nasa.gov/solar-system/planets/mars/nasas-mars-fleet-will-still-conduct-science-while-lying-low/

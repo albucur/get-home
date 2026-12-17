@@ -1,6 +1,6 @@
 # Story bank · how stories are chosen and used
 
-Full bank (53 checked stories across all 14 builds, with sources): [pages/story-bank.md](pages/story-bank.md). Per-build picks: Content Review section 22 (docs/content-review.md). Hab story scripts: handover/plans/hab-story-scripts.docx and handover/plans/scripts.md; panels in assets/art/story/.
+Full bank (53 checked stories across all 14 builds, with sources): [pages/story-bank.md](pages/story-bank.md). Per-build picks: Master File section 22 (docs/MASTER-FILE.md). Hab story scripts: handover/plans/hab-story-scripts.docx and handover/plans/scripts.md; panels in assets/art/story/.
 
 ## The selection test
 A story makes it in only if it **teaches a principle the build needs** AND is **genuinely memorable**.

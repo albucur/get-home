@@ -11,6 +11,14 @@
 - Passive hints are plain. Passive notes ("Avi filed a note") use GH.toast: no orange, no pulse.
 - On-art TAP prompts are orange, pulsing, and duplicated in the bar.
 
+## Top bar lamps (decided, v06, not built)
+- Dark panel: nothing broken, no lights. No steady nominal light.
+- Red Master Warning flashes when an alarm starts, shows "muted" once muted, and stays lit until the build clears it.
+- Amber Master Caution: needs attention, not right away.
+- White Message lamp: the hab system, Mom or Dad is speaking.
+- After each fix, "All systems nominal" is spoken and shown as a text line.
+- Mission patch top-left (no lettering); a bigger Earth beside the Sol and parts counters shows today's light delay in minutes.
+
 ## Text
 - Text standard = the Stories panel size, **21 px**, for right-hand text boxes, pop-ups and law cards. Nothing smaller than 12 px.
 - Formulas sit on their own line.
@@ -20,6 +28,7 @@
 - Back buttons carry ◂ and name where they go.
 - The control strip (top right) is on every screen and overlay: BACK, MAIN DECK, sound.
 - Drawer subtitles must fit whole; keep them short. Five drawers fit the bottom row.
+- Avi's notes drawer gets tabs like THE CODE (Got It, Doesn't Add Up, Clues) in v06.
 - Avi's notes: paper notes, muted amber (take-aways) and rust (clues) on navy, slightly rotated, handwritten-style text at 20 px (18 px on the recap).
 
 ## Layout

@@ -14,4 +14,6 @@ Distilled guides for writing dialogue, making art, and keeping the story consist
 | [07-ui-standard.md](07-ui-standard.md) | Colours, Go ring, text size, pop-ups, drawers |
 | [pages/](pages/) | Markdown exports of the earlier online Pages (Story bank, Reminder bank, Interface kit, Hab story panels, Bolt-ins, Tracks, Draft 6, Draft 7, Setup, Teaser, Inventory, Hub, Swatches) |
 
-Other sources in the repo: docs/content-review.md (THE master content file), handover/ (review packs, plans, voice samples, milestone notes, scripts, test logs).
+[dad-sayings-v1.docx](dad-sayings-v1.docx): the pool of Dad's sayings (titles and rough meanings only; write each line fresh in Dad's voice).
+
+Other sources in the repo: docs/MASTER-FILE.md (THE master content file, formerly Content Review; .docx for Gerry), handover/ (review packs, plans, voice samples, milestone notes, scripts, test logs).
