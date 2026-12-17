@@ -8,7 +8,7 @@ Get Home, Thursday Dec 17, 2026 (ET). One combined file for all of v06 and v07 (
 
 Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 1 of 3.
 
-**What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
+**What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ alarm. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
 
 **What this script covers.** From Seal the Seam to the hand-off into Road Mapping. The stress test, the stories and the design review stay as they are live, except that the new finish in beat 11 replaces the old Evening Stream line.
 
@@ -31,7 +31,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 15. **Evening Stream** (live videos, unchanged). KAY: "Two videos before you sleep."
 16. **The bridge to the scrubber: sol 2, morning.** Screen: hab, seam patched, quiet. Avi: "First full night with the seam sealed. Slept badly. Headache." (Added detail, not in the Master File: a headache is a real symptom of high CO2.) UI: white Message lamp lights. Hab system, text: "CO2 trending up overnight." KAY: "A leak lets air out, and it lets some CO2 out with it. Seal the leak, and everything you breathe out stays in." Avi: "So the patch worked, and now the air is going stale." KAY: "The patch worked. The scrubber has more to do now, and it hasn't been checked since the landing."
 17. **Hand-off to Road Mapping.** KAY: "Before we chase the next alarm, we haven't really looked at everything we have." KAY: "Here's what's on your workbench now." UI: the workbench is shown; KAY's inventory prompt opens Road Mapping, and the count creates the parts counter (plant 24).
-18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
+18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ alarm." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
 
 ### Notes
 
@@ -64,7 +64,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 8. **Decision tree.** KAY: "What if something goes wrong? Write the what-ifs down before they happen." UI: Avi taps to open branches: a failed dish, a late resupply, a storm. Each branch gets a short "then we..." card. Got It note: "Decide what you'll do before the surprise, not during it."
 9. **Likelihood-times-impact grid.** KAY: "Rate each risk from 1 to 3 for how likely, and 1 to 3 for how bad. Then multiply." UI: a 3 by 3 grid. Avi drags dust storm, leaks, fire and cargo damage onto it. UI: the amber Risk card from Build 1's pick is placed too (plant 22): A, fewer panels for the fuel tanks; B, weaker storm shelter; C, fire risk until launch. KAY: "Start with the top corner: likely and bad." UI: the top risks go into the Risk Log. Got It note: "Handle the likely, bad risks first." Math: multiplication only.
 10. **The Legs roadmap.** UI: the plan folds into the Legs roadmap on the Main Deck (plant 30). It shows broad jobs only, never story beats, so it spoils nothing. KAY: "That's the road home. It will change, and we'll redraw it when it does."
-11. **Hand-off to Build 2.** Effect: short exit effect (follows motion-off). KAY: "Air is first on the chain. Let's look at that scrubber." UI: white Message lamp lights. Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 begins.
+11. **Hand-off to Build 2.** Effect: short exit effect (follows motion-off). KAY: "Air is first on the chain. Let's look at that scrubber." UI: white Message lamp lights. Hab system: "CO₂ alarm." The scrubber fan clicks on, off, on, off. Build 2 begins.
 
 ### Notes
 
@@ -89,7 +89,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 
 ### The script
 
-1. **The fan that can't decide.** Screen: scrubber, fan chattering. UI: white Message lamp lights. Hab system: "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off. Every few seconds." UI: amber Master Caution lights. KAY: "That fan will wear itself out by tomorrow. And CO₂ is the one leak you make yourself." Avi: "The sleepers breathe too?" KAY: "More than you'd think. Sleep slows them down only a little, about a fifth to a third less than resting. Three sleepers still breathe about as much as two people resting." (Replaces the wrong "Slowly. Mostly it's you.")
+1. **The fan that can't decide.** Screen: scrubber, fan chattering. UI: white Message lamp lights. Hab system: "CO₂ alarm. The scrubber fan clicks on. Off. On. Off. Every few seconds." UI: amber Master Caution lights. KAY: "That fan will wear itself out by tomorrow. And CO₂ is the one leak you make yourself." Avi: "The sleepers breathe too?" KAY: "More than you'd think. Sleep slows them down only a little, about a fifth to a third less than resting. Three sleepers still breathe about as much as two people resting." (Replaces the wrong "Slowly. Mostly it's you.")
 2. **If Avi picked option C in Build 1 (56.5 kPa, oxygen-rich), one extra line.** KAY: "One more thing. You lowered the cabin to 56.5 kilopascals. CO₂ limits are partial pressures, so the same limit is a higher ppm in thinner air. And richer oxygen means every spark is more dangerous." (Master File: a lower cabin pressure shifts build 2's CO₂ numbers, because CO₂ limits are partial pressures.)
 3. **Why is the fan flicking?** (Live guess, unchanged.) KAY: "Why is the fan flicking on and off?" Options: the motor is dying; the sensor is broken; it switches at one number, and the reading keeps crossing it.
 4. **The LiOH Fermi (kept, about 33 kg).** KAY: "You breathe out about 1 kg of CO₂ a day. The canisters soak it up with lithium hydroxide. Ballpark it before we count." Question: "Roughly how much lithium hydroxide keeps just you breathing for 30 sols?" Choices: 3, 30, 300, 3,000 kg. Answer: about 33 kg. Work shown: 30 sols times about 1 kg is about 30 kg of CO₂; 44 g of CO₂ takes 48 g of LiOH, so about 1.1 kg of LiOH per kg of CO₂; about 33 kg. KAY: "Right ballpark. And the used canister gets heavier: the CO₂ doesn't vanish, it moves in."
@@ -109,8 +109,8 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 18. **Drawing card: the gap** (live, unchanged).
 19. **Finish.** Screen: scrubber quiet. Effect: the fan goes quiet and the CO₂ line falls. UI: amber Master Caution clears. Hab system, spoken and as text: "All systems nominal." Effect: short exit effect (follows motion-off). The live "The laws of air" lines stay for the guess-back and the decrypt; the generic closing ("Breathing slowly. Safely. Two builds, two laws of air.") is dropped.
 20. **Got It quiz.** KAY: "So, what goes in your Got It notes?" Four choices: Right: "A switch needs a gap wider than the wobble, or it chatters." True but beside the point: "A used lithium hydroxide canister gets heavier." Close but no cigar: "A garden can replace the scrubbers if it's big enough." Goofy: "Ask the fan nicely to make up its mind." A wrong pick gets KAY's reason and another try. UI: the right one is filed as the Got It note (plant 29).
-21. **Dad saying, leading into the three-foot world.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Two is one, and one is none." UI: card saved (plant 23). KAY: "A second sensor. A second scrubber. That's what he meant."
-22. **Three-foot world.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Focus on your three-foot world." (Plant 23.) Narrator: "A home thermostat waits for a gap before it switches the heat, for the same reason as the fan."
+21. **Dad saying.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Two is one, and one is none." UI: card saved (plant 23). KAY: "A second sensor. A second scrubber. That's what he meant."
+22. **Three-foot world.** KAY: "Backups covered. Now look closer to home." Narrator: "A home thermostat waits for a gap before it switches the heat, for the same reason as the fan."
 23. **Evening Stream** (live videos, unchanged). KAY: "Two videos before you sleep."
 24. **Bridge to Build 3 (Keep the Lights On).** Sol 3, morning. Screen: hab, lights dimming. Avi: "The lights just dimmed." KAY: "The batteries are fading. Night here is long, and everything we just fixed runs on power." B only: KAY: "And the bed you picked bakes out its CO₂ with power, every sol." UI: amber Master Caution lights. Next: Build 3.
 

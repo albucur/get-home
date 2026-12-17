@@ -18,7 +18,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 8. **Decision tree.** KAY: "What if something goes wrong? Write the what-ifs down before they happen." UI: Avi taps to open branches: a failed dish, a late resupply, a storm. Each branch gets a short "then we..." card. Got It note: "Decide what you'll do before the surprise, not during it."
 9. **Likelihood-times-impact grid.** KAY: "Rate each risk from 1 to 3 for how likely, and 1 to 3 for how bad. Then multiply." UI: a 3 by 3 grid. Avi drags dust storm, leaks, fire and cargo damage onto it. UI: the amber Risk card from Build 1's pick is placed too (plant 22): A, fewer panels for the fuel tanks; B, weaker storm shelter; C, fire risk until launch. KAY: "Start with the top corner: likely and bad." UI: the top risks go into the Risk Log. Got It note: "Handle the likely, bad risks first." Math: multiplication only.
 10. **The Legs roadmap.** UI: the plan folds into the Legs roadmap on the Main Deck (plant 30). It shows broad jobs only, never story beats, so it spoils nothing. KAY: "That's the road home. It will change, and we'll redraw it when it does."
-11. **Hand-off to Build 2.** Effect: short exit effect (follows motion-off). KAY: "Air is first on the chain. Let's look at that scrubber." UI: white Message lamp lights. Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 begins.
+11. **Hand-off to Build 2.** Effect: short exit effect (follows motion-off). KAY: "Air is first on the chain. Let's look at that scrubber." UI: white Message lamp lights. Hab system: "CO₂ alarm." The scrubber fan clicks on, off, on, off. Build 2 begins.
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 1 of 3.
 
-**What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
+**What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ alarm. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
 
 **What this script covers.** From Seal the Seam to the hand-off into Road Mapping. The stress test, the stories and the design review stay as they are live, except that the new finish in beat 11 replaces the old Evening Stream line.
 
@@ -25,7 +25,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 15. **Evening Stream** (live videos, unchanged). KAY: "Two videos before you sleep."
 16. **The bridge to the scrubber: sol 2, morning.** Screen: hab, seam patched, quiet. Avi: "First full night with the seam sealed. Slept badly. Headache." (Added detail, not in the Master File: a headache is a real symptom of high CO2.) UI: white Message lamp lights. Hab system, text: "CO2 trending up overnight." KAY: "A leak lets air out, and it lets some CO2 out with it. Seal the leak, and everything you breathe out stays in." Avi: "So the patch worked, and now the air is going stale." KAY: "The patch worked. The scrubber has more to do now, and it hasn't been checked since the landing."
 17. **Hand-off to Road Mapping.** KAY: "Before we chase the next alarm, we haven't really looked at everything we have." KAY: "Here's what's on your workbench now." UI: the workbench is shown; KAY's inventory prompt opens Road Mapping, and the count creates the parts counter (plant 24).
-18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
+18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ alarm." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
 
 ## Notes
 
