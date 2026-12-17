@@ -1,0 +1,172 @@
+# GET HOME: v06 scripts (combined, draft for Gerry)
+
+Get Home, Thursday Dec 17, 2026 (ET). One combined file: each new script is appended at the end, and fixes go into the earlier parts, so this file always has the latest of everything. Script only: no art, no code, no app changes.
+
+---
+
+# Part 1 · Build 1 ending: script for the redo
+
+Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 1 of 3.
+
+**What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
+
+**What this script covers.** From Seal the Seam to the hand-off into Road Mapping. The stress test, the stories and the design review stay as they are live, except that the new finish in beat 11 replaces the old Evening Stream line.
+
+### The script
+
+1. **Build 1 opening, seam alarm (kept here for the Dad card).** Effect: the teaser's leak alarm sound. Hab system: "Pressure loss alert. Two kilopascals per minute." UI: red Master Warning flashes, shows "muted" once muted, and stays lit until the seam holds. Dad (memory): "Don't fight the whole thing. Work the problem. What's the next step?" Avi: "Next step. Find the leak." UI: white Message lamp lights with a small "Dad says" tag while Dad speaks (Q28, decided). Card "WORK THE PROBLEM" saved (plant 23).
+2. **Seal the seam: option A, shown alone.** KAY: "First way: cut a round hole around the tear and bond in a new panel with a doubler ring." Card label: TRADE-OFF. "Uses 3 panels. Those are the same panels the fuel tanks are built from." KAY: "Three panels. What else did we need panels for?"
+3. **Option B, shown alone.** KAY: "Second way: inflate the spare spherical refuge liner inside the damaged section and live in it." TRADE-OFF: "The liner is also our storm shelter. Use it here and the dust storm hits harder." KAY: "That liner is our storm shelter. What happens when the dust comes?"
+4. **Option C, shown alone.** KAY: "Third way: drop to 56.5 kilopascals with richer oxygen, and use a thin sealing panel." TRADE-OFF: "Cheapest now. The oxygen-rich air raises the fire risk all the way to launch." KAY: "Cheapest today. What does oxygen-rich air do to a spark?"
+5. **Compare.** All three side by side, with their TRADE-OFF lines.
+6. **Commit.** UI: "Commit to A?" (or B, or C). KAY's reaction, as live: A: "Heavy, but solid. You just spent three panels you can't make here. Write that down." B: "Clever reuse. Now we need a new plan for the storm." C: "Cheapest today. Every spark in this hab just got more dangerous. I'll watch the wiring."
+7. **Risk Log, first use.** UI: an amber Risk card slides into the Risk Log (plant 22). A: "Fewer panels left for the fuel tanks." B: "Weaker storm shelter." C: "Fire risk until launch."
+8. **Stress test your patch** (live, unchanged). The patch passes: "Holds cabin pressure with a safety factor of 2 or better, and survives 1,000 cycles. Ship it."
+9. **Stories** (live, unchanged).
+10. **Design review** (live, unchanged): "Who asked for 88?" and step 1, question every requirement. No change. The new finish in beat 11 replaces the old Evening Stream line.
+11. **Finish.** UI: panel art of seam 3 patched. Effect: the hiss dies and the lights steady. UI: red Master Warning goes out. Hab system, spoken and as text: "All systems nominal." KAY: "Sealed. Nothing gets out now." Effect: short exit effect (follows motion-off).
+12. **Got It quiz.** KAY: "So, what goes in your Got It notes?" Four choices: Right: "Find the direction that's pulled hardest. That's where it splits." True but beside the point: "Aluminum is about a third as dense as steel." Close but no cigar: "A thicker wall is always the safer fix." Goofy: "Tape fixes everything. Done." A wrong pick gets KAY's reason and another try. UI: the right one is filed as the Got It note (plant 29).
+13. **Three-foot world, hand-over.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Focus on your three-foot world." UI: card saved (plant 23).
+14. **Three-foot world, the examples.** Narrator: "Frozen water pipes split along their length, for the same reason the hab did." Narrator: "Airliner windows have rounded corners, because of what happened to the Comet." Narrator: "The brace under the chair you're sitting on turns a weak corner into a stiff triangle."
+15. **Evening Stream** (live videos, unchanged). KAY: "Two videos before you sleep."
+16. **The bridge to the scrubber: sol 2, morning.** Screen: hab, seam patched, quiet. Avi: "First full night with the seam sealed. Slept badly. Headache." (Added detail, not in the Master File: a headache is a real symptom of high CO2.) UI: white Message lamp lights. Hab system, text: "CO2 trending up overnight." KAY: "A leak lets air out, and it lets some CO2 out with it. Seal the leak, and everything you breathe out stays in." Avi: "So the patch worked, and now the air is going stale." KAY: "The patch worked. The scrubber has more to do now, and it hasn't been checked since the landing."
+17. **Hand-off to Road Mapping.** KAY: "Before we chase the next alarm, we haven't really looked at everything we have." KAY: "Here's what's on your workbench now." UI: the workbench is shown; KAY's inventory prompt opens Road Mapping, and the count creates the parts counter (plant 24).
+18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
+
+### Notes
+
+- **Proposed new plant (not logged yet):** P-A, the overnight CO2 rise on the first sealed night (beat 16). It is paid off by the CO2 alarm at the start of Build 2.
+- **Conflict 1, hand-off placement.** The Master File puts Road Mapping after build 1 and before build 2, so this script hands off to Road Mapping, and the scrubber bridge in beat 16 sits just before that hand-off. If Gerry wants the bridge to lead straight into Build 2, it would move to the end of Road Mapping (milestone 2).
+- **Conflict 2, Dad beat and the Message lamp (decided).** Q28 is decided (Gerry, Dec 17): Mom and Dad speak through the hab, so the white Message lamp lights whenever either speaks, Dad's sayings and memory cards included, with a small "Dad says" tag. Applied in beats 1 and 13. The Master File still lists Q28 as open, so it needs updating.
+- **Conflict 3, parts counter (settled).** Q27 is not open: Gerry decided on Dec 17 to keep "everything costs parts" and the parts bar. The intro is rewritten to "we haven't really looked at everything we have, but here's what's on your workbench now" (patch 17), and the Road Mapping inventory can reveal a shortfall, such as -1. The Master File still lists Q27 as open, so it needs updating to match.
+- **Conflict 4, option C and CO2.** The Master File says lower pressure shifts build 2's CO2 numbers. Beat 16 is written to hold for all three options; if Gerry wants it, option C can get one extra line in the Build 2 script.
+- **Fact check.** "A leak lets some CO2 out with it": air leaving through a leak carries the cabin's gases with it, CO2 included. Only a trend is shown, no number.
+
+---
+
+# Part 2 · Road Mapping interlude: script
+
+Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 2 of 3.
+
+**Where it sits.** A short interlude after Build 1 and before Build 2. It is not a full Leg. Source: the Master File, section 16, "Road Mapping".
+
+**Interaction.** Light: a few taps to count, sort and place cards. Nothing heavy, no typing.
+
+### The script
+
+1. **Open, from Build 1 beat 17.** Screen: the workbench. KAY: "Before we chase the next alarm, we haven't really looked at everything we have." KAY: "Here's what's on your workbench now."
+2. **Inventory.** KAY: "Count everything. Panels, spares, canisters, tape. Tap each pile." UI: Avi taps the piles on the workbench; each tap adds to the count. KAY: "Now the old manifest." UI: the manifest lists crates pre-positioned at another mission's landing site, a drive away (plant 25).
+3. **The parts counter.** UI: the parts counter appears on the top bar, beside the Sol counter, showing the count (plant 24). It follows Gerry's Dec 17 decision on Q27: everything costs parts, and the parts bar stays.
+4. **Shortfall (if the count comes up short).** UI: the parts counter shows the shortfall, for example -1, in amber. KAY: "We're one short. Not stuck. The manifest has crates a drive away." KAY: "A shortfall costs sols, never the mission." Note: the rover drive to the crates, with the Odysseus detour jokes, happens when a shortfall is actually paid (plants 24 and 25). No Odysseus joke here, because the Odysseus gag is saved for Build 5.
+5. **Prioritize and execute.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Prioritize and execute." UI: card "PRIORITIZE AND EXECUTE" saved (plant 23). Avi: "Fine. What's first?" KAY: "First, see the whole job."
+6. **Work breakdown.** KAY: "Get home is too big to start. Break it into jobs small enough to start today." UI: "Get home" sits at the top; Avi taps to split it into job cards: air, power, warmth, comms, water, fuel, tanks, engine, pumps, mass, control, climb, final go. Got It note: "Break a big goal into jobs you can start today."
+7. **Critical path.** KAY: "Some jobs must come before others. Draw the arrows." UI: Avi taps arrows between cards, for example power before the fuel factory, fuel before the tanks are filled. The longest chain lights up. KAY: "The longest chain of must-come-first jobs sets the date." KAY: "And look at the start of the chain. Air comes first, and the scrubber hasn't been checked since the landing." UI: the air job, with the scrubber, sits at the head of the lit chain (picks up the bridge from Build 1 beat 16). Got It note: "The longest chain of must-come-first jobs sets the date."
+8. **Decision tree.** KAY: "What if something goes wrong? Write the what-ifs down before they happen." UI: Avi taps to open branches: a failed dish, a late resupply, a storm. Each branch gets a short "then we..." card. Got It note: "Decide what you'll do before the surprise, not during it."
+9. **Likelihood-times-impact grid.** KAY: "Rate each risk from 1 to 3 for how likely, and 1 to 3 for how bad. Then multiply." UI: a 3 by 3 grid. Avi drags dust storm, leaks, fire and cargo damage onto it. UI: the amber Risk card from Build 1's pick is placed too (plant 22): A, fewer panels for the fuel tanks; B, weaker storm shelter; C, fire risk until launch. KAY: "Start with the top corner: likely and bad." UI: the top risks go into the Risk Log. Got It note: "Handle the likely, bad risks first." Math: multiplication only.
+10. **The Legs roadmap.** UI: the plan folds into the Legs roadmap on the Main Deck (plant 30). It shows broad jobs only, never story beats, so it spoils nothing. KAY: "That's the road home. It will change, and we'll redraw it when it does."
+11. **Hand-off to Build 2.** Effect: short exit effect (follows motion-off). KAY: "Air is first on the chain. Let's look at that scrubber." UI: white Message lamp lights. Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 begins.
+
+### Notes
+
+- **Proposed new plants:** none. This script uses existing plants 22, 23, 24, 25 and 30, and pays off proposed plant P-A from the Build 1 script (the overnight CO2 rise) with the CO2 alarm in beat 11.
+- **Beat numbering.** The request pointed to "beat 13" of the Build 1 script for the bridge. In the saved Build 1 script the bridge (sol 2 morning, the scrubber unchecked since the landing) is beat 16; beat 13 is the three-foot world hand-over. This script picks up beat 16.
+- **Conflict 1, Road Mapping and Build 2 order.** The Build 1 bridge says the CO2 is trending up, then Road Mapping happens before the CO2 alarm. Beat 1's "before we chase the next alarm" covers the gap, but if Gerry wants the alarm to follow the bridge at once, the bridge would move to beat 11 here.
+- **Conflict 2, Q27 in the Master File.** Gerry settled Q27 on Dec 17 (keep "everything costs parts" and the parts bar; the intro rewrite; a shortfall such as -1 is possible), but the Master File still lists it as open. It needs updating.
+- **Conflict 3, Leg grouping.** The roadmap forces an answer to open question 21 (how builds group into Legs). The roadmap here shows broad jobs only.
+- **Conflict 4, Odysseus jokes.** The Master File gives crate drives Odysseus detour jokes, but the Odysseus gag is decided for Build 5. No Odysseus joke is used in this interlude.
+- **Not decided here:** the parts count itself and which inventory leads to -1. No numbers are invented.
+- **Q28 decided (Gerry, Dec 17).** Mom and Dad speak through the hab, so the white Message lamp lights whenever either speaks, Dad's sayings and memory cards included, with a small "Dad says" tag. Applied in beat 5. The Master File still lists Q28 as open.
+
+---
+
+# Part 3 · Build 2 (Breathe) script
+
+Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 3 of 3.
+
+**Where it starts.** It picks up from Road Mapping beat 11: the CO₂ alarm, and the scrubber fan clicking on, off, on, off.
+
+**Sources.** The Master File, section 16, "Build 2", and section 10 (garden figures); the live `chapters/hab/builds.js`, Build 2. Stages not listed below stay as they are live.
+
+### The script
+
+1. **The fan that can't decide.** Screen: scrubber, fan chattering. UI: white Message lamp lights. Hab system: "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off. Every few seconds." UI: amber Master Caution lights. KAY: "That fan will wear itself out by tomorrow. And CO₂ is the one leak you make yourself." Avi: "The sleepers breathe too?" KAY: "More than you'd think. Sleep slows them down only a little, about a fifth to a third less than resting. Three sleepers still breathe about as much as two people resting." (Replaces the wrong "Slowly. Mostly it's you.")
+2. **If Avi picked option C in Build 1 (56.5 kPa, oxygen-rich), one extra line.** KAY: "One more thing. You lowered the cabin to 56.5 kilopascals. CO₂ limits are partial pressures, so the same limit is a higher ppm in thinner air. And richer oxygen means every spark is more dangerous." (Master File: a lower cabin pressure shifts build 2's CO₂ numbers, because CO₂ limits are partial pressures.)
+3. **Why is the fan flicking?** (Live guess, unchanged.) KAY: "Why is the fan flicking on and off?" Options: the motor is dying; the sensor is broken; it switches at one number, and the reading keeps crossing it.
+4. **The LiOH Fermi (kept, about 33 kg).** KAY: "You breathe out about 1 kg of CO₂ a day. The canisters soak it up with lithium hydroxide. Ballpark it before we count." Question: "Roughly how much lithium hydroxide keeps just you breathing for 30 sols?" Choices: 3, 30, 300, 3,000 kg. Answer: about 33 kg. Work shown: 30 sols times about 1 kg is about 30 kg of CO₂; 44 g of CO₂ takes 48 g of LiOH, so about 1.1 kg of LiOH per kg of CO₂; about 33 kg. KAY: "Right ballpark. And the used canister gets heavier: the CO₂ doesn't vanish, it moves in."
+5. **Code: one number** (live, unchanged). One switch point; the fan chatters. "One number can't fix this."
+6. **How wide a gap?** (Live hint ladder, unchanged.)
+7. **Code: two numbers** (live, unchanged). Two switch points with a gap; the fan goes quiet. "That gap is called hysteresis."
+8. **The garden eureka (Socratic brainstorm).** Avi: "Plants take in CO₂ and give off oxygen. What if we grow a garden and let it do the scrubbing?" KAY: "Good idea. Check it before you trust it. How much garden does one person need?"
+9. **The plant Fermi (the first real Fermi in the game).** KAY: "A person needs about 830 grams of oxygen a day. Crops need about 12 to 94 square metres per person, depending on the light." KAY: "And we're not just one person breathing. Count the sleepers too." UI: Avi picks a ballpark for the planted area the crew needs; then the comparison cards appear: BIOS-3 (1972–73) used 8 square metres of exposed Chlorella per person under strong lamps; Biosphere 2 had 8,370 square metres planted, and its oxygen still fell to 14.5%. KAY: "A garden helps, and it gives food. It can't replace the scrubbers." Note: the crew total is left as a ballpark; the Master File gives "on the order of 100 m² of crops" for four with three sleepers, and says exact numbers are not decided.
+10. **Pick a scrubber: option A, shown alone.** KAY: "First way: lithium hydroxide canisters. Swap in a fresh one when the old one is full." TRADE-OFF: "Simple. Every canister used is one we can't make again." KAY: "Every canister you use is gone for good. How many do we have?"
+11. **Option B, shown alone.** KAY: "Second way: a regenerable bed. It soaks up CO₂, then bakes it out and starts again." TRADE-OFF: "Reusable. It needs power the long night will want." KAY: "It runs on power. What else needs that power when the sun goes down?"
+12. **Option C, shown alone.** KAY: "Third way: a living loop, the algae tank, or the garden you thought of." TRADE-OFF: "Slow and fragile. It also makes food, if it lives." KAY: "It makes food, if it lives. What happens to our air if it dies?"
+13. **Compare.** All three side by side, with their TRADE-OFF lines.
+14. **Commit.** UI: "Commit to A?" (or B, or C). KAY's reaction, as live: A: "Simple, and it works. Count the canisters every morning." B: "Reusable. The power budget just got tighter." C: "Brave. Keep a canister in the drawer anyway."
+15. **Risk Log.** UI: an amber Risk card slides into the Risk Log (plant 22). A: "The canisters run out, and we can't make more." B: "Needs power every sol, and fails if the power fails." C: "Slow and fragile; a crashed culture takes days to regrow."
+16. **Field test: make it tip over** (live, unchanged). Faults: one scrubber fails, the CO₂ sensor stuck at zero, a sleeper wakes early. Fixes: a second sensor (trust the higher reading), a second scrubber in parallel. Pass: "All three faults on, and the air holds for 48 hours. Two scrubbers fail together with odds p², not p."
+17. **Stories** (live, unchanged): Apollo 13's mailbox, BIOS-3, Biosphere 2.
+18. **Drawing card: the gap** (live, unchanged).
+19. **Finish.** Screen: scrubber quiet. Effect: the fan goes quiet and the CO₂ line falls. UI: amber Master Caution clears. Hab system, spoken and as text: "All systems nominal." Effect: short exit effect (follows motion-off). The live "The laws of air" lines stay for the guess-back and the decrypt; the generic closing ("Breathing slowly. Safely. Two builds, two laws of air.") is dropped.
+20. **Got It quiz.** KAY: "So, what goes in your Got It notes?" Four choices: Right: "A switch needs a gap wider than the wobble, or it chatters." True but beside the point: "A used lithium hydroxide canister gets heavier." Close but no cigar: "A garden can replace the scrubbers if it's big enough." Goofy: "Ask the fan nicely to make up its mind." A wrong pick gets KAY's reason and another try. UI: the right one is filed as the Got It note (plant 29).
+21. **Dad saying, leading into the three-foot world.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Two is one, and one is none." UI: card saved (plant 23). KAY: "A second sensor. A second scrubber. That's what he meant."
+22. **Three-foot world.** UI: white Message lamp lights with a small "Dad says" tag. Dad (memory): "Focus on your three-foot world." (Plant 23.) Narrator: "A home thermostat waits for a gap before it switches the heat, for the same reason as the fan."
+23. **Evening Stream** (live videos, unchanged). KAY: "Two videos before you sleep."
+24. **Bridge to Build 3 (Keep the Lights On).** Sol 3, morning. Screen: hab, lights dimming. Avi: "The lights just dimmed." KAY: "The batteries are fading. Night here is long, and everything we just fixed runs on power." B only: KAY: "And the bed you picked bakes out its CO₂ with power, every sol." UI: amber Master Caution lights. Next: Build 3.
+
+### Notes
+
+- **Second CO₂ sensor and other extra scrubber parts, not counted yet.** The field test adds a second sensor and a second scrubber in parallel, but neither is counted against parts today. Proposal: each backup part costs 1 part from the parts counter (everything costs parts, Q27 decided). If the counter would go below zero, the shortfall shows (for example -1) and costs sols through a rover drive to the crates, never a game over. The scrubber option costs stay DEMO tuning (open question 2 in the Master File).
+- **Proposed new plants (not logged yet):** P-B, the garden helps but can't replace the scrubbers (beat 9), paid off if a living loop is chosen or in later food builds; P-C, Build 1 option C's lower pressure shifts the CO₂ ppm (beat 2), paid off in the Build 2 numbers.
+- **Conflict 1, Got It quiz focus.** The Master File's build 2 ending names hysteresis for the three-foot world, so the quiz's right answer is about hysteresis. The Dad beat "Two is one and one is none" covers the backup idea (p²). If Gerry wants the quiz on backups instead, swap them.
+- **Conflict 2, CO₂ limits in ppm or partial pressure.** Open question 13 asks whether to teach partial pressure. Beat 2 mentions it in one line only for option C.
+- **Conflict 3, garden numbers.** The crew-wide plant area is not decided in the Master File, so beat 9 uses a ballpark and the given figures only.
+- **Conflict 4, Master File not yet updated.** Q27 and Q28 are decided but still listed as open in the Master File; the "Dad says" lamp is applied in beats 21 and 22.
+- **Fact check.** Sleepers: torpor cuts oxygen use about 20–30%. Garden figures as given in the request and the Master File. The thermostat example is the Master File's. Headache as a high-CO₂ symptom is in the Master File's fact checks.
+
+---
+
+# Part 4 · Got It quiz scripts: Build 1, Road Mapping and Build 2
+
+Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app changes. Milestone 4.
+
+**Rules used.** KAY asks "So, what goes in your Got It notes?" Four choices: the right principle, one true but irrelevant, one close but no cigar, one dry goofy one. A wrong pick gets KAY's short reason and another try; the quiz is never a gate. Notes are fundamentals and principles, not formulas or overly specific facts. The filed note goes into the GOT IT tab of the notes drawer (plant 29).
+
+### Build 1: Hull Breach (Build 1 script, beat 12)
+
+1. **Prompt.** KAY: "So, what goes in your Got It notes?"
+2. **Right principle.** "Find the direction that's pulled hardest. That's where it splits." Filed note: "Find the direction that's pulled hardest. That's where it splits."
+3. **True but irrelevant.** "Aluminum is about a third as dense as steel." KAY: "True, but weight didn't decide where the wall split. The pull did."
+4. **Close but no cigar.** "A thicker wall is always the safer fix." KAY: "Thicker helps, but it costs material, and it doesn't tell you where the wall is weak."
+5. **Dry goofy one.** "Tape fixes everything. Done." KAY: "Tape bought us hours. We're planning for hundreds of sols."
+
+### Road Mapping interlude
+
+**Choice: one quiz at the end of the interlude, not one per tool.** The Master File's review of the quiz warns about Socratic fatigue and sets one quiz per build. Each of the four tools already files its own Got It note when Avi finishes it, so the notes are not lost. The single quiz then checks the idea that ties the tools together: plan the road before you drive it.
+
+**Notes filed as each tool is done (from the Master File's Road Mapping table):**
+- Work breakdown: "Break a big goal into jobs you can start today."
+- Critical path: "The longest chain of must-come-first jobs sets the date."
+- Decision tree: "Decide what you'll do before the surprise, not during it."
+- Likelihood-times-impact grid: "Handle the likely, bad risks first."
+
+1. **Prompt (after the Legs roadmap).** KAY: "So, what goes in your Got It notes?"
+2. **Right principle.** "Plan the road before you start driving it." Filed note: "Plan the road before you start driving it."
+3. **True but irrelevant.** "Mars gets less than half of Earth's sunlight." KAY: "True, and it matters for power. It doesn't say how to plan the road."
+4. **Close but no cigar.** "Do the easiest job first." KAY: "Easy isn't the same as first. Some jobs must wait for others."
+5. **Dry goofy one.** "Write 'get home' at the top and hope." KAY: "Hope isn't a plan. Break it into jobs."
+
+### Build 2: Breathe (Build 2 script, beat 20)
+
+1. **Prompt.** KAY: "So, what goes in your Got It notes?"
+2. **Right principle.** "A switch needs a gap wider than the wobble, or it chatters." Filed note: "A switch needs a gap wider than the wobble, or it chatters." (The Master File's fundamental wording.)
+3. **True but irrelevant.** "A used lithium hydroxide canister gets heavier." KAY: "True. The CO₂ moves into the canister. That isn't why the fan kept flipping."
+4. **Close but no cigar.** "A garden can replace the scrubbers if it's big enough." KAY: "A garden helps and gives food. It can't replace the scrubbers."
+5. **Dry goofy one.** "Ask the fan nicely to make up its mind." KAY: "The fan does what its rule says. Change the rule."
+
+### Notes
+
+- **Change from the Build 2 script.** The Build 2 script's beat 20 phrases the right answer as "Give a switch two lines...". This file uses the Master File's fundamental wording instead, and the combined file carries that change into the Build 2 section.
+- **Proposed new plants:** none. All quizzes use plant 29 (Got It notes as the frame for the quiz).
+- **Conflict 1, Road Mapping quiz.** The Master File says the quiz comes after every build and doesn't say whether the interlude gets one. One quiz is proposed here.
+- **Conflict 2, Build 1 choices.** They are the Master File's own example for Build 1, unchanged.
