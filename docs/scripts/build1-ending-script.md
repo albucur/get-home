@@ -4,7 +4,7 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 
 **What is generic now.** After the design review, the live Evening Stream says only: KAY, "Seam holds. Airlock works. Get some sleep. If you can't, watch these." The next button goes straight to BUILD 02 · BREATHE, which opens with "CO₂ ALARM. The scrubber fan clicks on. Off. On. Off." Nothing connects the sealed seam to the CO2 problem, and Road Mapping (decided for after build 1) is not there yet.
 
-**What this script covers.** From Seal the Seam to the hand-off into Road Mapping. The stress test, the stories and the design review stay as they are live, except for the small changes noted in beats 10 and 11.
+**What this script covers.** From Seal the Seam to the hand-off into Road Mapping. The stress test, the stories and the design review stay as they are live, except that the new finish in beat 11 replaces the old Evening Stream line.
 
 ## The script
 
@@ -17,13 +17,13 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 7. **Risk Log, first use.** UI: an amber Risk card slides into the Risk Log (plant 22). A: "Fewer panels left for the fuel tanks." B: "Weaker storm shelter." C: "Fire risk until launch."
 8. **Stress test your patch** (live, unchanged). The patch passes: "Holds cabin pressure with a safety factor of 2 or better, and survives 1,000 cycles. Ship it."
 9. **Stories** (live, unchanged).
-10. **Design review** (live, unchanged): "Who asked for 88?" and step 1, question every requirement. Small change: the finish moves out of the review and into beat 11, so the fix lands once.
+10. **Design review** (live, unchanged): "Who asked for 88?" and step 1, question every requirement. No change. The new finish in beat 11 replaces the old Evening Stream line.
 11. **Finish.** UI: panel art of seam 3 patched. Effect: the hiss dies and the lights steady. UI: red Master Warning goes out. Hab system, spoken and as text: "All systems nominal." KAY: "Sealed. Nothing gets out now." Effect: short exit effect (follows motion-off).
 12. **Got It quiz.** KAY: "So, what goes in your Got It notes?" Four choices: Right: "Find the direction that's pulled hardest. That's where it splits." True but beside the point: "Aluminum is about a third as dense as steel." Close but no cigar: "A thicker wall is always the safer fix." Goofy: "Tape fixes everything. Done." A wrong pick gets KAY's reason and another try. UI: the right one is filed as the Got It note (plant 29).
 13. **Three-foot world, hand-over.** Dad (memory): "Focus on your three-foot world." UI: card saved (plant 23).
 14. **Three-foot world, the examples.** Narrator: "Frozen water pipes split along their length, for the same reason the hab did." Narrator: "Airliner windows have rounded corners, because of what happened to the Comet." Narrator: "The brace under the chair you're sitting on turns a weak corner into a stiff triangle."
 15. **Evening Stream** (live videos, unchanged). KAY: "The seam holds. The airlock works. Get some sleep."
-16. **The bridge to the scrubber: sol 2, morning.** Screen: hab, seam patched, quiet. Avi: "First full night with the seam sealed. Slept badly. Headache." UI: white Message lamp lights. Hab system, text: "CO2 trending up overnight." KAY: "A leak lets air out, and it lets some CO2 out with it. Seal the leak, and everything you breathe out stays in." Avi: "So the patch worked, and now the air is going stale." KAY: "The patch worked. The scrubber has more to do now, and it hasn't been checked since the landing."
+16. **The bridge to the scrubber: sol 2, morning.** Screen: hab, seam patched, quiet. Avi: "First full night with the seam sealed. Slept badly. Headache." (Added detail, not in the Master File: a headache is a real symptom of high CO2.) UI: white Message lamp lights. Hab system, text: "CO2 trending up overnight." KAY: "A leak lets air out, and it lets some CO2 out with it. Seal the leak, and everything you breathe out stays in." Avi: "So the patch worked, and now the air is going stale." KAY: "The patch worked. The scrubber has more to do now, and it hasn't been checked since the landing."
 17. **Hand-off to Road Mapping.** KAY: "Before we chase the next alarm, we haven't really looked at everything we have." KAY: "Here's what's on your workbench now." UI: the workbench is shown; KAY's inventory prompt opens Road Mapping, and the count creates the parts counter (plant 24).
 18. **After Road Mapping (for reference, the start of Build 2).** Hab system: "CO₂ ALARM." The scrubber fan clicks on, off, on, off. Build 2 continues from there as planned.
 
@@ -32,6 +32,6 @@ Get Home, Thursday Dec 17, 2026 (ET). Script only: no art, no code, no app chang
 - **Proposed new plant (not logged yet):** P-A, the overnight CO2 rise on the first sealed night (beat 16). It is paid off by the CO2 alarm at the start of Build 2.
 - **Conflict 1, hand-off placement.** The Master File puts Road Mapping after build 1 and before build 2, so this script hands off to Road Mapping, and the scrubber bridge in beat 16 sits just before that hand-off. If Gerry wants the bridge to lead straight into Build 2, it would move to the end of Road Mapping (milestone 2).
 - **Conflict 2, Dad beat and the Message lamp.** Open question 28 asks whether the white Message lamp lights for Dad's memories. This script lights it only for the hab system's CO2 message (beat 16), not for the Dad memories.
-- **Conflict 3, parts counter.** Open question 27 (parts counter vs the intro's materials bar) is still open in the Master File; beat 17 does not decide it. Patch 17 (intro materials and workbench text) is not in the Master File text yet.
+- **Conflict 3, parts counter (settled).** Q27 is not open: Gerry decided on Dec 17 to keep "everything costs parts" and the parts bar. The intro is rewritten to "we haven't really looked at everything we have, but here's what's on your workbench now" (patch 17), and the Road Mapping inventory can reveal a shortfall, such as -1. The Master File still lists Q27 as open, so it needs updating to match.
 - **Conflict 4, option C and CO2.** The Master File says lower pressure shifts build 2's CO2 numbers. Beat 16 is written to hold for all three options; if Gerry wants it, option C can get one extra line in the Build 2 script.
 - **Fact check.** "A leak lets some CO2 out with it": air leaving through a leak carries the cabin's gases with it, CO2 included. Only a trend is shown, no number.
