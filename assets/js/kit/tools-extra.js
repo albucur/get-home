@@ -188,4 +188,34 @@
    d.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{s0=b.dataset.to;draw()});
    s.querySelectorAll('.stn').forEach(n=>n.addEventListener('click',()=>{s0=n.dataset.st;draw()}));
    d._set=v=>{s0=ST[Math.max(0,Math.min(2,v|0))];draw()};d._get=()=>({state:s0});draw()}};
+
+ /* Build 4: Three Heat Paths (Conduction, Convection, Radiation) live KAY holo pop-up */
+ TOOLS.heat3={title:'Three heat paths',
+  def:'Q_{\\text{cond}}\\propto\\Delta T/d,\\quad Q_{\\text{rad}}\\propto\\varepsilon A T^4',
+  cue:'Drag insulation or tap a surface finish to watch the three heat leaks shrink.',
+  line:'Conduction needs solid contact, convection needs moving air, and radiation crosses empty space.',
+  line2:'Insulation never creates heat—it slows heat leaving, buying you time.',
+  build(T,d,h){let ins=12,fin='mylar';
+   const F={matte:{l:'Matte black',e:0.92},painted:{l:'Painted',e:0.55},mylar:{l:'Shiny Mylar',e:0.08}};
+   const svg='<svg class="hxsv" viewBox="0 0 320 205" aria-label="Three heat transfer paths">'+
+    '<style>.hxsv .bx{fill:#0e213e;stroke:#4da3d9;stroke-width:1.4}.hxsv .lb{fill:#dbeafe;font:700 12px monospace}.hxsv .vl{fill:#fff;font:700 12px monospace}</style>'+
+    '<rect class="bx" x="12" y="18" width="96" height="168" rx="10"/><text class="lb" x="60" y="96" text-anchor="middle">HAB</text><text class="lb" x="60" y="114" text-anchor="middle">21 °C</text>'+
+    '<text class="lb" x="126" y="34">CONDUCTION (orange)</text><line class="a1" x1="126" y1="48" x2="250" y2="48" stroke="#ff8c3a" stroke-width="8" stroke-linecap="round"/><text class="vl t1" x="126" y="68"></text>'+
+    '<text class="lb" x="126" y="94">CONVECTION (cyan)</text><line class="a2" x1="126" y1="108" x2="220" y2="108" stroke="#38e8ff" stroke-width="8" stroke-linecap="round"/><text class="vl t2" x="126" y="128"></text>'+
+    '<text class="lb" x="126" y="154">RADIATION (purple)</text><line class="a3" x1="126" y1="168" x2="240" y2="168" stroke="#c084fc" stroke-width="8" stroke-linecap="round"/><text class="vl t3" x="126" y="188"></text>'+
+    '</svg>';
+   shell(T,d,h,svg,'<label class="sl">insulation <input type="range" min="0" max="15" step="1" value="12" aria-label="Insulation thickness 0 to 15 cm"></label>'+
+    '<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn fbtn" data-f="matte" type="button">Matte (ε=0.92)</button><button class="btn fbtn" data-f="painted" type="button">Painted (0.55)</button><button class="btn fbtn" data-f="mylar" type="button">Mylar (0.08)</button></div>');
+   const s=d.querySelector('svg[class$="sv"]'),inp=d.querySelector('input');
+   function draw(){const e=F[fin].e,qc=Math.round(920/(1+ins*0.28)),qv=Math.round(440*(1-0.55*(ins/15))),qr=Math.round(780*e*0.45),tot=qc+qv+qr;
+    s.querySelector('.a1').setAttribute('x2',String(132+Math.min(165,Math.round(qc/5.5))));
+    s.querySelector('.a2').setAttribute('x2',String(132+Math.min(165,Math.round(qv/3.0))));
+    s.querySelector('.a3').setAttribute('x2',String(132+Math.min(165,Math.round(qr/4.5))));
+    s.querySelector('.t1').textContent=qc+' W';s.querySelector('.t2').textContent=qv+' W';s.querySelector('.t3').textContent=qr+' W';
+    d.querySelector('.val').innerHTML='<b>'+ins+' cm · '+F[fin].l+'</b>: '+tot+' W total leak<div class="vtail"><b>insulation buys time; Mylar reflects IR</b></div>';
+    inp.value=String(ins);d.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('on',b.dataset.f===fin))}
+   inp.addEventListener('input',()=>{ins=+inp.value;draw()});
+   d.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{fin=b.dataset.f;draw()});
+   d._set=v=>{ins=Math.max(0,Math.min(15,+v||0));draw()};d._get=()=>({ins,fin});draw()}};
+
 })();

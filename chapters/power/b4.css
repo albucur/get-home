@@ -1,0 +1,108 @@
+/* GET HOME · Build 4 (Don't Freeze) layout & Heat Leak + Lying Thermostat Simulator styles.
+   Designed for iPad landscape 1180x820 CSS px, zero page scroll, bright readable typography. */
+.b4-scr .body{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 22px 10px;align-items:stretch;overflow:hidden}
+.b4-scr[data-stage="sim"] .body{grid-template-columns:1.06fr 0.94fr;gap:14px}
+.b4-scr[data-stage="quiz"] .body{grid-template-columns:1fr}
+.b4-col{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.b4-col.R{justify-content:flex-start}
+
+/* Prominent art box with intentional two-line badge split (15px) */
+.b4-art{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(114,217,255,.28);background:#091326;flex:0 0 auto}
+.b4-art img{width:100%;height:100%;object-fit:cover;display:block}
+.b4-art .tg{position:absolute;left:12px;bottom:10px;background:rgba(7,14,28,.86);border:1px solid rgba(114,217,255,.35);border-radius:10px;padding:6px 12px;font-size:15px;line-height:1.25;color:#eef6ff;display:flex;flex-direction:column;gap:1px}
+.b4-art .tg-top{font-weight:800;letter-spacing:.06em;color:#ffd08a;font-size:15px}
+.b4-art .tg-sub{color:#cfe6ff;font-size:14px;font-weight:600}
+
+/* Alarm & status banners */
+.b4-alarm{background:rgba(255,75,75,.16);border:1.5px solid rgba(255,105,105,.62);border-radius:10px;padding:8px 12px;color:#ffd2d2;font-family:var(--mono,monospace);font-size:14px;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.b4-sfx{font-size:14px;color:#b9d4f2;font-style:italic;padding:0 2px}
+.b4-fb{border-radius:10px;padding:9px 12px;font-size:16px;line-height:1.35;background:rgba(16,32,58,.82);border:1px solid rgba(114,217,255,.28);color:#e6f2ff}
+.b4-fb.ok{background:rgba(18,62,46,.78);border-color:rgba(74,222,128,.55);color:#d7ffea}
+.b4-fb.warn{background:rgba(74,42,14,.78);border-color:rgba(255,176,74,.55);color:#ffe7c2}
+.b4-fb.bad{background:rgba(78,20,28,.82);border-color:rgba(255,105,105,.6);color:#ffd6dc}
+
+/* Dialogue lines at 22px */
+.b4-dlg{display:flex;flex-direction:column;gap:8px}
+.b4-line{background:rgba(14,28,52,.82);border:1px solid rgba(114,217,255,.24);border-radius:11px;padding:7px 12px;font-size:20px;line-height:1.28;color:#f2f7ff}
+.b4-line .who{font-family:var(--mono,monospace);font-size:13px;font-weight:800;letter-spacing:.08em;color:#ffd08a;margin-right:8px}
+.b4-line.kay{border-color:rgba(56,232,255,.45);background:rgba(10,36,58,.86)}
+.b4-line.kay .who{color:#5eeeff}
+.b4-line.yo{border-color:rgba(255,168,76,.5);background:rgba(48,28,16,.84)}
+.b4-line.yo .who{color:#ffb35c}
+.b4-line.dad{border-color:rgba(182,198,255,.42);background:rgba(24,28,58,.84);font-style:italic;font-size:19px}
+.b4-line.dad .who{color:#b8c8ff;font-style:normal}
+
+/* Part picker (M11) */
+.b4-pick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.b4-pt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;border:1.5px solid rgba(114,217,255,.26);background:rgba(14,29,54,.84);color:#eef6ff;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.b4-pt:hover{border-color:#72d9ff;background:rgba(22,44,80,.92)}
+.b4-pt.on{border-color:#4ade80;background:rgba(18,62,46,.86)}
+.b4-pt.bad{border-color:#ff7b7b;background:rgba(76,22,30,.82)}
+.b4-pt img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 52px;border:1px solid rgba(255,255,255,.16)}
+.b4-pt b{display:block;font-size:16px;line-height:1.2;color:#ffffff}
+.b4-pt small{display:block;font-size:13px;color:#bdd7f5;margin-top:2px}
+
+/* Simulator panel (Stage 2) */
+.b4-simbox{background:rgba(11,23,44,.9);border:1px solid rgba(114,217,255,.28);border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.b4-sim-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.b4-sim-hd b{font-size:15px;letter-spacing:.05em;color:#ffd08a;font-family:var(--mono,monospace)}
+.b4-viz{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(114,217,255,.25);background:#071122}
+.b4-viz svg{display:block;width:100%;height:auto}
+.b4-gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b4-g{background:rgba(15,32,60,.86);border:1px solid rgba(114,217,255,.24);border-radius:9px;padding:6px 8px;text-align:center}
+.b4-g small{display:block;font-size:12px;color:#b8d4f4;font-family:var(--mono,monospace);letter-spacing:.04em}
+.b4-g b{display:block;font-size:20px;color:#ffffff;font-family:var(--mono,monospace);margin-top:2px}
+.b4-g.ok b{color:#4ade80}
+.b4-g.warn b{color:#ffb35c}
+.b4-g.bad b{color:#ff7b7b}
+
+/* Controls column */
+.b4-ctrl{background:rgba(13,27,50,.88);border:1px solid rgba(114,217,255,.26);border-radius:11px;padding:8px 11px;display:flex;flex-direction:column;gap:6px}
+.b4-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.b4-ctrl label{font-size:14px;font-weight:700;color:#e6f2ff;display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.b4-ctrl input[type="range"]{width:100%;accent-color:#38e8ff;cursor:pointer}
+.b4-btns{display:flex;gap:6px;flex-wrap:wrap}
+.b4-cbtn{padding:6px 10px;border-radius:8px;border:1.5px solid rgba(114,217,255,.32);background:rgba(16,34,64,.88);color:#e8f3ff;font-size:14px;font-weight:700;cursor:pointer}
+.b4-cbtn.on{border-color:#38e8ff;background:rgba(20,78,108,.92);color:#ffffff;box-shadow:0 0 0 1px rgba(56,232,255,.35)}
+.b4-cbtn.ok.on{border-color:#4ade80;background:rgba(18,74,52,.92)}
+.b4-cbtn.warn.on{border-color:#ff9e44;background:rgba(82,42,16,.92)}
+
+/* Draggable probe track */
+.b4-track{position:relative;height:36px;border-radius:9px;background:linear-gradient(90deg,rgba(56,152,255,.35) 0%,rgba(46,204,113,.22) 50%,rgba(255,112,56,.35) 100%);border:1px solid rgba(114,217,255,.32);display:flex;align-items:center;justify-content:space-between;padding:0 10px;user-select:none;touch-action:none}
+.b4-track span{font-size:12px;font-family:var(--mono,monospace);color:#d7ebff;font-weight:700;pointer-events:none}
+.b4-pin{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#ffd08a;border:2.5px solid #091326;box-shadow:0 0 10px rgba(255,208,138,.75);cursor:grab;z-index:2}
+.b4-pin:active{cursor:grabbing}
+
+/* Dedicated formula box (every formula on its own dedicated line) */
+.b4-eqbox{background:rgba(8,18,36,.92);border:1px solid rgba(114,217,255,.26);border-radius:9px;padding:7px 10px;font-family:var(--mono,monospace);font-size:13px;line-height:1.4;color:#d6ecff}
+.b4-eqline{display:block;font-weight:700;color:#ffffff}
+.b4-eqsub{display:block;color:#b8d4f4;font-size:12.5px;margin-top:2px}
+
+/* Trade-off cards (Stage 4) */
+.b4-opts{display:flex;flex-direction:column;gap:9px}
+.b4-opt{padding:10px 13px;border-radius:12px;border:1.5px solid rgba(114,217,255,.28);background:rgba(14,29,54,.86);color:#eef6ff;text-align:left;cursor:pointer}
+.b4-opt.on{border-color:#38e8ff;background:rgba(18,52,82,.92)}
+.b4-opt b{display:block;font-size:18px;color:#ffffff}
+.b4-opt .meta{font-family:var(--mono,monospace);font-size:13px;color:#ffd08a;margin-top:2px;display:block}
+.b4-opt p{margin:4px 0 0;font-size:15px;color:#d4e7fc;line-height:1.3}
+.b4-disc{background:rgba(11,23,44,.78);border:1px dashed rgba(114,217,255,.28);border-radius:10px;padding:8px 11px;font-size:14px;color:#c7def7;line-height:1.35}
+.b4-disc b{color:#ffd08a}
+
+/* Quiz (Stage 5): unselected choices at 0.78 opacity / 20px */
+.b4-qwrap{max-width:960px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+.b4-qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b4-qopt{padding:11px 14px;border-radius:12px;border:1.5px solid rgba(114,217,255,.32);background:rgba(14,29,54,.88);color:#eef6ff;text-align:left;cursor:pointer;font-size:20px;line-height:1.3;opacity:.78;transition:opacity .15s,border-color .15s}
+.b4-qopt:hover,.b4-qopt.picked,.b4-qopt.demo-ans{opacity:1}
+.b4-qopt.right.revealed{border-color:#4ade80;background:rgba(16,64,46,.9);opacity:1}
+.b4-qopt.wrong.revealed{border-color:rgba(255,176,74,.55);background:rgba(36,28,44,.86);opacity:.95}
+.b4-qopt .why{display:block;margin-top:6px;font-size:15px;color:#cde4fc;line-height:1.3}
+.b4-qopt.right.revealed .why{color:#c9ffdf}
+
+/* Laws list on Wrap */
+.b4-laws{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.b4-law{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-radius:11px;border:1px solid rgba(114,217,255,.32);background:rgba(14,30,56,.88)}
+.b4-law b{display:block;font-size:18px;color:#ffffff}
+.b4-law small{display:block;font-size:14px;color:#bdd7f5;margin-top:2px}
+
+/* Demo highlight */
+.b4-scr .demo-ans{outline:2.5px solid #ffd08a!important;box-shadow:0 0 14px rgba(255,208,138,.55)!important;opacity:1!important}

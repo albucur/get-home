@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap','b3'];
+ const ACTIVE=['hab','rm','yi','recap','b3','b4'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -36,6 +36,9 @@
   if(f==='b3'){
    document.querySelectorAll('[data-pid="relays_cable"],[data-topo="series"],[data-rule="r_storm"],.b3-qopt[data-qk="right"],.b3-qopt[data-mk="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
+  if(f==='b4'){
+   document.querySelectorAll('[data-pid="mylar_probe"],.b4-qopt[data-qk="right"],.b4-qopt[data-mk="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
+   return n}
   if(f==='recap'){
    const qq=(document.querySelector('.rcq .rcqq')||{}).textContent||'';
    const q=recapChecks().find(x=>x.q===qq);if(!q)return 0;
@@ -58,6 +61,7 @@
    if(A.quiz&&!h.rm.state.rmQuizDone){A.quiz();const r=document.querySelector('#gh-dlg .qopt[data-qk="right"]');if(r)r.click();if(GH.closeDialog)GH.closeDialog()}
    if(A.scan)A.scan();return}
   if(f==='b3'&&h.b3){const A=h.b3.do||{};if(A.plug)A.plug();return}
+  if(f==='b4'&&h.b4){const A=h.b4.do||{};if(A.plug)A.plug();return}
   if(f==='yi'&&h.yi){const A=h.yi.do||{};
    if(A.reply&&!h.yi.state.yReply)A.reply('hours');
    if(A.inspect)A.inspect();

@@ -42,3 +42,23 @@
 - Stage 5: commit each option A / B / C and check the Risk Card pop-up.
 - THE CODE: open the Build 3 cards and try the OHM & I²R and STATE MACHINE pop-ups.
 - Sound: storm wind, alarm, sag/brownout, breaker trip; muted play still shows cues.
+
+---
+
+## Build 4 · Don't Freeze (`BUILD 0.9.0 · v09.0`)
+- **What was built:** Complete 6-stage Build 4 (`#/b4/1..6`) in `chapters/power/b4-data.js`, `b4.js`, `b4.css`, plus Code Law #7 (`heat_paths`) in `data/code-cards.js`, its interactive KAY holo pop-up (`heat3`) in `assets/js/kit/tools-extra.js`, takeaway note `t_b4_quiz` in `data/notes.js`, Main Deck Leg 2 unlocking & progression in `assets/js/kit/deck.js`, Demo Mode hooks in `assets/js/kit/demo.js`, and Playwright suite `tests/m18_build4.spec.js`.
+- **Art reused vs. newly generated:**
+  - *Reused:* Intro M11 inventory tiles (`tile_tool.jpg`, `tile_cartridge.jpg`, `tile_kevlar.jpg`, `tile_clamps.jpg`) and existing KAY portraits (`kt01_neutral_listening.jpg`, `kt02_dry_smirk.jpg`, `kt04_grudging_approval.jpg`).
+  - *Newly generated (3 images, `1280×720`, backed up to `v09-art/`):* `b4_frost_hull.jpg` (frost-rimmed viewport + probe bolted to cold aluminum hull rib + glowing heater bay), `b4_yo_gelpack.jpg` (canonical 9-year-old Yo taping a blue medical gel pack onto the wall thermostat with open med kit nearby), and `b4_mylar_hab.jpg` (Hollywood day-for-night Mylar-wrapped Nostos hab with understated US flag + rover).
+- **Audio:** 16 new TTS voice MP3s (`b4_s1_alarm` through `b4_s4_avi`, including Kokoro `am_santa` for Dad Memory; all SFX/stage-direction cues stripped from TTS) + 2 new WebAudio SFX (`relay.mp3`, `frost.mp3`).
+- **Assumptions / decisions logged:**
+  - Added an explicit `HEATER: AUTO / OFF` toggle in the Stage 2 simulator so players can directly run KAY's scripted *"crank insulation up and turn the heater off — insulation buys time, not heat"* experiment without losing the green-lock path.
+  - Provided both pointer-drag on the Thermostat Probe track AND accessible quick-place buttons (`Hull Cold Bridge`, `Cabin Center Air`, `Beside Heater Bay`) so touch, mouse, and keyboard play all feel effortless.
+  - Used `en-US-AnaNeural` (+6%/+6Hz) for Yo's Stage 3 line to match bright 9-year-old energy.
+- **Anything set aside:** None — every single control, readout, callback, and beat from Full Game Script Rev 2 (pp. 28–30) was implemented in full.
+- **Playtest areas for Gerry:**
+  1. **Stage 2 Simulator (`#/b4/2`):** Try cranking insulation to 15 cm with Heater OFF (watch the curve still cool, just slower), toggle `THERMAL CAM: ON` to see the airlock cold bridge, drag the Thermostat Probe pin across all 3 spots, and watch the 3 colored arrows + duty cycle drop from 100% red to green.
+  2. **Stage 3 Yo's QA Beat (`#/b4/3`):** Check Yo's likeness in `b4_yo_gelpack.jpg`, verify the Dad Memory voice and that the white Message lamp stays OFF.
+  3. **Stage 4 Trade-Off (`#/b4/4`):** Test committing Single Probe to verify the `RISK CARD` pop-up (`OPEN`, zero `COMES DUE IN` spoiler) and the `VIEW RISK CARD` button, and check the Build 3 RTG 20% bonus line when Build 3 Option B is active.
+  4. **Code Law #7 Holo Pop-up (`#/b4/6` or THE CODE):** Open `Three Heat Paths & Sensor Redundancy` and launch the `Three heat paths` KAY holo pop-up.
+- **Test results:** All 18 Playwright suites (`m1`–`m18`) at `1180×820`: **1,102 PASS, 0 FAIL**.

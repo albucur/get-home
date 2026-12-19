@@ -45,7 +45,7 @@ await wait(400);
 
 /* 1. Version badge + Build 2 laws do NOT leak on fresh start */
 const ver=await p.$eval('.ver',e=>e.textContent.trim());
-ok('version badge is BUILD 0.8.0 · v08.0',ver==='BUILD 0.8.0 · v08.0',ver);
+ok('version badge is BUILD 0.9.0 · v09.0',ver==='BUILD 0.9.0 · v09.0',ver);
 const b2LeakFresh=await p.evaluate(()=>{
   const st=PW_STORE.get();
   return PW_SC.filter(c=>c.ch===2).some(c=>PW_SCX.unlocked(c,st));

@@ -77,3 +77,25 @@
     }
   );
 })();
+
+/* Build 4 law: Code Law #7 (Three Heat Paths & Sensor Placement / Redundancy) */
+(function(){
+  const idx = PW_SC.findIndex(c => c.id === 'fsm_power');
+  const pos = idx >= 0 ? idx + 1 : PW_SC.length;
+  PW_SC.splice(pos, 0, {
+    id: 'heat_paths', ch: 4, sub: 1, b: 'BUILD 4 · THERMAL', topic: 'Thermal', kind: 'law',
+    title: 'Three Heat Paths & Sensor Redundancy', tools: ['heat3'],
+    plain: 'Heat escapes a habitat by three independent paths: conduction through solid ribs, convection in moving air, and infrared radiation to the cold sky. Insulation never creates heat—it slows the leak and buys time. A healthy thermometer bolted to a cold rib still lies, so pair honest placement with a second independent probe.',
+    eq: 'Q_{\text{cond}} \propto \dfrac{\Delta \S{T}{T}}{\S{d}{d}},\qquad Q_{\text{rad}} \propto \S{e}{\varepsilon}\cdot \S{A}{A}\cdot \S{T}{T}^4',
+    eqFull: null,
+    sym: [
+      ['T','T','temperature (Kelvin for radiation T⁴)','K or °C'],
+      ['d','d','insulation thickness slowing conduction','cm or m'],
+      ['e','\varepsilon','surface emissivity (0.08 shiny Mylar to 0.92 matte black)','0 to 1'],
+      ['A','A','exposed radiating area (set by exterior flap)','m²']
+    ],
+    ex: 'At −90 °C outside (ΔT = 111 K), 14 cm of insulation + shiny Mylar (ε = 0.08) + closed radiator flap slashes total night heat loss from ~1,800 W down to ~540 W (~38% heater duty).',
+    who: 'Joseph Fourier (conduction, 1822); Josef Stefan & Ludwig Boltzmann (radiation, 1879)', when: '1822; 1879',
+    limits: 'Radiation scales with absolute temperature in Kelvin (T⁴). Dual-probe sanity checks catch single-sensor faults only when the two probes are independent and not sharing the same cold bridge.', bonus: ''
+  });
+})();

@@ -35,7 +35,7 @@ const ttl=await p.evaluate(()=>{
   return {bgBottom:bg?parseFloat(getComputedStyle(bg).bottom):0,ver:ver?ver.textContent:''};
 });
 ok('title: art slid up with black bottom strip',ttl.bgBottom>=80,ttl);
-ok('title: version is BUILD 0.8.0',/BUILD 0.8.0/.test(ttl.ver),ttl.ver);
+ok('title: version is BUILD 0.9.0',/BUILD 0.9.0/.test(ttl.ver),ttl.ver);
 await noScroll('title');
 await shot('01-title-v06.png');
 

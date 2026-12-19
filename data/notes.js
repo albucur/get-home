@@ -26,5 +26,6 @@ window.GH_NOTES=[
  {id:'c_replay',leg:'hab',kind:'clue',at:{manual:true},text:'Descent-log fragment from Build 2: REPLAY_FLAG_TRUE, \u201c\u2026Noted. Proceed with\u2014\u201d. Who was talking?'},
  {id:'d_threefoot',leg:'power',kind:'dad',at:{manual:true},text:'Focus on your three-foot world, {P}. Too loud? Too big? Focus on what’s right in front of you.'},
  {id:'t_b3_delete',leg:'power',kind:'take',at:{manual:true},text:'Design review step 2: delete dead parts first — unplugging the snapped mast saved 40 W and +1 relay.'},
- {id:'t_b3_quiz',leg:'power',kind:'take',at:{build:3},text:'Higher voltage moves power with less current heat loss, and a state machine keeps critical loads alive when conditions change.'}
+ {id:'t_b3_quiz',leg:'power',kind:'take',at:{build:3},text:'Higher voltage moves power with less current heat loss, and a state machine keeps critical loads alive when conditions change.'},
+ {id:'t_b4_quiz',leg:'power',kind:'take',at:{build:4},text:'Block all three heat paths—conduction, convection, radiation—and place redundant sensors where they measure the truth.'}
 ];
