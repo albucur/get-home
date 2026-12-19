@@ -4,6 +4,19 @@ This log records every game behavior, story, naming, and interface update made i
 
 ---
 
+## v10.5 — Leg 2 Recap (`BUILD 0.10.5 · v10.5`, Dec 19, 2026, staging)
+- **Added Leg 2 Recap (`#/recap/power`)** on the same recap screen as the Leg 1 recap (`assets/js/kit/notes.js`, data in `data/deck.js`):
+  - Left: the pinned Leg 2 notes board (Build 3, Build 4, MED and Build 5 Got It notes, the Dad three-foot-world note, and Mystery Clue Step 2).
+  - Right: Avi's three-paragraph recap (storm, cold night, Yo's fever, the dish finding Earth; the Leg 2 takeaways; Houston's answer and the 17-minute Clue Step 2), then two scrambled quick checks: higher voltage and cable heat (right answer in position 3) and the inverse-square signal drop (right answer in position 2). Wrong taps show a hint; right taps show the explanation.
+  - After both checks: `✓ LEG 2 · POWER & COMMS COMPLETED`, and Leg 2 is stored as done.
+- **Main Deck:** the Leg 2 silo footer is now the `LEG 2 RECAP ▸` button once Build 3, Build 4, MED and Build 5 are done (orange NEXT step). Before that it reads `LEG 2 RECAP · AFTER BUILD 5`. Demo Mode shows the button any time. After the recap the button reads `✓ LEG 2 RECAP · COMPLETED`, the silo shows `LEG 2 COMPLETED`, and NEXT moves on to Leg 3.
+- **Leg 2 completion rule:** Leg 2 counts as done only when Build 3, Build 4, MED, Build 5 and the Leg 2 recap are all done. The recap itself opens only when MED is done too (or in Demo Mode).
+- **Notes board:** Avi's Notes links the finished Leg 2 recap. Pinned note text now runs through the player-name helper, so the `{P}` placeholder shows the player's name instead of the literal `{P}`.
+- **Demo Mode:** `SHOW ANSWER` on a recap now reads the checks of the recap that is open (Leg 1 or Leg 2).
+- **Completed banner fix:** the recap's right-hand panel now keeps 60 px of space below the COMPLETED banner, so the `▼ MORE` scroll cue and the bottom fade never cover it (Leg 1 and Leg 2).
+- **Version:** `BUILD 0.10.5 · v10.5`; version checks in m4, m14, m15, m16, m17, m18, m19 updated. m18's Main Deck footer check now expects the Demo Mode `LEG 2 RECAP` footer. New suite `tests/m20_leg2recap.spec.js`.
+- **Art / audio:** no new art or audio; the recap reuses the notes board and recap screen.
+
 ## v10.0 — Medical Interlude (MED) & Build 5: Phone Home (`BUILD 0.10.0 · v10.0`, Dec 19, 2026)
 - **Added Medical Interlude (`#/med/1..4`)** faithful to Full Game Script Rev 2 (pp. 31–33), in `chapters/power/med-data.js`, `med.js`, `med.css`:
   - **Stage 1 (`#/med/1`):** Sol 17 Morning, hab galley: Yo's fever (38.3 °C, vitals 99% green), KAY steers Avi to "think structurally" and open the Seven Steps; new art `med_yo_galley.jpg` with a two-line badge.

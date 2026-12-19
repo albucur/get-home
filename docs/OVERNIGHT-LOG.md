@@ -98,3 +98,28 @@
   5. **THE CODE / Stage 7 (`#/b5/7`):** Open Code Laws #8 and #9 and their holo pop-ups.
   6. **Main Deck:** Play Build 4 → MED → Build 5 and check NEXT / DONE badges and the footer text; listen to the new voices and SFX.
 - **Test results:** All 19 Playwright suites (`m1`–`m19`) at `1180×820`: **1,156 PASS, 0 FAIL**.
+
+
+## Leg 2 Recap (`BUILD 0.10.5 · v10.5`) — Dec 19, 2026 (staging only, not published)
+- **What was built:**
+  - Leg 2 Recap at `#/recap/power`, reusing the Leg 1 recap screen: pinned Leg 2 notes on the left, Avi's recap and two scrambled quick checks on the right, then `✓ LEG 2 · POWER & COMMS COMPLETED`.
+  - Main Deck Leg 2 silo: footer `LEG 2 RECAP · AFTER BUILD 5` until Build 3, Build 4, MED and Build 5 are done, then `LEG 2 RECAP ▸` as the orange NEXT step (Demo Mode shows it any time); after the recap `✓ LEG 2 RECAP · COMPLETED`, the `LEG 2 COMPLETED` silo badge, and NEXT moves to Leg 3.
+  - Avi's Notes links the finished Leg 2 recap.
+  - Fix: pinned notes showed the literal `{P}` name placeholder; note text now goes through the player-name helper.
+  - Fix: Demo Mode `SHOW ANSWER` on the Leg 2 recap used the Leg 1 checks; it now uses the open recap's checks.
+  - Fix: on the completed recap, the `▼ MORE` cue and bottom fade covered the bottom of the `COMPLETED` banner. The right-hand recap panel now keeps 60 px of space below the banner (Leg 1 and Leg 2).
+- **Art reused vs. newly generated:** no new art; the recap reuses the notes board and the existing recap screen. No new audio.
+- **Assumptions / decisions logged (please confirm):**
+  1. **Next up:** after the Leg 2 Recap comes the **Hermes Resupply Manifest** interlude with **Formal Risk Review #2**, per Full Game Script Rev 2 p. 38. It is not built yet.
+  2. **Leg 2 recap wording:** the script has no written Leg 2 recap text, so Avi's three recap paragraphs and the two quick checks were written in the style of the Leg 1 recap, using the Leg 2 takeaways (higher voltage and cable heat, state machine, three heat paths and lying sensors, structured diagnosis, inverse-square signal and sky-scan loop, Clue Step 2). Right answers are in positions 3 and 2.
+  3. **`{P}` name-placeholder fix:** pinned notes on the recap board and notes board now show the player's name in place of `{P}`.
+  4. Leg 2 counts as complete only after the recap's two checks are passed, and the recap needs MED done as well as Builds 3–5 (or Demo Mode).
+  5. In Demo Mode the Leg 2 silo footer shows the jumpable `LEG 2 RECAP` button instead of the old progress text (e.g. `LEG 2 · MED INTERLUDE LIVE`). The m18 test runs in Demo Mode, so its footer check was updated to match.
+- **Anything set aside:** None.
+- **Playtest areas for Gerry (iPad landscape):**
+  1. **Main Deck:** finish Build 5 and check the `LEG 2 RECAP ▸` button is the orange next step; before Build 5 check the `AFTER BUILD 5` footer.
+  2. **Leg 2 recap (`#/recap/power`):** read Avi's recap wording, try a wrong answer on each check, then pass both; check the COMPLETED banner is fully visible and not covered by `▼ MORE`, including after scrolling.
+  3. **After the recap:** Main Deck shows `LEG 2 COMPLETED` and NEXT on Leg 3; reopening the recap shows it complete; Avi's Notes links it.
+  4. **Names:** pinned notes show the player's name, not `{P}` (e.g. the Dad three-foot-world note).
+  5. **Leg 1 recap (`#/recap/hab`):** still works and its COMPLETED banner is unobstructed.
+- **Test results:** All 20 Playwright suites (`m1`–`m16`, `m17_build3`, `m18_build4`, `m19_build5`, `m20_leg2recap`) at `1180×820`: **1,194 PASS, 0 FAIL**.

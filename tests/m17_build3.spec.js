@@ -53,7 +53,7 @@ const path = require('node:path');
 
   /* 1. Version & Main Deck Leg 2 Silo */
   const ver = await p.evaluate(() => GH.VERSION);
-  ok('version is BUILD 0.10.0 · v10.0', ver === 'BUILD 0.10.0 · v10.0', ver);
+  ok('version is BUILD 0.10.5 · v10.5', ver === 'BUILD 0.10.5 · v10.5', ver);
   const b3Link = await p.evaluate(() => {
     const a = document.querySelector('[data-leg="power"] a[data-item="b3"]');
     return a ? a.getAttribute('href') : null;

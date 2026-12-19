@@ -21,7 +21,7 @@
  window.addEventListener('hashchange',e=>check(pathOf(e.oldURL),pathOf(e.newURL)));
  window.addEventListener('load',()=>setTimeout(()=>check('',location.hash),600));
  const tilt=i=>[-2.2,1.6,-1,2.4,-1.8,1.1,-2.6,0.8][i%8];
- function note(n,i,pinned){return '<div class="anote '+(n.kind==='clue'?'clue':'take')+(pinned?' pinned':'')+'" data-note="'+n.id+'" style="transform:rotate('+tilt(i)+'deg)"><span class="pin" aria-hidden="true"></span><span class="nk">'+(n.kind==='clue'?'DOESN\u2019T ADD UP':'GOT IT')+'</span><p>'+E(n.text)+'</p></div>'}
+ function note(n,i,pinned){return '<div class="anote '+(n.kind==='clue'?'clue':'take')+(pinned?' pinned':'')+'" data-note="'+n.id+'" style="transform:rotate('+tilt(i)+'deg)"><span class="pin" aria-hidden="true"></span><span class="nk">'+(n.kind==='clue'?'DOESN\u2019T ADD UP':'GOT IT')+'</span><p>'+E(GH.nm(n.text))+'</p></div>'}
  GH.noteHTML=note;
  const legName=id=>{const c=GH_DECK.chapters.find(x=>x.id===id);return c?c.kicker:id};
  /* the board (fifth drawer on the Main Deck, v06 tabbed: ALL / GOT IT / DOESN'T ADD UP / RISK LOG) */
@@ -54,8 +54,8 @@
  GH.screen('recap',{render(stage,args){
   const id=(args&&args[0])||'hab',c=GH_DECK.chapters.find(x=>x.id===id);
   if(!c||!c.recap){location.hash='#/deck';return}
-  const R=c.recap,from=R.from||[id],ready=c.builds.every(GH.buildDone)||(GH.demoOn&&GH.demoOn());
-  if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&!n.at.manual&&(!n.at.build||GH.buildDone(n.at.build))).map(n=>n.id),true);
+  const R=c.recap,from=R.from||[id],ready=(c.builds.every(GH.buildDone)&&(id!=='power'||!GH.medDone||GH.medDone()))||(GH.demoOn&&GH.demoOn());
+  if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&(id==='power'||!n.at.manual)&&(!n.at.build||GH.buildDone(n.at.build)||(GH.demoOn&&GH.demoOn()))).map(n=>n.id),true);
   const pins=GH.notesFiled().filter(n=>from.includes(n.leg));
   const F=GH.frame({id:'recap',kicker:'NOSTOS \u00b7 '+c.kicker,title:R.title,home:false,bar:'<a class="b" href="#/deck/'+id+'">\u25c2 '+E(c.kicker.split(' \u00b7 ')[0])+'</a><span id="prompt"></span><div class="grow"></div><span id="rcgo"></span>'});
   F.body.innerHTML='<div class="rcwrap"><div class="rcboard scrollp" id="rcb">'+pins.map((n,i)=>note(n,i,1)).join('')+'</div><div class="rcpanel scrollp" id="rcp"></div></div>';

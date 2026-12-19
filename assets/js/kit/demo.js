@@ -15,7 +15,7 @@
   location.hash='#/deck';location.reload()};
 
  function habStage(){const h=H().hab;if(!h)return null;const B=GH_HAB.builds[h.b-1];return B&&B.stages[h.s-1]}
- function recapChecks(){const c=(GH_DECK.chapters||[]).find(x=>x.id==='hab');return c&&c.recap?c.recap.checks:[]}
+ function recapChecks(){const leg=((location.hash||'').split('/')[2]||'hab').split('?')[0];const c=(GH_DECK.chapters||[]).find(x=>x.id===leg)||(GH_DECK.chapters||[]).find(x=>x.id==='hab');return c&&c.recap?c.recap.checks:[]}
 
  /* ---------- SHOW ANSWER: highlight the correct choice on the visible quiz / ballpark / recap check ---------- */
  function showAnswer(){

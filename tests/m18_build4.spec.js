@@ -67,7 +67,7 @@ try {
 
   /* 0. Version badge */
   const ver = await p.evaluate(() => (document.querySelector('.ver') || {}).textContent?.trim() || '');
-  ok('version is BUILD 0.10.0 · v10.0', ver === 'BUILD 0.10.0 · v10.0', ver);
+  ok('version is BUILD 0.10.5 · v10.5', ver === 'BUILD 0.10.5 · v10.5', ver);
 
   /* 1. Main Deck unlocks Build 4 when Build 3 is done (and in Demo Mode) */
   await p.evaluate(() => {
@@ -232,7 +232,7 @@ try {
     const foot = document.querySelector('[data-leg="power"] .silo-foot');
     return { done: !!(a && a.classList.contains('done')), foot: foot ? foot.innerText : '' };
   });
-  ok('Main Deck marks Build 4 DONE and shows MED INTERLUDE COMING NEXT', deckDone.done && /MED INTERLUDE/i.test(deckDone.foot), deckDone);
+  ok('Main Deck marks Build 4 DONE and (v10.5, Demo Mode) shows the jumpable LEG 2 RECAP footer', deckDone.done && /LEG 2 RECAP/.test(deckDone.foot), deckDone);
 
   /* 9. Zero banned words across all Build 4 screens */
   const bannedRe = /\b(lesson|lecture|module|class|homework)s?\b/i;

@@ -29,7 +29,7 @@ await wait(400);
 
 /* 1. Version label */
 const ver=await p.evaluate(()=>(document.querySelector('.ver')||{}).textContent||'');
-ok('version is BUILD 0.10.0 · v10.0',/^BUILD 0\.10\.0 · v10\.0/.test(ver),ver);
+ok('version is BUILD 0.10.5 · v10.5',/^BUILD 0\.10\.5 · v10.5/.test(ver),ver);
 
 /* 2. Main Deck: 6 drawers including RISK CARDS + hidden-when-inactive WARNING/CAUTION/MSG lamps */
 await p.evaluate(()=>{
