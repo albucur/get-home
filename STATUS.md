@@ -1,6 +1,28 @@
 # STATUS · GET HOME app
 
-## Docs updated, Thu Dec 17 2026 (ET): no app change
+## Published v0.6 (BUILD 0.6.0 · v06), Fri Dec 18 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.6.0 · v06.
+- **What's live now:** all 7 v06 UI/visual patches (title art shifted up; green Completed labels; tappable and hoverable units everywhere; new top bar with mission patch, WARN / CAUT / MSG lamps and bigger Earth with live light delay; tabbed Notes drawer with RISK LOG; mandatory Origin Stories; KAY chest patch and flag), the Rev 2 Intro and Build 1 content (Mom's reminder on the Message lamp, seam alarm with Dad's "Work the problem", new airlock relay panel, one-at-a-time Trade-off with amber Risk Log card, Stress Test finish, mandatory Comet viewing, REQ-HAB-004 and the Rev 2 Got It Quiz), the approved KAY v2 portraits (smaller Nostos chest patch, small horizontal US flag on the opposite side of her chest, no flag on the thinking pose where her forearm covers it), and the new art assets/art/hab/b1_airlock_relay.jpg.
+- **Test results:** all 14 suites pass (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42, m14 39): 945 checks, 0 failures, 0 console or page errors. Secret scan clean.
+- Archive: archives/site-v06.tar.gz (+ .sha256, verified), also in the bot store. site-v04 dropped, so v05 and v06 remain. Backup of the previous live version kept on a backup/main branch.
+- Known small trade-off: the longest top-bar titles are trimmed with an ellipsis to stay on one line.
+
+## Please test v06 on the iPad (landscape)
+1. Title page: art shifted up, buttons on the black strip, BUILD 0.6.0 · v06 at the bottom.
+2. Top bar: mission patch top-left, the three lamps, bigger Earth with light delay; tap a lamp to mute the alarm.
+3. Main Deck: Completed labels in green. Tap or hover a unit such as kPa in running text.
+4. Play the Intro: Mom's reminder on the white Message lamp; Origin Stories should be mandatory.
+5. Build 1: seam alarm and Dad's "Work the problem"; the airlock relay panel with green INTERLOCK VERIFIED; Trade-off one option at a time, then Compare All Three, then the amber Risk Log card.
+6. Finish Build 1: Stress Test and "All systems nominal."; Comet viewing; REQ-HAB-004 and the Got It Quiz.
+7. Open Notes: tabs ALL, GOT IT, DOESN'T ADD UP, RISK LOG.
+8. KAY: the smaller chest patch and the small US flag on the other side of her chest.
+
+## Waits on Gerry (v06)
+- Playtest of v06 (please-test list above).
+- Go-ahead for the next milestone: Road Mapping / Yohan's Interlude / Build 2 (Build 2 brought up to the Master File is item 8 of the v06 list below). Show a proposal first.
+
+## Earlier: docs updated, Thu Dec 17 2026 (ET): no app change
+, Thu Dec 17 2026 (ET): no app change
 - Live is unchanged: BUILD 0.5.0 · M13. No app code, data or art changed; nothing rebuilt or published.
 - **Content Review is now the Master File:** docs/MASTER-FILE.docx (for Gerry) and docs/MASTER-FILE.md (for bots), revision 3. It folds in the old pending list (retired) and Gerry's decisions of Dec 16–17, with the review loops rerun for each change and the results recorded. New plants 20–30 are in both the Master File and PLANTS.md.
 - v06 patch list set (16 items, below), approved and waiting on Gerry's go.
@@ -39,7 +61,7 @@
 - "Yo" for Yohan in Avi's lines: no natural place in Leg 1; applies from Leg 2.
 - Open questions are in the Master File, section 27. New from revision 3: who was awake for the landing; a launch window for the slow resupply ship; parts counter vs the materials bar; whether the Message lamp lights for Dad's memories; pilot sayings to come.
 
-## Queued for v06 (approved, not built; build only on Gerry's go)
+## Queued for v06 (built and published in v06; item 8, Build 2, moves to the next milestone)
 The list as of Thu Dec 17 2026 (ET). Nothing is built yet. Show a proposal or samples first and wait for his go, since he may bundle more in. The earlier "answers already given from the airlock on" report was an old v04 save in the browser, not a bug.
 1. **Main Deck: "Completed" and its checkmark in green.** The one approved exception to the no-green rule, only for this label and checkmark.
 2. **Every unit tappable or hoverable wherever it appears.** The unit cards already exist (data/units.js).
