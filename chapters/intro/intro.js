@@ -70,7 +70,7 @@
    const h=$('#hp');if(h){h.classList.remove('flick');void h.offsetWidth;h.classList.add('flick');setTimeout(()=>h.classList.remove('flick'),1400)}}
   function onLine(s,idx){const tok=++AUTO.tok;if(GH.audio)GH.audio.stopVoice();
    if(s.t==='k'&&s.kay==='glitch'){SFX('glitch',{vol:.8});glitchFx(idx<=1)}
-   if(s.sfx)SFX(s.sfx);if(s.t==='m')GH.lamps.setMessage(true,'MOM');else if(s.t==='s'&&/Pressure loss alert/i.test(s.x||''))GH.lamps.setMessage(true,'HAB');
+   if(s.sfx)SFX(s.sfx);if(s.t==='m')GH.lamps.setMessage(true,'MOM');else if(s.t==='d')GH.lamps.setMessage(true,'DAD SAYS');else if(s.t==='s'&&/Pressure loss alert/i.test(s.x||''))GH.lamps.setMessage(true,'HAB');
    const id='b'+n+'_'+String(idx).padStart(2,'0'),V=window.GH_VOICE,src=(V&&V.clips[id]&&!(V.named.indexOf(id)>=0&&GH.NAME!==V.name))?V.clips[id]:null; /* clips that say "Avi" are skipped if the player picked another name */
    if(src&&GH.audio&&!GH.muted())GH.audio.voice(src).then(r=>{if(tok!==AUTO.tok)return;schedule(r&&r.ok?500:readMs(s.x))});else schedule(readMs(s.x))}
   function skip(){clearAuto();AUTO.tok++;if(GH.audio)GH.audio.stopVoice()}
@@ -108,9 +108,9 @@
    $('#dial').onclick=()=>{SFX('ok');$('#dial').remove();$('#art').insertAdjacentHTML('beforeend','<div class="i-readout">'+I().PRESSURE+' kPa</div>');finish('gauge')}};
   W.call=()=>{const one=DIST/C,mm=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');st.msg=null;
    $('#wl').innerHTML='<div class="eyebrow">COMMS \u00b7 EARTH LINK</div><svg viewBox="0 0 560 170" class="ldsv big"><circle cx="50" cy="85" r="26" class="mars"/><text class="tk" x="14" y="135">NOSTOS BASE</text><circle cx="510" cy="85" r="22" class="earth"/><text class="tk" x="490" y="135">EARTH</text><line class="beam" x1="80" y1="85" x2="486" y2="85"/><circle class="pulse2" cy="85" r="6" cx="80"/><text class="tk" x="190" y="160">'+Math.round(DIST/1e6)+' MILLION KM TODAY</text></svg>'+
-    '<div class="eyebrow" style="margin:10px 0 6px">YOUR MESSAGE</div><button class="chipbtn" type="button" id="msg">This is '+E(GH.NAME)+'. I\u2019m awake. Everyone else isn\u2019t. Help.</button>'+
+    '<div class="eyebrow" style="margin:10px 0 6px">YOUR MESSAGE</div><button class="chipbtn nextact" type="button" id="msg">This is '+E(GH.NAME)+'. I\u2019m awake. Everyone else isn\u2019t. Help.</button>'+
     '<div class="row" style="margin-top:12px"><button class="b" type="button" id="callb" disabled>CALL EARTH</button></div><div class="pnl" id="cres" style="margin-top:12px"><div class="reads"><span>arrives at earth in</span><b id="arr">\u2014</b><span>earliest reply</span><b id="rep">\u2014</b><span>light delay</span><b>'+(one/60).toFixed(1)+' min each way</b></div></div>';
-   $('#msg').onclick=()=>{st.msg=1;$('#msg').classList.add('on');$('#callb').disabled=false;$('#callb').classList.add('pri')};
+   $('#msg').onclick=()=>{st.msg=1;$('#msg').classList.remove('nextact');$('#msg').classList.add('on');$('#callb').disabled=false;$('#callb').classList.add('pri')};
    $('#callb').onclick=()=>{if(!st.msg||st.done.call)return;SFX('send');$('#arr').textContent=mm(one);$('#rep').textContent=mm(2*one);F.root.querySelector('.pulse2').classList.add('go');st.shown.push({t:'a',x:$('#msg').textContent});st.shown.push({t:'s',x:'SENT \u00b7 ARRIVES AT EARTH IN '+mm(one)+' \u00b7 EARLIEST REPLY '+mm(2*one)});renderLines();finish('call')}};
   W.inventory=()=>{const T=I().ART.tiles,base=GH.state();st.aside=0;
    const items=[['sealant','SEALANT TAPE','4 rolls'],['plate','ALUMINUM PANELS','12 \u00b7 3 mm'],['clamps','CLAMPS','10'],['kevlar','KEVLAR CLOTH','2 m\u00b2'],['cartridge','LiOH CANISTERS','6'],['tool','RIVET TOOL','1']];
@@ -118,9 +118,9 @@
     '<div class="pnl"><div class="eyebrow">PANELS SET ASIDE FOR REPAIRS: <b id="asv">0</b></div><input id="aside" class="rng" type="range" min="0" max="6" step="1" value="0" aria-label="Panels set aside"></div>'+
     '<button class="kaybtn" type="button" id="kayb"><img src="assets/art/kay/kay_neutral.jpg" alt=""><span><b>KAY</b>TAP FOR HER HOLO PANEL</span></button>';
    {const sa=$('#smallart');sa.classList.add('i-invside');[...$('#wl').querySelectorAll(':scope>.pnl,:scope>.kaybtn')].forEach(n=>sa.appendChild(n))}
-   const bars=()=>{$('#ibars').innerHTML=GH.bars(base,st.aside?{mat:st.aside}:null,{time:'TIME \u00b7 SOLS',mat:'MATERIALS \u00b7 PANELS'})};bars();
+   const bars=()=>{$('#ibars').innerHTML=GH.bars(base,st.aside?{mat:st.aside}:null,{time:'SOLS ELAPSED',mat:'PARTS'})};bars();
    $('#aside').oninput=e=>{st.aside=+e.target.value;$('#asv').textContent=st.aside;bars();if(st.pending==='setaside'&&st.aside>0)finish('setaside')};
-   $('#kayb').onclick=()=>{PW_SCX.mathTool('sol');st.holoOpened=1;const iv=setInterval(()=>{if(!document.getElementById('sc-tool')){clearInterval(iv);if(st.pending==='holo')finish('holo')}},200);st.timers.push(iv)}};
+   $('#kayb').onclick=()=>{$('#kayb').classList.remove('nextact');PW_SCX.mathTool('sol');st.holoOpened=1;const iv=setInterval(()=>{if(!document.getElementById('sc-tool')){clearInterval(iv);if(st.pending==='holo')finish('holo')}},200);st.timers.push(iv)}};
   W.tape=()=>{let p=I().PRESSURE,lo=999,hi=-1,sealed=false;const art=$('#art');
    art.insertAdjacentHTML('beforeend','<svg class="tape" viewBox="0 0 566 318"><rect class="band" x="0" y="146" width="566" height="44"/><rect class="tp" x="0" y="155" width="0" height="26" rx="3"/></svg>');
    $('#wl').innerHTML='<div class="pnl i-press"><div class="eyebrow">CABIN PRESSURE</div><div class="pv" id="pv"></div><div class="mono" id="prate">FALLING ABOUT 2 kPa A MINUTE</div></div>';
@@ -145,9 +145,9 @@
    if(st.i>=beat.steps.length){if(n<B.length)location.hash='#/intro/'+(n+1);return}
    const s=beat.steps[st.i++];
    if(s.chips){$('#next').disabled=true;GH.instr($('#prompt'),'PICK A REPLY',true);st.pending='chips';
-    $('#chips').innerHTML=s.chips.map((c,k)=>'<button class="chipbtn" type="button" data-c="'+k+'">'+E(c)+'</button>').join('');
+    $('#chips').innerHTML=s.chips.map((c,k)=>'<button class="chipbtn nextact" type="button" data-c="'+k+'">'+E(c)+'</button>').join('');
     F.root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.shown.push({t:'a',x:s.chips[+b.dataset.c]});$('#chips').innerHTML='';st.pending=null;GH.instr($('#prompt'),'',false);$('#next').disabled=false;renderLines();next()});hk();return}
-   if(s.act){st.pending=s.act;$('#next').disabled=true;GH.instr($('#prompt'),s.p||'',true);if(W[s.act]&&s.act!==beat.widget)W[s.act]();if(st.done[s.act]){finish(s.act)}hk();return}
+   if(s.act){st.pending=s.act;$('#next').disabled=true;GH.instr($('#prompt'),s.p||'',true);if(s.act==='holo'&&$('#kayb'))$('#kayb').classList.add('nextact');if(W[s.act]&&s.act!==beat.widget)W[s.act]();if(st.done[s.act]){finish(s.act)}hk();return}
    st.shown.push(s);if(s.kay)setKay(s.kay);renderLines();onLine(s,st.i-1);
    if(st.i>=beat.steps.length)$('#next').textContent=n<B.length?'NEXT \u203a':'NEXT \u203a';
   }

@@ -1,7 +1,7 @@
 /* GET HOME · INTRO (M2 + v06 Rev 2 updates). Ten beats, Sol 1 morning.
    Step types: {t:'a'|'k'|'c'|'s'|'m'|'d'|'n', x} = a line (player, KAY, caption, screen, Mom recorded, Dad says, nominal);
    {P} = player name (GH.NAME, default Avi); {act:'<widget action>', p:'prompt'} = player action; {chips:[...]} = reply choices. */
-window.GH_INTRO={status:'v06',
+window.GH_INTRO={status:'v07a',
  ART:{pod:'assets/art/intro/t_pod_pov_v2.jpg',pods:'assets/art/intro/t_pods_v2.jpg',panel:'assets/art/intro/pose_panel.jpg',meet:'assets/art/intro/t_kay_meet_v3.jpg',
   gauge:'assets/art/intro/t_gauge.jpg',window:'assets/art/intro/t_window_avram_v2.jpg',seam:'assets/art/intro/t_seam_v2.jpg',
   tiles:{sealant:'assets/art/intro/tile_sealant.jpg',plate:'assets/art/intro/tile_plate.jpg',clamps:'assets/art/intro/tile_clamps.jpg',kevlar:'assets/art/intro/tile_kevlar.jpg',cartridge:'assets/art/intro/tile_cartridge.jpg',tool:'assets/art/intro/tile_tool.jpg'}},
@@ -15,7 +15,8 @@ window.GH_INTRO={status:'v06',
   {t:'a',x:'Mom? Dad? ... KAY?'},
   {t:'c',x:'KAY\u2019s emitter stays dark. Nobody answers.'},
   {t:'m',x:'Time to stretch your legs and drink a full glass of water! Do not slouch over your drum pad!'},
-  {t:'a',x:'We literally just crashed on Mars and the calendar wants me to stretch.'}]},
+  {t:'a',x:'We literally just crashed on Mars and the calendar wants me to stretch.'},
+  {t:'c',x:'The scheduler scrambled its clock during landing.'}]},
  {n:3,id:'pods',name:'The pods',art:'pods',widget:'pods',steps:[
   {t:'c',x:'Three pods glow amber — Mom (Commander), Dad (Pilot), and the Surgeon. The fourth, his, hangs open and empty.'},
   {act:'pods',p:'TAP EACH SLEEPING POD TO READ IT.'},
@@ -46,7 +47,7 @@ window.GH_INTRO={status:'v06',
   {t:'k',x:'So. {P}, fourteen, the Commander\u2019s son. Filed. You weren\u2019t due for another nine hours.',kay:'neutral'},
   {t:'k',x:'Telemetry reports cabin pressure at ninety-eight kilopascals. Don\u2019t believe me. There\u2019s a brass dial by the hatch.',kay:'neutral'},
   {act:'gauge',p:'TAP THE DIAL BY THE HATCH TO READ IT.'},
-  {t:'a',x:'Eighty-eight kPa, not ninety-eight.'},
+  {t:'a',x:'Eighty-eight kPa, not ninety-eight. And it looks like it\u2019s shrinking slowly.'},
   {t:'k',x:'Landing surge tripped the primary transducer offset. Good catch. Eighty-eight kPa is breathable, and you\u2019ll be checking me a lot.',kay:'approve'}]},
  {n:6,id:'pods2',name:'The pods, with KAY',art:'pods',steps:[
   {t:'a',x:'Why are Mom, Dad, and the Surgeon back in the pods? Weren\u2019t Mom and Dad awake for landing?'},

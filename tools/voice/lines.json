@@ -1,15 +1,5 @@
 [
  {
-  "id": "b2_00",
-  "beat": 2,
-  "step": 0,
-  "who": "c",
-  "speaker": "Narrator",
-  "text": "Sound: a muffled alarm. A thud through the wall.",
-  "say": "A muffled alarm. A thud through the wall.",
-  "named": false
- },
- {
   "id": "b2_02",
   "beat": 2,
   "step": 2,
@@ -45,8 +35,8 @@
   "step": 5,
   "who": "mom",
   "speaker": "Mom (recorded)",
-  "text": "SCHEDULER · MOM (RECORDED): Remember to stretch. You’ll thank me when you’re older.",
-  "say": "Remember to stretch. You’ll thank me when you’re older.",
+  "text": "Time to stretch your legs and drink a full glass of water! Do not slouch over your drum pad!",
+  "say": "Time to stretch your legs and drink a full glass of water! Do not slouch over your drum pad!",
   "named": false
  },
  {
@@ -55,8 +45,18 @@
   "step": 6,
   "who": "a",
   "speaker": "Avi",
-  "text": "I’m already older, Mom.",
-  "say": "I’m already older, Mom.",
+  "text": "We literally just crashed on Mars and the calendar wants me to stretch.",
+  "say": "We literally just crashed on Mars and the calendar wants me to stretch.",
+  "named": false
+ },
+ {
+  "id": "b2_07",
+  "beat": 2,
+  "step": 7,
+  "who": "c",
+  "speaker": "Narrator",
+  "text": "The scheduler scrambled its clock during landing.",
+  "say": "The scheduler scrambled its clock during landing.",
   "named": false
  },
  {
@@ -65,8 +65,8 @@
   "step": 0,
   "who": "c",
   "speaker": "Narrator",
-  "text": "Three pods glow amber. The fourth, his, hangs open and empty.",
-  "say": "Three pods glow amber. The fourth, his, hangs open and empty.",
+  "text": "Three pods glow amber — Mom (Commander), Dad (Pilot), and the Surgeon. The fourth, his, hangs open and empty.",
+  "say": "Three pods glow amber — Mom (Commander), Dad (Pilot), and the Surgeon. The fourth, his, hangs open and empty.",
   "named": false
  },
  {
@@ -135,8 +135,8 @@
   "step": 4,
   "who": "c",
   "speaker": "Narrator",
-  "text": "Click. The emitter by the hatch flickers blue.",
-  "say": "Click. The emitter by the hatch flickers blue.",
+  "text": "Click. Auxiliary lighting bus shifts to steady green, and the emitter by the hatch flickers blue.",
+  "say": "Auxiliary lighting bus shifts to steady green, and the emitter by the hatch flickers blue.",
   "named": false
  },
  {
@@ -145,8 +145,8 @@
   "step": 5,
   "who": "s",
   "speaker": "Hab system",
-  "text": "KAY CORE: POWER RESTORED",
-  "say": "Kay core: power restored",
+  "text": "KAY CORE: POWER RESTORED · AUXILIARY BUS STEADY GREEN",
+  "say": "Kay core: power restored, auxiliary bus steady green",
   "named": false
  },
  {
@@ -255,8 +255,8 @@
   "step": 11,
   "who": "a",
   "speaker": "Avi",
-  "text": "I’m {P}. I’m fourteen, and the Commander is my mom.",
-  "say": "I’m Avi. I’m fourteen, and the Commander is my mom.",
+  "text": "I’m {P}, fourteen, Commander’s son, junior passenger. Wait — why did Houston make you look like a teenager?",
+  "say": "I’m Avi, fourteen, Commander’s son, junior passenger. Wait — why did Houston make you look like a teenager?",
   "named": true
  },
  {
@@ -265,9 +265,9 @@
   "step": 12,
   "who": "k",
   "speaker": "KAY",
-  "text": "So. {P}, fourteen, the Commander’s son. Filed.",
-  "say": "So. Avi, fourteen, the Commander’s son. Filed.",
-  "named": true
+  "text": "The crew-morale spec pairs junior passengers with a peer-age interface. Feel free to file a complaint with Houston.",
+  "say": "The crew-morale spec pairs junior passengers with a peer-age interface. Feel free to file a complaint with Houston.",
+  "named": false
  },
  {
   "id": "b5_13",
@@ -275,9 +275,9 @@
   "step": 13,
   "who": "k",
   "speaker": "KAY",
-  "text": "You weren’t due for another nine hours. Something hit us during the landing.",
-  "say": "You weren’t due for another nine hours. Something hit us during the landing.",
-  "named": false
+  "text": "So. {P}, fourteen, the Commander’s son. Filed. You weren’t due for another nine hours.",
+  "say": "So. Avi, fourteen, the Commander’s son. Filed. You weren’t due for another nine hours.",
+  "named": true
  },
  {
   "id": "b5_14",
@@ -285,8 +285,8 @@
   "step": 14,
   "who": "k",
   "speaker": "KAY",
-  "text": "Cabin pressure: ninety-eight kilopascals. Don’t believe me. There’s a dial by the hatch.",
-  "say": "Cabin pressure: ninety-eight kilopascals. Don’t believe me. There’s a dial by the hatch.",
+  "text": "Telemetry reports cabin pressure at ninety-eight kilopascals. Don’t believe me. There’s a brass dial by the hatch.",
+  "say": "Telemetry reports cabin pressure at ninety-eight kilopascals. Don’t believe me. There’s a brass dial by the hatch.",
   "named": false
  },
  {
@@ -295,8 +295,8 @@
   "step": 16,
   "who": "a",
   "speaker": "Avi",
-  "text": "Eighty-eight.",
-  "say": "Eighty eight.",
+  "text": "Eighty-eight kPa, not ninety-eight. And it looks like it’s shrinking slowly.",
+  "say": "Eighty-eight kilopascals, not ninety-eight. And it looks like it’s shrinking slowly.",
   "named": false
  },
  {
@@ -305,24 +305,34 @@
   "step": 17,
   "who": "k",
   "speaker": "KAY",
-  "text": "Good. You’ll be doing that a lot.",
-  "say": "Good. You’ll be doing that a lot.",
+  "text": "Landing surge tripped the primary transducer offset. Good catch. Eighty-eight kPa is breathable, and you’ll be checking me a lot.",
+  "say": "Landing surge tripped the primary transducer offset. Good catch. Eighty-eight kilopascals is breathable, and you’ll be checking me a lot.",
   "named": false
  },
  {
   "id": "b6_00",
   "beat": 6,
   "step": 0,
-  "who": "k",
-  "speaker": "KAY",
-  "text": "They’re alive. Asleep, and holding. The landing interrupted their revival.",
-  "say": "They’re alive. Asleep, and holding. The landing interrupted their revival.",
+  "who": "a",
+  "speaker": "Avi",
+  "text": "Why are Mom, Dad, and the Surgeon back in the pods? Weren’t Mom and Dad awake for landing?",
+  "say": "Why are Mom, Dad, and the Surgeon back in the pods? Weren’t Mom and Dad awake for landing?",
   "named": false
  },
  {
   "id": "b6_01",
   "beat": 6,
   "step": 1,
+  "who": "k",
+  "speaker": "KAY",
+  "text": "The Commander and Pilot were woken for entry, descent, and landing. When Kestrel hit harder than spec, the medical pods pulled them straight back into safe-hold — while your pod’s latch popped early.",
+  "say": "The Commander and Pilot were woken for entry, descent, and landing. When Kestrel hit harder than spec, the medical pods pulled them straight back into safe-hold — while your pod’s latch popped early.",
+  "named": false
+ },
+ {
+  "id": "b6_02",
+  "beat": 6,
+  "step": 2,
   "who": "a",
   "speaker": "Avi",
   "text": "So wake them up.",
@@ -330,9 +340,9 @@
   "named": false
  },
  {
-  "id": "b6_02",
+  "id": "b6_03",
   "beat": 6,
-  "step": 2,
+  "step": 3,
   "who": "k",
   "speaker": "KAY",
   "text": "The revival gear is wrecked. Waking them without it could kill them.",
@@ -340,9 +350,9 @@
   "named": false
  },
  {
-  "id": "b6_03",
+  "id": "b6_04",
   "beat": 6,
-  "step": 3,
+  "step": 4,
   "who": "a",
   "speaker": "Avi",
   "text": "Then what?",
@@ -350,33 +360,23 @@
   "named": false
  },
  {
-  "id": "b6_04",
-  "beat": 6,
-  "step": 4,
-  "who": "k",
-  "speaker": "KAY",
-  "text": "Then we get all four of you home. The Argo is still up in orbit, waiting for us. The ride up to it is outside.",
-  "say": "Then we get all four of you home. The Argo is still up in orbit, waiting for us. The ride up to it is outside.",
-  "named": false
- },
- {
   "id": "b6_05",
   "beat": 6,
   "step": 5,
-  "who": "a",
-  "speaker": "Avi",
-  "text": "Argo. Like Jason and the Argonauts?",
-  "say": "Argo. Like Jason and the Argonauts?",
+  "who": "k",
+  "speaker": "KAY",
+  "text": "Then we get all four of you home. The Argo is waiting in orbit. The ride up to it is outside.",
+  "say": "Then we get all four of you home. The Argo is waiting in orbit. The ride up to it is outside.",
   "named": false
  },
  {
   "id": "b6_06",
   "beat": 6,
   "step": 6,
-  "who": "k",
-  "speaker": "KAY",
-  "text": "Same name. Jason sailed out, grabbed his prize, and sailed home.",
-  "say": "Same name. Jason sailed out, grabbed his prize, and sailed home.",
+  "who": "a",
+  "speaker": "Avi",
+  "text": "Argo. Like Jason and the Argonauts and the Golden Fleece?",
+  "say": "Argo. Like Jason and the Argonauts and the Golden Fleece?",
   "named": false
  },
  {
@@ -475,8 +475,8 @@
   "step": 0,
   "who": "k",
   "speaker": "KAY",
-  "text": "Here’s what we have. Spare parts, scrap, and time, counted in sols.",
-  "say": "Here’s what we have. Spare parts, scrap, and time, counted in sols.",
+  "text": "We haven’t really looked at everything we have, but here’s what’s on your workbench now.",
+  "say": "We haven’t really looked at everything we have, but here’s what’s on your workbench now.",
   "named": false
  },
  {
@@ -485,8 +485,8 @@
   "step": 1,
   "who": "k",
   "speaker": "KAY",
-  "text": "Every fix will spend some of both. Keep an eye on these two bars.",
-  "say": "Every fix will spend some of both. Keep an eye on these two bars.",
+  "text": "Everything costs parts and time, counted in sols. Keep an eye on these two bars.",
+  "say": "Everything costs parts and time, counted in sols. Keep an eye on these two bars.",
   "named": false
  },
  {
@@ -516,23 +516,33 @@
   "who": "c",
   "speaker": "Narrator",
   "text": "A hiss. Frost creeps along a seam that runs the length of the wall. The needle starts to sink.",
-  "say": "A hiss. Frost creeps along a seam that runs the length of the wall. The needle starts to sink.",
+  "say": "Frost creeps along a seam that runs the length of the wall. The needle starts to sink.",
   "named": false
  },
  {
   "id": "b10_01",
   "beat": 10,
   "step": 1,
-  "who": "k",
-  "speaker": "KAY",
-  "text": "That’s the hab leaking. About two kilopascals a minute. In about twenty minutes the air in here is as thin as Everest base camp.",
-  "say": "That’s the hab leaking. About two kilopascals a minute. In about twenty minutes the air in here is as thin as Everest base camp.",
+  "who": "s",
+  "speaker": "Hab system",
+  "text": "Pressure loss alert. Two kilopascals per minute.",
+  "say": "Pressure loss alert. Two kilopascals per minute.",
   "named": false
  },
  {
   "id": "b10_02",
   "beat": 10,
   "step": 2,
+  "who": "k",
+  "speaker": "KAY",
+  "text": "In about twenty minutes the air in here is as thin as Everest base camp. Mute the siren if you want to think, but the red lamp stays lit until the seam holds.",
+  "say": "In about twenty minutes the air in here is as thin as Everest base camp. Mute the siren if you want to think, but the red lamp stays lit until the seam holds.",
+  "named": false
+ },
+ {
+  "id": "b10_03",
+  "beat": 10,
+  "step": 3,
   "who": "a",
   "speaker": "Avi",
   "text": "Cool. Cool cool cool.",
@@ -540,9 +550,9 @@
   "named": false
  },
  {
-  "id": "b10_05",
+  "id": "b10_06",
   "beat": 10,
-  "step": 5,
+  "step": 6,
   "who": "k",
   "speaker": "KAY",
   "text": "Tape. It buys us hours, not sols.",
@@ -550,9 +560,9 @@
   "named": false
  },
  {
-  "id": "b10_06",
+  "id": "b10_07",
   "beat": 10,
-  "step": 6,
+  "step": 7,
   "who": "k",
   "speaker": "KAY",
   "text": "Before you touch anything else. The wall split along its length, not around it. Tell me why.",

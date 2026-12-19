@@ -1,13 +1,13 @@
 /* Kit screen content. All words here; screens in assets/js/kit/*.js only lay them out.
    Numbers marked DEMO are game state picked for this demo (no canon inventory exists yet). Facts are from the approved plan or the cards. */
-window.GH_BUDGET={time:{label:'SOLS TO DEPARTURE',max:480,now:478},mat:{label:'ALUMINUM PANELS',max:12,now:12} /* DEMO starting stock */};
+window.GH_BUDGET={time:{label:'SOLS ELAPSED',max:480,now:1,up:true},mat:{label:'PARTS',max:20,now:20}};
 
 /* Trade-off: build 1 design choice (from the approved build 1 plan: DESIGNS and BUDGET tables) */
 window.GH_TRADEOFF={id:'b1-patch',title:'Seal the seam: pick a design',
  ask:'Three ways to make the hab hold air again. Each one costs something you will need later. Pick one.',
  kay:'No right answer here, only trade-offs. Read the risk line twice. A leak that is unlikely per sol is likely over five hundred.',
  options:[
-  {k:'A',name:'Doubler at Earth pressure',what:'Cut a round hole around the tear, bond in a new 3 mm panel with a 1 mm doubler ring.',time:2,mat:3,air:'121 kg of air to hold',risk:'Leak chance 1 in 2,000 per sol: about 22% over 500 sols',later:'Three panels gone from the pool the fuel tanks draw on.',sev:''},
+  {k:'A',name:'Doubler at Earth pressure',what:'Cut a round hole around the tear, bond in a new 3 mm panel with a 1 mm doubler ring.',time:3,mat:3,air:'121 kg of air to hold',risk:'Leak chance 1 in 2,000 per sol: about 22% over 500 sols',later:'Three panels gone from the pool the fuel tanks draw on.',sev:''},
   {k:'B',name:'Spherical liner',what:'Inflate the spare spherical refuge liner inside the damaged section and live in it.',time:4,mat:0,air:'Less living space',risk:'Leak chance 1 in 1,000 per sol: about 39% over 500 sols',later:'The liner was the storm shelter, so the dust storm in build 3 costs more.',sev:'warn'},
   {k:'C',name:'Exploration atmosphere',what:'Drop to 56.5 kPa with 34% oxygen, NASA\u2019s recommended exploration atmosphere. Thin sealing panel.',time:1.5,mat:1,air:'68 kg of air to hold',risk:'Leak chance 1 in 500 per sol: about 63% over 500 sols, but each leak is smaller. Fire risk goes up.',later:'Cheapest now. The fire risk follows you to launch day.',sev:'warn'}],
  after:{A:'Heavy, but solid. You just spent three panels you can\u2019t make here. Write that down.',B:'Clever reuse. Now we need a new plan for the storm.',C:'Cheapest today. Every spark in this hab just got more dangerous. I\u2019ll be watching the wiring.'}};

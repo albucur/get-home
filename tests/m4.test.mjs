@@ -30,7 +30,7 @@ for(const [W,H,tag] of [[1180,820,'ipad'],[1180,740,'safari']]){
  const p=await page(W,H);
  /* title */
  await fills(p,tag+' title',W,H);await strip(p,tag+' title');ok(tag+' title: no Demo',!/demo/i.test(await words(p)));ok(tag+' title: Main Deck button',/MAIN DECK/.test(await words(p)));
- ok(tag+' title: version 0.6.0',await p.evaluate(()=>/BUILD 0\.6\.0/.test(document.querySelector('.ver').textContent)));
+ ok(tag+' title: version 0.7.0',await p.evaluate(()=>/BUILD 0\.7\.0/.test(document.querySelector('.ver').textContent)));
  if(tag==='ipad')await shot(p,'01-title.png');if(tag==='safari')await shot(p,'01b-title-safari-toolbar.png');
  /* intro beat 2: big art, scroller, header count */
  await go(p,'#/intro/2',900);await fills(p,tag+' intro2',W,H);await strip(p,tag+' intro2');
@@ -56,7 +56,7 @@ for(const [W,H,tag] of [[1180,820,'ipad'],[1180,740,'safari']]){
  /* kit pick-a-design */
  await go(p,'#/tradeoff',800);const ta=await box(p,'[data-screen=tradeoff] .art');ok(tag+' pick a design: art 640x480',ta&&ta.w===640&&ta.h===480,ta);await spill(p,tag+' pick a design',W,H);if(tag==='ipad')await shot(p,'06-pick-a-design.png');
  /* Evening Stream */
- await go(p,'#/hab/1/10',900);const ew=await words(p);ok(tag+' evening stream: renamed',/EVENING STREAM/i.test(ew)&&!/watch before tomorrow/i.test(ew));
+ await go(p,'#/hab/1/11',900);const ew=await words(p);ok(tag+' evening stream: renamed',/EVENING STREAM/i.test(ew)&&!/watch before tomorrow/i.test(ew));
  const ea=await box(p,'.h-left .h-art');ok(tag+' evening stream: art large',ea&&ea.h>=500,ea);await spill(p,tag+' evening',W,H);if(tag==='ipad')await shot(p,'07-evening-stream.png');
  /* overlays: card and pop-up keep MAIN DECK on top, and have the big CLOSE */
  await p.evaluate(()=>PW_SC_ORDER.forEach(n=>PW_STORE.done(n)));await go(p,'#/code',700);

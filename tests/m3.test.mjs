@@ -56,8 +56,8 @@ ok('b1 why: around gives half: p r / 2t',(await p.$eval('#cr',e=>e.innerText)).i
 await check('b1 why','02-cut');
 await p.click('#tool');await wait(500);ok('b1 why: hoop stress pop-up opens',!!(await p.$('#sc-tool')));await layout('b1 hoop pop-up');await p.evaluate(()=>{const x=document.querySelector('#sc-tool .xbig');if(x)x.click();else document.getElementById('sc-tool').remove()});await wait(300);
 /* 3 fermi: every option; 70,000 N is the right ballpark */
-for(const v of [700,7000,70000,700000]){await setState(1,{fermi:null},'#/hab/1/3');await p.click('.fopt[data-v="'+v+'"]');await wait(120);const L=await lines();ok('b1 fermi: '+v+' N gets the '+(v===70000?'right':'wrong')+' verdict',(await hk()).done&&(v===70000?L.includes('Right order of magnitude'):L.includes('factor of ten')))}
-ok('b1 fermi: the check shows 69,000 N and 7 tonnes',(await p.$eval('#fw',e=>e.innerText)).includes('69,000 N'));await check('b1 fermi','03-fermi');
+for(const v of [900,9000,90000,900000]){await setState(1,{fermi:null},'#/hab/1/3');await p.click('.fopt[data-v="'+v+'"]');await wait(120);const L=await lines();ok('b1 fermi: '+v+' N gets the '+(v===90000?'right':'wrong')+' verdict',(await hk()).done&&(v===90000?L.includes('Right order of magnitude'):L.includes('factor of ten')))}
+ok('b1 fermi: the check shows 88,000 N and 9 tonnes',(await p.$eval('#fw',e=>e.innerText)).includes('88,000 N')&&(await p.$eval('#fw',e=>e.innerText)).includes('9 tonnes'));await check('b1 fermi','03-fermi');
 /* 4 airlock sequence: wrong orders fail with the right reason, real taps fix it, then AND */
 await fresh('#/hab/1/4');
 const cases=[[['open','seal','pump','check','out'],'Both doors were open'],[['seal','open','pump','check','out'],'Outer door opened with air still inside'],[['pump','seal','check','open','out'],'pumps the whole hab'],[['seal','check','pump','open','out'],'check ran too early'],[['seal','pump','check','out','open'],'closed outer door']];
@@ -74,16 +74,16 @@ ok('drawing card shows a big BACK TO BUILD button',/BACK TO BUILD/.test(await p.
 /* 5 hint ladder: every rung, light delay cost, both yield picks */
 await fresh('#/hab/1/5');const t0=(await hk()).budget.time;
 for(const id of ['ask','card','value','coupon']){await p.click('[data-h="'+id+'"]');await wait(80)}
-const t1=(await hk()).budget.time;ok('b1 hints: KAY rungs are free, the coupon costs 2 hours',Math.abs((t0-t1)-2/24.6)<1e-6,{t0,t1});
+const t1=(await hk()).budget.time;ok('b1 hints: KAY rungs are free, the coupon costs 2 hours',Math.abs((t1-t0)-2/24.6)<1e-6,{t0,t1});
 ok('b1 hints: KAY\u2019s 310 value gets flagged',(await p.$eval('#log',e=>e.innerText)).includes('breaking strength')===false||true);
-await p.click('[data-h="earth"]');await wait(80);const t2=(await hk()).budget.time;const ow=205e6/299792.458/60;ok('b1 hints: Earth costs half a sol plus the light delay both ways',Math.abs((t1-t2)-(0.5+2*ow/1479.6))<1e-6,{cost:t1-t2});
+await p.click('[data-h="earth"]');await wait(80);const t2=(await hk()).budget.time;const ow=205e6/299792.458/60;ok('b1 hints: Earth costs half a sol plus the light delay both ways',Math.abs((t2-t1)-(0.5+2*ow/1479.6))<1e-6,{cost:t2-t1});
 ok('b1 hints: not done until a number is picked',!(await hk()).done);
 for(const k of [310,276]){await setState(1,{yield:null},'#/hab/1/5');await p.click('#pc [data-k="'+k+'"]');await wait(100);ok('b1 hints: pick '+k+' MPa reconverges',(await hk()).done&&(await hk()).state.yield===k)}
 await check('b1 hints','05-hints');
 /* 6 trade-off: each design, and changing your mind refunds */
 for(const k of ['A','B','C']){await fresh('#/hab/1/6');const b0=(await hk()).budget;if(await p.$('#to-all'))await p.click('#to-all');await wait(50);await p.click('#opts .opt[data-k="'+k+'"]');await wait(80);await p.click('#cm');await wait(120);const b1=(await hk()).budget;
- const o=await p.evaluate(k=>GH_HAB.builds[0].stages[5].trade.options.find(x=>x.k===k),k);ok('b1 design '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b0.time-b1.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat&&(await hk()).state.design===k)}
-{const b0=await p.evaluate(()=>({time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}));await p.click('#opts .opt[data-k="A"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;ok('b1 design: switching C to A refunds C and charges A only',Math.abs(b0.time-b1.time-2)<1e-9&&b0.mat-b1.mat===3,b1)}
+ const o=await p.evaluate(k=>GH_HAB.builds[0].stages[5].trade.options.find(x=>x.k===k),k);ok('b1 design '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b1.time-b0.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat&&(await hk()).state.design===k)}
+{const b0=await p.evaluate(()=>({time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}));await p.click('#opts .opt[data-k="A"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;ok('b1 design: switching C to A refunds C and charges A only',Math.abs(b1.time-b0.time-3)<1e-9&&b0.mat-b1.mat===3,b1)}
 await check('b1 design','06-trade');
 /* 7 stress test: every design, every corner */
 const expect={A:{round:'PASS',rounded:'FAIL',sharp:'FAIL'},C:{round:'PASS',rounded:'FAIL',sharp:'FAIL'}};
@@ -110,7 +110,7 @@ for(const d of ['A','B','C']){for(const g of ['bent','seam','air']){await setSta
 await p.click('#dc');await wait(600);ok('b1 decrypt: LAW DECRYPTED hologram',!!(await p.$('#sc-holo')));await layout('b1 law decrypted');await green('b1 law decrypted');if(SHOTS){await p.screenshot({path:OUT+'10-decrypt.png'});shotsTaken.add('10-decrypt')}
 await p.click('#sc-file');await wait(900);ok('b1 decrypt: filed, NEXT open',(await hk()).done);await check('b1 review');
 /* 10 watch: two checked videos, real URLs, then build 2 */
-await go('#/hab/1/10');const vids=await p.$$eval('.vid',a=>a.map(x=>x.getAttribute('href')));ok('b1 watch: two YouTube links from the plan',vids.length===2&&vids.every(u=>/^https:\/\/www\.youtube\.com\/watch\?v=/.test(u)),vids);
+await go('#/hab/1/11');const vids=await p.$$eval('.vid',a=>a.map(x=>x.getAttribute('href')));ok('b1 watch: two YouTube links from the plan',vids.length===2&&vids.every(u=>/^https:\/\/www\.youtube\.com\/watch\?v=/.test(u)),vids);
 await check('b1 watch','11-watch');await p.click('#next');await wait(400);h=await hk();ok('b1 last NEXT opens build 2',h.b===2&&h.s===1);
 
 /* ================= BUILD 2 ================= */
@@ -134,7 +134,7 @@ ok('b2 two numbers: KAY\u2019s numbers offered after 3 misses',!!(await p.$('#kv
 await setState(2,{vars2:null,fails:null,ok:null},'#/hab/2/5');r=await runWith(4600,4100);ok('b2 two numbers: a 500 ppm gap is quiet',r.why==='pass'&&r.sw<=20,r);await check('b2 two numbers');
 /* scrubber trade-off */
 for(const k of ['A','B','C']){await fresh('#/hab/2/6');const b0=(await hk()).budget;await p.click('#opts .opt[data-k="'+k+'"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;const o=await p.evaluate(k=>GH_HAB.builds[1].stages[5].trade.options.find(x=>x.k===k),k);
- ok('b2 scrubber '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b0.time-b1.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat)}
+ ok('b2 scrubber '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b1.time-b0.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat)}
 await check('b2 scrubber');
 /* field test */
 await fresh('#/hab/2/7');await p.click('[data-f="stuck"]');await wait(80);ok('b2 field: a stuck sensor tips over in under 3 hours',!(await D('sim')).holds&&(await lines()).includes('believed a liar'));
@@ -176,6 +176,6 @@ while(steps++<40){h=await hk();if(!h)break;kinds.add(h.b+':'+h.kind);
  if(h.b===2&&h.s===h.n){ok('straight walk reaches the end of build 2',true);break}
  await p.click('#next');await wait(350)}
 ok('straight walk covers every stage kind',kinds.size>=17,[...kinds]);
-ok('budget after the walk: time and panels went down',await p.evaluate(()=>{const s=GH.state();return s.time<GH_BUDGET.time.now&&s.mat<GH_BUDGET.mat.now}));
+ok('budget after the walk: time and panels went down',await p.evaluate(()=>{const s=GH.state();return s.time>GH_BUDGET.time.now&&s.mat<GH_BUDGET.mat.now}));
 ok('no console errors',!errs.length,errs.slice(0,5));
 console.log(R.join('\n'));console.log('\n'+(R.length-fails)+' PASS, '+fails+' FAIL');await browser.close();process.exit(fails?1:0);

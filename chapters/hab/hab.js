@@ -3,7 +3,7 @@
    Test hook: GH_HOOKS.hab = {b, s, n, kind, done, state, next(), back(), do:{...stage actions}}. */
 (function(){
  const E=GH.esc,KEY='gh.hab',C=299792.458,SOLMIN=1479.6;
- const LAB={time:'TIME \u00b7 SOLS',mat:'MATERIALS \u00b7 PANELS'};
+ const LAB={time:'SOLS ELAPSED',mat:'PARTS'};
  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
  const store=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
  const fmt=v=>Number(v).toLocaleString('en-US');
@@ -49,7 +49,7 @@
   function layout(leftHTML,rightHTML,o){o=o||{};const L='<div class="h-lines" id="hl"></div>';
    F.body.innerHTML=o.linesLeft?'<div class="h-left'+(o.wide?' wide':'')+'">'+leftHTML+L+'</div><div class="h-right">'+(o.bars?bars():'')+(rightHTML||'')+'</div>'
     :'<div class="h-left'+(o.wide?' wide':'')+'">'+leftHTML+'</div><div class="h-right">'+(o.bars?bars():'')+(o.rtop||'')+L+(rightHTML||'')+'</div>'}
-  function chips(id,opts,cur,label){return '<div class="h-chips" id="'+id+'">'+(label?'<div class="eyebrow">'+E(label)+'</div>':'')+opts.map(o=>'<button class="chipbtn'+(String(cur)===String(o.k)?' on':'')+'" type="button" data-k="'+E(String(o.k))+'"'+(cur!=null?' disabled':'')+'>'+E(o.x)+'</button>').join('')+'</div>'}
+  function chips(id,opts,cur,label){return '<div class="h-chips" id="'+id+'">'+(label?'<div class="eyebrow">'+E(label)+'</div>':'')+opts.map(o=>'<button class="chipbtn'+(String(cur)===String(o.k)?' on':'')+(cur==null?' nextact':'')+'" type="button" data-k="'+E(String(o.k))+'"'+(cur!=null?' disabled':'')+'>'+E(o.x)+'</button>').join('')+'</div>'}
   function hk(){GH.hook('hab',{b:bn,s:sn,n:N,kind:S.kind,id:S.id,done,get state(){return JSON.parse(JSON.stringify(st))},get budget(){return GH.state()},next:()=>$('#next').click(),back:()=>{location.hash=backHref()},do:A,
    get overflow(){const L=$('#hl');return L&&!L.classList.contains('scrollp')?L.scrollHeight-L.clientHeight:0},get scrolls(){const L=$('#hl');return !!(L&&L.classList.contains('scrollp'))}})}
 
@@ -129,9 +129,9 @@
    addLines(S.lines);
    const oneWay=()=>km/C/60,costOf=h=>h.light?h.time+2*oneWay()/SOLMIN:h.time;
    function draw(){const o=oneWay();$('#d1').textContent=o.toFixed(1)+' min';$('#d2').textContent=(2*o).toFixed(1)+' min + relay wait';const x=Math.min(408,44+(km-54.6e6)/(401e6-54.6e6)*350+20);$('.earth').setAttribute('cx',x);$('.beam').setAttribute('x2',Math.min(398,x-12));
-    $('#lad').innerHTML=HD.ladder.map(h=>{const c=costOf(h);return '<div class="rung'+(used[h.id]?' used':'')+'"><div><span class="chip '+(h.who==='KAY'?'kay':h.who==='EARTH'?'amb':'')+'">'+h.who+'</span> <b>'+E(h.name)+'</b><div class="mono" style="margin-top:3px">'+E(h.speed)+' \u00b7 '+E(h.cost)+(c?' \u00b7 \u2212'+c.toFixed(2)+' SOLS':'')+' \u00b7 '+E(h.rel)+'</div></div><button class="b'+(h.light?' pri':'')+'" type="button" data-h="'+h.id+'"'+(used[h.id]?' disabled':'')+'>'+(used[h.id]?'ASKED':'ASK')+'</button></div>'}).join('');
+    $('#lad').innerHTML=HD.ladder.map(h=>{const c=costOf(h);return '<div class="rung'+(used[h.id]?' used':'')+'"><div><span class="chip '+(h.who==='KAY'?'kay':h.who==='EARTH'?'amb':'')+'">'+h.who+'</span> <b>'+E(h.name)+'</b><div class="mono" style="margin-top:3px">'+E(h.speed)+' \u00b7 '+E(h.cost)+(c?' \u00b7 +'+c.toFixed(2)+' SOLS':'')+' \u00b7 '+E(h.rel)+'</div></div><button class="b'+(h.light?' pri':'')+'" type="button" data-h="'+h.id+'"'+(used[h.id]?' disabled':'')+'>'+(used[h.id]?'ASKED':'ASK')+'</button></div>'}).join('');
     $$('[data-h]').forEach(b=>b.onclick=()=>A.ask(b.dataset.h));$('#hbars').innerHTML=GH.bars(GH.state(),null,LAB);hk()}
-   A.ask=id=>{const h=HD.ladder.find(x=>x.id===id);if(!h||used[id])return;const c=costOf(h);used[id]=1;save();const b=GH.state();GH.saveState({time:b.time-c,mat:b.mat-h.mat});
+   A.ask=id=>{const h=HD.ladder.find(x=>x.id===id);if(!h||used[id])return;const c=costOf(h);used[id]=1;save();const b=GH.state();GH.saveState({time:b.time+c,mat:b.mat-h.mat});
     $('#log').innerHTML=(h.who==='KAY'?GH.kay(h.reply,'kay_smirk.jpg'):'<div class="pnl"><div class="eyebrow">'+E(h.who)+(h.light?' \u00b7 REPLY AFTER '+(2*oneWay()).toFixed(0)+' MIN PLUS THE RELAY PASS':'')+'</div><p class="lead" style="margin-top:4px">'+E(h.reply)+'</p></div>')+(h.flag?'<p class="mono warn" style="margin-top:6px">CHECK HER: '+E(h.flag)+'</p>':'');draw();if(!S.pick&&!done)ok()};
    A.setKm=v=>{km=v;draw()};
    const P=S.pick;
@@ -148,12 +148,12 @@
    addLines(S.lines);let sel=pick;
    function showRisk(o){const rs=$('#rslot');if(!rs)return;
     if(o&&o.riskCard){const c=o.riskCard;if(GH.addRisk)GH.addRisk(c);
-     rs.innerHTML='<div class="rcard open slide-in" data-risk="'+E(c.id)+'"><span class="rstate">'+E(c.state)+'</span><h4>'+E(c.title)+'</h4><p>'+E(c.detail)+'</p></div>';}
+     rs.innerHTML=GH.riskCardHTML?GH.riskCardHTML(c,'slide-in'):'';}
     else rs.innerHTML='';
      /* v06: the Risk card takes room from the art so the left dialogue panel stays above the bottom bar */
      const ar=document.querySelector('.h-left .h-art');if(ar){if(!ar.dataset.h0){ar.dataset.h0=ar.style.height;ar.dataset.w0=ar.style.width}const on=!!(o&&o.riskCard),h0=parseFloat(ar.dataset.h0),w0=parseFloat(ar.dataset.w0),h=on?Math.min(h0,215):h0;ar.style.height=h+'px';ar.style.width=Math.round(w0*h/h0)+'px'}
      const L=$('#hl');if(L&&L._scu)L._scu.toEnd();}
-   function cardHTML(o,compact){return '<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">TRADE-OFF: '+E(o.later)+'</p></button>'}
+   function cardHTML(o,compact){return '<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PARTS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">TRADE-OFF: '+E(o.later)+'</p></button>'}
    function draw(){const pv=sel&&sel!==pick?{time:sel.time-(pick?pick.time:0),mat:sel.mat-(pick?pick.mat:0)}:null;$('#hbars').innerHTML=GH.bars(GH.state(),pv,LAB);
     if(T.paced&&step<T.options.length){
      const o=T.options[step];
@@ -177,7 +177,7 @@
     hk()}
    A.choose=k=>{step=T.options.length;sel=T.options.find(o=>o.k===k);draw()};
    A.compare=()=>{step=T.options.length;draw()};
-   A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t+=pick.time;m+=pick.mat}t-=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
+   A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t-=pick.time;m+=pick.mat;if(pick.riskCard&&GH.removeRisk)GH.removeRisk(pick.riskCard.id)}t+=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
     $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');showRisk(pick);draw();ok('DESIGN '+pick.k+' COMMITTED')};
    $('#cm').onclick=()=>A.commit();if(pick)showRisk(pick);draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt(T.paced?'WALK THROUGH EACH OPTION, THEN COMMIT':'PICK AND COMMIT A DESIGN')};
 
@@ -206,7 +206,7 @@
     res=r;st.tests=(st.tests||[]).concat([(liner?'liner':corner)+':'+r.why]);if(r.ok)st.passed=1;save();
     const target=liner?2*pc:Math.min(X.max,Math.round(failP()));A.setP(target);upd(!r.ok&&r.why!=='lowSF');
     $('#vd').textContent=r.ok?'PASS':'FAIL';$('#vd').className='mono '+(r.ok?'':'warn');
-    const msg=liner?X.liner:r.ok?X.pass:X[r.why];const L=[{t:'s',x:msg}];if(yS!==276&&!liner)L.push({t:'k',x:X.yield310});if(!r.ok)L.push({t:'k',x:X.retry});addLines(L);if(r.ok){if(GH.allNominal)GH.allNominal($('#hl'));if(GH.finishEffect)GH.finishEffect(F.root);ok('ALL SYSTEMS NOMINAL · TEST PASSED')}return r};
+    const msg=liner?X.liner:r.ok?X.pass:X[r.why];const L=[{t:'s',x:msg}];if(yS!==276&&!liner)L.push({t:'k',x:X.yield310});if(!r.ok)L.push({t:'k',x:X.retry});addLines(L);if(r.ok){if(GH.allNominal)GH.allNominal($('#hl'));addLines([{t:'a',x:'Sealed. Nothing gets out now.'}]);if(GH.finishEffect)GH.finishEffect(F.root);ok('ALL SYSTEMS NOMINAL \u00b7 TEST PASSED')}return r};
    $('#pr').oninput=e=>A.setP(+e.target.value);$('#go').onclick=()=>A.run();drawC();A.setP(0);
    if(st.passed)ok('TEST PASSED');else prompt(liner?'RUN THE PROOF TEST':'PICK A CORNER SHAPE AND RUN THE TEST')};
 
@@ -264,6 +264,40 @@
    A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok('LAWS FILED IN THE CODE')};
    $('#dc').onclick=()=>A.decrypt();if($('#qzbtn'))$('#qzbtn').onclick=()=>A.quiz();
    if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
+
+  /* BOOTPRINT TEASER BEAT + GOT IT QUIZ (v07a Rev 2) */
+  K.bootprint=()=>{const QZ=S.quiz;
+   layout(art(S.art,true),
+    '<div class="row" style="margin-top:8px">'+(QZ?'<button class="b pri'+(st.quizDone?'':' nextact')+'" id="qzbtn" type="button">'+(st.quizDone?'GOT IT QUIZ (REVIEW)':'GOT IT QUIZ \u25b8')+'</button>':'')+'<span class="mono" id="qzm">'+(st.quizDone?'FILED TO GOT IT NOTES':'')+'</span></div>');
+   addLines(S.lines);
+   function openQuiz(){if(!QZ)return;
+    let mode='main',mIdx=0,picked={};
+    const renderBody=(root)=>{
+     const cur=mode==='main'?{concept:'BUILD 01 \u00b7 GOT IT NOTE',q:QZ.prompt,choices:QZ.choices}:QZ.more[mIdx];
+     const doneThis=!!picked[mode+':'+mIdx];
+     const list=cur.choices.map(c=>{
+      const cls=doneThis?(c.ok?'right':(picked[mode+':'+mIdx]===c.k?'wrong':'')):(picked['w:'+mode+':'+mIdx+':'+c.k]?'wrong':'');
+      const showWhy=doneThis||!!picked['w:'+mode+':'+mIdx+':'+c.k];
+      return '<button type="button" class="qopt '+cls+'" data-qk="'+c.k+'"'+(doneThis?' disabled':'')+'><span>'+GH.units(E(c.x))+'</span>'+(showWhy?'<span class="qwhy">'+GH.units(E(c.why))+'</span>':'')+'</button>';
+     }).join('');
+     const extraBtn=(mode==='main'&&QZ.more&&QZ.more.length)?'<button type="button" class="b" id="qmore">MORE FOR MY NOTES ('+QZ.more.length+')</button>':
+      (mode==='more'?'<button type="button" class="b" id="qback">\u25c2 MAIN QUESTION</button>'+(mIdx<QZ.more.length-1?'<button type="button" class="b pri" id="qnextm">NEXT EXTRA QUESTION \u25b8</button>':''):'');
+     root.querySelector('.dbd').innerHTML='<div class="eyebrow">'+E(cur.concept)+'</div><p class="lead" style="margin:6px 0">'+GH.units(E(cur.q))+'</p><div class="qbox">'+list+'</div>'+(doneThis&&mode==='main'?'<p class="mono st-green" style="margin-top:10px;padding:6px 10px;border-radius:6px;display:inline-block">\u2713 FILED TO GOT IT NOTES</p>':'')+'<div class="row" style="margin-top:12px">'+extraBtn+'</div>';
+     root.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
+      const c=cur.choices.find(x=>x.k===b.dataset.qk);
+      if(c.ok){picked[mode+':'+mIdx]=c.k;if(mode==='main'){st.quizDone=1;save();if(GH.fileNotes&&QZ.noteId)GH.fileNotes([QZ.noteId],true);if($('#qzbtn'))$('#qzbtn').classList.remove('nextact');if($('#qzm'))$('#qzm').textContent='FILED TO GOT IT NOTES'}renderBody(root);GH.hook('quiz',{mode,mIdx,solved:true,allShown:true})}
+      else{picked['w:'+mode+':'+mIdx+':'+c.k]=1;renderBody(root);GH.hook('quiz',{mode,mIdx,solved:false,wrong:c.k})}
+     });
+     if(root.querySelector('#qmore'))root.querySelector('#qmore').onclick=()=>{mode='more';mIdx=0;renderBody(root);GH.hook('quiz',{mode,mIdx,solved:false})};
+     if(root.querySelector('#qback'))root.querySelector('#qback').onclick=()=>{mode='main';renderBody(root)};
+     if(root.querySelector('#qnextm'))root.querySelector('#qnextm').onclick=()=>{mIdx++;renderBody(root)};
+    };
+    const D=GH.dialog({id:'gotit',kicker:'GOT IT QUIZ',title:'What goes in your notes?',wide:true,html:''});
+    renderBody(D.root);GH.hook('quiz',{mode:'main',mIdx:0,solved:!!st.quizDone,allShown:!!st.quizDone});return D;
+   }
+   A.quiz=openQuiz;
+   if($('#qzbtn'))$('#qzbtn').onclick=()=>A.quiz();
+   ok(st.quizDone?'GOT IT QUIZ FILED':'TAKE THE GOT IT QUIZ, OR GO ON')};
 
   /* EVENING STREAM: the night picture large on the left; real, checked links only; an empty slot says TBD */
   K.watch=()=>{const V=S.videos||[];GH.markSeen&&GH.markSeen('watch:'+bn);

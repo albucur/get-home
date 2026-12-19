@@ -28,11 +28,12 @@
    const svg='<svg viewBox="0 0 340 250" class="hoopsv" aria-label="End view of the hab wall as a ring, and a side view of the cylinder. Arrows show the pull around and along.">'+
     '<text class="tk" x="20" y="16">END VIEW</text><text class="tk" x="182" y="16">SIDE VIEW</text>'+
     '<circle class="ring" cx="90" cy="120" r="66"/><g class="harr"></g><line class="cutA" x1="14" y1="120" x2="166" y2="120"/>'+
-    '<rect class="cyl" x="186" y="74" width="120" height="92" rx="10"/><g class="aarr"></g><line class="cutB" x1="246" y1="62" x2="246" y2="178"/>'+
+    '<rect class="cyl" x="186" y="74" width="120" height="92" rx="10"/><g class="aarr"></g><line class="cutA2" x1="176" y1="120" x2="316" y2="120"/><line class="cutB" x1="246" y1="62" x2="246" y2="178"/>'+
     '<line class="crk" x1="196" y1="120" x2="296" y2="120"/>'+
     '<line class="ax" x1="326" y1="40" x2="326" y2="220"/><text class="tk" x="300" y="236">p</text><circle class="hdl" cx="326" r="13"/><circle class="pt" cx="326" r="5"/></svg>';
    shell(T,d,h,svg,'<label class="sl">wall t <input type="range" min="5" max="60" step="1" value="40" aria-label="Wall thickness in tenths of a millimetre"></label>'+
-    '<div class="row" style="justify-content:flex-start;gap:8px"><button class="btn cutbtn on" data-cut="along" type="button">CUT ALONG</button><button class="btn cutbtn" data-cut="across" type="button">CUT ACROSS</button></div><p class="int cutline"></p>');
+    '<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn cutbtn on" data-cut="along" type="button">CUT ALONG</button><button class="btn cutbtn" data-cut="across" type="button">CUT ACROSS</button><button class="btn lawbtn" data-law="hoop" type="button">LAW CARD</button></div>'+
+    '<div class="hoop-units"><span class="hu-lbl">UNITS:</span>'+(window.GH&&GH.units?GH.units('1 kPa · 1 MPa · 1 m · 1 mm').replace(/1 /g,''):'')+'</div><p class="int cutline"></p>');
    const s=d.querySelector('svg[class$="sv"]'),q=k=>s.querySelector(k),inp=d.querySelector('input');
    const py=v=>220-(v/101.3)*180;
    function arrows(g,list){g.innerHTML='';list.forEach(a=>{const l=document.createElementNS(NS,'line');at(l,{x1:a[0],y1:a[1],x2:a[2],y2:a[3],class:'arw '+(a[4]||'')});g.appendChild(l)})}
@@ -41,7 +42,7 @@
     q('.ring').setAttribute('stroke-width',Math.max(2,t*2.2));q('.ring').setAttribute('class','ring '+cls);
     const L=8+sh/4.2,H=[];for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,cx=90+74*Math.cos(a),cy=120+74*Math.sin(a),tx=-Math.sin(a),ty=Math.cos(a);H.push([cx-tx*L/2,cy-ty*L/2,cx+tx*L/2,cy+ty*L/2,cls])}
     arrows(q('.harr'),H);const La=6+sa/4.2;arrows(q('.aarr'),[[186,98,186-La,98],[186,142,186-La,142],[306,98,306+La,98],[306,142,306+La,142]].map(a=>a.concat('ax2')));
-    q('.crk').style.opacity=sh>=Y?1:0;q('.cutA').style.opacity=cut==='along'?1:0;q('.cutB').style.opacity=cut==='across'?1:0;
+    q('.crk').style.opacity=sh>=Y?1:0;q('.cutA').style.opacity=cut==='along'?1:0;if(q('.cutA2'))q('.cutA2').style.opacity=cut==='along'?1:0;q('.cutB').style.opacity=cut==='across'?1:0;
     at(q('.hdl'),{cy:py(p)});at(q('.pt'),{cy:py(p)});
     d.querySelector('.val').innerHTML=h.texHTML('\\sigma_h='+p+'\\text{ kPa}\\times 2\\text{ m}\\div '+t.toFixed(1)+'\\text{ mm}\\approx '+sh.toFixed(0)+'\\text{ MPa}',true)+'<div class="vtail">axial '+sa.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sh>=Y?'PAST YIELD: the seam tears lengthwise':sh>=ALLOW?'over the safety line':'holds with margin')+'</b></div>';
     d.querySelector('.cutline').innerHTML=cut==='along'?'CUT ALONG: pressure \u00d7 2r \u00d7 length is held by 2 \u00d7 t \u00d7 length of wall. The lengths cancel:'+h.texHTML('\\sigma_h=\\dfrac{p\\,r}{t}',true):'CUT ACROSS: pressure \u00d7 \u03c0r\u00b2 is held by 2\u03c0r \u00d7 t of wall. One r cancels, so it is half as much:'+h.texHTML('\\sigma_a=\\dfrac{p\\,r}{2t}',true);
@@ -49,6 +50,7 @@
    dragY(s,250,y=>{p=Math.round(Math.max(0,Math.min(101.3,(220-y)/180*101.3)));draw()});
    inp.addEventListener('input',()=>{t=+inp.value/10;draw()});
    d.querySelectorAll('.cutbtn').forEach(b=>b.onclick=()=>{cut=b.dataset.cut;draw()});
+   const lb=d.querySelector('.lawbtn');if(lb)lb.onclick=()=>{if(window.PW_SCX)PW_SCX.closeTool();if(window.GH&&GH.openCard)GH.openCard(lb.dataset.law)};
    d._set=(pp,tt,cc)=>{if(pp!=null)p=pp;if(tt!=null)t=tt;if(cc)cut=cc;draw()};d._get=()=>({p,t,cut,sh:p*r/t*1e3/1e3});draw()}};
 
  /* 2. STRESS CONCENTRATION: a hole squeezes the load around it */

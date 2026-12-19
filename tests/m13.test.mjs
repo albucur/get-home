@@ -28,7 +28,7 @@ ok('notes avoid banned words',!N.some(n=>/\b(lesson|lecture|module|class|homewor
 ok('take-aways are one short line each',N.filter(n=>n.kind==='take').every(n=>n.text.length<=130));
 ok('a new game has no notes filed',!(await filed()).length);
 await go('#/deck/hab',800);
-ok('Main Deck has a fifth drawer: AVI\u2019S NOTES',await p.evaluate(()=>{const d=[...document.querySelectorAll('.libbar .drawer')];return d.length===5&&d[4].dataset.drawer==='notes'&&/AVI\u2019S NOTES/.test(d[4].innerText)}));
+ok('Main Deck has a fifth drawer: AVI\u2019S NOTES',await p.evaluate(()=>{const d=[...document.querySelectorAll('.libbar .drawer')];return d.length===6&&d[4].dataset.drawer==='notes'&&/AVI\u2019S NOTES/.test(d[4].innerText)&&d[5].dataset.drawer==='risks'}));
 ok('drawer subtitles are not cut off',await p.evaluate(()=>[...document.querySelectorAll('.libbar .drawer small')].every(e=>e.scrollWidth<=e.clientWidth+1)),await p.evaluate(()=>[...document.querySelectorAll('.libbar .drawer small')].map(e=>e.textContent+' '+e.scrollWidth+'/'+e.clientWidth)));
 await noScroll('deck with five drawers');await shot('01-five-drawers.png');
 await go('#/intro/2',900);await go('#/intro/3',900);

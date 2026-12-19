@@ -49,9 +49,10 @@ button.unit[data-tip]:hover::after,button.unit[data-tip]:focus-visible::after{
 .top .tblk .ttl,.top .tblk .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-patch{width:40px;height:40px;flex:none;border-radius:50%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
 .top-lamps{display:inline-flex;align-items:center;gap:6px;flex:none}
-.lamp{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 8px;border-radius:5px;
+.lamp{display:none;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:5px;
   border:1px solid #22304d;background:#0a1222;color:#4a5a78;
   font:700 11px/1 var(--gh-mono);letter-spacing:.08em;cursor:default;transition:all .18s ease}
+.lamp.on{display:inline-flex}
 .lamp i{width:9px;height:9px;border-radius:50%;background:#1e293b;display:inline-block;flex:none}
 .lamp.warn{cursor:pointer}
 .lamp.warn.on{background:rgba(240,82,90,.2);border-color:var(--gh-red);color:#ff8a90;box-shadow:0 0 12px rgba(240,82,90,.45)}
@@ -118,3 +119,45 @@ button.unit[data-tip]:hover::after,button.unit[data-tip]:focus-visible::after{
 
 /* Intro breaker status green */
 .br-ok-green{color:var(--gh-green)!important;border-color:var(--gh-green)!important;background:var(--gh-green-bg)!important}
+
+
+/* ========== v07a visual & layout refinements ========== */
+
+/* Active next-step thin orange contour (matches YOUR MESSAGE / primary orange #ff7a1a) */
+.nextact{border-color:var(--gh-orange,#ff7a1a)!important;box-shadow:0 0 0 1px rgba(255,122,26,.48),0 0 10px rgba(255,122,26,.22)}
+.kaybtn.nextact{border-color:var(--gh-orange,#ff7a1a)!important;box-shadow:0 0 0 1.5px rgba(255,122,26,.55),0 0 12px rgba(255,122,26,.25)}
+
+/* 6 Main Deck drawers (adding RISK CARDS) — clean single row at 1180x820 with zero truncation */
+.libbar{gap:8px!important}
+.drawer{padding:11px 10px 9px!important}
+.drawer b{font-size:15.5px!important;letter-spacing:.04em!important;white-space:nowrap}
+.drawer small{font-size:11.5px!important}
+
+/* Secondary text sizes bumped toward 21px (with internal scroll where needed) */
+#sc-detail .pnl.two p,#sc-detail .dbody p{font-size:19px!important;line-height:1.42!important}
+#sc-detail .pnl.two .plain,#sc-detail .dbody .plain{font-size:21px!important;line-height:1.4!important}
+#sc-detail .symmsg{font-size:19px!important}
+#sc-detail .pnl.two .dbody{overflow-y:auto!important}
+
+.opt p,.h-opts .opt p{font-size:19px!important;line-height:1.35!important}
+.opt p.lt,.h-opts .opt p.lt{font-size:19px!important;line-height:1.35!important}
+.opt p.rk,.h-opts .opt p.rk{font-size:19px!important;line-height:1.35!important}
+.to-socratic{font-size:19px!important;line-height:1.38!important}
+
+.rcard h4{font-size:21px!important}
+.rcard p{font-size:19px!important;line-height:1.38!important;color:var(--gh-text)!important}
+.rcard .rmeta{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px;font-size:18px;line-height:1.32;color:var(--gh-dim)}
+.rcard .rmeta b{font-family:var(--gh-mono);font-size:12px;letter-spacing:.08em;color:var(--gh-paper);margin-right:6px}
+
+.qopt{font-size:19px!important;line-height:1.35!important;padding:10px 14px!important}
+.qopt .qwhy{font-size:19px!important;line-height:1.35!important;margin-top:4px!important}
+.gh-dlg .dlg{max-height:790px;display:flex;flex-direction:column}
+.gh-dlg .dbd{overflow-y:auto;min-height:0}
+
+/* Build 1 Math Tool (TOOLS.hoop): side-view dashed cut line + unit chips + Law Card button */
+#sc-tool .cutA2{stroke:var(--gh-rust);stroke-width:2;stroke-dasharray:6 4}
+#sc-tool .lawbtn{border-color:var(--gh-cyan);color:var(--gh-cyan);background:rgba(79,216,235,.10)}
+#sc-tool .lawbtn:hover{background:rgba(79,216,235,.22)}
+#sc-tool .hoop-units{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 4px;font-size:15px;color:var(--gh-dim)}
+#sc-tool .hoop-units .hu-lbl{font:700 11px/1 var(--gh-mono);letter-spacing:.1em;color:var(--gh-dim)}
+#sc-tool .hoop-units button.unit{padding:2px 7px;border-radius:5px;border:1px solid rgba(156,196,242,.38);font-size:14px}

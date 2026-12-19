@@ -3,9 +3,14 @@
  const E=GH.esc;
  /* budget bars: time and materials, with a hatched preview of a pending cost */
  GH.bars=function(st,pv,lab){pv=pv||{};const B=GH_BUDGET;
-  const one=(k,u)=>{const b=B[k],now=st[k],p=pv[k]||0,w=Math.max(0,now)/b.max*100,pw=Math.min(p,Math.max(0,now))/b.max*100,low=now/b.max<.25;
-   return '<div class="bar1'+(now<=0?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(p?' <span class="warn">\u2212'+p+'</span>':'')+'<span class="u">'+u+'</span></b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(p?'<div class="pv" style="left:'+(w-pw)+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
-  return '<div class="bars">'+one('time','sols')+one('mat','panels')+'</div>'};
+  const one=(k,u)=>{const b=B[k],now=st[k],p=pv[k]||0,up=!!b.up;
+   const w=Math.min(100,Math.max(0,now)/b.max*100);
+   const pw=up?Math.min(Math.max(0,p),Math.max(0,b.max-now))/b.max*100:Math.min(Math.max(0,p),Math.max(0,now))/b.max*100;
+   const out=up?(now>=b.max):(now<=0),low=up?(now/b.max>.75):(now/b.max<.25);
+   const pLbl=p>0?(up?'+':'\u2212')+(Math.round(p*10)/10):(p<0?(up?'\u2212':'+')+(Math.round(Math.abs(p)*10)/10):'');
+   const pvLeft=up?w:Math.max(0,w-pw);
+   return '<div class="bar1'+(out?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(pLbl?' <span class="warn">'+pLbl+'</span>':'')+'<span class="u">'+u+'</span></b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(pw>0?'<div class="pv" style="left:'+pvLeft+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
+  return '<div class="bars">'+one('time','sols')+one('mat','parts')+'</div>'};
  GH.state=function(){try{return JSON.parse(localStorage.getItem('gh.budget'))||{time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}catch(e){return {time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}};
  GH.saveState=s=>{try{localStorage.setItem('gh.budget',JSON.stringify(s))}catch(e){}};
 

@@ -23,14 +23,29 @@ function speak(x){let s=String(x).split('{P}').join(NAME);
  s=s.replace(/\b[A-Z][A-Z0-9'\u2019-]+\b/g,w=>KEEP.has(w)?w:(/^KAY/.test(w)?'Kay'+w.slice(3).toLowerCase():w.toLowerCase()));
  s=s.replace(/(^|[.!?\u2026]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  s=s.replace(/kPa\b/g,'kilopascals').replace(/\s+/g,' ').trim();return s}
+/* Strip SFX / stage-direction cues from TTS text while keeping them on screen for muted play. */
+function stripSfx(x){
+ let s=String(x||'').trim();
+ if(/^Sound:\s*/i.test(s))return ''; /* pure sound-effect caption (e.g. "Sound: a muffled alarm. A thud through the wall.") */
+ s=s.replace(/\[(?:sfx|sound)[^\]]*\]|\((?:sfx|sound|muffled|alarm|thud|hiss|click|beep|buzz|siren|static|hum)[^)]*\)/ig,' ').trim();
+ /* Strip leading single-sentence SFX intros like "Click." or "A hiss." or "A muffled alarm." */
+ const sfxLead=/^(?:(?:a\s+)?(?:muffled\s+)?(?:alarm|thud(?:\s+through\s+the\s+wall)?|hiss|click|beep|buzz|spark|crack|siren|hum|chime|clunk)\.?\s*)+/i;
+ s=s.replace(sfxLead,'').trim();
+ return s;
+}
 /* spoken-only rewording for lines that came out wrong by ear (screen text stays as written) */
-const SAY={b5_16:'Eighty eight.',b6_03:'Then\u2026 what?'};
+const SAY={b6_04:'Then\u2026 what?'};
 const lines=[];
 B.forEach(b=>(b.steps||[]).forEach((st,i)=>{if(!st.t||!st.x)return;let who=st.t,x=st.x;
- if(st.t==='c'){x=x.replace(/^Sound:\s*/i,'')}
+ if(st.t==='c'){x=stripSfx(x);if(!x)return;}
  if(st.t==='s'){const m=x.match(/^SCHEDULER\s*\u00b7\s*(MOM|DAD)[^:]*:\s*(.*)$/);if(m){who=m[1]==='MOM'?'mom':'dad';x=m[2]}}
-  if(st.t==='d')who='dad';
- lines.push({id:'b'+b.n+'_'+String(i).padStart(2,'0'),beat:b.n,step:i,who,speaker:V[who].who,text:st.x,say:SAY['b'+b.n+'_'+String(i).padStart(2,'0')]||speak(x),named:st.x.indexOf('{P}')>=0})}));
+ if(st.t==='m')who='mom';
+ if(st.t==='n')who='s';
+ if(st.t==='d')who='dad';
+ const id='b'+b.n+'_'+String(i).padStart(2,'0');
+ const say=SAY[id]||speak(x);
+ if(!say)return;
+ lines.push({id,beat:b.n,step:i,who,speaker:V[who].who,text:st.x,say,named:st.x.indexOf('{P}')>=0})}));
 /* name at the very start of a line causes a hesitation: flag it */
 lines.forEach(l=>{if(new RegExp('^'+NAME+'\\b').test(l.say))console.warn('WARN '+l.id+' opens with the name: '+l.say)});
 fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(TOOL,'lines.json'),JSON.stringify(lines,null,1));

@@ -14,7 +14,7 @@
     '<p>'+E(o.what)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">TRADE-OFF: '+E(o.later)+'</p></button>').join('');
    F.root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=T.options.find(o=>o.k===b.dataset.k);$('#go').disabled=false;GH.instr($('#msg'),'COSTS '+pick.time+' SOLS AND '+pick.mat+' PANELS: COMMIT IT',true);render()});
    GH.hook('tradeoff',{pick:pick&&pick.k,done:done&&done.k,st:Object.assign({},st),choose:k=>F.root.querySelector('.opt[data-k="'+k+'"]').click(),commit:()=>$('#go').click()})}
-  $('#go').onclick=()=>{if(!pick||done)return;done=pick;st={time:st.time-pick.time,mat:st.mat-pick.mat};GH.saveState(st);$('#go').disabled=true;GH.instr($('#msg'),'DESIGN '+pick.k+' COMMITTED',false);$('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');render()};
+  $('#go').onclick=()=>{if(!pick||done)return;done=pick;st={time:st.time+pick.time,mat:st.mat-pick.mat};GH.saveState(st);$('#go').disabled=true;GH.instr($('#msg'),'DESIGN '+pick.k+' COMMITTED',false);$('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');render()};
   GH.instr($('#msg'),'PICK A DESIGN',true);
   $('#rst').onclick=()=>{st={time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now};GH.saveState(st);pick=null;done=null;$('#go').disabled=true;GH.instr($('#msg'),'PICK A DESIGN',true);$('#ky').innerHTML=GH.kay(T.kay,'kay_neutral.jpg');render()};
   render();
@@ -34,10 +34,10 @@
   function costOf(h){return h.light?h.time+2*oneWay()/SOLMIN:h.time}
   function render(){const o=oneWay();$('#bars').innerHTML=GH.bars(st);$('#dk').textContent=Math.round(km/1e6)+' million km';$('#d1').textContent=o.toFixed(1)+' min';$('#d2').textContent=(2*o).toFixed(1)+' min + relay wait';
    const x=44+(km-54.6e6)/(401e6-54.6e6)*350+20;const e=$('.earth');e.setAttribute('cx',Math.min(408,x));$('.beam').setAttribute('x2',Math.min(398,x-12));$('#dist').value=Math.round(km/1e6);
-   $('#lad').innerHTML=H.ladder.map(h=>{const c=costOf(h);return '<div class="rung'+(used[h.id]?' used':'')+'"><div><span class="chip '+(h.who==='KAY'?'kay':h.who==='EARTH'?'amb':'')+'">'+h.who+'</span> <b>'+E(h.name)+'</b><div class="mono" style="margin-top:4px">'+E(h.speed)+' \u00b7 '+E(h.cost)+(c?' \u00b7 \u2212'+c.toFixed(2)+' SOLS':'')+'</div><small>'+E(h.rel)+'</small></div><button class="b'+(h.light?' pri':'')+'" type="button" data-h="'+h.id+'">ASK</button></div>'}).join('');
+   $('#lad').innerHTML=H.ladder.map(h=>{const c=costOf(h);return '<div class="rung'+(used[h.id]?' used':'')+'"><div><span class="chip '+(h.who==='KAY'?'kay':h.who==='EARTH'?'amb':'')+'">'+h.who+'</span> <b>'+E(h.name)+'</b><div class="mono" style="margin-top:4px">'+E(h.speed)+' \u00b7 '+E(h.cost)+(c?' \u00b7 +'+c.toFixed(2)+' SOLS':'')+'</div><small>'+E(h.rel)+'</small></div><button class="b'+(h.light?' pri':'')+'" type="button" data-h="'+h.id+'">ASK</button></div>'}).join('');
    F.root.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>ask(b.dataset.h));
    GH.hook('hint',{km,oneWayMin:o,st:Object.assign({},st),ask,setKm:v=>{km=v;render()},used:Object.keys(used)})}
-  function ask(id){const h=H.ladder.find(x=>x.id===id);const c=costOf(h);used[id]=1;st={time:st.time-c,mat:st.mat-h.mat};GH.saveState(st);
+  function ask(id){const h=H.ladder.find(x=>x.id===id);const c=costOf(h);used[id]=1;st={time:st.time+c,mat:st.mat-h.mat};GH.saveState(st);
    $('#log').innerHTML=(h.who==='KAY'?GH.kay(h.reply,'kay_smirk.jpg'):'<div class="pnl"><div class="eyebrow">'+E(h.who)+(h.light?' \u00b7 REPLY AFTER '+(2*oneWay()).toFixed(0)+' MIN PLUS THE RELAY PASS':'')+'</div><p class="lead" style="margin-top:6px">'+E(h.reply)+'</p></div>')+(h.flag?'<p class="mono warn" style="margin-top:8px">CHECK HER: '+E(h.flag)+'</p>':'');render()}
   $('#dist').oninput=e=>{km=+e.target.value*1e6;render()};render();
  }});

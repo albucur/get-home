@@ -25,10 +25,7 @@
  GH.noteHTML=note;
  const legName=id=>{const c=GH_DECK.chapters.find(x=>x.id===id);return c?c.kicker:id};
  /* the board (fifth drawer on the Main Deck, v06 tabbed: ALL / GOT IT / DOESN'T ADD UP / RISK LOG) */
- function riskCardHTML(r){
-  const cls=String(r.state||'OPEN').toLowerCase();
-  return '<div class="rcard '+cls+'" data-risk="'+E(r.id)+'"><span class="rstate">'+E(r.state||'OPEN')+'</span><h4>'+E(r.title)+'</h4><p>'+E(r.detail||'')+'</p></div>';
- }
+ function riskCardHTML(r){return GH.riskCardHTML?GH.riskCardHTML(r):''}
  GH.screen('notes',{render(stage){
   const F=GH.frame({id:'notes',kicker:'NOSTOS \u00b7 MAIN DECK',title:GH.NAME.toUpperCase()+'\u2019S NOTES',home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
   const filed=GH.notesFiled(),clues=filed.filter(n=>n.kind==='clue'),takes=filed.filter(n=>n.kind==='take'),dads=filed.filter(n=>n.kind==='dad'),risks=GH.risks?GH.risks():[];
@@ -81,4 +78,33 @@
   if(!ready){P.querySelector('.rcq').innerHTML='<p class="rcqq">Finish every build in this Leg first.</p>';GH.instr(pr,'FINISH THE BUILDS FIRST.',false);return}
   if(GH.legDone(c)){step=R.checks.length;P.querySelector('.rcq').remove();done();return}
   ask()}});
+
+ /* Main Deck RISK CARDS drawer (#/risks) */
+ GH.screen('risks',{render(stage){
+  const all=GH.risks?GH.risks():[];
+  const F=GH.frame({id:'risks',kicker:'NOSTOS \u00b7 MAIN DECK',title:'RISK CARDS',home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
+  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('risks')+'<div class="libpage nlib" id="lp"></div>';
+  stage.appendChild(F.root);const lp=F.root.querySelector('#lp');const sc=GH.scroller(lp);
+  let tab='all';
+  const countOf=st=>all.filter(r=>String(r.state||'OPEN').toUpperCase()===st).length;
+  function draw(){
+   const list=tab==='all'?all:all.filter(r=>String(r.state||'OPEN').toUpperCase()===tab);
+   const tabBtn=(k,lbl,n)=>'<button type="button" class="ntab'+(tab===k?' on':'')+'" data-rt="'+k+'">'+lbl+' <b>'+n+'</b></button>';
+   let h='<p class="lead libintro">Every engineering trade-off leaves a risk on the board. Track when each comes due, how to mitigate it, and whether it is OPEN, REDUCED, CLOSED, or WORSE.</p>';
+   h+='<div class="ntabs" role="tablist">'+
+    tabBtn('all','ALL',all.length)+
+    tabBtn('OPEN','OPEN',countOf('OPEN'))+
+    tabBtn('REDUCED','REDUCED',countOf('REDUCED'))+
+    tabBtn('CLOSED','CLOSED',countOf('CLOSED'))+
+    tabBtn('WORSE','WORSE',countOf('WORSE'))+'</div>';
+   if(list.length){h+='<div class="notesgrid">'+list.map(riskCardHTML).join('')+'</div>'}
+   else{h+='<div class="nempty">'+(all.length?'No risk cards in this state.':'No risk cards logged yet. Commit a design trade-off in a build to log your first risk card.')+'</div>'}
+   lp.innerHTML=h;lp.scrollTop=0;sc.update();
+   lp.querySelectorAll('.ntab').forEach(b=>b.onclick=()=>{tab=b.dataset.rt;draw()});
+   GH.hook('risksScreen',{total:all.length,shown:list.length,tab,setTab:t=>{tab=t;draw()}});
+  }
+  const openN=countOf('OPEN');
+  F.root.querySelector('#cnt').textContent=all.length+' RISK CARD'+(all.length===1?'':'S')+(openN?' \u00b7 '+openN+' OPEN':'');
+  draw();
+ }});
 })();

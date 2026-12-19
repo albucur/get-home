@@ -35,7 +35,7 @@ const ttl=await p.evaluate(()=>{
   return {bgBottom:bg?parseFloat(getComputedStyle(bg).bottom):0,ver:ver?ver.textContent:''};
 });
 ok('title: art slid up with black bottom strip',ttl.bgBottom>=80,ttl);
-ok('title: version is BUILD 0.6.0',/BUILD 0.6.0/.test(ttl.ver),ttl.ver);
+ok('title: version is BUILD 0.7.0',/BUILD 0.7.0/.test(ttl.ver),ttl.ver);
 await noScroll('title');
 await shot('01-title-v06.png');
 
@@ -138,8 +138,8 @@ await p.click('#fin');await wait(600);
 ok('b1 stories: after reading Comet, NEXT unlocks',await p.evaluate(()=>!document.querySelector('#next').disabled));
 
 /* 8. Build 1 Design Review + Got It Quiz (all 4 explanations shown on first-try right answer + More for my notes) */
-await go('#/hab/1/9',600);
-ok('b1 review: small bootprint beat present',await p.evaluate(()=>/bootprint/.test(document.body.innerText)));
+await go('#/hab/1/10',600);
+ok('b1 bootprint: small bootprint beat + art present',await p.evaluate(()=>/bootprint/.test(document.body.innerText)&&!!document.querySelector('img[src*="b1_bootprint.jpg"]')));
 await p.click('#qzbtn');await wait(300);
 await p.click('.qopt[data-qk="right"]');await wait(250);
 const qzRes=await p.evaluate(()=>({

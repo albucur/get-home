@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.6.0 · v06';
+ const VERSION='BUILD 0.7.0 · v07a';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -46,7 +46,7 @@ window.GH=(function(){
  const TK='gh.trail';let navBack=false;
  function trail(){try{return JSON.parse(sessionStorage.getItem(TK))||[]}catch(e){return []}}
  function setTrail(t){try{sessionStorage.setItem(TK,JSON.stringify(t.slice(-40)))}catch(e){}}
- const LIBS={code:'THE CODE',blueprints:'BLUEPRINTS',stories:'ORIGIN STORIES',memories:'LOST MEMORIES',notes:'NOTES'};
+ const LIBS={code:'THE CODE',blueprints:'BLUEPRINTS',stories:'ORIGIN STORIES',memories:'LOST MEMORIES',notes:'NOTES',risks:'RISK CARDS'};
  function fam(h){const id=(h||'').replace(/^#\/?/,'').split('/')[0]||'title';
   if(id==='title'||id==='deck')return 'home';if(LIBS[id])return 'lib';return id}
  const BACKLABEL={recap:'BACK TO RECAP',hab:'BACK TO BUILD',intro:'BACK TO INTRO',story:'BACK TO STORY',draw:'BACK TO BLUEPRINT',lib:'BACK TO LIBRARY',home:'BACK TO DECK'};
@@ -113,12 +113,18 @@ window.GH=(function(){
  }
  function risks(){try{return JSON.parse(localStorage.getItem('gh.risks')||'[]')}catch(e){return []}}
  function addRisk(card){if(!card||!card.id)return;const list=risks().filter(x=>x.id!==card.id);list.push(Object.assign({state:'OPEN'},card));try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
+ function removeRisk(id){if(!id)return risks();const list=risks().filter(x=>x.id!==id);try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
+ function riskCardHTML(r,extra){if(!r)return '';const st=String(r.state||'OPEN').toUpperCase(),cls=st.toLowerCase();
+  const meta=[];if(r.due)meta.push('<div><b>COMES DUE IN</b> '+units(esc(nm(r.due)))+'</div>');
+  if(r.mitigation)meta.push('<div><b>MITIGATION</b> '+units(esc(nm(r.mitigation)))+'</div>');
+  if(r.cost)meta.push('<div><b>COST</b> '+units(esc(nm(r.cost)))+'</div>');
+  return '<div class="rcard '+cls+(extra?' '+extra:'')+'" data-risk="'+esc(r.id)+'"><span class="rstate">'+esc(st)+'</span><h4>'+esc(nm(r.title||''))+'</h4><p>'+units(esc(nm(r.detail||'')))+'</p>'+(meta.length?'<div class="rmeta">'+meta.join('')+'</div>':'')+'</div>';}
  function frame(o){
   const f=el('<div class="scr gh" data-screen="'+esc(o.id||'')+'">'+
    '<div class="top"><img class="top-patch" src="assets/art/title/patch.png" alt="Mission patch"><div class="tblk"><div class="gh-stencil kick">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+
    '<div class="top-lamps" role="status" aria-label="Annunciator lamps">'+
-    '<button type="button" class="lamp warn" id="lamp-warn" title="Master Warning — tap to mute siren"><i></i><span>WARN</span><span class="ltag" style="display:none"></span></button>'+
-    '<span class="lamp caut" id="lamp-caut" title="Master Caution"><i></i><span>CAUT</span></span>'+
+    '<button type="button" class="lamp warn" id="lamp-warn" title="Master Warning — tap to mute siren"><i></i><span>WARNING</span><span class="ltag" style="display:none"></span></button>'+
+    '<span class="lamp caut" id="lamp-caut" title="Master Caution"><i></i><span>CAUTION</span></span>'+
     '<span class="lamp msg" id="lamp-msg" title="Hab / Crew Message"><i></i><span>MSG</span><span class="ltag" style="display:none"></span></span>'+
    '</div>'+
    '<span class="top-earth" id="top-earth" title="Earth light delay">'+EARTH_SVG+'<span id="top-earth-min">'+lampState.delayMin+' min</span></span>'+
@@ -176,7 +182,7 @@ window.GH=(function(){
   const x=document.getElementById('sc-x');if(x){x.innerHTML='\u2715 CLOSE';x.classList.add('xbig');x.onclick=closeCard}
   const dl=document.getElementById('sc-detail');if(dl)dl.addEventListener('click',e=>{if(e.target===dl)closeCard()});
   strip();addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,lamps,allNominal,finishEffect,risks,addRisk,kay,line,route,fit,swipe,start,screens};
+ return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,lamps,allNominal,finishEffect,risks,addRisk,removeRisk,riskCardHTML,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */

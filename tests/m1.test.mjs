@@ -85,13 +85,13 @@ await p.evaluate(()=>GH_HOOKS.story.go(0));await wait(200);await p.click('#nextp
 await p.evaluate(()=>GH_HOOKS.story.go(3));await wait(200);await layout('story');await green('story');await grab('story');await shot('10-story-slider.png');
 /* 6 trade-off + bars */
 await go('#/tradeoff',500);await p.evaluate(()=>GH_HOOKS.tradeoff.choose('A'));await wait(200);ok('trade-off: preview shows on bars',!!(await p.$('.bar1 .pv')));await shot('11-tradeoff.png');
-await p.evaluate(()=>GH_HOOKS.tradeoff.commit());await wait(200);const tr=await hook('tradeoff');ok('trade-off: commit spends 2 sols and 3 panels',tr.done==='A'&&tr.st.time===476&&tr.st.mat===9,tr.st);
+await p.evaluate(()=>GH_HOOKS.tradeoff.commit());await wait(200);const tr=await hook('tradeoff');ok('trade-off: commit spends 3 sols and 3 parts (time counts up from 1, parts from 20)',tr.done==='A'&&tr.st.time===4&&tr.st.mat===17,tr.st);
 await layout('tradeoff');await green('tradeoff');await grab('tradeoff');
 /* 7 light-delay hints */
 await go('#/hint',500);const h0=await p.evaluate(()=>{GH_HOOKS.hint.setKm(54.6e6);const a=GH_HOOKS.hint.oneWayMin;GH_HOOKS.hint.setKm(401e6);return [a,GH_HOOKS.hint.oneWayMin]});
 ok('hint: light delay 3.0 to 22.3 min',Math.abs(h0[0]-3.04)<0.05&&Math.abs(h0[1]-22.3)<0.05,h0.map(x=>x.toFixed(2)));
 const t0=(await hook('hint')).st.time;await p.evaluate(()=>GH_HOOKS.hint.ask('ask'));const t1=(await hook('hint')).st.time;await p.evaluate(()=>GH_HOOKS.hint.ask('earth'));const t2=(await hook('hint')).st.time;
-ok('hint: KAY free, Earth costs time',t1===t0&&t2<t1,[t0,t1,t2].map(x=>+x.toFixed(3)));await layout('hint');await green('hint');await grab('hint');await shot('12-hint-light-delay.png');
+ok('hint: KAY free, Earth costs time (counts up)',t1===t0&&t2>t1,[t0,t1,t2].map(x=>+x.toFixed(3)));await layout('hint');await green('hint');await grab('hint');await shot('12-hint-light-delay.png');
 /* 8 KAY panel */
 await go('#/kay',500);for(let i=0;i<3;i++){await p.click('#nx');await wait(150)}await wait(900);ok('kay: boot steps, states switch',(await hook('kay')).bi===4);
 await p.evaluate(()=>GH_HOOKS.kay.setS('alarmed'));ok('kay: art loads',await p.evaluate(()=>new Promise(r=>{const i=document.getElementById('kimg');i.complete?r(i.naturalWidth>0):i.onload=()=>r(true)})));
