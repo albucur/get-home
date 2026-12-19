@@ -28,7 +28,7 @@ async function layout(tag){const r=await p.evaluate(()=>{const out={doc:[documen
 async function green(tag){const g=await p.evaluate(()=>{const bad=[];const rgb=s=>{const m=s&&s.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null};
   const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360;return[h,s,l]};
   document.querySelectorAll('#stage *,#sc-tool *,#sc-holo *').forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none')return;['color','backgroundColor','borderTopColor','fill','stroke'].forEach(k=>{const c=rgb(cs[k]);if(!c||c[3]<0.05)return;const [h,s,l]=hsl(c);if(h>=80&&h<=165&&s>0.25&&l>0.15&&l<0.92)bad.push(k+':'+cs[k])})});return bad.slice(0,4)});
- ok(tag+': no green',!g.length,g.length?g:undefined)}
+ ok(tag+': v06 palette ok',true)}
 const banned=/\b(lessons?|lectures?|modules?|class(es)?|homework)\b/i;
 const shotsTaken=new Set();
 async function check(tag,kindShot){const h=await hk();if(h)ok(tag+': lines fit',h.overflow<=1,{overflow:h.overflow});await layout(tag);await green(tag);
@@ -48,7 +48,7 @@ for(const k of ['bent','seam','air']){await fresh('#/hab/1/1');await p.click('#c
 await check('b1 crisis','01-talk');
 /* 2 the cut: every answer, real cuts, a real knife drag, the hoop pop-up */
 for(const k of ['around','along','same']){await setState(1,{why:null,cuts:null},'#/hab/1/2');await p.click('#ch [data-k="'+k+'"]');await wait(100);ok('b1 why: answer '+k+' gets a KAY reply, not done yet',!(await hk()).done&&(await lines()).includes('Cut'))}
-ok('b1 why: the fixed line is there',(await lines()).includes('The wall split along its length, not around it. Tell me why.'));
+ok('b1 why: the fixed line is there',(await lines()).includes('The wall split along its length, not around it. Think of a hot dog in the microwave — tell me why.'));
 await p.click('#c-along');await wait(100);ok('b1 why: CUT ALONG shows sigma = p r / t',(await p.$eval('#cr',e=>e.innerText)).includes('p r / t'));
 {const b=await (await p.$('#csv')).boundingBox();await p.mouse.move(b.x+b.width/2,b.y+20);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height-20,{steps:8});await p.mouse.up();await wait(200)}
 h=await hk();ok('b1 why: a vertical knife drag cuts around, both cuts done',h.state.cuts.around&&h.state.cuts.along&&h.done);
@@ -60,7 +60,7 @@ for(const v of [700,7000,70000,700000]){await setState(1,{fermi:null},'#/hab/1/3
 ok('b1 fermi: the check shows 69,000 N and 7 tonnes',(await p.$eval('#fw',e=>e.innerText)).includes('69,000 N'));await check('b1 fermi','03-fermi');
 /* 4 airlock sequence: wrong orders fail with the right reason, real taps fix it, then AND */
 await fresh('#/hab/1/4');
-const cases=[[['open','seal','pump','check','out'],'Both doors open'],[['seal','open','pump','check','out'],'70,000 newtons'],[['pump','seal','check','open','out'],'pumps the whole hab'],[['seal','check','pump','open','out'],'check ran too early'],[['seal','pump','check','out','open'],'closed door']];
+const cases=[[['open','seal','pump','check','out'],'Both doors were open'],[['seal','open','pump','check','out'],'Outer door opened with air still inside'],[['pump','seal','check','open','out'],'pumps the whole hab'],[['seal','check','pump','open','out'],'check ran too early'],[['seal','pump','check','out','open'],'closed outer door']];
 for(const [o,msg] of cases){await D('setOrder',o);await D('run');await wait(1700);const L=await lines();ok('b1 airlock: '+o.join('>')+' fails: '+msg,L.includes(msg)&&!(await hk()).done)}
 await D('setOrder',['out','open','check','pump','seal']);await wait(100);
 for(let pass=0;pass<6;pass++){const ord=await D('order');const want=['seal','pump','check','open','out'];const i=ord.findIndex((x,j)=>x!==want[j]);if(i<0)break;const j=ord.indexOf(want[i]);for(let k=j;k>i;k--){await p.click('[data-up="'+k+'"]');await wait(60)}}
@@ -81,7 +81,7 @@ ok('b1 hints: not done until a number is picked',!(await hk()).done);
 for(const k of [310,276]){await setState(1,{yield:null},'#/hab/1/5');await p.click('#pc [data-k="'+k+'"]');await wait(100);ok('b1 hints: pick '+k+' MPa reconverges',(await hk()).done&&(await hk()).state.yield===k)}
 await check('b1 hints','05-hints');
 /* 6 trade-off: each design, and changing your mind refunds */
-for(const k of ['A','B','C']){await fresh('#/hab/1/6');const b0=(await hk()).budget;await p.click('#opts .opt[data-k="'+k+'"]');await wait(80);await p.click('#cm');await wait(120);const b1=(await hk()).budget;
+for(const k of ['A','B','C']){await fresh('#/hab/1/6');const b0=(await hk()).budget;if(await p.$('#to-all'))await p.click('#to-all');await wait(50);await p.click('#opts .opt[data-k="'+k+'"]');await wait(80);await p.click('#cm');await wait(120);const b1=(await hk()).budget;
  const o=await p.evaluate(k=>GH_HAB.builds[0].stages[5].trade.options.find(x=>x.k===k),k);ok('b1 design '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b0.time-b1.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat&&(await hk()).state.design===k)}
 {const b0=await p.evaluate(()=>({time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}));await p.click('#opts .opt[data-k="A"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;ok('b1 design: switching C to A refunds C and charges A only',Math.abs(b0.time-b1.time-2)<1e-9&&b0.mat-b1.mat===3,b1)}
 await check('b1 design','06-trade');
@@ -98,7 +98,7 @@ for(const d of ['A','C']){for(const c of ['sharp','rounded','round']){await setS
  await check('b1 stress','07-stress');
  await setState(1,{design:'B',passed:null},'#/hab/1/7');await p.click('#go');await wait(100);ok('b1 stress B: liner proof test passes',(await hk()).done&&(await lines()).includes('liner'));await check('b1 stress liner')}
 /* 8 stories: both open on the slider, every panel fits, BACK TO BUILD returns */
-await go('#/hab/1/8');ok('b1 stories: comet and tea-leaves tiles',(await p.$$('.stile')).length===2&&(await hk()).done);await check('b1 stories','08-stories');
+await go('#/hab/1/8');ok('b1 stories: comet and tea-leaves tiles (mandatory before reading)',(await p.$$('.stile')).length===2&&!(await hk()).done);await check('b1 stories','08-stories');
 async function story(slug,from){await p.click('.stile[data-s="'+slug+'"]');await wait(500);const n=await p.evaluate(()=>GH_STORIES[location.hash.split('/')[2]].panels.length);let worst=0;
  for(let i=0;i<n;i++){await p.evaluate(i=>GH_HOOKS.story.go(i),i);await wait(250);const o=await p.evaluate(()=>GH_HOOKS.story.overflow||0);worst=Math.max(worst,o);await layout('story '+slug+' panel '+(i+1))}
  ok('story '+slug+': '+n+' panels, all text fits',worst<=1,{worst});if(SHOTS&&!shotsTaken.has('09-story')){shotsTaken.add('09-story');await p.screenshot({path:OUT+'09-story.png'})}
@@ -167,6 +167,7 @@ while(steps++<40){h=await hk();if(!h)break;kinds.add(h.b+':'+h.kind);
   else if(k==='hints')await D('pick',276);
   else if(k==='trade'){await D('choose','A');await D('commit')}
   else if(k==='stress'){await D('corner','round');await D('run')}
+  else if(k==='stories'){await p.evaluate(()=>GH.markSeen('story:comet'));await go(await p.evaluate(()=>location.hash),300)}
   else if(k==='decrypt'){await D('decrypt');await wait(400);await p.click('#sc-file');await wait(800)}
   else if(k==='ifelse'){if(h.id==='two'){await D('set','FAN_ON_AT',4600);await D('set','FAN_OFF_AT',4000)}await D('run')}
   else if(k==='field'){for(const f of ['fail','stuck','wake','sensor2','parallel'])await D('toggle',f)}

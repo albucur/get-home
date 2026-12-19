@@ -1,0 +1,120 @@
+/* GET HOME v06 visual & UI standards. Loaded last, so these win.
+   New green rule (t195u): green is unlocked wherever it helps inside a build (Completed, reset breaker,
+   verified interlock, REDUCED/CLOSED Risk Log states, safe stress zone). Orange remains active/next/Close,
+   amber = warnings/OPEN, deeper amber = WORSE, red = critical/Master Warning, cyan = KAY only. */
+:root{
+  --gh-green:#2ecc71;
+  --gh-green-dk:#196f3d;
+  --gh-green-bg:rgba(46,204,113,.15);
+  --gh-amber-deep:#d97706;
+}
+
+/* 1. Title page: slide title art up ~12% with a clean black bottom strip so lower buttons breathe */
+.ttlcard{background:#000!important}
+.ttlcard .bg{bottom:12%!important;background-position:center 48%!important}
+.ttlcard .sh{bottom:12%!important}
+.ttlcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:#000;border-top:1px solid rgba(188,208,238,.12);pointer-events:none;z-index:1}
+.ttlcard .lock,.ttlcard .start,.ttlcard .deckb,.ttlcard .ver{z-index:3}
+.ttlcard .lock{bottom:54px!important}
+.ttlcard .start,.ttlcard .deckb{bottom:30px!important}
+
+/* 1b. Main Deck: green Completed label and checkmark */
+.chtile.done{border-color:rgba(46,204,113,.55)!important}
+.chtile .donechk,.bdone{color:var(--gh-green)!important}
+.chtile .donechk i,.bigchk{background:var(--gh-green-bg)!important;border-color:var(--gh-green)!important;color:var(--gh-green)!important}
+.donebtn{border-color:rgba(46,204,113,.45)!important;color:var(--gh-green)!important}
+
+/* Status green badges inside builds (breaker restored, interlock verified, safe zone) */
+.st-green{color:var(--gh-green)!important;border-color:rgba(46,204,113,.55)!important;background:var(--gh-green-bg)!important}
+.ln.nom{color:var(--gh-green);border-left:3px solid var(--gh-green);padding-left:10px;font-weight:600}
+.ln.dad{border-left:3px solid var(--gh-paper);padding-left:10px;background:rgba(243,239,230,.05);border-radius:0 6px 6px 0;padding:8px 10px}
+.ln.dad .who{color:var(--gh-paper)}
+.dad-tag{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:4px;background:rgba(243,239,230,.16);border:1px solid rgba(243,239,230,.45);color:var(--gh-paper);font:700 11px/1.3 var(--gh-mono);letter-spacing:.12em;vertical-align:middle}
+
+/* 2. Tappable & hoverable units everywhere */
+button.unit{position:relative;display:inline;padding:0 3px;margin:0 1px;background:rgba(156,196,242,.12);border:0;border-bottom:1.5px dotted var(--gh-earth);border-radius:3px;color:var(--gh-earth);font:inherit;cursor:pointer}
+button.unit:hover,button.unit:focus-visible{background:rgba(156,196,242,.24);outline:none}
+button.unit[data-tip]:hover::after,button.unit[data-tip]:focus-visible::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);
+  white-space:nowrap;max-width:290px;overflow:hidden;text-overflow:ellipsis;
+  padding:5px 10px;border-radius:6px;background:#081020;border:1px solid var(--gh-earth);
+  color:var(--gh-text);font:500 13px/1.3 var(--gh-sans);letter-spacing:0;z-index:950;pointer-events:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.6)
+}
+
+/* 3. Top bar overhaul: mission patch top-left, 3 dark-panel annunciator lamps, bigger Earth with live delay */
+.scr>.top{gap:10px!important;padding:0 16px!important}
+/* Long titles stay on one line (Evening Stream video titles, story titles) so the title block never grows past the 64px bar */
+.top .tblk{min-width:0;flex:0 1 auto;overflow:hidden}
+.top .tblk .ttl,.top .tblk .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-patch{width:40px;height:40px;flex:none;border-radius:50%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.top-lamps{display:inline-flex;align-items:center;gap:6px;flex:none}
+.lamp{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 8px;border-radius:5px;
+  border:1px solid #22304d;background:#0a1222;color:#4a5a78;
+  font:700 11px/1 var(--gh-mono);letter-spacing:.08em;cursor:default;transition:all .18s ease}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#1e293b;display:inline-block;flex:none}
+.lamp.warn{cursor:pointer}
+.lamp.warn.on{background:rgba(240,82,90,.2);border-color:var(--gh-red);color:#ff8a90;box-shadow:0 0 12px rgba(240,82,90,.45)}
+.lamp.warn.on i{background:var(--gh-red);box-shadow:0 0 8px var(--gh-red)}
+.lamp.warn.flash{animation:ghWarnFlash .75s ease-in-out infinite}
+.lamp.warn.muted{animation:none;background:rgba(240,82,90,.16);border-color:var(--gh-red);color:#ff9ea3}
+.lamp.caut.on{background:rgba(242,169,59,.2);border-color:var(--gh-amber);color:var(--gh-amber);box-shadow:0 0 10px rgba(242,169,59,.35)}
+.lamp.caut.on i{background:var(--gh-amber);box-shadow:0 0 6px var(--gh-amber)}
+.lamp.msg.on{background:rgba(243,239,230,.18);border-color:var(--gh-paper);color:#fff;box-shadow:0 0 10px rgba(243,239,230,.35)}
+.lamp.msg.on i{background:#fff;box-shadow:0 0 7px #fff}
+.lamp .ltag{padding:1px 5px;border-radius:3px;background:rgba(255,255,255,.16);font-size:10px;letter-spacing:.06em}
+@keyframes ghWarnFlash{0%,100%{box-shadow:0 0 14px rgba(240,82,90,.7);border-color:#ff5a62}50%{box-shadow:0 0 3px rgba(240,82,90,.2);border-color:#8a282e}}
+
+/* Bigger Earth icon with live light delay */
+.top-earth{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;border-radius:16px;
+  background:rgba(156,196,242,.08);border:1px solid rgba(156,196,242,.28);color:var(--gh-earth);
+  font:700 12px/1 var(--gh-mono);letter-spacing:.06em;flex:none}
+.top-earth svg{width:24px;height:24px;flex:none}
+
+/* 5. Notes drawer tabs & Risk Log cards */
+.ntabs{display:flex;align-items:center;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.ntab{height:36px;padding:0 14px;border-radius:6px;background:var(--gh-panel);border:1.5px solid var(--gh-line);
+  color:var(--gh-dim);font:700 13px/1 var(--gh-mono);letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ntab.on{background:rgba(255,122,26,.16);border-color:var(--gh-go);color:#fff}
+.ntab b{font-weight:700;opacity:.85}
+
+.rcard{position:relative;padding:16px 16px 14px;border-radius:8px;background:var(--gh-panel);border:2px solid var(--gh-amber);color:var(--gh-text);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.rcard.open{border-color:var(--gh-amber);background:linear-gradient(160deg,rgba(242,169,59,.14),var(--gh-panel))}
+.rcard.worse{border-color:var(--gh-amber-deep);background:linear-gradient(160deg,rgba(217,119,6,.22),var(--gh-panel))}
+.rcard.reduced,.rcard.closed{border-color:var(--gh-green);background:linear-gradient(160deg,rgba(46,204,113,.15),var(--gh-panel))}
+.rcard .rstate{display:inline-block;padding:3px 8px;border-radius:4px;font:800 11px/1.2 var(--gh-mono);letter-spacing:.12em;margin-bottom:6px}
+.rcard.open .rstate{background:rgba(242,169,59,.22);color:var(--gh-amber);border:1px solid var(--gh-amber)}
+.rcard.worse .rstate{background:rgba(217,119,6,.28);color:#ffb04f;border:1px solid var(--gh-amber-deep)}
+.rcard.reduced .rstate,.rcard.closed .rstate{background:var(--gh-green-bg);color:var(--gh-green);border:1px solid var(--gh-green)}
+.rcard h4{margin:2px 0 6px;font-size:19px;font-weight:700}
+.rcard p{margin:0;font-size:16px;color:var(--gh-dim);line-height:1.35}
+.rcard.slide-in{animation:ghRiskSlide .45s ease-out both}
+@keyframes ghRiskSlide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+
+.anote.dad{background:linear-gradient(175deg,#efe9dc,#dfd5c0);border:1px solid #b5a78e}
+
+/* 6. Seal the Seam one-at-a-time TRADE-OFF & Got It Quiz */
+.to-step{display:flex;flex-direction:column;gap:10px}
+.to-socratic{padding:10px 12px;border-radius:8px;background:rgba(79,216,235,.08);border:1px solid rgba(79,216,235,.35);font-size:18px;color:var(--gh-text)}
+.to-socratic b{color:var(--gh-cyan);margin-right:6px;font-family:var(--gh-mono);font-size:13px;letter-spacing:.08em}
+
+.qbox{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.qopt{text-align:left;padding:10px 14px;border-radius:8px;background:var(--gh-raised);border:1.5px solid var(--gh-line);color:var(--gh-text);font:500 18px/1.35 var(--gh-sans);cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.qopt:hover:not(:disabled){border-color:var(--gh-go)}
+.qopt.right{border-color:var(--gh-green)!important;background:var(--gh-green-bg)!important}
+.qopt.wrong{border-color:var(--gh-amber)!important;background:rgba(242,169,59,.10)!important}
+.qopt .qwhy{font-size:15px;color:var(--gh-dim);margin-top:2px;line-height:1.3}
+.qopt.right .qwhy{color:var(--gh-green)}
+.qopt.wrong .qwhy{color:var(--gh-amber)}
+
+/* Finish effect */
+.gh-finish-fx{position:absolute;inset:0;pointer-events:none;z-index:60;
+  background:radial-gradient(circle at 50% 45%,rgba(46,204,113,.22),transparent 62%);
+  animation:ghFinishFx 1.2s ease-out forwards}
+@keyframes ghFinishFx{0%{opacity:0;transform:scale(.95)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion: reduce){
+  .lamp.warn.flash,.rcard.slide-in,.gh-finish-fx{animation:none!important}
+}
+
+/* Intro breaker status green */
+.br-ok-green{color:var(--gh-green)!important;border-color:var(--gh-green)!important;background:var(--gh-green-bg)!important}

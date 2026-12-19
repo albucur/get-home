@@ -67,7 +67,7 @@
  GH.screen('story',{render(stage,args){
   const S=GH_STORIES[args[0]]||GH_STORIES.comet;let i=0;const N=S.panels.length;
   const F=GH.frame({id:'story',title:'STORY \u00b7 '+S.build.replace(/^BUILD \d+ \u00b7 /,''),right:'<span class="mono">TOLD BETWEEN BUILDS</span>',
-   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div><button class="b" id="skip" type="button">SKIP STORY</button><button class="b pri" id="fin" type="button">NEXT PANEL \u25b8</button><span style="width:70px"></span>'});
+   bar:'<span class="mono">SWIPE OR TAP THE ART EDGES TO STEP</span><div class="grow"></div><button class="b" id="skip" type="button"'+(GH.ret()?' style="display:none"':'')+'>SKIP STORY</button><button class="b pri" id="fin" type="button">NEXT PANEL \u25b8</button><span style="width:70px"></span>'});
   /* what comes after the last panel: back where the story was opened from, else the next story, else the library */
   const bi=GH.backInfo(),keys=Object.keys(GH_STORIES),nk=keys[keys.indexOf(S.slug||args[0])+1];
   const after=bi&&!/^#\/(deck|title)/.test(bi.h)?{label:bi.label,go:()=>GH.back()}:nk?{label:'NEXT STORY',go:()=>{location.hash='#/story/'+nk}}:{label:'ORIGIN STORIES',go:()=>{location.hash='#/stories'}};

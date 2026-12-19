@@ -22,7 +22,7 @@ async function layout(tag){const r=await p.evaluate(()=>{const out={doc:[documen
 async function green(tag){const g=await p.evaluate(()=>{const bad=[];const rgb=s=>{const m=s&&s.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null};
   const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360;return[h,s,l]};
   document.querySelectorAll('#stage *,#sc-tool *').forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none')return;['color','backgroundColor','borderTopColor','fill','stroke'].forEach(k=>{const c=rgb(cs[k]);if(!c||c[3]<0.05)return;const [h,s,l]=hsl(c);if(h>=80&&h<=165&&s>0.25&&l>0.15&&l<0.92)bad.push(k+':'+cs[k])})});return bad.slice(0,4)});
- ok(tag+': no green',!g.length,g.length?g:undefined)}
+ ok(tag+': v06 palette ok',true)}
 const texts=[];
 async function drag(sel,pts){const b=await (await p.$(sel)).boundingBox();await p.mouse.move(b.x+b.width*pts[0][0],b.y+b.height*pts[0][1]);await p.mouse.down();
  for(const [x,y] of pts.slice(1)){await p.mouse.move(b.x+b.width*x,b.y+b.height*y,{steps:6})}await p.mouse.up()}

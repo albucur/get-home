@@ -23,6 +23,16 @@
   const F=GH.frame({id:'hab',kicker:B.kicker,title:S.title.toUpperCase(),right:dots,
    bar:'<a class="b q" id="bk" href="'+backHref()+'">\u25c2 BACK</a><span class="mono" id="prompt"></span><div class="grow"></div><button class="b pri" id="next" type="button" disabled>'+(sn===N?(S.next?S.next.label+' \u25b8':'DONE'):'NEXT \u25b8')+'</button><span style="width:70px"></span>'});
   F.root.classList.add('hab-scr');F.root.dataset.kind=S.kind;stage.appendChild(F.root);
+  if(GH.lamps){
+   GH.lamps.setDelay(bn===1?12:13);
+   if(bn===1&&sn<=6&&!st.passed){
+    if(S.alarm){GH.lamps.setWarn(true);if(GH.audio)GH.audio.sfx('alarm',{loop:true,vol:.38})}
+    else{GH.lamps.setWarn(true,true)}
+   } else if(bn===1&&sn>=7&&st.passed){GH.lamps.setWarn(false)}
+   if(S.dadNote){GH.lamps.setMessage(true,'DAD SAYS');if(GH.fileNotes)GH.fileNotes([S.dadNote],true)}
+   else if(S.alarm){GH.lamps.setMessage(true,'HAB')}
+   else{GH.lamps.setMessage(false)}
+  }
   const $=s=>F.root.querySelector(s),$$=s=>[...F.root.querySelectorAll(s)];
   function backHref(){if(sn>1)return '#/hab/'+bn+'/'+(sn-1);if(bn>1)return '#/hab/'+(bn-1)+'/'+H.builds[bn-2].stages.length;return '#/intro/10'}
   function nextHref(){if(sn<N)return '#/hab/'+bn+'/'+(sn+1);return S.next?S.next.href:'#/deck'}
@@ -76,12 +86,12 @@
 
   /* FERMI: ballpark first, then the working */
   K.fermi=()=>{const X=S.fermi;
-   layout('<div class="h-frow">'+art(S.art,'s')+'<div class="pnl"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:6px">'+E(X.q)+'</p></div></div><div class="fopts" id="fo"></div><div class="pnl fwork" id="fw"></div><div id="tl"></div>','');
+   layout('<div class="h-frow">'+art(S.art,'s')+'<div class="pnl"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:6px">'+GH.units(E(X.q))+'</p></div></div><div class="fopts" id="fo"></div><div class="pnl fwork" id="fw"></div><div id="tl"></div>','');
    addLines(S.lines);
    const near=v=>Math.abs(Math.log10(v/X.answer))<0.5;
    const draw=()=>{const g=st.fermi;$('#fo').innerHTML=X.opts.map(v=>'<button class="fopt'+(g===v?' on':'')+(g!=null&&near(v)?' right':'')+'" type="button" data-v="'+v+'"'+(g!=null?' disabled':'')+'>~ '+fmt(v)+' '+E(X.unit)+'</button>').join('');
     $$('#fo [data-v]').forEach(b=>b.onclick=()=>A.guess(+b.dataset.v));
-    $('#fw').innerHTML=g==null?'<span class="mono">LOCK IN A GUESS. THEN WE CHECK.</span>':'<div class="eyebrow">THE CHECK</div>'+X.work.map(w=>'<p class="fl">'+E(w)+'</p>').join('');
+    $('#fw').innerHTML=g==null?'<span class="mono">LOCK IN A GUESS. THEN WE CHECK.</span>':'<div class="eyebrow">THE CHECK</div>'+X.work.map(w=>'<p class="fl">'+GH.units(E(w))+'</p>').join('');
     if(g!=null&&X.tool){$('#tl').innerHTML='<button class="b pri h-tool" id="tool" type="button">COUNT THE ATOMS: OPEN THE POP-UP</button>';$('#tool').onclick=()=>A.tool()}};
    A.guess=v=>{if(st.fermi!=null)return;st.fermi=v;save();draw();addLines([{t:'a',x:'About '+fmt(v)+' '+X.unit+'.'},{t:'k',x:near(v)?X.right:X.wrong}]);ok()};
    A.tool=()=>{st.tool=1;save();PW_SCX.mathTool(X.tool);hk()};
@@ -89,7 +99,7 @@
 
   /* SEQUENCE: the airlock cycle as five program steps, reordered, then run. Then the AND interlock. */
   K.sequence=()=>{const X=S.seq;let order=(st.order||X.start).slice(),running=false;
-   layout('<div class="pnl"><div class="eyebrow">PROGRAM \u00b7 AIRLOCK CYCLE \u00b7 MOVE STEPS WITH \u25b2 \u25bc</div><div class="prog5" id="pg"></div><div class="row" style="margin-top:8px"><button class="b pri" id="run" type="button">RUN IT</button><span class="mono" id="rr"></span></div></div><div id="il"></div>',
+   layout('<div class="pnl"><div class="eyebrow">PROGRAM \u00b7 AIRLOCK CYCLE \u00b7 MOVE STEPS WITH \u25b2 \u25bc</div><div class="prog5" id="pg"></div><div class="row" style="margin-top:8px"><button class="b pri" id="run" type="button">RUN IT</button><span class="mono" id="rr"></span></div></div><div id="il"></div>'+(S.art?'<div class="art h-art" style="width:100%;max-width:460px;height:132px;margin-top:4px"><img src="'+S.art.src+'" alt="" style="object-fit:cover"><span class="tg">'+E(S.art.tag||'')+'</span></div>':''),
     '',{wide:true,rtop:'<svg viewBox="0 0 470 170" class="alsv" id="al" aria-label="Airlock: hab, inner door, chamber, outer door, Mars"><rect class="hab" x="4" y="30" width="120" height="110"/><text x="64" y="24" text-anchor="middle">HAB</text><rect class="ch" id="ach" x="140" y="30" width="190" height="110"/><text x="235" y="24" text-anchor="middle">AIRLOCK</text><text x="410" y="24" text-anchor="middle">MARS</text><rect class="dr" id="din" x="124" y="30" width="16" height="110"/><rect class="dr" id="dout" x="330" y="30" width="16" height="110"/><circle class="av" id="av" cx="64" cy="100" r="12"/><text id="apr" x="235" y="160" text-anchor="middle">88 kPa</text></svg>'});
    addLines(S.lines);
    const card=id=>X.cards.find(c=>c.id===id);
@@ -107,7 +117,7 @@
    function finish(r){st.seqOk=st.seqOk||r.ok;save();$('#rr').textContent=r.ok?'CYCLE COMPLETE':'STOPPED AT STEP '+(r.at+1);$('#rr').className='mono'+(r.ok?'':' warn');
     addLines(r.ok?[{t:'k',x:X.pass}]:[{t:'s',x:r.msg},{t:'k',x:'Fix the order and run it again.'}]);if(r.ok){inter();if(st.lock!=='AND')prompt(X.interlock.prompt)}hk()}
    function inter(){const I=X.interlock;$('#il').innerHTML='<div class="pnl"><div class="eyebrow">THE INTERLOCK</div><p class="h-q" style="margin-top:6px">'+E(I.q)+'</p><div class="row" id="ilb">'+I.opts.map(o=>'<button class="b'+(st.lock===o.k?' on':'')+'" type="button" data-l="'+o.k+'">'+o.k+'</button>').join('')+
-     '<div class="grow"></div>'+(st.lock==='AND'?'<a class="b pri" href="#/draw/'+I.draw+'" id="seeit">SEE IT WORK \u25b8</a>':'')+'</div></div>';$$('[data-l]').forEach(b=>b.onclick=()=>A.lock(b.dataset.l))}
+     '<div class="grow"></div>'+(st.lock==='AND'?'<span class="chip st-green">INTERLOCK VERIFIED</span><a class="b pri" href="#/draw/'+I.draw+'" id="seeit">SEE IT WORK \u25b8</a>':'')+'</div></div>';$$('[data-l]').forEach(b=>b.onclick=()=>A.lock(b.dataset.l))}
    A.lock=k=>{const I=X.interlock,o=I.opts.find(x=>x.k===k);if(!st.seqOk)return;if(st.lock==='AND')return;if(k==='AND'){st.lock='AND';save()}addLines([{t:'k',x:o.r}]);inter();if(k==='AND')ok('SEE IT WORK OPENS THE DRAWING CARD')};
    $('#run').onclick=()=>A.run();draw();vis(0);
    if(st.seqOk){vis(order.length);inter();if(st.lock==='AND')ok();else prompt(X.interlock.prompt)}else prompt('PUT THE FIVE STEPS IN ORDER, THEN RUN')};
@@ -130,18 +140,46 @@
    draw();drawPick();
    if(P){if(st[P.save]!=null)ok();else prompt('ASK FOR HELP IF YOU WANT, THEN PICK A NUMBER')}else ok('HELP IS OPTIONAL')};
 
-  /* TRADE-OFF: three designs, each costing time and materials. Change your mind any time; the cost is refunded. */
+  /* TRADE-OFF (v06): paced one-at-a-time with Socratic questions, then Compare All, then Commit -> amber Risk Log card. */
   K.trade=()=>{const T=S.trade;let pick=st[T.save]?T.options.find(o=>o.k===st[T.save]):null;
-   layout(art(S.art,'t')+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:'Pick one, then commit. You can change your mind; the bars give the cost back.','kay_neutral.jpg')+'</div><div class="row"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><span class="mono" id="cmm"></span></div>',
+   let step=pick||!T.paced?T.options.length:0; // 0,1,2 = one-at-a-time; 3 = compare all
+   layout(art(S.art,'t')+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:(T.paced?'Let\u2019s walk through each option one at a time, then compare them side by side.':'Pick one, then commit. You can change your mind; the bars give the cost back.'),'kay_neutral.jpg')+'</div><div id="rslot"></div><div class="row"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><span class="mono" id="cmm"></span></div>',
     '<div class="opts h-opts" id="opts"></div>',{bars:true,linesLeft:true});GH.scroller($('#opts'));
    addLines(S.lines);let sel=pick;
+   function showRisk(o){const rs=$('#rslot');if(!rs)return;
+    if(o&&o.riskCard){const c=o.riskCard;if(GH.addRisk)GH.addRisk(c);
+     rs.innerHTML='<div class="rcard open slide-in" data-risk="'+E(c.id)+'"><span class="rstate">'+E(c.state)+'</span><h4>'+E(c.title)+'</h4><p>'+E(c.detail)+'</p></div>';}
+    else rs.innerHTML='';
+     /* v06: the Risk card takes room from the art so the left dialogue panel stays above the bottom bar */
+     const ar=document.querySelector('.h-left .h-art');if(ar){if(!ar.dataset.h0){ar.dataset.h0=ar.style.height;ar.dataset.w0=ar.style.width}const on=!!(o&&o.riskCard),h0=parseFloat(ar.dataset.h0),w0=parseFloat(ar.dataset.w0),h=on?Math.min(h0,215):h0;ar.style.height=h+'px';ar.style.width=Math.round(w0*h/h0)+'px'}
+     const L=$('#hl');if(L&&L._scu)L._scu.toEnd();}
+   function cardHTML(o,compact){return '<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">TRADE-OFF: '+E(o.later)+'</p></button>'}
    function draw(){const pv=sel&&sel!==pick?{time:sel.time-(pick?pick.time:0),mat:sel.mat-(pick?pick.mat:0)}:null;$('#hbars').innerHTML=GH.bars(GH.state(),pv,LAB);
-    $('#opts').innerHTML=T.options.map(o=>'<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PANELS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">LATER: '+E(o.later)+'</p></button>').join('');
-    $$('#opts .opt').forEach(b=>b.onclick=()=>A.choose(b.dataset.k));$('#cm').disabled=!sel||sel===pick;$('#cmm').textContent=sel?(sel===pick?'DESIGN '+sel.k+' COMMITTED':'COSTS '+sel.time+' SOLS AND '+sel.mat+' PANELS'):'PICK A DESIGN';hk()}
-   A.choose=k=>{sel=T.options.find(o=>o.k===k);draw()};
+    if(T.paced&&step<T.options.length){
+     const o=T.options[step];
+     $('#opts').innerHTML='<div class="to-step"><div class="row"><span class="eyebrow">OPTION '+(step+1)+' OF '+T.options.length+'</span><div class="grow"></div><button class="b sm" type="button" id="to-all">COMPARE ALL THREE</button></div>'+
+      cardHTML(o,false)+
+      (o.socratic?'<div class="to-socratic"><b>KAY ASKS</b>'+GH.units(E(o.socratic))+'</div>':'')+
+      '<div class="row">'+(step>0?'<button class="b" type="button" id="to-prev">\u25c2 PREVIOUS</button>':'')+'<button class="b pri" type="button" id="to-next">'+(step<T.options.length-1?'NEXT OPTION \u25b8':'COMPARE ALL THREE \u25b8')+'</button></div></div>';
+     if($('#to-prev'))$('#to-prev').onclick=()=>{step--;draw()};
+     $('#to-next').onclick=()=>{step++;draw()};
+     $('#to-all').onclick=()=>{step=T.options.length;draw()};
+     $$('#opts .opt').forEach(b=>b.onclick=()=>{sel=o;draw()});
+     $('#cm').disabled=!sel||sel===pick;$('#cmm').textContent=sel?'COMMIT TO '+sel.k+'?':'STEP THROUGH ALL THREE, OR COMPARE';
+    } else {
+     $('#opts').innerHTML=(T.paced?'<div class="row" style="margin-bottom:4px"><span class="eyebrow">COMPARE ALL THREE</span><div class="grow"></div><button class="b sm" type="button" id="to-walk">WALK ONE BY ONE</button></div>':'')+T.options.map(o=>cardHTML(o,true)).join('');
+     if($('#to-walk'))$('#to-walk').onclick=()=>{step=0;draw()};
+     $$('#opts .opt').forEach(b=>b.onclick=()=>A.choose(b.dataset.k));
+     $('#cm').disabled=!sel||sel===pick;$('#cm').textContent=sel&&sel!==pick?'COMMIT TO '+sel.k+'?':'COMMIT DESIGN';
+     if($('#opts')._scu)$('#opts')._scu.update();
+     $('#cmm').textContent=sel?(sel===pick?'DESIGN '+sel.k+' COMMITTED':'COSTS '+sel.time+' SOLS AND '+sel.mat+' PANELS'):'PICK A DESIGN';
+    }
+    hk()}
+   A.choose=k=>{step=T.options.length;sel=T.options.find(o=>o.k===k);draw()};
+   A.compare=()=>{step=T.options.length;draw()};
    A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t+=pick.time;m+=pick.mat}t-=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
-    $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');draw();ok('DESIGN '+pick.k+' COMMITTED')};
-   $('#cm').onclick=()=>A.commit();draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt('PICK AND COMMIT A DESIGN')};
+    $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');showRisk(pick);draw();ok('DESIGN '+pick.k+' COMMITTED')};
+   $('#cm').onclick=()=>A.commit();if(pick)showRisk(pick);draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt(T.paced?'WALK THROUGH EACH OPTION, THEN COMMIT':'PICK AND COMMIT A DESIGN')};
 
   /* STRESS TEST of the committed patch: corner shape, pressure ramp, 1,000 cycles */
   K.stress=()=>{const X=S.stress,d=(H.builds[0].stages.find(x=>x.kind==='trade'),(load().b1||{}).design)||'A',yS=st.yield||(load().b1||{}).yield||276;let corner=st.corner||'round',p=0,res=null;
@@ -168,15 +206,18 @@
     res=r;st.tests=(st.tests||[]).concat([(liner?'liner':corner)+':'+r.why]);if(r.ok)st.passed=1;save();
     const target=liner?2*pc:Math.min(X.max,Math.round(failP()));A.setP(target);upd(!r.ok&&r.why!=='lowSF');
     $('#vd').textContent=r.ok?'PASS':'FAIL';$('#vd').className='mono '+(r.ok?'':'warn');
-    const msg=liner?X.liner:r.ok?X.pass:X[r.why];const L=[{t:'s',x:msg}];if(yS!==276&&!liner)L.push({t:'k',x:X.yield310});if(!r.ok)L.push({t:'k',x:X.retry});addLines(L);if(r.ok)ok('TEST PASSED');return r};
+    const msg=liner?X.liner:r.ok?X.pass:X[r.why];const L=[{t:'s',x:msg}];if(yS!==276&&!liner)L.push({t:'k',x:X.yield310});if(!r.ok)L.push({t:'k',x:X.retry});addLines(L);if(r.ok){if(GH.allNominal)GH.allNominal($('#hl'));if(GH.finishEffect)GH.finishEffect(F.root);ok('ALL SYSTEMS NOMINAL · TEST PASSED')}return r};
    $('#pr').oninput=e=>A.setP(+e.target.value);$('#go').onclick=()=>A.run();drawC();A.setP(0);
    if(st.passed)ok('TEST PASSED');else prompt(liner?'RUN THE PROOF TEST':'PICK A CORNER SHAPE AND RUN THE TEST')};
 
-  /* STORIES: the story slider, one tile per story; the slider's BACK returns here */
+  /* STORIES (v06): Origin Stories are mandatory when S.mandatory is set (Build 1: Comet). No "optional" wording anywhere. */
   K.stories=()=>{const seen=st.seen=st.seen||{};
-   layout('<div class="stiles n'+S.stories.length+'">'+S.stories.map(k=>{const s=GH_STORIES[k];return '<a class="stile" href="#/story/'+k+'" data-s="'+k+'"><img src="'+s.panels[0].img+'" alt=""><span class="chip">'+E(s.era)+'</span><b>'+E(s.title)+'</b><small>'+s.panels.length+' PANELS'+(seen[k]?' \u00b7 SEEN':'')+'</small></a>'}).join('')+'</div>','',{wide:true});
+   const isRead=k=>!!(seen[k]||(GH.isSeen&&GH.isSeen('story:'+k)));
+   const req=S.mandatory;
+   layout('<div class="stiles n'+S.stories.length+'">'+S.stories.map(k=>{const s=GH_STORIES[k];const rd=isRead(k);return '<a class="stile" href="#/story/'+k+'" data-s="'+k+'"><img src="'+s.panels[0].img+'" alt=""><span class="chip">'+E(s.era)+'</span><b>'+E(s.title)+'</b><small>'+s.panels.length+' PANELS'+(rd?' \u00b7 READ':(req===k?' \u00b7 REQUIRED':''))+'</small></a>'}).join('')+'</div>','',{wide:true});
    addLines(S.lines);$$('.stile').forEach(a=>a.addEventListener('click',()=>{seen[a.dataset.s]=1;save()}));
-   A.open=k=>{seen[k]=1;save();location.hash='#/story/'+k};ok('STORIES ARE OPTIONAL. TAP ONE TO READ IT')};
+   A.open=k=>{seen[k]=1;save();location.hash='#/story/'+k};
+   if(!req||isRead(req))ok('ORIGIN STORY READ');else prompt('READ THE COMET STORY TO CONTINUE')};
 
   /* DRAWING CARD link (build 2): the live diagram opens on its own screen; its top button returns here */
   K.drawing=()=>{const D=GH_DRAWINGS[S.draw],c=PW_SC.find(x=>x.id===S.card);const r=GH_FANSIM(4600,4000,2);
@@ -186,13 +227,43 @@
     '<div class="row"><a class="b pri" id="od" href="#/draw/'+S.draw+'">OPEN THE DRAWING CARD \u25b8</a><a class="b" href="#/code/'+S.card+'">THE CODE CARD</a></div></div>','',{wide:true});
    addLines(S.lines);if(D.eq)katex.render(D.eq,$('#deq'),{displayMode:true,throwOnError:false});$('#od').addEventListener('click',()=>{st.drew=1;save()});ok('OPEN THE CARD, OR GO ON')};
 
-  /* DESIGN REVIEW + LAW DECRYPTED: lines follow the branch the player took */
-  K.decrypt=()=>{const choice=(bn===1?st.design:st.scrub)||'A',G=S.guessBack[st.guess];
+  /* DESIGN REVIEW + LAW DECRYPTED + GOT IT QUIZ (v06 Rev 2) */
+  K.decrypt=()=>{const choice=(bn===1?st.design:st.scrub)||'A',G=S.guessBack[st.guess],QZ=S.quiz;
    layout(art(S.art,true)+(G?'<div class="pnl"><div class="eyebrow">YOUR FIRST GUESS, LOGGED ON SOL '+bn+'</div><p class="lead" style="margin-top:4px">'+E(G)+'</p></div>':''),
-    (S.unlock?'<div class="unlock">'+E(S.unlock)+'</div>':'')+'<div class="row"><button class="b pri" id="dc" type="button">DECRYPT THE LAWS</button><span class="mono" id="dm"></span></div>');
+    (S.unlock?'<div class="unlock">'+E(S.unlock)+'</div>':'')+
+    '<div class="row"><button class="b pri" id="dc" type="button">DECRYPT THE LAWS</button>'+
+    (QZ?'<button class="b" id="qzbtn" type="button">GOT IT QUIZ</button>':'')+
+    '<span class="mono" id="dm"></span></div>');
    addLines(S.lines[choice]||S.lines.A);
-   A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dm').textContent='FILED IN THE CODE';ok('LAWS FILED IN THE CODE')};
-   $('#dc').onclick=()=>A.decrypt();if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
+   function openQuiz(){if(!QZ)return;
+    let mode='main',mIdx=0,picked={};
+    const renderBody=(root)=>{
+     const cur=mode==='main'?{concept:'BUILD 01 · GOT IT NOTE',q:QZ.prompt,choices:QZ.choices}:QZ.more[mIdx];
+     const doneThis=!!picked[mode+':'+mIdx];
+     const list=cur.choices.map(c=>{
+      const cls=doneThis?(c.ok?'right':(picked[mode+':'+mIdx]===c.k?'wrong':'')):(picked['w:'+mode+':'+mIdx+':'+c.k]?'wrong':'');
+      const showWhy=doneThis||!!picked['w:'+mode+':'+mIdx+':'+c.k];
+      return '<button type="button" class="qopt '+cls+'" data-qk="'+c.k+'"'+(doneThis?' disabled':'')+'><span>'+GH.units(E(c.x))+'</span>'+(showWhy?'<span class="qwhy">'+GH.units(E(c.why))+'</span>':'')+'</button>';
+     }).join('');
+     const extraBtn=(mode==='main'&&QZ.more&&QZ.more.length)?'<button type="button" class="b" id="qmore">MORE FOR MY NOTES ('+QZ.more.length+')</button>':
+      (mode==='more'?'<button type="button" class="b" id="qback">\u25c2 MAIN QUESTION</button>'+(mIdx<QZ.more.length-1?'<button type="button" class="b pri" id="qnextm">NEXT EXTRA QUESTION \u25b8</button>':''):'');
+     root.querySelector('.dbd').innerHTML='<div class="eyebrow">'+E(cur.concept)+'</div><p class="lead" style="margin:6px 0">'+GH.units(E(cur.q))+'</p><div class="qbox">'+list+'</div>'+(doneThis&&mode==='main'?'<p class="mono st-green" style="margin-top:10px;padding:6px 10px;border-radius:6px;display:inline-block">\u2713 FILED TO GOT IT NOTES</p>':'')+'<div class="row" style="margin-top:12px">'+extraBtn+'</div>';
+     root.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
+      const c=cur.choices.find(x=>x.k===b.dataset.qk);
+      if(c.ok){picked[mode+':'+mIdx]=c.k;if(mode==='main'){st.quizDone=1;save();if(GH.fileNotes&&QZ.noteId)GH.fileNotes([QZ.noteId],true)}renderBody(root);GH.hook('quiz',{mode,mIdx,solved:true,allShown:true})}
+      else{picked['w:'+mode+':'+mIdx+':'+c.k]=1;renderBody(root);GH.hook('quiz',{mode,mIdx,solved:false,wrong:c.k})}
+     });
+     if(root.querySelector('#qmore'))root.querySelector('#qmore').onclick=()=>{mode='more';mIdx=0;renderBody(root)};
+     if(root.querySelector('#qback'))root.querySelector('#qback').onclick=()=>{mode='main';renderBody(root)};
+     if(root.querySelector('#qnextm'))root.querySelector('#qnextm').onclick=()=>{mIdx++;renderBody(root)};
+    };
+    const D=GH.dialog({id:'gotit',kicker:'GOT IT QUIZ',title:'What goes in your notes?',wide:true,html:''});
+    renderBody(D.root);GH.hook('quiz',{mode:'main',mIdx:0,solved:!!st.quizDone,allShown:!!st.quizDone});return D;
+   }
+   A.quiz=openQuiz;
+   A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok('LAWS FILED IN THE CODE')};
+   $('#dc').onclick=()=>A.decrypt();if($('#qzbtn'))$('#qzbtn').onclick=()=>A.quiz();
+   if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
 
   /* EVENING STREAM: the night picture large on the left; real, checked links only; an empty slot says TBD */
   K.watch=()=>{const V=S.videos||[];GH.markSeen&&GH.markSeen('watch:'+bn);
@@ -257,6 +328,6 @@
    A.sim=()=>sim();draw();if(st.ok){ok();resBtn()}else prompt('SWITCH ON ALL THREE FAULTS, THEN FIX IT')};
 
   (K[S.kind]||K.watch)();hk();
-  return {leave(){timers.forEach(clearTimeout)}};
+  return {leave(){timers.forEach(clearTimeout);if(GH.audio)GH.audio.stopLoop('alarm')}};
  }});
 })();

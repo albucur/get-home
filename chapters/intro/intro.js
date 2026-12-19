@@ -70,11 +70,11 @@
    const h=$('#hp');if(h){h.classList.remove('flick');void h.offsetWidth;h.classList.add('flick');setTimeout(()=>h.classList.remove('flick'),1400)}}
   function onLine(s,idx){const tok=++AUTO.tok;if(GH.audio)GH.audio.stopVoice();
    if(s.t==='k'&&s.kay==='glitch'){SFX('glitch',{vol:.8});glitchFx(idx<=1)}
-   if(s.sfx)SFX(s.sfx);
+   if(s.sfx)SFX(s.sfx);if(s.t==='m')GH.lamps.setMessage(true,'MOM');else if(s.t==='s'&&/Pressure loss alert/i.test(s.x||''))GH.lamps.setMessage(true,'HAB');
    const id='b'+n+'_'+String(idx).padStart(2,'0'),V=window.GH_VOICE,src=(V&&V.clips[id]&&!(V.named.indexOf(id)>=0&&GH.NAME!==V.name))?V.clips[id]:null; /* clips that say "Avi" are skipped if the player picked another name */
    if(src&&GH.audio&&!GH.muted())GH.audio.voice(src).then(r=>{if(tok!==AUTO.tok)return;schedule(r&&r.ok?500:readMs(s.x))});else schedule(readMs(s.x))}
   function skip(){clearAuto();AUTO.tok++;if(GH.audio)GH.audio.stopVoice()}
-  ({wake:()=>{SFX('alarm',{vol:.7});setTimeout(()=>SFX('thud'),900)},breaker:()=>SFX('hum',{loop:true,vol:.12}),boot:()=>{SFX('boot');SFX('emitter',{vol:.5})},breach:()=>{SFX('hiss',{loop:true,vol:.35})}}[beat.id]||(()=>{}))();
+  GH.lamps.setDelay(11);if(beat.id!=='breach')GH.lamps.clearAll();({wake:()=>{SFX('alarm',{vol:.5});setTimeout(()=>SFX('thud'),900)},breaker:()=>SFX('hum',{loop:true,vol:.12}),boot:()=>{SFX('boot');SFX('emitter',{vol:.5})},breach:()=>{SFX('hiss',{loop:true,vol:.35});SFX('alarm',{loop:true,vol:.4});GH.lamps.setWarn(true)}}[beat.id]||(()=>{}))();
   if(wide&&beat.widget==='breaker')$('#smallart').innerHTML='<div class="art" style="width:270px;height:360px"><img alt="'+E(GH.NAME)+' at the power panel" src="'+ART.panel+'"><span class="tg">POWER PANEL</span></div>';
   /* ---------- lines ---------- */
   function renderLines(){const L=$('#lines');L.innerHTML=st.shown.map(GH.line).join('');GH.scroller(L).toEnd();hk()}
@@ -98,7 +98,7 @@
     F.root.querySelectorAll('.brk').forEach(b=>b.onclick=()=>flip(b.dataset.k));if(st.tip)$('#tip').textContent=st.tip;
     $('#wl').classList.toggle('dark',s.k1!=='on')};
    const flip=k=>{if(st.done.breaker&&k==='k2')return;const s=st.brk;SFX('breaker');
-    if(k==='k2'){if(s.k2==='trip'){s.k2='off';st.tip='It snapped down to OFF. A tripped breaker sits in the middle and won\u2019t go straight back on. Now push it up.'}else if(s.k2==='off'){s.k2='on';st.tip='Closed. The path from the bus to KAY\u2019s core is complete.';draw();setTimeout(()=>{SFX('emitter');SFX('hum',{loop:true,vol:.18})},250);finish('breaker');return}else{s.k2='off'}}
+    if(k==='k2'){if(s.k2==='trip'){s.k2='off';st.tip='It snapped down to OFF. A tripped breaker sits in the middle and won\u2019t go straight back on. Now push it up.'}else if(s.k2==='off'){s.k2='on';st.tip='Closed. Auxiliary lighting bus steady green — power restored to KAY\u2019s core.';draw();const kb=$('.brk[data-k="k2"]');if(kb)kb.classList.add('br-ok-green');setTimeout(()=>{SFX('emitter');SFX('hum',{loop:true,vol:.18})},250);finish('breaker');return}else{s.k2='off'}}
     else{s[k]=s[k]==='on'?'off':'on';st.tip=k==='k1'?(s.k1==='on'?'Lights back on. That breaker was fine.':'The lights went out. That breaker feeds the lights, not KAY. Put it back.'):(s.k3==='on'?'Heaters back on. Leave them on: the sleepers need the heat.':'Heaters off. The sleepers need that heat. Put it back.')}
     draw()};st.flip=flip;draw()};
   W.kay=()=>{const a0=$('#art');if(a0&&!a0.querySelector('.gl1'))a0.insertAdjacentHTML('beforeend','<div class="gl1" style="background-image:url('+ART.meet+')"></div><div class="gl2" style="background-image:url('+ART.meet+')"></div><div class="glscan"></div>');setTimeout(()=>glitchFx(true),120);$('#wl').innerHTML='<div class="i-kay"><div class="holo-p sm glitch" id="hp"><img id="kimg" alt="KAY"><div class="scan"></div></div><div class="pnl" style="flex:1"><div class="eyebrow">KAY BOOT LOG</div><pre class="bootlog" id="bl"></pre></div></div>';setKay('glitch')};
@@ -128,7 +128,7 @@
    st.timers.push(setInterval(()=>{if(sealed||st.i<2)return;p=Math.max(40,p-0.2);show()},600));
    const sv=art.querySelector('svg.tape'),tp=sv.querySelector('.tp');let on=false;
    const f=e=>{const b=sv.getBoundingClientRect(),x=(e.clientX-b.left)*566/b.width,y=(e.clientY-b.top)*318/b.height;if(y<120||y>216)return;lo=Math.min(lo,x);hi=Math.max(hi,x);tp.setAttribute('x',lo);tp.setAttribute('width',Math.max(0,hi-lo));
-    if(!sealed&&hi-lo>=566*0.85&&st.pending==='tape'){sealed=true;GH.audio&&GH.audio.stopLoop('hiss');SFX('ok');$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};
+    if(!sealed&&hi-lo>=566*0.85&&st.pending==='tape'){sealed=true;GH.audio&&GH.audio.stopLoop('hiss');GH.audio.stopLoop('alarm');GH.lamps.muteWarn();SFX('ok');$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};
    sv.addEventListener('pointerdown',e=>{if(st.pending!=='tape')return;on=true;SFX('tape',{vol:.7});try{sv.setPointerCapture(e.pointerId)}catch(_){}f(e);e.preventDefault()});sv.addEventListener('pointermove',e=>{if(on)f(e)});['pointerup','pointercancel'].forEach(k=>sv.addEventListener(k,()=>on=false));
    st.tapeAll=()=>{lo=0;hi=566;tp.setAttribute('x',0);tp.setAttribute('width',566);if(!sealed){sealed=true;$('#prate').textContent='HOLDING. THE TAPE STOPPED THE LEAK.';finish('tape')}};st.getP=()=>p};
   /* the parts picker (M11): pick the right thing before the hands-on step; wrong picks get KAY's reason */

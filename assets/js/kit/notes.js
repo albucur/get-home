@@ -24,23 +24,41 @@
  function note(n,i,pinned){return '<div class="anote '+(n.kind==='clue'?'clue':'take')+(pinned?' pinned':'')+'" data-note="'+n.id+'" style="transform:rotate('+tilt(i)+'deg)"><span class="pin" aria-hidden="true"></span><span class="nk">'+(n.kind==='clue'?'DOESN\u2019T ADD UP':'GOT IT')+'</span><p>'+E(n.text)+'</p></div>'}
  GH.noteHTML=note;
  const legName=id=>{const c=GH_DECK.chapters.find(x=>x.id===id);return c?c.kicker:id};
- /* the board */
+ /* the board (fifth drawer on the Main Deck, v06 tabbed: ALL / GOT IT / DOESN'T ADD UP / RISK LOG) */
+ function riskCardHTML(r){
+  const cls=String(r.state||'OPEN').toLowerCase();
+  return '<div class="rcard '+cls+'" data-risk="'+E(r.id)+'"><span class="rstate">'+E(r.state||'OPEN')+'</span><h4>'+E(r.title)+'</h4><p>'+E(r.detail||'')+'</p></div>';
+ }
  GH.screen('notes',{render(stage){
   const F=GH.frame({id:'notes',kicker:'NOSTOS \u00b7 MAIN DECK',title:GH.NAME.toUpperCase()+'\u2019S NOTES',home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
-  const filed=GH.notesFiled(),legs=[...new Set(GH_NOTES.map(n=>n.leg))];
-  let h='<p class="lead libintro">'+E(GH.nm(GH_DECK.intro.notes))+'</p>';
-  legs.forEach(l=>{const L=filed.filter(n=>n.leg===l);if(!L.length)return;const c=GH_DECK.chapters.find(x=>x.id===l);
-   h+='<div class="eyebrow sec">'+E(legName(l))+(c&&c.recap&&GH.legDone(c)?' \u00b7 <a class="nrecap" href="#/recap/'+l+'">RECAP \u2713</a>':'')+'</div><div class="nboard">'+L.map((n,i)=>note(n,i)).join('')+'</div>'});
-  if(!filed.length)h+='<div class="nempty">Nothing filed yet. '+E(GH.NAME)+' writes things down as they happen.</div>';
-  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('notes')+'<div class="libpage nlib" id="lp">'+h+'</div>';stage.appendChild(F.root);GH.scroller(F.root.querySelector('#lp'));
-  F.root.querySelector('#cnt').textContent=filed.length+' NOTE'+(filed.length===1?'':'S')+' FILED';
-  GH.hook('board',{n:filed.length,ids:filed.map(n=>n.id)})}});
+  const filed=GH.notesFiled(),clues=filed.filter(n=>n.kind==='clue'),takes=filed.filter(n=>n.kind==='take'),dads=filed.filter(n=>n.kind==='dad'),risks=GH.risks?GH.risks():[];
+  let tab='all';
+  F.body.classList.add('deckbody');
+  F.body.innerHTML=GH.tabs('notes')+'<div class="libpage nlib" id="lp"></div>';
+  stage.appendChild(F.root);const lp=F.root.querySelector('#lp');const sc=GH.scroller(lp);
+  function draw(){
+   const tabs=[['all','ALL',filed.length+risks.length],['take','GOT IT',takes.length+dads.length],['clue','DOESN\u2019T ADD UP',clues.length],['risk','RISK LOG',risks.length]];
+   let h='<p class="lead libintro">'+E(GH.nm(GH_DECK.intro.notes))+'</p>';
+   h+='<div class="ntabs" role="tablist">'+tabs.map(t=>'<button type="button" class="ntab'+(tab===t[0]?' on':'')+'" data-nt="'+t[0]+'" role="tab" aria-selected="'+(tab===t[0]?'true':'false')+'">'+t[1]+' <b>'+t[2]+'</b></button>').join('')+'</div>';
+   if((tab==='all'||tab==='risk')&&risks.length)h+='<div class="eyebrow sec">RISK LOG</div><div class="nboard">'+risks.map(riskCardHTML).join('')+'</div>';
+   if((tab==='all'||tab==='clue')&&clues.length)h+='<div class="eyebrow sec">THINGS THAT DON\u2019T ADD UP</div><div class="nboard">'+clues.map((n,i)=>note(n,i)).join('')+'</div>';
+   if((tab==='all'||tab==='take')&&(takes.length||dads.length))h+='<div class="eyebrow sec">GOT IT &amp; FIELD CARDS</div><div class="nboard">'+takes.concat(dads).map((n,i)=>note(n,i+clues.length)).join('')+'</div>';
+   const doneR=GH_DECK.chapters.filter(c=>c.recap&&GH.legDone(c));if(tab==='all'&&doneR.length)h+='<div class="eyebrow sec">RECAPS</div><p class="lead">'+doneR.map(c=>'<a class="nrecap" href="#/recap/'+c.id+'">'+E(c.kicker+' \u00b7 '+c.recap.title)+'</a>').join(' \u00b7 ')+'</p>';
+   const empty=(tab==='all'&&!filed.length&&!risks.length)||(tab==='take'&&!takes.length&&!dads.length)||(tab==='clue'&&!clues.length)||(tab==='risk'&&!risks.length);
+   if(empty)h+='<div class="nempty">Nothing filed here yet. '+E(GH.NAME)+' writes things down as they happen.</div>';
+   lp.innerHTML=h;lp.scrollTop=0;sc.update();
+   lp.querySelectorAll('.ntab').forEach(b=>b.onclick=()=>{tab=b.dataset.nt;draw()});
+   GH.hook('board',{n:filed.length,ids:filed.map(n=>n.id),risks:risks.length,tab,setTab:t=>{tab=t;draw()}});
+  }
+  F.root.querySelector('#cnt').textContent=filed.length+' NOTE'+(filed.length===1?'':'S')+(risks.length?' · '+risks.length+' RISK'+(risks.length===1?'':'S'):'')+' FILED';
+  draw();
+ }});
  /* the recap */
  GH.screen('recap',{render(stage,args){
   const id=(args&&args[0])||'hab',c=GH_DECK.chapters.find(x=>x.id===id);
   if(!c||!c.recap){location.hash='#/deck';return}
   const R=c.recap,from=R.from||[id],ready=c.builds.every(GH.buildDone);
-  if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&(!n.at.build||GH.buildDone(n.at.build))).map(n=>n.id),true);
+  if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&!n.at.manual&&(!n.at.build||GH.buildDone(n.at.build))).map(n=>n.id),true);
   const pins=GH.notesFiled().filter(n=>from.includes(n.leg));
   const F=GH.frame({id:'recap',kicker:'NOSTOS \u00b7 '+c.kicker,title:R.title,home:false,bar:'<a class="b" href="#/deck/'+id+'">\u25c2 '+E(c.kicker.split(' \u00b7 ')[0])+'</a><span id="prompt"></span><div class="grow"></div><span id="rcgo"></span>'});
   F.body.innerHTML='<div class="rcwrap"><div class="rcboard scrollp" id="rcb">'+pins.map((n,i)=>note(n,i,1)).join('')+'</div><div class="rcpanel scrollp" id="rcp"></div></div>';

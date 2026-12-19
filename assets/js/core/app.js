@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.5.0 · M13';
+ const VERSION='BUILD 0.6.0 · v06';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -28,11 +28,16 @@ window.GH=(function(){
   node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.innerHTML=(a?GORING:'')+'<span class="ins-t">'+(a?'<span class="sr">ACTION REQUIRED: </span>':'')+esc(text)+'</span>';
   hooks.instr={text,act:a}}
  /* units in running text: a number followed by a unit becomes tap-to-explain (M10). Input is already-escaped HTML. */
- const UNITRE=/(\d[\d,.]*)(\s|&nbsp;| )?(MPa|kPa|Pa|ppm|kg|N|J|W|mm)(?![A-Za-z0-9₂])/g;
- function units(h){return String(h).replace(UNITRE,(m,n,sp,u)=>n+(sp||'')+'<button type="button" class="unit" data-unit="'+u+'" aria-label="'+u+': what is it?">'+u+'</button>')}
+ const UNITRE=/(\d[\d,.]*)(\s|&nbsp;|\u00a0)?(MPa|kPa|Pa|ppm|kW|kg|tonnes|tonne|mm|cm|m|N|J|W|°C|min|sols|sol|V)(?![A-Za-z0-9₂°])/g;
+ function unitTip(u){const U=(window.GH_UNITS&&window.GH_UNITS.u&&window.GH_UNITS.u[u]);return U?(U.name+' ('+U.what+'): '+U.def):u}
+ function units(h){return String(h).replace(UNITRE,(m,n,sp,u)=>{const tip=esc(unitTip(u));return n+(sp||'')+'<button type="button" class="unit" data-unit="'+u+'" data-tip="'+tip+'" title="'+tip+'" aria-label="'+u+': what is it?">'+u+'</button>'})}
  /* KAY's line, cyan only for her */
  function kay(text,img){return '<div class="kayline"><img src="assets/art/kay/'+(img||'kay_neutral.jpg')+'" alt="KAY"><div class="t"><b>KAY</b>'+units(esc(nm(text)))+'</div></div>'}
- function line(b){const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
+ function line(b){
+  if(b.t==='d'){return '<p class="ln dad"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">DAD SAYS</span>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='m'){return '<p class="ln sys"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">MOM · RECORDED</span>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='n'){return '<p class="ln nom"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+units(esc(nm(b.x)))+'</p>'}
+  const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
   return '<p class="ln '+W[0]+'"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+(W[1]?'<b class="who">'+(b.t==='k'?'<i></i>':'')+esc(W[1])+'</b>':'')+units(esc(nm(b.x)))+'</p>'}
 
  /* ---------- navigation trail (sessionStorage gh.trail) ----------
@@ -74,11 +79,53 @@ window.GH=(function(){
  function setMuted(v){try{localStorage.setItem('gh.mute',v?'1':'0')}catch(e){}document.querySelectorAll('[data-act=mute]').forEach(b=>{b.classList.toggle('off',v);b.setAttribute('aria-pressed',v?'true':'false')});window.dispatchEvent(new CustomEvent('gh-mute',{detail:v}))}
 
  /* ---------- the standard screen: top bar (title, Back, Deck, sound), body, bottom bar with the version bottom right ---------- */
+ const EARTH_SVG='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#1d4f91" stroke="#9cc4f2" stroke-width="1.5"/><path d="M8 10c2-2 5-2 6 0s1 4-1 5-4 1-5-1-1-3 0-4zm9 5c2-1 4 0 5 2s0 4-2 5-4 0-4-2 0-4 1-5z" fill="#4aa96c" opacity=".88"/><circle cx="10.5" cy="9.5" r="2.2" fill="#e8f3ff" opacity=".28"/></svg>';
+ const lampState={warn:false,warnMuted:false,caut:false,msg:false,msgTag:'',delayMin:12};
+ function syncLamps(root){
+  const r=root||document.getElementById('stage');if(!r)return;
+  const lw=r.querySelector('#lamp-warn'),lc=r.querySelector('#lamp-caut'),lm=r.querySelector('#lamp-msg'),le=r.querySelector('#top-earth-min');
+  if(lw){lw.classList.toggle('on',lampState.warn);lw.classList.toggle('flash',lampState.warn&&!lampState.warnMuted);lw.classList.toggle('muted',lampState.warn&&lampState.warnMuted);
+   const lt=lw.querySelector('.ltag');if(lt){lt.textContent=lampState.warnMuted?'MUTED':'';lt.style.display=lampState.warnMuted?'inline':'none'}}
+  if(lc){lc.classList.toggle('on',lampState.caut)}
+  if(lm){lm.classList.toggle('on',lampState.msg);const lt=lm.querySelector('.ltag');if(lt){lt.textContent=lampState.msgTag||'';lt.style.display=lampState.msg&&lampState.msgTag?'inline':'none'}}
+  if(le){le.textContent=lampState.delayMin+' min'}
+  hooks.lamps=Object.assign({},lampState);
+ }
+ const lamps={
+  setWarn(on,muted){lampState.warn=!!on;lampState.warnMuted=!!on&&!!muted;if(!on&&window.GH&&GH.audio)GH.audio.stopLoop('alarm');syncLamps()},
+  muteWarn(){if(!lampState.warn)return;lampState.warnMuted=true;if(window.GH&&GH.audio)GH.audio.stopLoop('alarm');syncLamps()},
+  setCaution(on){lampState.caut=!!on;syncLamps()},
+  setMessage(on,tag){lampState.msg=!!on;lampState.msgTag=on?(tag||''):'';syncLamps()},
+  setDelay(min){lampState.delayMin=min;syncLamps()},
+  clearAll(){lampState.warn=false;lampState.warnMuted=false;lampState.caut=false;lampState.msg=false;lampState.msgTag='';if(window.GH&&GH.audio)GH.audio.stopLoop('alarm');syncLamps()},
+  state(){return Object.assign({},lampState)}
+ };
+ function allNominal(node){
+  lamps.setWarn(false);lamps.setCaution(false);lamps.setMessage(true,'HAB');
+  if(node){node.insertAdjacentHTML('beforeend',line({t:'n',x:'All systems nominal.'}));if(node._scu)node._scu.toEnd()}
+  if(window.GH&&GH.audio)GH.audio.sfx('ok');
+  try{if(!muted()&&window.speechSynthesis){const u=new SpeechSynthesisUtterance('All systems nominal.');u.rate=1.0;window.speechSynthesis.speak(u)}}catch(e){}
+ }
+ function finishEffect(root){
+  const r=root||document.getElementById('stage');if(!r)return;
+  const fx=document.createElement('div');fx.className='gh-finish-fx';fx.setAttribute('aria-hidden','true');r.appendChild(fx);
+  setTimeout(()=>{if(fx.parentNode)fx.remove()},1300);
+ }
+ function risks(){try{return JSON.parse(localStorage.getItem('gh.risks')||'[]')}catch(e){return []}}
+ function addRisk(card){if(!card||!card.id)return;const list=risks().filter(x=>x.id!==card.id);list.push(Object.assign({state:'OPEN'},card));try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
  function frame(o){
   const f=el('<div class="scr gh" data-screen="'+esc(o.id||'')+'">'+
-   '<div class="top"><span class="gh-led gh-led--nominal"></span><div class="tblk"><div class="gh-stencil kick">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+
+   '<div class="top"><img class="top-patch" src="assets/art/title/patch.png" alt="Mission patch"><div class="tblk"><div class="gh-stencil kick">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+
+   '<div class="top-lamps" role="status" aria-label="Annunciator lamps">'+
+    '<button type="button" class="lamp warn" id="lamp-warn" title="Master Warning — tap to mute siren"><i></i><span>WARN</span><span class="ltag" style="display:none"></span></button>'+
+    '<span class="lamp caut" id="lamp-caut" title="Master Caution"><i></i><span>CAUT</span></span>'+
+    '<span class="lamp msg" id="lamp-msg" title="Hab / Crew Message"><i></i><span>MSG</span><span class="ltag" style="display:none"></span></span>'+
+   '</div>'+
+   '<span class="top-earth" id="top-earth" title="Earth light delay">'+EARTH_SVG+'<span id="top-earth-min">'+lampState.delayMin+' min</span></span>'+
    (o.right||'')+(o.kayLinked===false?'':'<span class="kl"><span class="gh-led gh-led--cyan"></span><span class="mono" style="color:var(--gh-cyan)">KAY</span></span>')+'<span class="stripgap"></span></div>'+
    '<div class="body"></div><div class="bar">'+(o.bar||'')+'<span class="ver">'+VERSION+'</span></div></div>');
+  const lw=f.querySelector('#lamp-warn');if(lw)lw.onclick=()=>{if(lampState.warn)lamps.muteWarn()};
+  setTimeout(()=>syncLamps(f),0);
   return {root:f,body:f.querySelector('.body'),bar:f.querySelector('.bar')};
  }
  /* ---------- the permanent control strip, top right on every screen and above every overlay ----------
@@ -129,7 +176,7 @@ window.GH=(function(){
   const x=document.getElementById('sc-x');if(x){x.innerHTML='\u2715 CLOSE';x.classList.add('xbig');x.onclick=closeCard}
   const dl=document.getElementById('sc-detail');if(dl)dl.addEventListener('click',e=>{if(e.target===dl)closeCard()});
   strip();addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,kay,line,route,fit,swipe,start,screens};
+ return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,lamps,allNominal,finishEffect,risks,addRisk,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */

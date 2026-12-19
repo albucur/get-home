@@ -14,5 +14,7 @@ window.GH_NOTES=[
  {id:'t_corner',leg:'hab',kind:'take',at:{build:1},text:'Sharp corners multiply stress. Cut round holes, bond round patches.'},
  {id:'t_and',leg:'hab',kind:'take',at:{build:1},text:'Airlock logic is AND, not OR: inner door shut AND pressure equal. Then the outer door opens.'},
  {id:'t_hyst',leg:'hab',kind:'take',at:{build:2},text:'A fan that flips on and off needs a gap: on high, off low, gap wider than the sensor\u2019s wobble. That\u2019s hysteresis.'},
- {id:'t_pp',leg:'hab',kind:'take',at:{build:2},text:'Each gas in the air pushes for itself. That\u2019s partial pressure.'}
+ {id:'t_pp',leg:'hab',kind:'take',at:{build:2},text:'Each gas in the air pushes for itself. That\u2019s partial pressure.'},
+ {id:'t_b1_quiz',leg:'hab',kind:'take',at:{manual:true},text:'A pressurized cylinder pulls twice as hard around its hoop as along its length, and a hardware interlock blocks unsafe states.'},
+ {id:'d_work',leg:'hab',kind:'dad',at:{manual:true},text:'Work the problem, Avi. Stay calm. Break it into steps. Do the next one.'}
 ];
