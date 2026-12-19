@@ -1,5 +1,30 @@
 # STATUS · GET HOME app
 
+## Published v13.5 (BUILD 0.13.5 · v13.5), Sat Dec 19 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.13.5 · v13.5.
+- **What's live now (v13.5): Legs 1, 2 and 3 complete.**
+  - **Leg 1 · The Hab:** Intro, Build 1, Road Mapping, Yo's Interlude, Build 2, Leg 1 Recap.
+  - **Leg 2 · Power & Comms:** Build 3 Keep the Lights On, Build 4 Don't Freeze, Medical Interlude, Build 5 Phone Home, Hermes Resupply Manifest & Formal Risk Review #2, Leg 2 Recap.
+  - **Leg 3 · Fuel:** Build 6 Find Water, Build 7 Fuel Factory, Build 8 Code the Rover Brain, Leg 3 Recap.
+  - **Polish since v07.1 (v07.2):** two-line split of " · " art badges and Leg kickers, unselected quiz choices at 20px / 0.78 opacity, varied answer order, KAY Nostos chest patch in the Apollo 13 and Biosphere 2 hab panels.
+  - **Leg 3 Recap & Risk Cards (v13.5):** Leg 3 Recap with 5 pinned notes, Avi's recap and two scrambled quick checks; Main Deck LEG 3 RECAP button; Leg 3 COMPLETED and Leg 4 NEXT. Risk Card pop-ups read every stored field shape, show the R-xx number in the header, and R-06 and R-07 now reach the RISK CARDS board.
+  - **Docs:** overnight decisions and flagged items are in docs/OVERNIGHT-LOG.md; the script and Master File changelog is docs/CHANGELOG-SCRIPT-MASTER.md.
+- **Test results:** all 25 Playwright suites pass (m1 to m25) at 1180×820: 1,516 PASS, 0 FAIL.
+- Archive: site-v13.5.tar.gz (+ .sha256, verified) in the bot store. site-v07 dropped, so v07.1 and v13.5 remain. Backup of the previous live version kept on a backup/main branch.
+
+## Please test v13.5 on the iPad (landscape)
+1. Play from the Intro through Leg 1 (Build 1, Road Mapping, Yo's Interlude, Build 2, Leg 1 Recap) and check the Main Deck silos unlock in order.
+2. Leg 2: Build 3 toys (series/parallel cable heat, state machine storm run), Build 4 heat simulator, Medical Interlude diagnosis board, Build 5 transistor and dish-scan toys, Hermes knapsack and ship choice.
+3. Leg 2 Recap: pass both checks and check LEG 2 COMPLETED.
+4. Leg 3: Build 6 A-frame, winch gears and electrolysis; Build 7 Atom Kitchen and Yo's brownout; Build 8 pathfinding, crate route untangle and checksum.
+5. Leg 3 Recap: finish Build 8, open LEG 3 RECAP, try a wrong then the right answer on both checks, and confirm Leg 3 COMPLETED and Leg 4 NEXT.
+6. Risk Cards: commit Build 6 Option A, Build 7 Option B and Build 8, and check each pop-up (header, badge, number, explanation, no spoiler) and the RISK CARDS board.
+7. Readability: two-line badges, quiz choice size, dialogue size and helper text brightness.
+
+## Waits on Gerry (v13.5)
+- iPad playtest of v13.5 (please-test list above).
+- Review of the overnight decisions and flagged art in docs/OVERNIGHT-LOG.md before Leg 4.
+
 ## Published v0.7.1 (BUILD 0.7.1 · v07.1), Sat Dec 19 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.7.1 · v07.1.
 - **What's live now (v07.1):**
