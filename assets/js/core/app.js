@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.10.8 · v10.8';
+ const VERSION='BUILD 0.11.0 \u00b7 v11.0';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

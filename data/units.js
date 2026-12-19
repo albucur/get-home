@@ -114,5 +114,8 @@ window.GH_UNITS={
    def:'Average distance from Earth to the Sun — about 149.6 million km (8.3 light-minutes).',
    eq:'1\\text{ AU} \\approx 1.496 \\times 10^8\\text{ km}',
    feel:'Earth and Mars swing between ~0.5 AU (4 min light delay) and ~2.5 AU (22 min light delay).'}
- }
+ },
+ 'N\u00b7m':{name:'newton-meter (torque)',plain:'Twisting force: 1 newton pushing at the end of a 1-meter wrench. Winch gears multiply output torque by the gear ratio.'},
+ J:{name:'joule (work / energy)',plain:'One newton of force pushing through one meter. Lifting 1,200 N up 30 m takes 36,000 J regardless of gear ratio.'},
+ mL:{name:'milliliter',plain:'One thousandth of a liter. In 2:1 water electrolysis, 60 mL of hydrogen gas fills beside 30 mL of oxygen gas.'}
 };

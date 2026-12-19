@@ -151,3 +151,27 @@
   8. **Stage 7 / THE CODE:** wrap art (flag question), open Code Law #10 and the KNAPSACK holo pop-up.
   9. **Demo Mode:** step through `#/hm/1..7`.
 - **Test results:** All 21 Playwright suites (`m1`–`m21`) at `1180×820`: **1,298 PASS, 0 FAIL** (m21: 96 PASS, 0 FAIL).
+
+## Build 6 — Find Water · Leg 3 First Build (`BUILD 0.11.0 · v11.0`) — Dec 19, 2026 (staging only, not published)
+- **What was built:**
+  - `#/b6/1..7` in `chapters/fuel/b6-data.js`, `b6.js`, `b6.css`: Stage 1 crater opening + Fourth-Wall Slip `J-4W1` + Eureka #3 + Dad Memory (`Slow is smooth, and smooth is fast`) + scrambled M11 picker; Stage 2 Toy 6A (A-frame cable angle `10°–85°` with live force-vector triangle & snap overload, meshing turning winch gears `1:1/3:1/6:1/12:1`, motor torque limit slider `60–140 N·m`, lift load toggle `1,200 N / 2,000 N`, constant Work Joules bar); Stage 3 Yo's backwards jumper-cable QA beat; Stage 4 Toy 6B (polarity flip switch, fuse & diode slots with spark-and-pop vs silent block, electrolysis current slider `0–20 A`, exact `2:1` H₂:O₂ bubbling tubes); Stage 5 Expected-Value water-source comparator + Option A `OPEN` Risk Card popup (`Winch cable fatigue`, zero `COMES DUE IN` spoiler) + Option C Split Lander Tanks (`WATER` share only, `OXIDIZER` untouched for Build 7); Stage 6 scrambled Got It quiz (20px / 0.78 opacity, all 4 explanations on first try) + `More for my notes` (3 scrambled concept questions); Stage 7 wrap + Code Laws #11–#13.
+  - Code Laws #11 (`c11_trig`), #12 (`c12_gear`), #13 (`c13_elec`) + `PW_SC_ORDER` update + 3 interactive KAY holo pop-ups (`TOOLS.aframe`, `TOOLS.winch`, `TOOLS.electrolysis`).
+  - Main Deck Leg 3 `BUILD 6 · Find Water` unlock & completion checkmark; `N·m`, `J`, `mL` clickable units; Demo Mode support.
+  - 14 new TTS voice MP3s (13 `edge-tts` + 1 Kokoro `am_santa` Dad Memory, SFX cues stripped) + 4 new SFX MP3s (`snap`, `gear`, `spark`, `bubble`).
+- **Art reused vs. newly generated:**
+  - Checked all repo & store art first; existing `ice_miner.jpg` / `ice_melt.jpg` / `tanks.jpg` swatches were portrait `864×1152` (3:4), so per no-cropping rules, generated **3 new 16:9 `1280×720` panels** in `assets/art/fuel/` and backed them up to persistent store `v11-art/`:
+    1. `b6_crater_drill.jpg` (Avi & Yo in EVA suits at crater rim above stalled drill rig + rover with understated US flag)
+    2. `b6_yo_jumper.jpg` (Yo in youth EVA suit clipping red jumper backwards + spark/popping glass fuse)
+    3. `b6_aframe_hoist.jpg` (steep A-frame rover hoist lifting crater ice block + understated US flag on rover & distant Mars base/Kestrel)
+- **Assumptions / decisions logged for Gerry:**
+  1. **Expected-Value water yields/probabilities (Stage 5):** The script gives qualitative EV trade-offs without fixed kg/probability numbers; used Option A `4,000 kg × 0.85 = 3,400 kg`, Option B `2,400 kg × 0.96 = 2,304 kg`, Option C `2,800 kg × 0.98 = 2,744 kg` so Option A has the highest EV while Option C stays attractive without locking out Build 7's oxidizer share.
+  2. **Toy 6A physics numbers:** Set cable snap limit at `1,450 N`, ice block `1,200 N`, stalled drill rig `2,000 N`, lift height `30 m` (constant Work `36,000 J` / `60,000 J`), drum radius `0.40 m`, so `12°` snaps cleanly and `>= 55°` + `6:1` or `12:1` puts both tension and torque into green.
+  3. **Targeted art polish flag:** In `b6_yo_jumper.jpg`, Yo's face/suit/spark look great, but his hand holding the red alligator clip rendered bare instead of gloved in an EVA glove. Kept as-is per token conservation; flagged here for a quick targeted edit if Gerry wants a white EVA glove painted over the hand.
+- **Anything set aside:** None.
+- **Playtest areas for Gerry (iPad landscape):**
+  1. **Main Deck:** after Leg 2 completes, confirm `BUILD 6 · Find Water` unlocks as NEXT in Leg 3 and gets its DONE checkmark after Stage 7.
+  2. **Stage 2 Toy 6A (`#/b6/2`):** drag angle from `12°` (snap!) past `55°` (green), toggle `Ice Block` vs `Stalled Drill Rig`, swap gear ratios `1:1 → 3:1 → 6:1 → 12:1` and verify gears turn slower while Work stays constant.
+  3. **Stage 3 & 4 (`#/b6/3–4`):** test Yo-Backwards WITHOUT diode (fuse blows + spark SFX), replace fuse, snap in diode, test Yo-Backwards (silent 0 A block), then flip Forward and pump electrolysis to verify exact `2:1` H₂:O₂ tubes.
+  4. **Stage 5 (`#/b6/5`):** test Option A Risk Card popup (explicit `RISK CARD` header, `OPEN` badge, no `COMES DUE IN` spoiler, `VIEW RISK CARD` reopen) and Option C Split Lander Tanks banner.
+  5. **Stage 6 & 7 (`#/b6/6–7`):** verify Got It quiz option sizing (20px / 0.78), all 4 explanations on first-try pick, `More for my notes` (3 concept questions), and all 3 new KAY holo pop-ups (`aframe`, `winch`, `electrolysis`).
+- **Test results:** All 22 Playwright suites (`m1`–`m22`) at `1180×820`: **1,355 PASS, 0 FAIL** (`m22_build6`: 42 PASS, 0 FAIL).

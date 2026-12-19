@@ -31,5 +31,7 @@ window.GH_NOTES=[
  {id:'t_med_quiz',leg:'power',kind:'take',at:{manual:true},text:'Structured thinking—gather facts, test hypotheses, eliminate causes, verify the fix—works on any problem, not just machines.'},
  {id:'c_b5_clue2',leg:'power',kind:'clue',at:{manual:true},text:'Clue Step 2: Earth logged our landing acknowledgement at 14:02, but our hab log says the command fired at 14:19 — seventeen minutes backwards in time.'},
  {id:'t_b5_quiz',leg:'power',kind:'take',at:{build:5},text:'Signal strength falls with distance squared, light delay is real physics, and a loop automates a systematic search.'},
- {id:'t_hm_quiz',leg:'power',kind:'take',at:{manual:true},text:'Grabbing the biggest prize first can waste space; check the whole combination and weigh odds against payoff.'}
+ {id:'t_hm_quiz',leg:'power',kind:'take',at:{manual:true},text:'Grabbing the biggest prize first can waste space; check the whole combination and weigh odds against payoff.'},
+ {id:'b6_dad_smooth',leg:'fuel',kind:'dad',at:{manual:true},text:'Slow is smooth, and smooth is fast, {P}. Don\u2019t force a winch\u2014multiply your force.'},
+ {id:'b6_gotit',leg:'fuel',kind:'take',at:{build:6},text:'Shallow cables multiply tension, gears trade speed for force at the same work, and a diode lets current go one way.'}
 ];

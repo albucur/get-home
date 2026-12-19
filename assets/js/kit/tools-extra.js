@@ -316,4 +316,94 @@
    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{mode=b.dataset.k;draw()});
    d._set=v=>{mode=v==='best'?'best':'greedy';draw()};d._get=()=>({mode,cap});draw()}};
 
+
+  /* v11.0 · BUILD 6 KAY HOLO POP-UPS: aframe, winch, electrolysis */
+  TOOLS.aframe={title:'A-frame cable tension',label:'A-FRAME TRIG',
+   def:'T = \dfrac{W}{2\,\sin(\theta)}',
+   cue:'Drag the cable angle slider from shallow (10°) to steep (85°) and watch tension plunge.',
+   line:'Only the vertical slice of cable pull—sin(θ)—lifts the weight. At a shallow angle, sin(θ) shrinks toward zero and tension explodes; raise the A-frame past 55° to stay safely in green.',
+   build(T,d,h){let ang=65,w=1200;
+    const svg='<svg class="afsv" viewBox="0 0 320 120" aria-label="A-frame cable angle and tension vector diagram"><rect x="4" y="4" width="312" height="112" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<line class="leg1" x1="40" y1="100" x2="160" y2="28" stroke="#cbdcf0" stroke-width="4"/>'+
+     '<line class="leg2" x1="280" y1="100" x2="160" y2="28" stroke="#cbdcf0" stroke-width="4"/>'+
+     '<line class="cab1" x1="24" y1="100" x2="160" y2="28" stroke="#38c8ff" stroke-width="2.5"/>'+
+     '<line class="cab2" x1="296" y1="100" x2="160" y2="28" stroke="#38c8ff" stroke-width="2.5"/>'+
+     '<rect x="142" y="88" width="36" height="18" rx="3" fill="#7ee8ff"/>'+
+     '<text class="albl" x="160" y="18" text-anchor="middle" fill="#ffe09c" font-size="11" font-weight="800" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">Cable angle θ <input type="range" class="ia" min="10" max="85" step="1" value="65" aria-label="Cable angle 10 to 85 degrees"></label>'+
+     '<label class="sl">Load weight W <input type="range" class="iw" min="600" max="2000" step="100" value="1200" aria-label="Load weight 600 to 2000 newtons"></label>');
+    const s=d.querySelector('.afsv'),ia=d.querySelector('.ia'),iw=d.querySelector('.iw');
+    function draw(){
+     const rad=ang*Math.PI/180,sinT=Math.sin(rad),Tn=Math.round(w/(2*sinT)),snap=Tn>1450;
+     const ay=Math.max(24,Math.min(88,100-Math.tan(Math.min(rad,1.35))*32));
+     ['.leg1','.leg2','.cab1','.cab2'].forEach(q=>s.querySelector(q).setAttribute('y2',ay.toFixed(1)));
+     const col=snap?'#ff6b62':'#38c8ff';
+     s.querySelector('.cab1').setAttribute('stroke',col);s.querySelector('.cab2').setAttribute('stroke',col);
+     s.querySelector('.albl').textContent='θ = '+ang+'° · sin(θ) = '+sinT.toFixed(2)+(snap?' · OVERLOAD':' · SAFE');
+     d.querySelector('.val').innerHTML='<b>T = '+Tn+' N</b> (W = '+w+' N, θ = '+ang+'°)<div class="vtail"><b>'+(snap?'Cable snaps (> 1,450 N)':'Safe tension')+'</b></div>';
+     ia.value=String(ang);iw.value=String(w)}
+    ia.addEventListener('input',()=>{ang=+ia.value;draw()});
+    iw.addEventListener('input',()=>{w=+iw.value;draw()});
+    d._set=v=>{ang=Number(v)||65;draw()};d._get=()=>({ang,w});draw()}};
+
+  TOOLS.winch={title:'winch gears & constant work',label:'WINCH GEARS',
+   def:'\tau_{\text{out}} = \tau_{\text{in}}\times R\qquad W = F\times d',
+   cue:'Switch gear ratios (1:1 to 12:1) and watch output torque climb while total Work stays constant.',
+   line:'Gears multiply force by slowing the drum down in the exact same ratio. Force times distance—work—stays identical; no free energy, just trading speed for torque.',
+   build(T,d,h){let r=6,tin=100;
+    const svg='<svg class="wsv" viewBox="0 0 320 116" aria-label="Meshing winch gears and constant work bar"><rect x="4" y="4" width="312" height="108" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<circle class="g1" cx="86" cy="50" r="18" fill="#123158" stroke="#7ee8ff" stroke-width="3" stroke-dasharray="6 3"/>'+
+     '<circle class="g2" cx="144" cy="50" r="34" fill="#123158" stroke="#ffb86c" stroke-width="3" stroke-dasharray="8 4"/>'+
+     '<rect x="20" y="88" width="280" height="16" rx="4" fill="#0e2444" stroke="#38c8ff"/>'+
+     '<rect x="22" y="90" width="220" height="12" rx="3" fill="#38c8ff" opacity=".85"/>'+
+     '<text x="160" y="100" text-anchor="middle" fill="#061224" font-size="10" font-weight="800" font-family="monospace">WORK = 36,000 J (CONSTANT)</text>'+
+     '<text class="wlbl" x="248" y="46" text-anchor="middle" fill="#ffe09c" font-size="12" font-weight="800" font-family="monospace"></text>'+
+     '<text class="wrpm" x="248" y="64" text-anchor="middle" fill="#9ee6ff" font-size="11" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<div class="krow">'+[1,3,6,12].map(x=>'<button type="button" class="kbtn" data-r="'+x+'">'+x+':1</button>').join('')+'</div>'+
+     '<label class="sl">Motor torque <input type="range" class="it" min="60" max="140" step="5" value="100" aria-label="Motor torque 60 to 140 newton-meters"></label>');
+    const s=d.querySelector('.wsv'),it=d.querySelector('.it');
+    function draw(){
+     const tout=tin*r,rpm=(60/r).toFixed(1),rad=r===1?18:(r===3?26:(r===6?32:38));
+     s.querySelector('.g2').setAttribute('r',String(rad));
+     s.querySelector('.g2').setAttribute('cx',String(106+rad));
+     s.querySelector('.wlbl').textContent=tout+' N·m';
+     s.querySelector('.wrpm').textContent=rpm+' RPM';
+     d.querySelector('.val').innerHTML='<b>'+r+':1 gear · '+tout+' N·m</b> ('+rpm+' RPM)<div class="vtail"><b>Work stays 36,000 J</b></div>';
+     it.value=String(tin);d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+    it.addEventListener('input',()=>{tin=+it.value;draw()});
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{r=+b.dataset.r;draw()});
+    d._set=v=>{r=Number(v)||6;draw()};d._get=()=>({r,tin});draw()}};
+
+  TOOLS.electrolysis={title:'one-way diode & 2:1 electrolysis',label:'ELECTROLYSIS 2:1',
+   def:'2\,\text{H}_2\text{O} \longrightarrow 2\,\text{H}_2 + \text{O}_2',
+   cue:'Flip polarity to test the one-way diode, then slide current to fill H₂ to exactly twice O₂.',
+   line:'A one-way diode blocks backwards polarity harmlessly without blowing a fuse. Under forward DC current, every two water molecules split into two H₂ and one O₂—an exact 2:1 gas volume ratio.',
+   build(T,d,h){let pol='fwd',amp=16;
+    const svg='<svg class="esv" viewBox="0 0 320 116" aria-label="One-way diode guard and 2 to 1 electrolysis tubes"><rect x="4" y="4" width="312" height="108" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<rect x="18" y="32" width="88" height="50" rx="6" fill="#10294a" stroke="#7ee8ff" stroke-width="2"/>'+
+     '<text class="epol" x="62" y="61" text-anchor="middle" fill="#ffe09c" font-size="11" font-weight="800" font-family="monospace"></text>'+
+     '<rect x="148" y="18" width="44" height="84" rx="6" fill="#091a30" stroke="#7ee8ff" stroke-width="2"/>'+
+     '<rect class="bh2" x="152" y="42" width="36" height="58" rx="3" fill="#38c8ff"/>'+
+     '<text x="170" y="14" text-anchor="middle" fill="#7ee8ff" font-size="10" font-weight="800" font-family="monospace">H₂ (2×)</text>'+
+     '<rect x="230" y="18" width="44" height="84" rx="6" fill="#091a30" stroke="#ffb86c" stroke-width="2"/>'+
+     '<rect class="bo2" x="234" y="71" width="36" height="29" rx="3" fill="#ffb86c"/>'+
+     '<text x="252" y="14" text-anchor="middle" fill="#ffe09c" font-size="10" font-weight="800" font-family="monospace">O₂ (1×)</text></svg>';
+    shell(T,d,h,svg,
+     '<div class="krow"><button type="button" class="kbtn" data-p="fwd">FORWARD</button><button type="button" class="kbtn" data-p="rev">YO-BACKWARDS</button></div>'+
+     '<label class="sl">Current <input type="range" class="ia" min="0" max="20" step="2" value="16" aria-label="Electrolysis current 0 to 20 amps"></label>');
+    const s=d.querySelector('.esv'),ia=d.querySelector('.ia');
+    function draw(){
+     const rev=pol==='rev',o2=rev?0:Math.round(amp*2),h2=o2*2;
+     const o2h=rev?0:Math.round((amp/20)*36),h2h=o2h*2;
+     s.querySelector('.epol').textContent=rev?'DIODE BLOCK':'FWD '+amp+' A';
+     s.querySelector('.bh2').setAttribute('y',String(100-h2h));s.querySelector('.bh2').setAttribute('height',String(h2h));
+     s.querySelector('.bo2').setAttribute('y',String(100-o2h));s.querySelector('.bo2').setAttribute('height',String(o2h));
+     d.querySelector('.val').innerHTML=rev?'<b>Reverse blocked (0 A)</b>: diode protects fuse<div class="vtail"><b>Zero blown fuse</b></div>':
+      '<b>2H₂O → 2H₂ + O₂</b>: '+h2+' mL H₂ : '+o2+' mL O₂<div class="vtail"><b>Exact 2:1 ratio</b></div>';
+     ia.value=String(amp);d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.p===pol))}
+    ia.addEventListener('input',()=>{amp=+ia.value;draw()});
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{pol=b.dataset.p;draw()});
+    d._set=v=>{pol=v==='rev'?'rev':'fwd';draw()};d._get=()=>({pol,amp});draw()}};
 })();

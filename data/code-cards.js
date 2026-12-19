@@ -161,3 +161,58 @@
     limits: 'Greedy is fast but not always best. Checking every combination grows quickly with the number of crates, so real planners use smarter search.', bonus: ''
   });
 })();
+
+/* v11.0 · BUILD 6: FIND WATER — Code Laws #11, #12, #13 (A-Frame Trig, Winch Gears & Work, 2:1 Electrolysis) */
+(function(){
+  PW_SC_BUILDS[6] = 'BUILD 6 · FIND WATER';
+  if (PW_SC_ORDER.indexOf(6) < 0) {
+    const iH = PW_SC_ORDER.indexOf('H');
+    PW_SC_ORDER.splice(iH >= 0 ? iH + 1 : PW_SC_ORDER.length, 0, 6);
+  }
+  PW_SC_KAY['6.1'] = 'Geometry saves steel, gears trade speed for force at the same work, and chemistry counts molecules two to one.';
+  PW_SC.push({
+    id: 'c11_trig', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['aframe'],
+    title: 'Cable Tension vs. Angle (A-Frame Trig)',
+    plain: 'Only the vertical slice of cable pull—sin(θ)—lifts the weight. Make the hoist cable shallow and sin(θ) shrinks toward zero, so cable tension explodes far past the weight of the load. Raising the A-frame legs past 55° drops tension cleanly into the safe zone.',
+    eq: '\S{T}{T} = \dfrac{\S{W}{W}}{2\,\sin(\S{th}{\theta})}', eqFull: null,
+    sym: [
+      ['T', 'T', 'tension pulling along each hoist cable leg', 'N'],
+      ['W', 'W', 'weight of the ice block or stalled drill rig', 'N'],
+      ['th', '\theta', 'cable angle above the horizontal crater rim', 'degrees (°)']
+    ],
+    ex: 'For a 1,200 N ice block: at θ = 12°, sin(12°) = 0.208 and T = 2,886 N (snap!). Raise the A-frame to θ = 65°: sin(65°) = 0.906 and T drops to 662 N.',
+    who: 'Vector statics & trigonometry (Simon Stevin, 1586)', when: '1586',
+    limits: 'Assumes symmetric two-leg cable geometry and negligible cable sag or friction at the pulley.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c12_gear', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['winch'],
+    title: 'Gear Ratio, Torque & Conservation of Work',
+    plain: 'Meshing winch gears multiply output torque by the gear ratio while slowing the drum by the exact same ratio. Work (Force times Distance) stays identical—gears never create free energy, they trade speed for force.',
+    eq: '\S{To}{\tau_{\text{out}}} = \S{Ti}{\tau_{\text{in}}}\times \S{r}{R}\qquad \S{Wk}{W} = \S{F}{F}\times \S{d}{d}', eqFull: null,
+    sym: [
+      ['To', '\tau_{\text{out}}', 'output torque turning the winch drum', 'N·m'],
+      ['Ti', '\tau_{\text{in}}', 'input torque from the rover motor', 'N·m'],
+      ['r', 'R', 'gear ratio (1:1, 3:1, 6:1, or 12:1)', 'ratio'],
+      ['Wk', 'W', 'total mechanical work to lift the load 30 m', 'J'],
+      ['F', 'F', 'lifting force equal to the load weight', 'N'],
+      ['d', 'd', 'vertical lift distance up the crater wall', 'm']
+    ],
+    ex: 'With a 100 N·m motor and 6:1 winch gears, drum torque climbs to 600 N·m while drum speed drops 6×. Lifting 1,200 N up 30 m still takes exactly 36,000 J.',
+    who: 'Archimedes (mechanical advantage) & James Prescott Joule (work conservation)', when: 'c. 250 BCE; 1843',
+    limits: 'Real gearboxes lose a few percent to tooth friction, so slightly more electrical energy enters than mechanical work leaves.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c13_elec', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Chemistry', kind: 'law', tools: ['electrolysis'],
+    title: 'One-Way Diodes & 2:1 Water Electrolysis',
+    plain: 'A one-way diode blocks backwards battery polarity harmlessly without blowing a fuse. Under forward DC current, water electrolysis splits every two H₂O molecules into two H₂ gas molecules and one O₂ gas molecule, filling the hydrogen tube to exactly twice the height of the oxygen tube.',
+    eq: '2\,\S{h2o}{\text{H}_2\text{O}} \longrightarrow 2\,\S{h2}{\text{H}_2} + \S{o2}{\text{O}_2}', eqFull: null,
+    sym: [
+      ['h2o', '\text{H}_2\text{O}', 'liquid melted crater water fed into the cell', 'molecules'],
+      ['h2', '\text{H}_2', 'hydrogen gas collected at the cathode (2 volumes)', 'mL'],
+      ['o2', '\text{O}_2', 'oxygen gas collected at the anode (1 volume)', 'mL']
+    ],
+    ex: 'Run 16 A forward through a diode-protected cell: when the O₂ column reaches 30 mL, the H₂ column stands at exactly 60 mL—a pure 2:1 stoichiometric ratio.',
+    who: 'William Nicholson & Anthony Carlisle (water electrolysis, 1800); Amedeo Avogadro (1811)', when: '1800',
+    limits: 'Requires DC current above ~1.23 V (practically ~1.8 V with overpotential) and a conductive electrolyte.', bonus: ''
+  });
+})();
