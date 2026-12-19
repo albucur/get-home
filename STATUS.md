@@ -1,5 +1,24 @@
 # STATUS · GET HOME app
 
+## Published v0.7 (BUILD 0.7.0 · v07), Sat Dec 19 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.7.0 · v07.
+- **What's live now:**
+  - **v07a polish:** hidden-when-inactive WARNING / CAUTION / MSG lamps in the top bar; thin orange active contours (.nextact) on next actions; bumped 19–21 px secondary text for iPad readability; 6th Main Deck drawer (RISK CARDS) alongside THE CODE, LOST MEMORIES, PLAYGROUND, TOOLS, and AVI'S NOTES; Time bar counting up from Day 1 plus 20 starting parts; Math Tool side-view dashed cut line plus unit chips and Law Card button; new b1_bootprint panel before the Build 1 Got It Quiz; clean t_kay_meet_v3 sleeve patch; and 27 regenerated Intro voice clips with stage-direction and SFX cues stripped from TTS speech while staying visible on screen.
+  - **v07b new content:** Road Mapping (#/rm/1..4) with the interactive Parts Counter ledger (20 + 2 salvage = 22 vs 35 nominal draws, +6 rover = 28, +11 Hermes = 39), 5-Leg / 15-build Nostos roadmap and storm contingency fork, Formal Risk Review #1 3x3 grid, Got It Quiz, and 4 -> 5 heartbeat monitor; Yohan's Interlude (#/yi/1..3) with yi_yohan_reveal, yi_sideways_plug, Yohan's three portraits, Ada's archived frames in indigo hologram tint, Clue Note c_ada, and the 3-step interactive Poka-Yoke fix; and revised Build 2 — Breathe (#/hab/2/1..11) aligned with Rev 2 ("ALGAE TANK · TEST CULTURE", Apollo 13 / BIOS-3 / Biosphere 2 stories, structured Risk Cards with COMES DUE IN / MITIGATION / COST and green REDUCED parallel backup + second sensor, Mystery Step 1 REPLAY_FLAG_TRUE, and Got It Quiz).
+- **Test results:** all 16 suites pass from a clean clone (m1 169, m2 75, m3 325, m4 88, m5 69, m6 22, m7 15, m8 22, m9 27, m10 19, m11 14, m12 19, m13 42, m14 39, m15 22, m16 46): 1,013 checks, 0 failures, 0 console or page errors.
+- Archive: archives/site-v07.tar.gz (+ .sha256, verified), also in the bot store. site-v05 dropped, so v06 and v07 remain. Backup of the previous live version kept on a backup/main branch.
+
+## Please test v07 on the iPad (landscape)
+1. Play through Intro -> Build 1 -> b1_bootprint -> Got It Quiz -> Road Mapping (#/rm/1..4) -> Yohan's Interlude (#/yi/1..3) -> Build 2 Breathe (#/hab/2/1..11).
+2. Top bar and Main Deck: confirm WARNING / CAUTION / MSG lamps stay hidden until active, and all 6 Main Deck drawers (including RISK CARDS) fit cleanly with readable subtitles.
+3. Listen to the regenerated Intro voice clips to verify stage-direction / SFX cues are visible on screen but not spoken aloud.
+4. Road Mapping: try the Parts Counter supply ledger, Formal Risk Review #1 3x3 grid, and the 4 -> 5 heartbeat reveal.
+5. Yohan's Interlude: check Yohan's reveal and portraits, Ada's indigo hologram frames, and the 3-step Poka-Yoke fix on the jammed plug.
+6. Build 2 Breathe: check "ALGAE TANK · TEST CULTURE", the structured Risk Cards with parallel backup + second sensor (green REDUCED), and Mystery Step 1.
+
+## Waits on Gerry (v07)
+- Playtest of v07 (please-test list above) and any tweaks before the next milestone.
+
 ## Published v0.6 (BUILD 0.6.0 · v06), Fri Dec 18 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.6.0 · v06.
 - **What's live now:** all 7 v06 UI/visual patches (title art shifted up; green Completed labels; tappable and hoverable units everywhere; new top bar with mission patch, WARN / CAUT / MSG lamps and bigger Earth with live light delay; tabbed Notes drawer with RISK LOG; mandatory Origin Stories; KAY chest patch and flag), the Rev 2 Intro and Build 1 content (Mom's reminder on the Message lamp, seam alarm with Dad's "Work the problem", new airlock relay panel, one-at-a-time Trade-off with amber Risk Log card, Stress Test finish, mandatory Comet viewing, REQ-HAB-004 and the Rev 2 Got It Quiz), the approved KAY v2 portraits (smaller Nostos chest patch, small horizontal US flag on the opposite side of her chest, no flag on the thinking pose where her forearm covers it), and the new art assets/art/hab/b1_airlock_relay.jpg.
