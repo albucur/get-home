@@ -4,6 +4,22 @@ This log records every game behavior, story, naming, and interface update made i
 
 ---
 
+## v10.8 (BUILD 0.10.8 · v10.8) — Dec 19, 2026 (Staging) — Hermes Resupply Manifest & Formal Risk Review #2
+- **Added Hermes Resupply Manifest & Formal Risk Review #2 (`#/hm/1..7`)** faithful to Full Game Script Rev 2 pp. 38–40, in `chapters/power/hm-data.js`, `hm.js`, `hm.css`:
+  - **Stage 1 (`#/hm/1`):** Sol 22 evening scene, 7 dialogue lines at 22px; the hoodie's cost check shows both formulas on their own lines (500 g = 0.5 kg; $21,000 launch cost); Avi takes the hoodie off the list. The right-hand dialogue column scrolls inside its panel with the `▼ MORE` control.
+  - **Stage 2 (`#/hm/2`):** **22-crate Knapsack board**, 500 kg bay. `GREEDY` (highest value first) packs 435 kg and strands 65 kg; manual packing that swaps the giant spare pump for three medium crates reaches 495 kg and locks.
+  - **Stage 3 (`#/hm/3`):** **Expected-Value ship picker**: Shelf-Stock Reliable (0.92 × 100 = 92, lands Sol 176) vs Custom Fast (0.75 × 100 = 75, lands Sol 162).
+  - **Stage 4 (`#/hm/4`):** **Formal Risk Review #2** (SCORE = L × I, no COMES DUE IN spoilers); logged risk cards whose Hermes spares were packed flip to `REDUCED`.
+  - **Stage 5 (`#/hm/5`):** Yo's hidden note in the sensor foam (maple syrup packet + spare guitar string).
+  - **Stage 6 (`#/hm/6`):** scrambled Got It quiz (right answer never first, unselected options 20px / 0.78 opacity, all 4 explanations shown once solved) + `MORE FOR MY NOTES` with 2 concept questions; files the Hermes Got It note to Avi's Notes.
+  - **Stage 7 (`#/hm/7`):** wrap with the reused Hermes lander art `assets/art/hab/hm_resupply_landing.jpg`, Code Law #10 decrypted.
+- **THE CODE:** new **Code Law #10 · Knapsack Packing & Expected Value** (group `HERMES MANIFEST`) with the `TOOLS.knapsack` KAY holo pop-up (GREEDY vs WHOLE COMBINATION, bay capacity slider).
+- **Main Deck:** new Leg 2 item `HERMES · Resupply Manifest` after Build 5. The Leg 2 Recap now opens only after the Hermes manifest (footer `AFTER HERMES MANIFEST` until then; Demo Mode shows both any time), and Leg 2 counts as complete only once Hermes is done too.
+- **Demo Mode:** active on `#/hm`; `PLUG THEM IN` and `SHOW ANSWER` work per Hermes stage.
+- **Fixes in wrap-up:** `MORE FOR MY NOTES` crashed with `ReferenceError: mo is not defined` (a misplaced `)` closed the option loop early); unselected quiz options were overridden to 17px by `.gh button { font: inherit }` and now render at 20px; crate names `Sensor module spares` / `Battery module` renamed to `Sensor pack spares` / `Battery pack` (banned word).
+- **Audio / art:** 13 new Hermes voice MP3s (`hm_s1_*` … `hm_s5_*`); existing tap / ok / tape / send SFX reused. No new art: the wrap reuses `resupply_landing.jpg` as `hm_resupply_landing.jpg` (backed up in the persistent store `v108-art/`).
+- **Version:** `BUILD 0.10.8 · v10.8`; version checks in m4, m14–m20 updated; m20 deck checks updated for the Hermes gate. New suite `tests/m21_hermes.spec.js`.
+
 ## v10.5 — Leg 2 Recap (`BUILD 0.10.5 · v10.5`, Dec 19, 2026, staging)
 - **Added Leg 2 Recap (`#/recap/power`)** on the same recap screen as the Leg 1 recap (`assets/js/kit/notes.js`, data in `data/deck.js`):
   - Left: the pinned Leg 2 notes board (Build 3, Build 4, MED and Build 5 Got It notes, the Dad three-foot-world note, and Mystery Clue Step 2).

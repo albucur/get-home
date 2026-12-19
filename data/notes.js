@@ -30,5 +30,6 @@ window.GH_NOTES=[
  {id:'t_b4_quiz',leg:'power',kind:'take',at:{build:4},text:'Block all three heat paths—conduction, convection, radiation—and place redundant sensors where they measure the truth.'},
  {id:'t_med_quiz',leg:'power',kind:'take',at:{manual:true},text:'Structured thinking—gather facts, test hypotheses, eliminate causes, verify the fix—works on any problem, not just machines.'},
  {id:'c_b5_clue2',leg:'power',kind:'clue',at:{manual:true},text:'Clue Step 2: Earth logged our landing acknowledgement at 14:02, but our hab log says the command fired at 14:19 — seventeen minutes backwards in time.'},
- {id:'t_b5_quiz',leg:'power',kind:'take',at:{build:5},text:'Signal strength falls with distance squared, light delay is real physics, and a loop automates a systematic search.'}
+ {id:'t_b5_quiz',leg:'power',kind:'take',at:{build:5},text:'Signal strength falls with distance squared, light delay is real physics, and a loop automates a systematic search.'},
+ {id:'t_hm_quiz',leg:'power',kind:'take',at:{manual:true},text:'Grabbing the biggest prize first can waste space; check the whole combination and weigh odds against payoff.'}
 ];

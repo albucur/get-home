@@ -279,4 +279,41 @@
    d.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{step=+b.dataset.s;draw()});
    d._set=v=>{step=[1,2,5].includes(+v)?+v:2;draw()};d._get=()=>({step});draw()}};
 
+
+ /* v10.8 · HERMES · KNAPSACK PACKING & EXPECTED VALUE HOLO TOOL (Code Law #10) */
+ TOOLS.knapsack={title:'knapsack packing: greedy vs whole combination',label:'KNAPSACK',
+  def:'V=\\sum v_i\\;\\text{with}\\;\\sum m_i\\le C\\qquad EV=p\\times V',
+  cue:'Tap GREEDY or WHOLE COMBINATION, or slide the bay capacity, to see how much of the Hermes bay each packing fills.',
+  line:'Greedy takes the highest-value crate first and can strand space. Checking the whole combination can trade one big crate for several medium ones that fill the bay better.',
+  line2:'Expected value weighs odds against payoff: 0.92 × 100 = 92 beats 0.75 × 100 = 75.',
+  build(T,d,h){
+   let mode='greedy',cap=500;
+   const CR=(window.GH_HM&&GH_HM.crates)||[];
+   const sum=(ids,k)=>ids.reduce((a,id)=>a+(CR.find(c=>c.id===id)||{})[k],0);
+   function greedy(){let left=cap;const out=[];CR.slice().sort((a,b)=>b.v-a.v).forEach(c=>{if(c.kg<=left){out.push(c.id);left-=c.kg}});return out}
+   function best(){let dp=new Map([[0,[0,[]]]]);CR.forEach(c=>{const nd=new Map(dp);dp.forEach((mv,m)=>{const nm=m+c.kg;if(nm<=cap){const nv=mv[0]+c.v;const cur=nd.get(nm);if(!cur||cur[0]<nv)nd.set(nm,[nv,mv[1].concat([c.id])])}});dp=nd});
+    let b=[0,[]];dp.forEach(mv=>{if(mv[0]>b[0]||(mv[0]===b[0]&&sum(mv[1],'kg')>sum(b[1],'kg')))b=mv});return b[1]}
+   const svg='<svg class="kpsv" viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="Hermes cargo bay packing">'+
+    '<rect x="14" y="22" width="292" height="70" rx="8" fill="#071122" stroke="#3c6088" stroke-width="1.5"/>'+
+    '<text x="14" y="14" fill="#dbeafe" font-size="11" font-weight="700" font-family="monospace">HERMES CARGO BAY</text>'+
+    '<text class="capl" x="306" y="14" text-anchor="end" fill="#ffd08a" font-size="11" font-weight="700" font-family="monospace"></text>'+
+    '<g class="blocks"></g><text class="freel" x="160" y="110" text-anchor="middle" fill="#dbeafe" font-size="11" font-weight="700" font-family="monospace"></text></svg>';
+   shell(T,d,h,svg,
+    '<div class="row" style="justify-content:flex-start;gap:8px"><button class="btn kbtn" data-k="greedy" type="button">Greedy (biggest value first)</button><button class="btn kbtn" data-k="best" type="button">Whole combination</button></div>'+
+    '<label class="sl">Bay capacity <input type="range" min="400" max="500" step="5" value="500" aria-label="Cargo bay capacity 400 to 500 kg"></label>');
+   const s=d.querySelector('svg[class$="sv"]'),g=s.querySelector('.blocks'),inp=d.querySelector('input');
+   function draw(){
+    const ids=mode==='greedy'?greedy():best(),m=sum(ids,'kg'),v=sum(ids,'v'),free=cap-m;
+    let x=14;const W=292,cols=['#38c8ff','#7effba','#ffd08a','#c084fc','#ff9a52'];
+    g.innerHTML=ids.map((id,i)=>{const c=CR.find(q=>q.id===id),w=c.kg/cap*W;const r='<rect x="'+x.toFixed(1)+'" y="24" width="'+Math.max(0,w-1.5).toFixed(1)+'" height="66" rx="3" fill="'+cols[i%cols.length]+'" opacity=".85"/>'+
+      (w>26?'<text x="'+(x+w/2).toFixed(1)+'" y="61" text-anchor="middle" fill="#06101f" font-size="10" font-weight="800" font-family="monospace">'+c.kg+'</text>':'');x+=w;return r}).join('')+
+      (free>0?'<rect x="'+x.toFixed(1)+'" y="24" width="'+Math.max(0,W-(x-14)).toFixed(1)+'" height="66" rx="3" fill="none" stroke="#ff9478" stroke-dasharray="4 3"/>':'');
+    s.querySelector('.capl').textContent=cap+' KG';
+    s.querySelector('.freel').textContent=ids.length+' CRATES · '+m+' KG PACKED · '+free+' KG FREE';
+    d.querySelector('.val').innerHTML='<b>'+(mode==='greedy'?'Greedy':'Whole combination')+' · '+cap+' kg bay</b>: '+m+' kg packed, value '+v+'<div class="vtail"><b>'+(free>0?free+' kg stranded':'bay full')+'</b></div>';
+    inp.value=String(cap);d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===mode))}
+   inp.addEventListener('input',()=>{cap=+inp.value;draw()});
+   d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{mode=b.dataset.k;draw()});
+   d._set=v=>{mode=v==='best'?'best':'greedy';draw()};d._get=()=>({mode,cap});draw()}};
+
 })();

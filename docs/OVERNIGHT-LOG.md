@@ -123,3 +123,31 @@
   4. **Names:** pinned notes show the player's name, not `{P}` (e.g. the Dad three-foot-world note).
   5. **Leg 1 recap (`#/recap/hab`):** still works and its COMPLETED banner is unobstructed.
 - **Test results:** All 20 Playwright suites (`m1`–`m16`, `m17_build3`, `m18_build4`, `m19_build5`, `m20_leg2recap`) at `1180×820`: **1,194 PASS, 0 FAIL**.
+
+## Hermes Resupply Manifest & Formal Risk Review #2 (`BUILD 0.10.8 · v10.8`) — Dec 19, 2026 (staging only, not published)
+- **What was built:**
+  - `#/hm/1..7`: Stage 1 Sol 22 evening scene (hoodie off the list), Stage 2 22-crate Knapsack board (greedy 435 kg / 65 kg stranded vs manual 495 kg), Stage 3 Expected-Value ship picker (92 vs 75), Stage 4 Formal Risk Review #2 (SCORE = L × I), Stage 5 Yo's hidden note, Stage 6 scrambled Got It quiz + More for my notes, Stage 7 wrap.
+  - Code Law #10 (Knapsack Packing & Expected Value) in THE CODE with the `TOOLS.knapsack` holo pop-up.
+  - Main Deck `HERMES · Resupply Manifest` item after Build 5; the Leg 2 Recap now waits for Hermes.
+  - Demo Mode support on all Hermes stages.
+  - 13 TTS voice MP3s (`hm_s1_*` … `hm_s5_*`); existing tap/ok/tape/send SFX reused.
+  - Art: reused `resupply_landing.jpg` as `assets/art/hab/hm_resupply_landing.jpg`, backed up in the persistent store `v108-art/`. No new art generated.
+  - Wrap-up fixes: `MORE FOR MY NOTES` crash (`mo is not defined`, misplaced `)` in `hm.js`); quiz options now 20px (were overridden to 17px); crate names renamed to `Sensor pack spares` and `Battery pack` so the banned word never appears; `tests/m21_hermes.spec.js` finished: the Stage 1 (and Stage 6 More-for-notes) right-hand dialogue column is allowed to scroll inside its panel, provided the `▼ MORE` control is visible and the page itself does not scroll.
+- **Decisions logged for Gerry (please confirm):**
+  1. Avi's line says the fast ship "shaves six sols", while Sol 162 vs Sol 176 is 14 sols. The script's wording is kept verbatim for Gerry to decide.
+  2. The script gives no payoff numbers for the ship EV choice; both ships use a payoff of 100 (EV 92 vs 75).
+  3. The 22-crate weights were tuned so greedy packing hits 435 kg (65 kg stranded) and manual packing reaches 495 kg. The 3 medium crates map to the scrubber, thermal-sensor and dish-pointing risk cards; only logged cards flip to `REDUCED`, and if none were logged the review shows the 2 Review #1 baseline cards as a fallback.
+  4. The reused `resupply_landing.jpg` (`assets/art/hab/hm_resupply_landing.jpg`) has no US flag yet; flagged for a targeted edit if Gerry wants one added.
+  5. The Stage 1 bottom-bar prompt was shortened to `"TAKE THE HOODIE OFF THE LIST"` so it never clips.
+- **Anything set aside:** None.
+- **Playtest areas for Gerry (iPad landscape):**
+  1. **Main Deck:** after Build 5, check the `HERMES · Resupply Manifest` item is the next step and the Leg 2 recap footer says `AFTER HERMES MANIFEST`; after Hermes, the recap opens.
+  2. **Stage 1 (`#/hm/1`):** read the scene, scroll the right-hand column with `▼ MORE`, check the cost formulas sit on their own lines, take the hoodie off, listen to the voices.
+  3. **Stage 2 (`#/hm/2`):** run GREEDY (435 kg), then pack manually to 495 kg; check crate labels are readable.
+  4. **Stage 3 (`#/hm/3`):** pick each ship; check EV 92 vs 75 and the six-sols wording.
+  5. **Stage 4 (`#/hm/4`):** check which risk cards show `REDUCED`, and the no-logged-cards fallback.
+  6. **Stage 5 (`#/hm/5`):** find Yo's note in the sensor foam.
+  7. **Stage 6 (`#/hm/6`):** quiz option size (20px), open `MORE FOR MY NOTES`, solve both concept questions.
+  8. **Stage 7 / THE CODE:** wrap art (flag question), open Code Law #10 and the KNAPSACK holo pop-up.
+  9. **Demo Mode:** step through `#/hm/1..7`.
+- **Test results:** All 21 Playwright suites (`m1`–`m21`) at `1180×820`: **1,298 PASS, 0 FAIL** (m21: 96 PASS, 0 FAIL).

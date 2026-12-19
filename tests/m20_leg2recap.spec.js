@@ -1,4 +1,4 @@
-/* M20 test: Get Home Leg 2 Recap (BUILD 0.10.5 · v10.5)
+/* M20 test: Get Home Leg 2 Recap (BUILD 0.10.8 · v10.8)
    Covers the Main Deck Leg 2 silo button LEG 2 RECAP, #/recap/power (pinned Leg 2 notes, Avi's recap, two scrambled quick checks),
    Demo Mode SHOW ANSWER, Leg 2 COMPLETED, the Leg 3 NEXT hand-off, and the notes board recap link.
    Run: cd tests && node m20_leg2recap.spec.js */
@@ -39,7 +39,7 @@ const deckState = () => p.evaluate(() => {
 const leg1 = () => p.evaluate(() => { localStorage.setItem('gh.introDone', '1'); localStorage.setItem('gh.rmyi', JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); localStorage.setItem('gh.hab', JSON.stringify({ b1: { decrypted: 1 }, b2: { decrypted: 1 } })); localStorage.setItem('gh.legs', JSON.stringify({ hab: 1 })); });
 
 await p.goto(URL0 + "#/deck"); await wait(900);
-ok("version is BUILD 0.10.5 · v10.5", await p.evaluate(() => GH.VERSION === "BUILD 0.10.5 · v10.5"));
+ok("version is BUILD 0.10.8 · v10.8", await p.evaluate(() => GH.VERSION === "BUILD 0.10.8 · v10.8"));
 
 /* data checks */
 const D = await p.evaluate(() => { const c = GH_DECK.chapters.find(x => x.id === 'power'); return c.recap; });
@@ -66,11 +66,20 @@ d = await deckState();
 ok("Demo Mode: LEG 2 RECAP button is jumpable before Build 5", d.btn && /LEG 2 RECAP/.test(d.btn), d);
 await p.evaluate(() => localStorage.removeItem('gh.demo'));
 
-/* Build 5 done: recap is the orange next step */
+/* Build 5 done: v10.8 puts the Hermes Resupply Manifest (#/hm) before the recap, so the recap still waits */
 await p.evaluate(() => { localStorage.setItem('gh.b5', JSON.stringify({ done: 1 })); });
 await go('#/deck', 300); await p.reload(); await wait(1000);
 d = await deckState();
-ok("after Build 5: LEG 2 RECAP ▸ button at the bottom of the Leg 2 silo", d.btn === 'LEG 2 RECAP ▸', d);
+ok("after Build 5, before Hermes: no LEG 2 RECAP button, footer says AFTER HERMES MANIFEST", d.btn === null && /AFTER HERMES MANIFEST/.test(d.foot || ''), d);
+ok("after Build 5: HERMES item is open on the Leg 2 silo", await p.evaluate(() => { const a = document.querySelector('.silo[data-leg=power] a[href="#/hm/1"]'); return !!a; }));
+await go('#/recap/power', 900);
+ok("direct #/recap/power after Build 5 but before Hermes is locked", await p.evaluate(() => /Finish every build/.test(document.querySelector('#rcp').innerText) && !document.querySelector('.rcopt')));
+
+/* Hermes done: recap is the orange next step */
+await p.evaluate(() => { localStorage.setItem('gh.hm', JSON.stringify({ done: 1 })); });
+await go('#/deck', 300); await p.reload(); await wait(1000);
+d = await deckState();
+ok("after Hermes: LEG 2 RECAP ▸ button at the bottom of the Leg 2 silo", d.btn === 'LEG 2 RECAP ▸', d);
 ok("LEG 2 RECAP is the orange next step", d.pri && d.l2next, d);
 ok("Leg 2 not completed until the recap checks", !d.legDone && !d.l2done, d);
 await layout('deck, recap ready'); await shot('01-deck-leg2-recap.png');
@@ -79,7 +88,7 @@ await p.click('.silo[data-leg=power] [data-recap=power]'); await wait(1000);
 let h = await p.evaluate(() => GH_HOOKS.recap);
 ok("#/recap/power opens on check 1", (await p.evaluate(() => location.hash)) === '#/recap/power' && h && h.leg === 'power' && h.step === 0 && !h.done, h);
 const pins = await p.evaluate(() => [...document.querySelectorAll('#rcb .anote')].map(n => n.dataset.note));
-ok("recap pins all 7 Leg 2 notes", pins.length === 7 && ['d_threefoot', 't_b3_delete', 't_b3_quiz', 't_b4_quiz', 't_med_quiz', 'c_b5_clue2', 't_b5_quiz'].every(id => pins.includes(id)), pins);
+ok("recap pins all 8 Leg 2 notes (incl. the Hermes Got It note t_hm_quiz)", pins.length === 8 && ['d_threefoot', 't_b3_delete', 't_b3_quiz', 't_b4_quiz', 't_med_quiz', 'c_b5_clue2', 't_b5_quiz', 't_hm_quiz'].every(id => pins.includes(id)), pins);
 ok("player name replaces {P} on pinned notes", !(await p.evaluate(() => document.querySelector('#rcb').innerText.includes('{P}'))));
 ok("Avi's recap has 3 short lines", await p.evaluate(() => document.querySelectorAll('#rcp .rcavi').length === 3));
 const q1 = await p.evaluate(() => [...document.querySelectorAll('.rcq .rcopt')].map(b => +b.dataset.j));

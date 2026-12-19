@@ -136,3 +136,28 @@
     limits: 'Always include a loop bound or timeout so a dead transmitter or blocked sky never drains the battery spinning forever.', bonus: ''
   });
 })();
+
+/* v10.8 · HERMES RESUPPLY MANIFEST: Code Law #10 (Knapsack Packing & Expected Value) */
+(function(){
+  PW_SC_BUILDS['H'] = 'HERMES MANIFEST';
+  if (PW_SC_ORDER.indexOf('H') < 0) {
+    const i5 = PW_SC_ORDER.indexOf(5);
+    PW_SC_ORDER.splice(i5 >= 0 ? i5 + 1 : PW_SC_ORDER.length, 0, 'H');
+  }
+  PW_SC_KAY['H.1'] = 'Greedy grabs the biggest prize first. The smart packer checks the whole combination, then weighs odds against payoff.';
+  PW_SC.push({
+    id: 'hm_knapsack', ch: 'H', sub: 1, b: 'HERMES MANIFEST', topic: 'Logic', kind: 'law', tools: ['knapsack'],
+    title: 'Knapsack Packing & Expected Value',
+    plain: 'A knapsack problem packs the most value into a limited capacity, here the Hermes bay of 500 kg. A greedy rule takes the highest-value crate first and can strand space that a better combination would have filled, so check the whole combination. Expected value weighs each option by its odds: probability times payoff, not the best case alone.',
+    eq: 'V = \\sum \\S{v}{v_i}\\;\\text{with}\\;\\sum \\S{m}{m_i} \\le \\S{C}{C}\\qquad EV = \\S{p}{p}\\times \\S{V}{V}', eqFull: null,
+    sym: [
+      ['v', 'v_i', 'mission value of crate i', 'points'],
+      ['m', 'm_i', 'mass of crate i', 'kg'],
+      ['C', 'C', 'cargo bay capacity (Hermes: 500 kg)', 'kg'],
+      ['p', 'p', 'probability the option succeeds (arrival chance)', '0 to 1']
+    ],
+    ex: 'Greedy grabs the 210 kg giant spare pump first and packs 435 kg, stranding 65 kg. Swapping the pump for three medium crates (scrubber spares, cryo seals, high-gain feed horn) reaches 495 kg. Shelf-Stock Reliable: 0.92 × 100 = 92 beats Custom Fast: 0.75 × 100 = 75.',
+    who: 'Knapsack optimization; expected value (Blaise Pascal & Pierre de Fermat, 1654)', when: '1654',
+    limits: 'Greedy is fast but not always best. Checking every combination grows quickly with the number of crates, so real planners use smarter search.', bonus: ''
+  });
+})();

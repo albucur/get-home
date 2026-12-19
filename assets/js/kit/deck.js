@@ -19,8 +19,9 @@
     and, if the leg has a recap (data/deck.js recap), when its recap checks are answered. Orange marks the next step: the first leg or build not done. */
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
+ GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
  GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)); /* played through, not the vault's demo defaults */
- GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
+ GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
  GH.nextLeg=()=>GH_DECK.chapters.find(c=>!GH.legDone(c));
@@ -79,13 +80,16 @@
   const b4Open=demo||b3;
   const medOpen=demo||b4;
   const b5Open=demo||med;
+  const hmOpen=demo||b5;
   /* v10.5: Leg 2 Recap (#/recap/power) closes Leg 2 once Build 3, Build 4, MED and Build 5 are done (Demo Mode shows it any time) */
-  const l2ready=b3&&b4&&med&&b5,l2done=GH.legDone('power'),l2show=l2ready||demo,l2recapNext=l2ready&&!l2done;
+  const hm=GH.hmDone();
+  /* v10.8: Hermes Resupply Manifest (#/hm) sits after Build 5; the Leg 2 Recap opens only after Hermes (Demo Mode shows both any time) */
+  const l2ready=b3&&b4&&med&&b5&&hm,l2done=GH.legDone('power'),l2show=l2ready||demo,l2recapNext=l2ready&&!l2done;
   const l2foot=l2show?'<a class="b silo-recap'+(l2done?' donebtn':l2recapNext?' pri':'')+'" href="#/recap/power" data-recap="power">'+(l2done?'\u2713 ':'')+'LEG 2 RECAP'+(l2done?' \u00b7 COMPLETED':' \u25b8')+'</a>'
-   :'<span class="silo-recap wait">LEG 2 RECAP \u00b7 AFTER BUILD 5</span>';
+   :'<span class="silo-recap wait">LEG 2 RECAP \u00b7 '+(b5?'AFTER HERMES MANIFEST':'AFTER BUILD 5')+'</span>';
   const others=GH_DECK.chapters.filter(c=>c.soon).map((c,i)=>{
    if(c.id==='power'){
-    const isN3=legDone&&!b3,isN4=b3&&!b4,isNM=b4&&!med,isN5=med&&!b5,isN=isN3||isN4||isNM||isN5;
+    const isN3=legDone&&!b3,isN4=b3&&!b4,isNM=b4&&!med,isN5=med&&!b5,isNH=b5&&!hm,isN=isN3||isN4||isNM||isN5||isNH;
     const pItems=(c.items||[]).map(it=>{
      const mk=(done,open,isNext,href,itemId,buildAttr,kLbl)=>{
       if(open){
@@ -99,6 +103,7 @@
      if(it.k==='BUILD 4')return mk(b4,b4Open,isN4,'#/b4/1','b4','4','BUILD 4');
      if(it.k==='MED')return mk(med,medOpen,isNM,'#/med/1','med','','MED');
      if(it.k==='BUILD 5')return mk(b5,b5Open,isN5,'#/b5/1','b5','5','BUILD 5');
+     if(it.k==='HERMES')return mk(hm,hmOpen,isNH,'#/hm/1','hm','','HERMES');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
     return '<section class="silo'+(b3Open?'':' soon')+(l2done?' done':'')+(isN||l2recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l2done?'<span class="bdone" data-legdone="power"><span class="bigchk">\u2713</span>LEG 2 COMPLETED</span>':(isN||l2recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+

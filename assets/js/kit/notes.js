@@ -54,7 +54,7 @@
  GH.screen('recap',{render(stage,args){
   const id=(args&&args[0])||'hab',c=GH_DECK.chapters.find(x=>x.id===id);
   if(!c||!c.recap){location.hash='#/deck';return}
-  const R=c.recap,from=R.from||[id],ready=(c.builds.every(GH.buildDone)&&(id!=='power'||!GH.medDone||GH.medDone()))||(GH.demoOn&&GH.demoOn());
+  const R=c.recap,from=R.from||[id],ready=(c.builds.every(GH.buildDone)&&(id!=='power'||!GH.medDone||GH.medDone())&&(id!=='power'||!GH.hmDone||GH.hmDone()))||(GH.demoOn&&GH.demoOn());
   if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&(id==='power'||!n.at.manual)&&(!n.at.build||GH.buildDone(n.at.build)||(GH.demoOn&&GH.demoOn()))).map(n=>n.id),true);
   const pins=GH.notesFiled().filter(n=>from.includes(n.leg));
   const F=GH.frame({id:'recap',kicker:'NOSTOS \u00b7 '+c.kicker,title:R.title,home:false,bar:'<a class="b" href="#/deck/'+id+'">\u25c2 '+E(c.kicker.split(' \u00b7 ')[0])+'</a><span id="prompt"></span><div class="grow"></div><span id="rcgo"></span>'});
