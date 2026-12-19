@@ -1,4 +1,4 @@
-/* M22 test: Get Home Build 6 — Find Water (BUILD 0.11.0 · v11.0)
+/* M22 test: Get Home Build 6 — Find Water (BUILD 0.12.0 · v12.0)
    Covers #/b6/1..7, Main Deck Leg 3 Build 6 unlock & checkmark, Toy 6A (A-frame trig & meshing winch gears),
    Yo's backwards jumper-cable QA beat, Toy 6B (polarity diode & 2:1 water electrolysis), Water-Source EV trade-off
    & Split Lander Tanks + OPEN Risk Card popup (zero COMES DUE IN spoiler), scrambled Got It quiz (20px / 0.78,
@@ -69,7 +69,7 @@ ok("zero 'Yohan' in player-facing Build 6 data strings", !/Yohan/.test(b6DataSrc
 // 1. Open app, check version & Main Deck Leg 3 Build 6 gating
 await p.goto(URL0, { waitUntil: "load" });
 await wait(450);
-ok("version is BUILD 0.11.0 · v11.0", await p.evaluate(() => GH.VERSION === "BUILD 0.11.0 · v11.0"));
+ok("version is BUILD 0.12.0 · v12.0", await p.evaluate(() => GH.VERSION === "BUILD 0.12.0 · v12.0"));
 
 await p.evaluate(() => { localStorage.clear(); localStorage.setItem("gh.introDone", "1"); localStorage.setItem("gh.rmyi", JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); });
 await go("#/deck");

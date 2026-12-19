@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6'];
+ const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -70,6 +70,7 @@
   if(f==='b3'&&h.b3){const A=h.b3.do||{};if(A.plug)A.plug();return}
   if(f==='b4'&&h.b4){const A=h.b4.do||{};if(A.plug)A.plug();return}
   if(f==='b6'&&h.b6){const A=h.b6.A||{};if(A.plug)A.plug();return}
+ if(f==='b7'&&h.b7){const A=h.b7.A||{};if(A.plug)A.plug();return}
   if(f==='hm'&&h.hm){const A=h.hm.A||{},S=h.hm.stage;
    if(S==='scene'&&A.hoodieOff)A.hoodieOff();
    if(S==='knapsack'&&A.plug)A.plug();

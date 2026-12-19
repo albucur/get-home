@@ -406,4 +406,38 @@
     ia.addEventListener('input',()=>{amp=+ia.value;draw()});
     d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{pol=b.dataset.p;draw()});
     d._set=v=>{pol=v==='rev'?'rev':'fwd';draw()};d._get=()=>({pol,amp});draw()}};
+
+  /* v12.0 · BUILD 7 KAY HOLO POP-UP: o2margin (Limiting Reagent & 3.5:1 O2 Margin) */
+  TOOLS.o2margin={title:'limiting reagent & 3.5:1 O₂ margin',label:'O₂ MARGIN HOLO',
+   def:'\\text{CO}_2 + 4\\text{H}_2 \\longrightarrow \\text{CH}_4 + 2\\text{H}_2\\text{O}',
+   cue:'Slide H₂ intake to match 4× CO₂ with zero venting, then toggle O₂ top-up to close the 3.5:1 rocket burn ratio.',
+   line:'Hydrogen runs out first whenever H₂ < 4×CO₂, venting excess CO₂ unused. Even recycling all byproduct water only gives 2.0 kg O₂ per kg CH₄—so extra electrolysis or MOXIE closes the 3.5:1 rocket margin.',
+   build(T,d,h){let co2=6,h2=16,top='none';
+    const svg='<svg class="osv" viewBox="0 0 320 118" aria-label="Sabatier limiting reagent and 3.5 to 1 oxygen margin bar"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<rect x="16" y="18" width="126" height="44" rx="6" fill="#10294a" stroke="#7ee8ff" stroke-width="2"/>'+
+     '<text class="och4" x="79" y="36" text-anchor="middle" fill="#7ee8ff" font-size="11" font-weight="800" font-family="monospace"></text>'+
+     '<text class="ovent" x="79" y="53" text-anchor="middle" fill="#ffe09c" font-size="10" font-weight="800" font-family="monospace"></text>'+
+     '<rect x="160" y="18" width="144" height="44" rx="6" fill="#091a30" stroke="#ffb86c" stroke-width="2"/>'+
+     '<text x="232" y="33" text-anchor="middle" fill="#ffe09c" font-size="10" font-weight="800" font-family="monospace">O₂ MARGIN (TARGET 3.5:1)</text>'+
+     '<rect x="170" y="40" width="124" height="14" rx="4" fill="#0a182d" stroke="#2c537a"/>'+
+     '<rect class="obar" x="170" y="40" width="60" height="14" rx="4" fill="#ff6b62"/>'+
+     '<text class="olim" x="160" y="92" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">H₂ Intake (for 6 CO₂) <input type="range" class="ih2" min="8" max="28" step="4" value="16" aria-label="Hydrogen intake 8 to 28 moles"></label>'+
+     '<div class="krow"><button type="button" class="kbtn" data-t="none">RECYCLE ONLY (2.0:1)</button><button type="button" class="kbtn" data-t="top">ADD O₂ TOP-UP (3.6:1)</button></div>');
+    const s=d.querySelector('.osv'),ih2=d.querySelector('.ih2');
+    function draw(){
+     const rxn=Math.min(co2,Math.floor(h2/4)),exC=co2-rxn,exH=h2-rxn*4;
+     const ofr=top==='top'?3.6:2.0,ok=exC===0&&exH===0&&ofr>=3.5;
+     const bw=Math.min(124,Math.round((ofr/3.8)*124));
+     s.querySelector('.och4').textContent=rxn+' CH₄ · '+(rxn*2)+' H₂O';
+     s.querySelector('.ovent').textContent=exC>0?('VENT +'+exC+' CO₂'):(exH>0?('VENT +'+exH+' H₂'):'ZERO WASTE (1:4)');
+     s.querySelector('.obar').setAttribute('width',String(bw));
+     s.querySelector('.obar').setAttribute('fill',ofr>=3.5?'#48e09b':'#ff6b62');
+     s.querySelector('.olim').textContent=exC>0?'LIMITING REAGENT: H₂':(exH>0?'LIMITING REAGENT: CO₂':(ofr>=3.5?'✓ STOICHIOMETRIC & O₂ MARGIN CLOSED':'1:4 BALANCED · NEED O₂ TOP-UP'));
+     d.querySelector('.val').innerHTML='<b>'+co2+' CO₂ + '+h2+' H₂ → '+rxn+' CH₄</b> (O/F '+ofr.toFixed(1)+':1)<div class="vtail"><b>'+(ok?'Zero waste + green O₂':'Watch limiting reagent & O₂')+'</b></div>';
+     ih2.value=String(h2);d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.t===top))}
+    ih2.addEventListener('input',()=>{h2=+ih2.value;draw()});
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{top=b.dataset.t;draw()});
+    d._set=v=>{h2=Number(v)||24;top='top';draw()};d._get=()=>({co2,h2,top});draw()}};
 })();

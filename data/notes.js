@@ -33,5 +33,6 @@ window.GH_NOTES=[
  {id:'t_b5_quiz',leg:'power',kind:'take',at:{build:5},text:'Signal strength falls with distance squared, light delay is real physics, and a loop automates a systematic search.'},
  {id:'t_hm_quiz',leg:'power',kind:'take',at:{manual:true},text:'Grabbing the biggest prize first can waste space; check the whole combination and weigh odds against payoff.'},
  {id:'b6_dad_smooth',leg:'fuel',kind:'dad',at:{manual:true},text:'Slow is smooth, and smooth is fast, {P}. Don\u2019t force a winch\u2014multiply your force.'},
- {id:'b6_gotit',leg:'fuel',kind:'take',at:{build:6},text:'Shallow cables multiply tension, gears trade speed for force at the same work, and a diode lets current go one way.'}
+ {id:'b6_gotit',leg:'fuel',kind:'take',at:{build:6},text:'Shallow cables multiply tension, gears trade speed for force at the same work, and a diode lets current go one way.'},
+ {id:'b7_gotit',leg:'fuel',kind:'take',at:{build:7},text:'Fuel-making is strict atom bookkeeping\u2014watch your limiting reagent, pay the energy per kilogram, and close the oxygen margin.'}
 ];

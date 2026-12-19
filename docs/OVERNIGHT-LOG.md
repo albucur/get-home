@@ -175,3 +175,26 @@
   4. **Stage 5 (`#/b6/5`):** test Option A Risk Card popup (explicit `RISK CARD` header, `OPEN` badge, no `COMES DUE IN` spoiler, `VIEW RISK CARD` reopen) and Option C Split Lander Tanks banner.
   5. **Stage 6 & 7 (`#/b6/6–7`):** verify Got It quiz option sizing (20px / 0.78), all 4 explanations on first-try pick, `More for my notes` (3 concept questions), and all 3 new KAY holo pop-ups (`aframe`, `winch`, `electrolysis`).
 - **Test results:** All 22 Playwright suites (`m1`–`m22`) at `1180×820`: **1,355 PASS, 0 FAIL** (`m22_build6`: 42 PASS, 0 FAIL).
+
+## Build 7 — Fuel Factory · Leg 3 Second Build (`BUILD 0.12.0 · v12.0`) — Dec 19, 2026 (staging only, not published)
+- **What was built:**
+  - `#/b7/1..6` in `chapters/fuel/b7-data.js`, `b7.js`, `b7.css`: Stage 1 propellant shed opening + scrambled M11 hardware picker; Stage 2 Atom Kitchen simulator with all 6 scripted controls/links (`CO₂` slider, `H₂` slider, `Reactor Heater` watts slider, `Water-Recycle Loop` toggle, `O₂-Margin Top-Up` selector, live coupling to Build 3 kW & Build 6 ice reserve) plus live animated SVG, exhaust vent puffs, atom counters, limiting-reagent tag, green O₂-margin bar (`≥ 3.5:1`), `kWh/kg` readout, and sols-to-fill forecast; Stage 3 Yo's `< 1.23 V` electrolyzer brownout QA stress test; Stage 4 O₂-margin trade-off (Option A clean +2 sols, Option B MOXIE `OPEN` Risk Card `R-06` "Hot catalyst wear" with explicit `RISK CARD` header & zero `COMES DUE IN` spoiler, Option C Kestrel dedicated `OXIDIZER` share never greyed out) + 4-item `PARTS −4` shortage cliffhanger into Build 8; Stage 5 scrambled Got It quiz (20px / 0.78 opacity, all 4 explanations on first try) + `More for my notes` (2 scrambled concepts); Stage 6 wrap + Code Law #14 (`bal_sab` + `o2margin` holos).
+  - Attached brand-new interactive `TOOLS.o2margin` KAY holo pop-up alongside `bal_sab` on Code Law #14 (`sabatier`, `ch: 7`) in `data/code-cards.js` & `assets/js/kit/tools-extra.js`.
+  - Main Deck Leg 3 `BUILD 7 · Fuel Factory` unlock & completion checkmark; Demo Mode support.
+  - 16 new Build 7 TTS voice MP3s (`edge-tts`, SFX cues stripped); reused existing WebAudio SFX (`hum`, `hiss`, `bubble`, `relay`, `sag`, `alarm`, `ok`, `beep`, `tap`).
+- **Art reused vs. newly generated:**
+  - Checked all repo & store art first; no existing 16:9 propellant shed or Yo brownout art existed, so generated **2 new 16:9 `1280×720` panels** in `assets/art/fuel/` and backed them up to persistent store `v12-art/`:
+    1. `b7_fuel_shed.jpg` (propellant shed with Sabatier reactor, blue crater-water tank, glass electrolyzer, white methane tank with red warning bar, Mars hab & understated US flag outside; reused cleanly on Stage 1 & Stage 6)
+    2. `b7_yo_brownout.jpg` (character-kit locked Yo & Avi at the electrolyzer bench during the `< 1.23 V` brownout prank)
+- **Assumptions / decisions logged for Gerry:**
+  1. **Banned-word substitution in Stage 4 Parts Shortage Alarm:** The Rev 2 PDF alarm lists item (4) as `THERMAL SENSOR MODULE`. To strictly honor the banned-word rule (`module` never appears in code, UI, labels, or docs), item (4) is worded `THERMAL SENSOR UNIT` on screen and in TTS.
+  2. **Atom Kitchen numerical scaling:** Set `CO₂` `1` to `12` mol/hr, `H₂` `4` to `32` mol/hr, optimal heater `600` to `1000` W (`300` to `400 °C`), Sabatier + water recycle O/F = `2.0:1`, and Extra Electrolysis / MOXIE top-up bringing O/F to `3.6:1` / `3.7:1` (`≥ 3.5:1` green) so every stoichiometry & energy-per-kg coupling behavior is crisp and intuitive.
+  3. **Code Law #14 card reuse:** The `sabatier` card (`ch: 7`) and `bal_sab` equation balancer already existed in `sourcecode-data.js` & `PW_SC_ORDER`; kept it intact so `m1`–`m5` stay green, updated `PW_SC_BUILDS[7]` to `BUILD 7 · FUEL FACTORY`, and attached our new `o2margin` interactive KAY holo pop-up directly to it.
+- **Anything set aside:** None.
+- **Playtest areas for Gerry (iPad landscape):**
+  1. **Main Deck:** after Build 6 completes, confirm `BUILD 7 · Fuel Factory` unlocks as NEXT in Leg 3 and gets its DONE checkmark after Stage 6.
+  2. **Stage 2 Atom Kitchen (`#/b7/2`):** watch excess CO₂ vent at initial `8 CO₂ / 12 H₂` (`LIMITING REAGENT: H₂`), balance `1:4` (e.g. `6 CO₂ / 24 H₂`), flip `Water-Recycle Loop` ON, select `Extra Electrolysis` or `MOXIE`, and verify the O₂-margin bar turns green and sols-to-fill responds to Build 3 kW & Build 6 ice.
+  3. **Stage 3 (`#/b7/3`):** trigger Yo's prank (`0.85 V < 1.23 V` brownout alarm) and restore power above `1.23 V`.
+  4. **Stage 4 (`#/b7/4`):** verify Option C (Kestrel dedicated `OXIDIZER` share) is never greyed out even if Build 6 used Kestrel's water share; test Option B `OPEN` Risk Card `R-06` popup (explicit `RISK CARD` header, zero `COMES DUE IN` spoiler, `VIEW RISK CARD` reopen) and the 4-item `PARTS −4` shortage cliffhanger.
+  5. **Stage 5 & 6 (`#/b7/5–6`):** verify scrambled Got It (20px / 0.78, all 4 explanations on first try), `More for my notes` (2 scrambled concepts), and both Code Law #14 holo pop-ups (`bal_sab` + `o2margin`).
+- **Test results:** All 23 Playwright suites (`m1`–`m23`) at `1180×820`: **1,396 PASS, 0 FAIL** (`m23_build7`: 37 PASS, 0 FAIL).

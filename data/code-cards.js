@@ -4,7 +4,7 @@
 (function(){
  const by=id=>PW_SC.find(c=>c.id===id);
  const add=(id,t)=>{const c=by(id);if(c)c.tools=(c.tools||[]).concat(t)};
- add('hoop',['hoop']);add('kt',['kt']);add('dalton',['dalton']);add('lioh',['bal_lioh']);add('photo',['bal_photo']);add('sabatier',['bal_sab']);
+ add('hoop',['hoop']);add('kt',['kt']);add('dalton',['dalton']);add('lioh',['bal_lioh']);add('photo',['bal_photo']);add('sabatier',['bal_sab','o2margin']);
  PW_SC_TOPICS.push('Circuits','Logic');
  PW_SC_BUILDS[9]='BUILD 9 · STRUCTURES';
  PW_SC_ORDER.splice(PW_SC_ORDER.indexOf(11),0,9);
@@ -38,6 +38,8 @@
   ex:'A 10 m floor beam with 4 kN per metre: each support takes 20 kN, and the middle sees $4 \\times 100 / 8 = 50$ kN\u00b7m of bending.',
   who:'Galileo (first beam strength study); Euler and Bernoulli (the beam theory used today)',when:'1638; about 1750',
   limits:'Assumes a straight beam that bends only a little and stays elastic. Point loads, overhangs or fixed ends change the numbers.',bonus:''});
+  /* v12.0 · BUILD 7: FUEL FACTORY — Code Law #14 Sabatier Mass Balance + Limiting Reagent & O2 Margin holo */
+  PW_SC_BUILDS[7] = 'BUILD 7 · FUEL FACTORY';
 })();
 /* Build 2 drawing card: hysteresis (the IF/ELSE rule with two thresholds), decrypted with build 2's laws */
 (function(){const i=PW_SC.findIndex(c=>c.id==='photo');PW_SC.splice(i+1,0,{id:'d_hyst',ch:2,sub:1,b:'BUILD 2 · AIR',topic:'Logic',kind:'draw',draw:'hyst',title:'Hysteresis: two numbers stop the chatter',

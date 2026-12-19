@@ -1,4 +1,4 @@
-/* M21 test: Get Home Hermes Resupply Manifest & Formal Risk Review #2 (BUILD 0.11.0 · v11.0)
+/* M21 test: Get Home Hermes Resupply Manifest & Formal Risk Review #2 (BUILD 0.12.0 · v12.0)
    Covers #/hm/1..7, the Main Deck HERMES item and Leg 2 recap gating, the 22-crate Knapsack (greedy 435 kg vs manual 495 kg),
    the Expected-Value ship picker (92 vs 75), Formal Risk Review #2 (SCORE = L × I, no COMES DUE IN spoilers), Yo's hidden note,
    the scrambled Got It quiz (right answer never first, 0.78 / 20px), Code Law #10 + TOOLS.knapsack holo pop-up, Demo Mode,
@@ -53,7 +53,7 @@ async function layout(tag) {
 }
 
 await p.goto(URL0 + "#/deck"); await wait(900);
-ok("version is BUILD 0.11.0 · v11.0", await p.evaluate(() => GH.VERSION === "BUILD 0.11.0 · v11.0"));
+ok("version is BUILD 0.12.0 · v12.0", await p.evaluate(() => GH.VERSION === "BUILD 0.12.0 · v12.0"));
 
 /* ---------- data ---------- */
 const D = await p.evaluate(() => window.GH_HM);
