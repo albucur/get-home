@@ -38,28 +38,61 @@
  function storyTile(k){const s=GH_STORIES[k];return '<a class="stile2" href="#/story/'+k+'"><img src="'+s.panels[0].img+'" alt=""><span><b>'+E(s.title)+'</b><small>'+E(s.era)+(GH.isSeen('story:'+k)?' \u00b7 READ':'')+'</small></span></a>'}
  function wire(root){root.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const c=PW_SC.find(x=>x.id===b.dataset.card);if(c&&c.kind==='draw')location.hash='#/draw/'+c.draw;else GH.openCard(b.dataset.card)})}
 
+ /* v07.1 Stage 1: completion of Road Mapping and Yohan's Interlude (stored in gh.rmyi), Demo Mode (gh.demo) */
+ GH.rmDone=()=>{const r=LS('gh.rmyi',{}).rm||{};return !!(r.done||r.hb5)};
+ GH.yiDone=()=>{const y=LS('gh.rmyi',{}).yi||{};return !!(y.done||(y.pokaStep||0)>=3)};
+ GH.demoOn=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
+ GH.setDemo=on=>{try{if(on)localStorage.setItem('gh.demo','1');else localStorage.removeItem('gh.demo')}catch(e){}};
+ GH.mapOpen=()=>GH.demoOn()||GH.rmDone();
+ /* LEGS tab (v07.1): vertical Leg silos with each Leg's builds inside. Before Road Mapping is finished (Demo Mode off) only the Prologue,
+    Build 1 and, once Build 1 is done, Road Mapping show, so the 5-Leg plan is not spoiled early. */
+ function legsHTML(){
+  const demo=GH.demoOn(),open=GH.mapOpen(),intro=GH.legDone('intro'),b1=GH.buildDone(1),b2=GH.buildDone(2),rm=GH.rmDone(),yi=GH.yiDone();
+  const hab=GH_DECK.chapters.find(c=>c.id==='hab'),legDone=GH.legDone(hab);
+  const items=[
+   {k:'intro',kick:'PROLOGUE',title:'Wake, Alone',href:'#/intro/2',done:intro,show:true},
+   {k:'b1',kick:'BUILD 1',title:'Hull Breach',href:'#/hab/1/1',build:1,done:b1,show:true},
+   {k:'rm',kick:'MISSION PLAN',title:'Road Mapping',href:'#/rm/1',done:rm,show:b1||rm||demo},
+   {k:'yi',kick:'INTERLUDE',title:'Yo\u2019s Interlude',href:'#/yi/1',done:yi,show:open},
+   {k:'b2',kick:'BUILD 2',title:'Breathe',href:'#/hab/2/1',build:2,done:b2,show:open}
+  ].filter(x=>x.show);
+  const ni=items.findIndex(x=>!x.done);
+  const row=x=>{const badge=x.done?'<span class="si-done">DONE</span>':(ni>=0&&items[ni]===x?'<span class="si-next">NEXT</span>':'');
+   return '<a class="sitem'+(x.done?' done':'')+(ni>=0&&items[ni]===x?' next':'')+'" href="'+x.href+'" data-item="'+x.k+'"'+(x.build?' data-build="'+x.build+'"':'')+'>'+
+   '<span class="si-chk" aria-hidden="true">'+(x.done?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(x.kick)+'</span>'+badge+'</span><span class="si-t">'+E(x.title)+'</span></span></a>'};
+  const recapReady=b1&&b2;
+  const recapShow=open&&(recapReady||demo);
+  const recapNext=recapReady&&!legDone&&ni<0;
+  const recap=recapShow?'<a class="b silo-recap'+(legDone?' donebtn':recapNext?' pri':'')+'" href="#/recap/hab" data-recap="hab">'+(legDone?'\u2713 ':'')+E(hab.recap.label)+(legDone?' \u00b7 COMPLETED':' \u25b8')+'</a>'
+   :(open?'<span class="silo-recap wait">LEG 1 RECAP \u00b7 AFTER BUILD 2</span>':'');
+  const leg1='<section class="silo'+(legDone?' done':'')+(ni>=0||recapNext?' next':'')+'" data-leg="hab"><header class="silo-hd"><span class="eyebrow">'+E(hab.kicker)+'</span><b>'+E(hab.title)+'</b>'+
+   (legDone?'<span class="bdone" data-legdone="hab"><span class="bigchk">\u2713</span>LEG 1 COMPLETED</span>':'')+'</header>'+
+   '<div class="silo-items chplay">'+items.map(row).join('')+'</div>'+(recap?'<div class="silo-foot">'+recap+'</div>':'')+'</section>';
+  if(!open){
+   return '<div class="silos pre" id="silos"><div class="silo-side"><div class="eyebrow">MISSION NOSTOS</div><p class="side-t">One wall sealed. The road home is not mapped yet.</p>'+
+    '<p class="side-n">Finish Build 1, then Road Mapping lays out the whole mission.</p></div>'+leg1+
+    '<div class="silo-side note"><div class="lockmark" aria-hidden="true">\u25c8</div><p class="side-t">The full mission roadmap unlocks in Road Mapping.</p><p class="side-n">You will lay the whole road home out yourself.</p></div></div>';
+  }
+  const others=GH_DECK.chapters.filter(c=>c.soon).map((c,i)=>{
+   const isN=i===0&&legDone;
+   return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+    '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+
+    '<div class="silo-foot"><span class="silo-recap wait">NOT BUILT YET</span></div></section>'}).join('');
+  return '<div class="silos" id="silos">'+leg1+others+'</div>';
+ }
+ function benchHTML(){
+  return '<div class="benchwrap"><aside class="benchside"><a class="b" href="#/deck">\u25c2 LEGS</a><div class="eyebrow">TOOL BENCH</div><b>Every tool type</b><small>For testing: each screen and pop-up once</small></aside><div class="chpage" id="chpage">'+GH.benchHTML()+'</div></div>';
+ }
+
  GH.screen('deck',{render(stage,args){
-  const C=GH_DECK.chapters;let cur=args[0]||(function(){try{return localStorage.getItem('gh.chapter')}catch(e){return null}})()||'intro';if(cur!=='bench'&&!C.find(c=>c.id===cur))cur='intro';
-  const F=GH.frame({id:'deck',kicker:'NOSTOS \u00b7 HOME',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c2 TITLE</a><span class="mono">PICK A LEG OF THE MISSION. ITS LAWS, BLUEPRINTS AND STORIES SHOW HERE</span><div class="grow"></div>'});
+  const cur=args[0]==='bench'?'bench':'';
+  const F=GH.frame({id:'deck',kicker:'NOSTOS \u00b7 HOME',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c2 TITLE</a><span class="mono">'+(cur==='bench'?'TOOL BENCH \u00b7 FOR TESTING':'PICK A BUILD ON THE LEGS ROADMAP')+'</span><div class="grow"></div><a class="b benchlink'+(cur==='bench'?' on':'')+'" href="#/deck/bench" data-bench="1">TOOL BENCH</a><span style="width:76px"></span>'});
   F.body.classList.add('deckbody');
-  const nx=GH.nextLeg();
-  const list='<div class="chlist">'+C.map(c=>{const dn=GH.legDone(c),isN=nx&&nx.id===c.id,ex=(isN?'<span class="nextchip">NEXT</span>':'')+(dn?chk:'');return c.soon?'<div class="chtile soon'+(isN?' next':'')+'"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+ex+'</div>':
-   '<a class="chtile'+(c.id===cur?' on':'')+(dn?' done':'')+(isN?' next':'')+'" href="#/deck/'+c.id+'" data-leg="'+c.id+'"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+ex+'</a>'}).join('')+
-   '<a class="chtile bench'+(cur==='bench'?' on':'')+'" href="#/deck/bench"><span class="eyebrow">TOOL BENCH</span><b>Every tool type</b><small>For testing: each screen and pop-up once</small></a></div>';
-  let page='';
-  if(cur==='bench')page=GH.benchHTML();
-  else{const c=C.find(x=>x.id===cur),cards=PW_SC.filter(x=>c.builds.indexOf(x.ch)>=0),laws=cards.filter(x=>x.kind!=='draw'),bps=cards.filter(x=>x.kind==='draw');
-   const stories=Object.keys(GH_STORIES).filter(k=>c.builds.indexOf(storyBuild(GH_STORIES[k]))>=0),mems=GH.memories().filter(m=>c.builds.indexOf(m.build)>=0||(m.kind==='corrupt'&&c.id==='intro'));
-   page='<div class="chhead"><div><div class="eyebrow">'+E(c.kicker)+'</div><div class="h1">'+E(c.title)+'</div><p class="lead">'+E(c.blurb)+'</p></div><div class="chplay">'+(function(){const dn=p=>p.build?GH.buildDone(p.build):p.intro?GH.legDone('intro'):p.recap?GH.legDone(c):false;const items=c.play.concat(c.recap&&c.builds.every(GH.buildDone)?[{label:c.recap.label,href:'#/recap/'+c.id,recap:1}]:[]);const fi=items.findIndex(p=>!dn(p)&&!p.alt);
-    return (GH.legDone(c)?'<div class="bdone" data-legdone="'+c.id+'"><span class="bigchk">\u2713</span>'+E(c.kicker)+' COMPLETED</div>':'')+items.map((p,j)=>'<a class="b'+(j===fi?' pri':'')+(dn(p)?' donebtn':'')+'" href="'+p.href+'" data-build="'+(p.build||'')+'">'+(dn(p)?'\u2713 ':'')+E(p.label)+(dn(p)?' \u00b7 COMPLETED':' \u25b8')+'</a>').join('')})()+'</div></div>'+
-    (laws.length?'<div class="eyebrow sec">THE CODE \u00b7 THIS LEG</div><div class="minis">'+laws.map(cardTile).join('')+'</div>':'')+
-    (bps.length?'<div class="eyebrow sec">BLUEPRINTS \u00b7 THIS LEG</div><div class="minis">'+bps.map(cardTile).join('')+'</div>':'')+
-    (stories.length?'<div class="eyebrow sec">ORIGIN STORIES \u00b7 THIS LEG</div><div class="stiles2">'+stories.map(storyTile).join('')+'</div>':'')+
-    (mems.length?'<div class="eyebrow sec">KAY\u2019S LOST MEMORIES \u00b7 THIS LEG</div><div class="mems">'+mems.map(memRow).join('')+'</div>':'')}
-  F.body.innerHTML=GH.tabs('deck')+'<div class="deckrow">'+list+'<div class="chpage" id="chpage">'+page+'</div></div>'+GH.libButtons();
-  stage.appendChild(F.root);GH.scroller(F.root.querySelector('#chpage'));wire(F.root);
+  const page=cur==='bench'?benchHTML():legsHTML();
+  F.body.innerHTML=GH.tabs('deck')+'<div class="deckrow legsrow">'+page+'</div>'+GH.libButtons();
+  stage.appendChild(F.root);if(F.root.querySelector('#chpage'))GH.scroller(F.root.querySelector('#chpage'));wire(F.root);
   if(cur==='bench')GH.wireBench(F.root);
-  GH.hook('deck',{chapter:cur,tabs:TABS.length,tiles:F.root.querySelectorAll('.chpage .mini,.chpage .stile2,.chpage .tile').length});
+  GH.hook('deck',{chapter:cur||'legs',tabs:TABS.length,mapOpen:GH.mapOpen(),demo:GH.demoOn(),silos:F.root.querySelectorAll('.silo').length,tiles:F.root.querySelectorAll('.chpage .mini,.chpage .stile2,.chpage .tile').length});
  }});
 
  /* library screens share the tab strip and scroll inside */

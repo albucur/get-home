@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.7.0 · v07';
+ const VERSION='BUILD 0.7.1 · v07.1';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -37,8 +37,9 @@ window.GH=(function(){
   if(b.t==='d'){return '<p class="ln dad"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">DAD SAYS</span>'+units(esc(nm(b.x)))+'</p>'}
   if(b.t==='m'){return '<p class="ln sys"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">MOM · RECORDED</span>'+units(esc(nm(b.x)))+'</p>'}
   if(b.t==='n'){return '<p class="ln nom"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='f'){return '<div class="ln fml"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+units(esc(nm(b.x)))+'</div>'}
   if(b.t==='ada'){return '<p class="ln ada"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><b class="who"><i></i>ADA</b>'+units(esc(nm(b.x)))+'</p>'}
-  if(b.t==='y'){return '<p class="ln yoh"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><b class="who">YOHAN</b>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='y'){return '<p class="ln yoh"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><b class="who">YO</b>'+units(esc(nm(b.x)))+'</p>'}
   const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
   return '<p class="ln '+W[0]+'"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+(W[1]?'<b class="who">'+(b.t==='k'?'<i></i>':'')+esc(W[1])+'</b>':'')+units(esc(nm(b.x)))+'</p>'}
 
@@ -116,11 +117,18 @@ window.GH=(function(){
  function risks(){try{return JSON.parse(localStorage.getItem('gh.risks')||'[]')}catch(e){return []}}
  function addRisk(card){if(!card||!card.id)return;const list=risks().filter(x=>x.id!==card.id);list.push(Object.assign({state:'OPEN'},card));try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
  function removeRisk(id){if(!id)return risks();const list=risks().filter(x=>x.id!==id);try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
- function riskCardHTML(r,extra){if(!r)return '';const st=String(r.state||'OPEN').toUpperCase(),cls=st.toLowerCase();
-  const meta=[];if(r.due)meta.push('<div><b>COMES DUE IN</b> '+units(esc(nm(r.due)))+'</div>');
-  if(r.mitigation)meta.push('<div><b>MITIGATION</b> '+units(esc(nm(r.mitigation)))+'</div>');
+ function riskCardHTML(r,extra){if(!r)return '';const st=String(r.state||'OPEN').toUpperCase(),cls=st.toLowerCase(),isOpen=(st==='OPEN'||st==='WORSE');
+  const meta=[];
+  /* v07.1: NEVER show COMES DUE IN or future mitigation spoilers on OPEN cards; r.due stays internal for callback pop-ups. */
+  if(!isOpen&&r.mitigation)meta.push('<div><b>STATUS</b> '+units(esc(nm(r.mitigation)))+'</div>');
   if(r.cost)meta.push('<div><b>COST</b> '+units(esc(nm(r.cost)))+'</div>');
-  return '<div class="rcard '+cls+(extra?' '+extra:'')+'" data-risk="'+esc(r.id)+'"><span class="rstate">'+esc(st)+'</span><h4>'+esc(nm(r.title||''))+'</h4><p>'+units(esc(nm(r.detail||'')))+'</p>'+(meta.length?'<div class="rmeta">'+meta.join('')+'</div>':'')+'</div>';}
+  return '<div class="rcard '+cls+(extra?' '+extra:'')+'" data-risk="'+esc(r.id)+'"><div class="rcard-hd"><span class="rcard-lbl">RISK CARD</span><span class="rstate">'+esc(st)+'</span></div><h4>'+esc(nm(r.title||''))+'</h4><p>'+units(esc(nm(r.detail||'')))+'</p>'+(meta.length?'<div class="rmeta">'+meta.join('')+'</div>':'')+'</div>';}
+ function openRiskPopup(r,opts){if(!r||!window.GH||!GH.dialog)return null;opts=opts||{};
+  const st=String(r.state||'OPEN').toUpperCase();
+  const D=GH.dialog({id:'risk-popup',kicker:'LOGGED TO RISK CARDS',title:opts.title||(st==='REDUCED'||st==='CLOSED'?'Risk updated':'Risk logged on the board'),
+   html:riskCardHTML(r,'popup'),
+   buttons:[{label:'GOT IT',pri:true}]});
+  hook('riskPopup',{id:r.id,state:st,open:true});return D;}
  function frame(o){
   const f=el('<div class="scr gh" data-screen="'+esc(o.id||'')+'">'+
    '<div class="top"><img class="top-patch" src="assets/art/title/patch.png" alt="Mission patch"><div class="tblk"><div class="gh-stencil kick">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+
@@ -184,7 +192,7 @@ window.GH=(function(){
   const x=document.getElementById('sc-x');if(x){x.innerHTML='\u2715 CLOSE';x.classList.add('xbig');x.onclick=closeCard}
   const dl=document.getElementById('sc-detail');if(dl)dl.addEventListener('click',e=>{if(e.target===dl)closeCard()});
   strip();addEventListener('resize',fit);fit();addEventListener('hashchange',route);route()}
- return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,lamps,allNominal,finishEffect,risks,addRisk,removeRisk,riskCardHTML,kay,line,route,fit,swipe,start,screens};
+ return {units,instr,GORING,VERSION,NAME,DEFAULT_NAME,nm,ret,back,backInfo,trail,openCard,closeCard,strip,muted,setMuted,scroller,esc,el,load,engine,hook,screen,frame,lamps,allNominal,finishEffect,risks,addRisk,removeRisk,riskCardHTML,openRiskPopup,kay,line,route,fit,swipe,start,screens};
 })();
 
 /* Math pop-ups: two columns (picture and live numbers left, words right) so nothing scrolls */

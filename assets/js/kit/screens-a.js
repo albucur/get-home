@@ -11,7 +11,7 @@
    const pvLeft=up?w:Math.max(0,w-pw);
    return '<div class="bar1'+(out?' out':low?' low':'')+'" data-bar="'+k+'"><div class="hd"><span>'+E((lab&&lab[k])||b.label)+'</span><b>'+(Math.round(now*10)/10)+(pLbl?' <span class="warn">'+pLbl+'</span>':'')+'<span class="u">'+u+'</span></b></div><div class="tr"><div class="fl" style="width:'+w+'%"></div>'+(pw>0?'<div class="pv" style="left:'+pvLeft+'%;width:'+pw+'%"></div>':'')+'</div></div>'};
   return '<div class="bars">'+one('time','sols')+one('mat','parts')+'</div>'};
- GH.state=function(){try{return JSON.parse(localStorage.getItem('gh.budget'))||{time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}catch(e){return {time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}}};
+ GH.state=function(){const def={time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now};try{const raw=localStorage.getItem('gh.budget');if(!raw)return def;const s=JSON.parse(raw);if(!s||typeof s.time!=='number'||typeof s.mat!=='number'||s.time>100||s.time<0){localStorage.setItem('gh.budget',JSON.stringify(def));return def}return s}catch(e){return def}};
  GH.saveState=s=>{try{localStorage.setItem('gh.budget',JSON.stringify(s))}catch(e){}};
 
  /* TITLE CARD B v2 (live HTML version of title/src/title.html #b, scaled to 1180x820) */
@@ -28,10 +28,11 @@
   ['kay','KAY HOLO PANEL','States, boot, self-check'],['blocks','CODE BLOCKS','Drag the airlock rule together'],['typed','TYPED CODE','Hidden checks, run in the browser'],['calc','ROCKET EQ CALCULATOR','Mass ratio in, delta-v out']];
  const POPS=[['hoop','HOOP'],['kt','HOLE'],['dalton','PARTIAL P'],['bal_lioh','BALANCE LiOH'],['bal_photo','BALANCE GARDEN'],['bal_sab','BALANCE SABATIER'],['sin','SINE'],['ln','LN'],['vec','VECTOR'],['ellipse','ELLIPSE'],['rocket','ROCKET EQ']];
  GH.benchHTML=function(){return '<div class="eyebrow sec">TOOL BENCH \u00b7 EACH SCREEN AND POP-UP ONCE</div><div class="tiles">'+TILES.map(t=>'<a class="tile" href="#/'+t[0]+'" data-go="'+t[0]+'"><span class="eyebrow">'+E(t[0].split('/')[0])+'</span><b>'+E(t[1])+'</b><small>'+E(t[2])+'</small></a>').join('')+
-   '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">TESTING \u00b7 LAW DECRYPTION</span><b>Decrypt the next build\u2019s laws, or reset</b><div class="row" style="gap:8px"><button class="b" id="tnext" type="button">FINISH NEXT BUILD (TEST)</button><button class="b" id="treset" type="button">RESET (TEST)</button></div></div>'+
+   '<div class="tile benchtest" style="grid-column:span 2;cursor:default"><span class="eyebrow">TESTING \u00b7 LAW DECRYPTION</span><b>Decrypt the next build\u2019s laws, or reset</b><div class="row demorow" style="gap:8px;flex-wrap:nowrap"><button class="b sm" id="tnext" type="button">FINISH NEXT BUILD (TEST)</button><button class="b sm" id="treset" type="button">RESET (TEST)</button><button class="b sm demotog" id="tdemo" type="button"></button></div></div>'+
    '<div class="tile" style="grid-column:span 2;cursor:default"><span class="eyebrow">MATH POP-UPS \u00b7 KAY HOLO</span><b>Drag-to-see explainers</b><div class="row" style="gap:6px">'+POPS.map(p=>'<button class="chip kay" type="button" data-tool="'+p[0]+'" style="background:none;cursor:pointer;min-height:34px">'+p[1]+'</button>').join('')+'</div></div></div>'};
  GH.wireBench=function(root){root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>PW_SCX.mathTool(b.dataset.tool));
-  const tn=root.querySelector('#tnext'),tr=root.querySelector('#treset');if(tn)tn.onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;PW_STORE.done(nx);PW_SCX.decrypted(nx,1)};if(tr)tr.onclick=()=>PW_STORE.reset()};
+  const tn=root.querySelector('#tnext'),tr=root.querySelector('#treset');if(tn)tn.onclick=()=>{const nx=PW_SC_ORDER.find(n=>!PW_STORE.isDone(n));if(nx===undefined)return;PW_STORE.done(nx);PW_SCX.decrypted(nx,1)};if(tr)tr.onclick=()=>PW_STORE.reset();
+  const td=root.querySelector('#tdemo');if(td){const paint=()=>{const on=!!(GH.demoOn&&GH.demoOn());td.textContent='DEMO MODE: '+(on?'ON':'OFF');td.classList.toggle('on',on);td.setAttribute('aria-pressed',String(on))};paint();td.onclick=()=>{const on=!(GH.demoOn&&GH.demoOn());if(GH.setDemo)GH.setDemo(on);td.textContent='DEMO MODE: '+(on?'ON':'OFF');td.classList.toggle('on',on);td.setAttribute('aria-pressed',String(on));if(GH.demoSync)GH.demoSync()}}};
  /* THE CODE: Build the Suit's vault logic. Law cards only (drawings live in BLUEPRINTS); the grid scrolls inside its panel */
  GH.screen('code',{render(stage,args){
   const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=1e9;

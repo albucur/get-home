@@ -34,14 +34,14 @@ await p.evaluate(()=>{PW_STORE.reset();localStorage.removeItem('gh.hab')});await
 ok('decrypted card: button reads ADD TO THE CODE',(await p.$eval('#sc-file',e=>e.textContent))==='ADD TO THE CODE');ok('no FILE IT anywhere',!fs.readFileSync(ROOT+'/assets/js/core/sourcecode.js','utf8').includes('FILE IT'));
 await shot('03-add-to-code.png');await p.click('#sc-file');await wait(550);ok('the card flies into THE CODE: a drawer note shows',!!(await p.$('.flydrawer')),await p.evaluate(()=>(document.querySelector('.flydrawer')||{}).textContent));await shot('04-flying.png');await wait(1600);ok('the hologram is gone afterwards',!(await p.$('#sc-holo')));
 /* 10. Completed and the orange next step */
-await p.evaluate(()=>{localStorage.setItem('gh.introDone','1');localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1}}))});await go('#/deck/hab',800);
-ok('deck: prologue shows COMPLETED',await p.evaluate(()=>/COMPLETED/.test(document.querySelector('.chtile[data-leg=intro]').innerText)));
-ok('deck: Build 1 button shows completed with a check',await p.evaluate(()=>/\u2713 BUILD 1.*COMPLETED/.test(document.querySelector('.chplay a[data-build="1"]').innerText)));
-ok('deck: Build 2 is the orange next step',await p.evaluate(()=>document.querySelector('.chplay a[data-build="2"]').classList.contains('pri')));
-ok('deck: Leg 1 tile is marked NEXT (orange)',await p.evaluate(()=>document.querySelector('.chtile[data-leg=hab]').classList.contains('next')));await shot('05-build1-completed.png');
+await p.evaluate(()=>{localStorage.setItem('gh.introDone','1');localStorage.setItem('gh.rmyi',JSON.stringify({rm:{done:1},yi:{done:1}}));localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1}}))});await go('#/deck/hab',800);
+ok('deck: prologue shows DONE',await p.evaluate(()=>document.querySelector('.sitem[data-item=intro]').classList.contains('done')));
+ok('deck: Build 1 button shows completed with a check',await p.evaluate(()=>{const e=document.querySelector('.sitem[data-build="1"]');return e.classList.contains('done')&&/DONE/.test(e.innerText)}));
+ok('deck: Build 2 is the orange next step',await p.evaluate(()=>document.querySelector('.sitem[data-build="2"]').classList.contains('next')));
+ok('deck: Leg 1 silo is marked NEXT (orange)',await p.evaluate(()=>document.querySelector('.silo[data-leg=hab]').classList.contains('next')));await shot('05-build1-completed.png');
 await p.evaluate(()=>{localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1},b2:{decrypted:1}}));GH.setLegDone('hab')});await go('#/deck/intro',400);await go('#/deck/hab',800);
-ok('deck: Leg 1 COMPLETED with the big check',await p.evaluate(()=>!!document.querySelector('[data-legdone=hab] .bigchk')&&document.querySelector('.chtile[data-leg=hab]').classList.contains('done')));
-ok('deck: orange moves on to Leg 2',await p.evaluate(()=>{const t=[...document.querySelectorAll('.chtile.next')];return t.length===1&&/LEG 2/.test(t[0].innerText)}));await noScroll('deck');await shot('06-leg1-completed.png');
+ok('deck: Leg 1 COMPLETED with the big check',await p.evaluate(()=>!!document.querySelector('[data-legdone=hab] .bigchk')&&document.querySelector('.silo[data-leg=hab]').classList.contains('done')));
+ok('deck: orange moves on to Leg 2',await p.evaluate(()=>{const t=[...document.querySelectorAll('.silo.next')];return t.length===1&&/LEG 2/.test(t[0].innerText)}));await noScroll('deck');await shot('06-leg1-completed.png');
 /* 11. field test closing beat */
 await p.evaluate(()=>localStorage.removeItem('gh.hab'));await go('#/hab/2/7',800);for(const k of ['fail','stuck','wake','sensor2','parallel'])await p.evaluate(k=>GH_HOOKS.hab.do.toggle(k),k);await wait(400);
 ok('field test: a validation pop-up opens',await p.evaluate(()=>!!document.querySelector('#gh-dlg[data-id=fieldresult]')));ok('field test pop-up: KAY result and the backups listed',await p.evaluate(()=>{const t=document.querySelector('#gh-dlg').innerText;return /validated/i.test(t)&&/Second sensor/.test(t)&&/Second scrubber/.test(t)}));

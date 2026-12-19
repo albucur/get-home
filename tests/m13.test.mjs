@@ -49,12 +49,12 @@ const bd=await p.evaluate(()=>{const n=[...document.querySelectorAll('.anote')];
 ok('the board shows the filed notes',bd.n===5,bd);ok('notes are slightly rotated',bd.rot);ok('note text is readable (18 px or more)',bd.fs>=18,bd.fs);ok('no green on the board',!bd.green);
 await noScroll('notes board');await shot('03-board.png');
 /* builds done: take-aways file, recap button appears, Leg not done until the checks */
-await p.evaluate(()=>localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1},b2:{decrypted:1}})));await go('#/deck/hab',900);
+await p.evaluate(()=>{localStorage.setItem('gh.introDone','1');localStorage.setItem('gh.rmyi',JSON.stringify({rm:{done:1},yi:{done:1}}));localStorage.setItem('gh.hab',JSON.stringify({b1:{decrypted:1},b2:{decrypted:1}}))});await go('#/deck/hab',900);
 let fl=await filed();ok('finishing the builds files the take-aways',['t_hoop','t_corner','t_and','t_hyst','t_pp'].every(id=>fl.includes(id)),fl);
-ok('Leg 1 shows a LEG 1 RECAP button',await p.evaluate(()=>!!document.querySelector('.chplay a[href="#/recap/hab"]')));
+ok('Leg 1 shows a LEG 1 RECAP button',await p.evaluate(()=>!!document.querySelector('.silo[data-leg=hab] a[href="#/recap/hab"]')));
 ok('Leg 1 is not completed until the recap checks',await p.evaluate(()=>!GH.legDone('hab')&&!document.querySelector('[data-legdone=hab]')));
-ok('the recap is the orange next step',await p.evaluate(()=>document.querySelector('.chplay a[href="#/recap/hab"]').classList.contains('pri')));
-await p.click('.chplay a[href="#/recap/hab"]');await wait(900);
+ok('the recap is the orange next step',await p.evaluate(()=>document.querySelector('.silo[data-leg=hab] a[href="#/recap/hab"]').classList.contains('pri')));
+await p.click('.silo[data-leg=hab] a[href="#/recap/hab"]');await wait(900);
 let h=await p.evaluate(()=>GH_HOOKS.recap);ok('recap screen opens on check 1',h&&h.leg==='hab'&&h.step===0&&!h.done,h);
 ok('recap pins the Leg\u2019s notes (prologue and Leg 1)',await p.evaluate(()=>document.querySelectorAll('#rcb .anote').length)===11);
 ok('recap has Avi\u2019s short recap',await p.evaluate(()=>document.querySelectorAll('#rcp .rcavi').length>=2));

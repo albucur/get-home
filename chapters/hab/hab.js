@@ -73,7 +73,7 @@
     $('#ha').innerHTML=dir==='along'?'<g class="arr">'+[120,180,240,300,360].map(x=>'<line x1="'+x+'" y1="92" x2="'+x+'" y2="62"/>').join('')+'</g><g class="hold"><line x1="78" y1="62" x2="78" y2="92"/><line x1="402" y1="62" x2="402" y2="92"/></g>':
      '<g class="arr">'+[65,80,95,110,125].map(y=>'<line x1="242" y1="'+y+'" x2="272" y2="'+y+'"/>').join('')+'</g><g class="hold"><line x1="300" y1="47" x2="270" y2="47"/><line x1="300" y1="143" x2="270" y2="143"/></g>';
     $('#hb').setAttribute('class','hb '+dir);
-    const sg=s=>E(s).replace(/\u03c3([ha])/g,'\u03c3<sub>$1</sub>');$('#cr').innerHTML='<div class="reads"><span>air pushes</span><b>'+sg(D.push)+'</b><span>wall holds</span><b>'+sg(D.hold)+'</b><span>so</span><b class="eqb">'+sg(D.res)+'</b><span class="gk">at 88 kPa, 2 m, 3 mm</span><b>'+E(D.val)+'</b></div>'}
+    const sg=s=>E(s).replace(/\u03c3([ha])/g,'\u03c3<sub>$1</sub>');const sp=s=>{const i=s.indexOf(': ');return i>0?'<span class="cut-eq">'+sg(s.slice(i+2))+'</span><span class="cut-pr">'+sg(s.slice(0,i))+'</span>':sg(s)};$('#cr').innerHTML='<div class="reads"><span>air pushes</span><b>'+sp(D.push)+'</b><span>wall holds</span><b>'+sp(D.hold)+'</b><span>so</span><b class="eqb">'+sg(D.res)+'</b><span class="gk">at 88 kPa, 2 m, 3 mm</span><b>'+E(D.val)+'</b></div>'}
    A.cut=dir=>{cuts[dir]=1;st.cuts=cuts;save();show(dir);$('#cn').textContent=Object.keys(cuts).length+' OF 2 CUTS';check()};
    function check(){if(st[Q.save]!=null&&cuts.along&&cuts.around&&!done){addLines([{t:'k',x:X.done},{t:'k',x:X.kay}]);
      $('#tl').innerHTML='<button class="b pri h-tool" id="tool" type="button">OPEN THE HOOP STRESS POP-UP</button>';$('#tool').onclick=()=>A.tool();ok()}
@@ -85,23 +85,29 @@
    drawQ();if(cuts.along)show('along');if(cuts.around)show('around');$('#cn').textContent=Object.keys(cuts).length+' OF 2 CUTS';
    if(st[Q.save]!=null){const o=Q.opts.find(x=>String(x.k)===String(st[Q.save]));addLines([{t:'a',x:o.x},{t:'k',x:o.r}])}check()};
 
-  /* FERMI: ballpark first, then the working */
+  /* FERMI (v07.1): full-width BALLPARK · NO CALCULATOR, big prominent art, compact bright numeric buttons, dedicated formula lines in THE CHECK */
   K.fermi=()=>{const X=S.fermi;
-   layout('<div class="h-frow">'+art(S.art,'s')+'<div class="pnl"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:6px">'+GH.units(E(X.q))+'</p></div></div><div class="fopts" id="fo"></div><div class="pnl fwork" id="fw"></div><div id="tl"></div>','');
+   const ar=S.art?Object.assign({},S.art,S.art.h>S.art.w?{w:250,h:333}:{w:316,h:237}):null;
+   const artHTML=ar?'<div class="art h-art fermi-art" style="width:'+ar.w+'px;height:'+ar.h+'px"><img src="'+ar.src+'" alt=""><span class="tg">'+E(ar.tag||'')+'</span></div>':'';
+   layout('<div class="pnl fermi-q"><div class="eyebrow">BALLPARK \u00b7 NO CALCULATOR</div><p class="h-q" style="margin-top:4px">'+GH.units(E(X.q))+'</p></div>'+
+    '<div class="fermi-mid">'+artHTML+'<div class="fermi-side"><div class="fopts compact" id="fo"></div><div id="tl"></div></div></div>'+
+    '<div class="pnl fwork" id="fw"></div>','');
    addLines(S.lines);
    const near=v=>Math.abs(Math.log10(v/X.answer))<0.5;
+   const workLine=w=>typeof w==='object'&&w.f?'<div class="fml">'+GH.units(E(w.f))+'</div>':'<p class="fl">'+GH.units(E(w))+'</p>';
    const draw=()=>{const g=st.fermi;$('#fo').innerHTML=X.opts.map(v=>'<button class="fopt'+(g===v?' on':'')+(g!=null&&near(v)?' right':'')+'" type="button" data-v="'+v+'"'+(g!=null?' disabled':'')+'>~ '+fmt(v)+' '+E(X.unit)+'</button>').join('');
     $$('#fo [data-v]').forEach(b=>b.onclick=()=>A.guess(+b.dataset.v));
-    $('#fw').innerHTML=g==null?'<span class="mono">LOCK IN A GUESS. THEN WE CHECK.</span>':'<div class="eyebrow">THE CHECK</div>'+X.work.map(w=>'<p class="fl">'+GH.units(E(w))+'</p>').join('');
-    if(g!=null&&X.tool){$('#tl').innerHTML='<button class="b pri h-tool" id="tool" type="button">COUNT THE ATOMS: OPEN THE POP-UP</button>';$('#tool').onclick=()=>A.tool()}};
+    $('#fw').innerHTML=g==null?'<span class="mono">LOCK IN A GUESS. THEN WE CHECK.</span>':'<div class="eyebrow">THE CHECK</div>'+X.work.map(workLine).join('');
+    if(g!=null&&X.tool){$('#tl').innerHTML='<button class="b pri h-tool" id="tool" type="button">COUNT THE ATOMS: OPEN POP-UP</button>';$('#tool').onclick=()=>A.tool()}};
    A.guess=v=>{if(st.fermi!=null)return;st.fermi=v;save();draw();addLines([{t:'a',x:'About '+fmt(v)+' '+X.unit+'.'},{t:'k',x:near(v)?X.right:X.wrong}]);ok()};
    A.tool=()=>{st.tool=1;save();PW_SCX.mathTool(X.tool);hk()};
    draw();if(st.fermi!=null){addLines([{t:'k',x:near(st.fermi)?X.right:X.wrong}]);ok()}else prompt('PICK A BALLPARK')};
 
   /* SEQUENCE: the airlock cycle as five program steps, reordered, then run. Then the AND interlock. */
   K.sequence=()=>{const X=S.seq;let order=(st.order||X.start).slice(),running=false;
-   layout('<div class="pnl"><div class="eyebrow">PROGRAM \u00b7 AIRLOCK CYCLE \u00b7 MOVE STEPS WITH \u25b2 \u25bc</div><div class="prog5" id="pg"></div><div class="row" style="margin-top:8px"><button class="b pri" id="run" type="button">RUN IT</button><span class="mono" id="rr"></span></div></div><div id="il"></div>'+(S.art?'<div class="art h-art" style="width:100%;max-width:460px;height:132px;margin-top:4px"><img src="'+S.art.src+'" alt="" style="object-fit:cover"><span class="tg">'+E(S.art.tag||'')+'</span></div>':''),
-    '',{wide:true,rtop:'<svg viewBox="0 0 470 170" class="alsv" id="al" aria-label="Airlock: hab, inner door, chamber, outer door, Mars"><rect class="hab" x="4" y="30" width="120" height="110"/><text x="64" y="24" text-anchor="middle">HAB</text><rect class="ch" id="ach" x="140" y="30" width="190" height="110"/><text x="235" y="24" text-anchor="middle">AIRLOCK</text><text x="410" y="24" text-anchor="middle">MARS</text><rect class="dr" id="din" x="124" y="30" width="16" height="110"/><rect class="dr" id="dout" x="330" y="30" width="16" height="110"/><circle class="av" id="av" cx="64" cy="100" r="12"/><text id="apr" x="235" y="160" text-anchor="middle">88 kPa</text></svg>'});
+   const relayArt=S.art?'<div class="art h-art airlock-art"><img src="'+S.art.src+'" alt="" style="object-fit:cover"><span class="tg">'+E(S.art.tag||'')+'</span></div>':'';
+   layout('<div class="pnl"><div class="eyebrow">PROGRAM \u00b7 AIRLOCK CYCLE \u00b7 MOVE STEPS WITH \u25b2 \u25bc</div><div class="prog5" id="pg"></div><div class="row" style="margin-top:8px"><button class="b pri" id="run" type="button">RUN IT</button><span class="mono" id="rr"></span></div></div><div id="il"></div>',
+    '',{wide:true,rtop:relayArt+'<svg viewBox="0 0 470 170" class="alsv" id="al" aria-label="Airlock: hab, inner door, chamber, outer door, Mars"><rect class="hab" x="4" y="30" width="120" height="110"/><text x="64" y="24" text-anchor="middle">HAB</text><rect class="ch" id="ach" x="140" y="30" width="190" height="110"/><text x="235" y="24" text-anchor="middle">AIRLOCK</text><text x="410" y="24" text-anchor="middle">MARS</text><rect class="dr" id="din" x="124" y="30" width="16" height="110"/><rect class="dr" id="dout" x="330" y="30" width="16" height="110"/><circle class="av" id="av" cx="64" cy="100" r="12"/><text id="apr" x="235" y="160" text-anchor="middle">88 kPa</text></svg>'});
    addLines(S.lines);
    const card=id=>X.cards.find(c=>c.id===id);
    function draw(){$('#pg').innerHTML=order.map((id,i)=>{const c=card(id);return '<div class="srow" data-i="'+i+'"><span class="n">'+(i+1)+'</span><div class="sx"><code>'+E(c.x)+'</code><small>'+E(c.p)+'</small></div><button class="b mv" type="button" data-up="'+i+'" aria-label="Move up"'+(i===0?' disabled':'')+'>\u25b2</button><button class="b mv" type="button" data-dn="'+i+'" aria-label="Move down"'+(i===order.length-1?' disabled':'')+'>\u25bc</button></div>'}).join('');
@@ -141,19 +147,14 @@
    draw();drawPick();
    if(P){if(st[P.save]!=null)ok();else prompt('ASK FOR HELP IF YOU WANT, THEN PICK A NUMBER')}else ok('HELP IS OPTIONAL')};
 
-  /* TRADE-OFF (v06): paced one-at-a-time with Socratic questions, then Compare All, then Commit -> amber Risk Log card. */
+  /* TRADE-OFF (v07.1): left column keeps art prominent + KAY + COMMIT unclipped; Risk Card pops up cleanly after commit/backup! */
   K.trade=()=>{const T=S.trade;let pick=st[T.save]?T.options.find(o=>o.k===st[T.save]):null;
    let step=pick||!T.paced?T.options.length:0; // 0,1,2 = one-at-a-time; 3 = compare all
-   layout(art(S.art,'t')+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:(T.paced?'Let\u2019s walk through each option one at a time, then compare them side by side.':'Pick one, then commit. You can change your mind; the bars give the cost back.'),'kay_neutral.jpg')+'</div><div id="rslot"></div><div class="row"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><span class="mono" id="cmm"></span></div>',
+   layout(art(S.art,'t')+'<div id="ky">'+GH.kay(pick?T.after[pick.k]:(T.paced?'Let\u2019s walk through each option one at a time, then compare them side by side.':'Pick one, then commit. You can change your mind; the bars give the cost back.'),'kay_neutral.jpg')+'</div><div class="row trade-act"><button class="b pri" id="cm" type="button" disabled>COMMIT DESIGN</button><button class="b" id="vrk" type="button" style="display:none">VIEW RISK CARD</button><span class="mono" id="cmm"></span></div>',
     '<div class="opts h-opts" id="opts"></div>',{bars:true,linesLeft:true});GH.scroller($('#opts'));
-   addLines(S.lines);let sel=pick;
-   function showRisk(o){const rs=$('#rslot');if(!rs)return;
-    if(o&&o.riskCard){const c=o.riskCard;if(GH.addRisk)GH.addRisk(c);
-     rs.innerHTML=GH.riskCardHTML?GH.riskCardHTML(c,'slide-in'):'';}
-    else rs.innerHTML='';
-     /* v06: the Risk card takes room from the art so the left dialogue panel stays above the bottom bar */
-     const ar=document.querySelector('.h-left .h-art');if(ar){if(!ar.dataset.h0){ar.dataset.h0=ar.style.height;ar.dataset.w0=ar.style.width}const on=!!(o&&o.riskCard),h0=parseFloat(ar.dataset.h0),w0=parseFloat(ar.dataset.w0),h=on?Math.min(h0,215):h0;ar.style.height=h+'px';ar.style.width=Math.round(w0*h/h0)+'px'}
-     const L=$('#hl');if(L&&L._scu)L._scu.toEnd();}
+   addLines(S.lines);let sel=pick;let lastRisk=pick&&pick.riskCard?pick.riskCard:null;
+   function logRisk(card,popup){if(!card)return;lastRisk=card;if(GH.addRisk)GH.addRisk(card);if($('#vrk'))$('#vrk').style.display='';if(popup&&GH.openRiskPopup)GH.openRiskPopup(card)}
+   if($('#vrk'))$('#vrk').onclick=()=>{if(lastRisk&&GH.openRiskPopup)GH.openRiskPopup(lastRisk)};
    function cardHTML(o,compact){return '<button class="opt'+(sel===o?' on':'')+'" type="button" data-k="'+o.k+'"><div class="oh"><span class="ok">'+o.k+'</span><b>'+E(o.name)+'</b><span class="chip">'+o.time+' SOLS</span><span class="chip">'+o.mat+' PARTS</span>'+(pick===o?'<span class="chip amb">COMMITTED</span>':'')+'</div><p>'+E(o.what)+'</p><p class="lt">CHECK: '+E(o.check)+' \u00b7 '+E(o.air)+'</p><p class="rk '+o.sev+'">'+E(o.risk)+'</p><p class="lt">TRADE-OFF: '+E(o.later)+'</p></button>'}
    function draw(){const pv=sel&&sel!==pick?{time:sel.time-(pick?pick.time:0),mat:sel.mat-(pick?pick.mat:0)}:null;$('#hbars').innerHTML=GH.bars(GH.state(),pv,LAB);
     if(T.paced&&step<T.options.length){
@@ -169,7 +170,7 @@
      $('#cm').disabled=!sel||sel===pick;$('#cmm').textContent=sel?'COMMIT TO '+sel.k+'?':'STEP THROUGH ALL THREE, OR COMPARE';
     } else {
      const bkMode=st.backupMode||'';
-     const bkHTML=T.backup?'<div class="b2-backup'+(bkMode==='parts'||bkMode==='sols'?' on':'')+'" id="b2bk"><div class="b2-bh"><span class="eyebrow">OPTIONAL PARALLEL BACKUP SCRUBBER + SECOND SENSOR (p = 0.10 \u2192 p\u00b2 = 0.01)</span><div class="row" style="gap:6px"><button type="button" class="chipbtn sm'+(bkMode==='parts'?' on':'')+'" data-bk="parts">BUY (\u22122 PARTS)</button><button type="button" class="chipbtn sm'+(bkMode==='sols'?' on':'')+'" data-bk="sols">BUY (+2 SOLS)</button><button type="button" class="chipbtn sm'+(bkMode==='skip'?' on':'')+'" data-bk="skip">SKIP (SINGLE-STRING)</button></div></div><p>'+(bkMode==='parts'||bkMode==='sols'?'Parallel backup active \u2014 Single-string scrubber risk REDUCED (green).':bkMode==='skip'?'Skipped \u2014 Single-string scrubber risk logged OPEN (comes due in Build 11 blackout).':'Buying parallel redundancy drops combined failure odds from 10% to 1%. Pay in parts or sols, or skip.')+'</p></div>':'';
+     const bkHTML=T.backup?'<div class="b2-backup'+(bkMode==='parts'||bkMode==='sols'?' on':'')+'" id="b2bk"><div class="b2-top"><span class="eyebrow">OPTIONAL PARALLEL BACKUP SCRUBBER + SECOND SENSOR</span><span class="b2-eq">p = 0.10 \u2192 p\u00b2 = 0.01</span></div><div class="b2-btns"><button type="button" class="chipbtn sm'+(bkMode==='parts'?' on':'')+'" data-bk="parts">BUY (\u22122 PARTS)</button><button type="button" class="chipbtn sm'+(bkMode==='sols'?' on':'')+'" data-bk="sols">BUY (+2 SOLS)</button><button type="button" class="chipbtn sm'+(bkMode==='skip'?' on':'')+'" data-bk="skip">SKIP (SINGLE-STRING)</button></div><p>'+(bkMode==='parts'||bkMode==='sols'?'Parallel backup active \u2014 Single-string scrubber risk REDUCED.':bkMode==='skip'?'Skipped \u2014 Single-string scrubber risk logged OPEN.':'Buying parallel redundancy drops combined failure odds from 10% to 1%. Pay in parts or sols, or skip.')+'</p></div>':'';
      $('#opts').innerHTML=(T.paced?'<div class="row" style="margin-bottom:4px"><span class="eyebrow">COMPARE ALL THREE</span><div class="grow"></div><button class="b sm" type="button" id="to-walk">WALK ONE BY ONE</button></div>':'')+T.options.map(o=>cardHTML(o,true)).join('')+bkHTML;
      if($('#to-walk'))$('#to-walk').onclick=()=>{step=0;draw()};
      $$('#opts .opt').forEach(b=>b.onclick=()=>A.choose(b.dataset.k));
@@ -188,12 +189,10 @@
     if(mode==='parts')m-=2;else if(mode==='sols')t+=2;
     GH.saveState({time:t,mat:m});st.backupMode=mode;save();
     const card=(mode==='parts'||mode==='sols')?T.backup.reduced:T.backup.open;
-    if(GH.addRisk&&card)GH.addRisk(card);
-    const rs=$('#rslot');if(rs&&GH.riskCardHTML&&card)rs.innerHTML=GH.riskCardHTML(card,'slide-in');
-    draw()};
+    draw();logRisk(card,true)};
    A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t-=pick.time;m+=pick.mat}T.options.forEach(o=>{if(o.riskCard&&GH.removeRisk)GH.removeRisk(o.riskCard.id)});t+=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
-    $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');showRisk(pick);draw();ok('DESIGN '+pick.k+' COMMITTED')};
-   $('#cm').onclick=()=>A.commit();if(pick)showRisk(pick);draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt(T.paced?'WALK THROUGH EACH OPTION, THEN COMMIT':'PICK AND COMMIT A DESIGN')};
+    $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');draw();ok('DESIGN '+pick.k+' COMMITTED');logRisk(pick.riskCard,true)};
+   $('#cm').onclick=()=>A.commit();if(pick&&pick.riskCard)logRisk(pick.riskCard,false);draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt(T.paced?'WALK THROUGH EACH OPTION, THEN COMMIT':'PICK AND COMMIT A DESIGN')};
 
   /* STRESS TEST of the committed patch: corner shape, pressure ramp, 1,000 cycles */
   K.stress=()=>{const X=S.stress,d=(H.builds[0].stages.find(x=>x.kind==='trade'),(load().b1||{}).design)||'A',yS=st.yield||(load().b1||{}).yield||276;let corner=st.corner||'round',p=0,res=null;
@@ -244,7 +243,7 @@
   /* DESIGN REVIEW + LAW DECRYPTED + GOT IT QUIZ (v06 Rev 2) */
   K.decrypt=()=>{const choice=(bn===1?st.design:st.scrub)||'A',G=S.guessBack[st.guess],QZ=S.quiz;
    layout(art(S.art,true)+(G?'<div class="pnl"><div class="eyebrow">YOUR FIRST GUESS, LOGGED ON SOL '+bn+'</div><p class="lead" style="margin-top:4px">'+E(G)+'</p></div>':''),
-    (S.unlock?'<div class="unlock">'+E(S.unlock)+'</div>':'')+
+    (S.unlock?(/^DESIGN REVIEW\s*\u00b7\s*/.test(S.unlock)?'<div class="unlock dr-box"><div class="dr-hd"><svg class="dr-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3l1-2zm0 2-.5 1h7L15 5H9zm-1 9 2.5 2.5L16 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DESIGN REVIEW</span></div><div class="dr-step">'+E(S.unlock.replace(/^DESIGN REVIEW\s*\u00b7\s*/,''))+'</div></div>':'<div class="unlock">'+E(S.unlock)+'</div>'):'')+
     '<div class="row"><button class="b pri" id="dc" type="button">DECRYPT THE LAWS</button>'+
     (QZ?'<button class="b" id="qzbtn" type="button">GOT IT QUIZ</button>':'')+
     '<span class="mono" id="dm"></span></div>');

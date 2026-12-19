@@ -1,5 +1,34 @@
 # STATUS · GET HOME app
 
+## Published v0.7.1 (BUILD 0.7.1 · v07.1), Sat Dec 19 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.7.1 · v07.1.
+- **What's live now (v07.1):**
+  - **Main Deck:** decluttered LEGS tab with 5 vertical Leg silos holding each Leg's builds (two-line build buttons, e.g. BUILD 8 / Code the Rover Brain) and the Leg Recap; before Road Mapping is finished, LEGS shows only the Prologue, Build 1 and Road Mapping (Demo Mode shows everything); the 6 drawers stay pinned as a footer.
+  - **Road Mapping:** full interactive Critical-Path Board (#/rm/2) with tappable inventory bins, tap-or-drag dependency links and the storm contingency fork; Formal Risk Review #1 (#/rm/3) with the two-line header FORMAL RISK REVIEW #1 / Mission Baseline · First Risk Audit and a brighter 3x3 grid.
+  - **Demo Mode:** toggle in Tool Bench beside RESET (TEST), plus a DEMO strip in builds with SHOW ANSWER, PLUG THEM IN and RESET.
+  - **Yohan renamed to Yo** across all player-facing text, speaker tags and deck buttons (internal art paths unchanged).
+  - **Readability:** regular dialogue at 22px, brighter secondary/helper text, clickable units in the surrounding text colour with a thin underline; math and chemical formulas on their own dedicated lines.
+  - **Risk Cards:** pop up after a choice is committed, with an explicit RISK CARD header; open cards no longer show COMES DUE IN or future mitigation spoilers.
+  - **Screen fixes:** Build 1 airlock relay panel art moved to the top of the right column; dashed cut line removed from END VIEW on the hoop tool; DESIGN REVIEW icon and headline; Fermi pressure-guess screen with bigger art and compact bright buttons; Build 2 Optional Parallel Backup Scrubber buttons no longer clipped; "algae tank" lowercase in prose.
+  - **Saves:** old v06 countdown budget saves are migrated automatically to the 1 sol / 20 parts budget.
+  - **Docs:** first changelog for the Full Game Script and Master File at docs/CHANGELOG-SCRIPT-MASTER.md.
+- **Test results:** all 16 suites pass (m1 to m16): 1,014 checks, 0 failures, 0 console or page errors.
+- Archive: archives/site-v07.1.tar.gz (+ .sha256, verified), also in the bot store. site-v06 dropped, so v07 and v07.1 remain. Backup of the previous live version kept on a backup/main branch.
+
+## Please test v07.1 on the iPad (landscape)
+1. Main Deck: start fresh and check that LEGS shows only the Prologue, Build 1 and Road Mapping until Road Mapping is done, then the 5 Leg silos with two-line build buttons.
+2. Road Mapping: tap the inventory bins and link the Critical-Path Board (try a wrong order too); check the Formal Risk Review #1 grid.
+3. Tool Bench: switch DEMO MODE on, try SHOW ANSWER and PLUG THEM IN inside a build, and RESET.
+4. Yo's Interlude: check that Yo is used everywhere instead of Yohan.
+5. Build 1: Fermi pressure guess (bigger art), airlock screen, hoop tool END VIEW.
+6. Build 2: commit a Trade-off choice and check the Risk Card pop-up; check the Optional Parallel Backup Scrubber buttons.
+7. Readability: dialogue size, brightness of small helper text, underlined units, formulas on their own lines.
+8. If you have an older save from v06, check that the parts budget still reads correctly.
+
+## Waits on Gerry (v07.1)
+- Playtest of v07.1 (please-test list above).
+- Next build (queued, not in v07.1): split two-line badges with a "·" separator (e.g. LEG 2 · POWER & COMMS, ALGAE TANK · TEST CULTURE) onto separate title/subtitle lines; targeted Origin Story chest-patch art edits (KAY's old crescent patch to the Nostos patch on Apollo 13 Panel 4, Biosphere 2 Panel 3 and other Origin Story hab panels showing KAY), previews first.
+
 ## Published v0.7 (BUILD 0.7.0 · v07), Sat Dec 19 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.7.0 · v07.
 - **What's live now:**

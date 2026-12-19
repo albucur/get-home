@@ -29,7 +29,7 @@ await wait(400);
 
 /* 1. Version label */
 const ver=await p.evaluate(()=>(document.querySelector('.ver')||{}).textContent||'');
-ok('version is BUILD 0.7.0 · v07',/^BUILD 0\.7\.0 · v07/.test(ver),ver);
+ok('version is BUILD 0.7.1 · v07.1',/^BUILD 0\.7\.1 · v07\.1/.test(ver),ver);
 
 /* 2. Main Deck: 6 drawers including RISK CARDS + hidden-when-inactive WARNING/CAUTION/MSG lamps */
 await p.evaluate(()=>{
@@ -56,7 +56,7 @@ const rkInfo=await p.evaluate(()=>{
   const pEl=c&&c.querySelector('p');
   return {hasCard:!!c,txt:c?c.innerText:'',fontSize:pEl?parseFloat(getComputedStyle(pEl).fontSize):0};
 });
-ok('RISK CARDS screen: shows card with COMES DUE IN, MITIGATION, COST',rkInfo.hasCard&&/COMES DUE IN/.test(rkInfo.txt)&&/MITIGATION/.test(rkInfo.txt)&&/COST/.test(rkInfo.txt),rkInfo.fontSize);
+ok('RISK CARDS screen: shows explicit RISK CARD header + COST and hides COMES DUE IN / future mitigation spoilers on OPEN cards',rkInfo.hasCard&&/RISK CARD/.test(rkInfo.txt)&&/COST/.test(rkInfo.txt)&&!/COMES DUE IN/.test(rkInfo.txt)&&!/MITIGATION/.test(rkInfo.txt),rkInfo.txt);
 ok('Risk Card body font >= 19px',rkInfo.fontSize>=19,rkInfo.fontSize);
 await noScroll('risks drawer');
 
@@ -103,13 +103,13 @@ ok('Intro beat 9: #kayb gets .nextact when waiting for holo tap, time=SOLS ELAPS
 await go('#/hab/1/2',500);
 await p.evaluate(()=>PW_SCX.mathTool('hoop'));await wait(400);
 const hoopInfo=await p.evaluate(()=>{
-  const c2=document.querySelector('#sc-tool .cutA2');
+  const c1=document.querySelector('#sc-tool .cutA');const c2=document.querySelector('#sc-tool .cutA2');
   const units=[...document.querySelectorAll('#sc-tool .hoop-units button.unit')].map(b=>b.dataset.unit);
   const lawBtn=document.querySelector('#sc-tool .lawbtn');
-  return {hasCutA2:!!c2,opAlong:c2?getComputedStyle(c2).opacity:'',units,hasLawBtn:!!lawBtn};
+  return {noCutAOnEnd:!c1,hasCutA2:!!c2,opAlong:c2?getComputedStyle(c2).opacity:'',units,hasLawBtn:!!lawBtn};
 });
 ok('Math Tool (hoop): side-view horizontal dashed cut line visible on CUT ALONG + unit chips + LAW CARD button',
-  hoopInfo.hasCutA2&&hoopInfo.opAlong==='1'&&hoopInfo.units.length>=4&&hoopInfo.hasLawBtn,hoopInfo);
+  hoopInfo.noCutAOnEnd&&hoopInfo.hasCutA2&&hoopInfo.opAlong==='1'&&hoopInfo.units.length>=4&&hoopInfo.hasLawBtn,hoopInfo);
 await p.screenshot({path:OUT+'03-math-tool-hoop-cutline.png'});
 await p.click('#sc-tool .lawbtn');await wait(350);
 const lawFont=await p.evaluate(()=>{const el=document.querySelector('#sc-detail .dbody p');return el?parseFloat(getComputedStyle(el).fontSize):0});
@@ -124,8 +124,10 @@ ok('Trade-off description font >= 19px',toFont>=19,toFont);
 await p.click('#to-all');await wait(120);
 await p.click('#opts .opt[data-k="A"]');await wait(80);await p.click('#cm');await wait(150);
 const afterA=await p.evaluate(()=>({b:GH.state(),r:GH.risks().map(x=>x.id)}));
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 await p.click('#opts .opt[data-k="B"]');await wait(80);await p.click('#cm');await wait(150);
 const afterB=await p.evaluate(()=>({b:GH.state(),r:GH.risks().map(x=>x.id)}));
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 ok('Build 1 trade-off: Option A adds +3 sols & spends 3 parts; switching A->B clears R-01A and logs R-01B',
   afterA.b.time===4&&afterA.b.mat===17&&afterA.r.join(',')==='R-01A'&&afterB.b.time===5&&afterB.b.mat===20&&afterB.r.join(',')==='R-01B',{afterA,afterB});
 

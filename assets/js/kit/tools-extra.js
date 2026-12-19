@@ -27,7 +27,7 @@
    let p=70,t=4,cut='along';const r=2,Y=276,ALLOW=138;
    const svg='<svg viewBox="0 0 340 250" class="hoopsv" aria-label="End view of the hab wall as a ring, and a side view of the cylinder. Arrows show the pull around and along.">'+
     '<text class="tk" x="20" y="16">END VIEW</text><text class="tk" x="182" y="16">SIDE VIEW</text>'+
-    '<circle class="ring" cx="90" cy="120" r="66"/><g class="harr"></g><line class="cutA" x1="14" y1="120" x2="166" y2="120"/>'+
+    '<circle class="ring" cx="90" cy="120" r="66"/><g class="harr"></g>'+
     '<rect class="cyl" x="186" y="74" width="120" height="92" rx="10"/><g class="aarr"></g><line class="cutA2" x1="176" y1="120" x2="316" y2="120"/><line class="cutB" x1="246" y1="62" x2="246" y2="178"/>'+
     '<line class="crk" x1="196" y1="120" x2="296" y2="120"/>'+
     '<line class="ax" x1="326" y1="40" x2="326" y2="220"/><text class="tk" x="300" y="236">p</text><circle class="hdl" cx="326" r="13"/><circle class="pt" cx="326" r="5"/></svg>';
@@ -42,7 +42,7 @@
     q('.ring').setAttribute('stroke-width',Math.max(2,t*2.2));q('.ring').setAttribute('class','ring '+cls);
     const L=8+sh/4.2,H=[];for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,cx=90+74*Math.cos(a),cy=120+74*Math.sin(a),tx=-Math.sin(a),ty=Math.cos(a);H.push([cx-tx*L/2,cy-ty*L/2,cx+tx*L/2,cy+ty*L/2,cls])}
     arrows(q('.harr'),H);const La=6+sa/4.2;arrows(q('.aarr'),[[186,98,186-La,98],[186,142,186-La,142],[306,98,306+La,98],[306,142,306+La,142]].map(a=>a.concat('ax2')));
-    q('.crk').style.opacity=sh>=Y?1:0;q('.cutA').style.opacity=cut==='along'?1:0;if(q('.cutA2'))q('.cutA2').style.opacity=cut==='along'?1:0;q('.cutB').style.opacity=cut==='across'?1:0;
+    q('.crk').style.opacity=sh>=Y?1:0;if(q('.cutA'))q('.cutA').style.opacity=0;if(q('.cutA2'))q('.cutA2').style.opacity=cut==='along'?1:0;q('.cutB').style.opacity=cut==='across'?1:0;
     at(q('.hdl'),{cy:py(p)});at(q('.pt'),{cy:py(p)});
     d.querySelector('.val').innerHTML=h.texHTML('\\sigma_h='+p+'\\text{ kPa}\\times 2\\text{ m}\\div '+t.toFixed(1)+'\\text{ mm}\\approx '+sh.toFixed(0)+'\\text{ MPa}',true)+'<div class="vtail">axial '+sa.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sh>=Y?'PAST YIELD: the seam tears lengthwise':sh>=ALLOW?'over the safety line':'holds with margin')+'</b></div>';
     d.querySelector('.cutline').innerHTML=cut==='along'?'CUT ALONG: pressure \u00d7 2r \u00d7 length is held by 2 \u00d7 t \u00d7 length of wall. The lengths cancel:'+h.texHTML('\\sigma_h=\\dfrac{p\\,r}{t}',true):'CUT ACROSS: pressure \u00d7 \u03c0r\u00b2 is held by 2\u03c0r \u00d7 t of wall. One r cancels, so it is half as much:'+h.texHTML('\\sigma_a=\\dfrac{p\\,r}{2t}',true);
@@ -70,7 +70,7 @@
     at(q('.peak.l'),{cx:160-a,cy:125,class:'peak l '+cls});at(q('.peak.r'),{cx:160+a,cy:125,class:'peak r '+cls});
     const g=q('.flow');g.innerHTML='';for(let i=-6;i<=6;i++){if(!i)continue;const x0=160+i*22,ax=Math.abs(x0-160),push=ax<a+30?(a+30-ax)*(b/40*0.3+0.7)*(i<0?-1:1)*0.9:0,
      pth=document.createElementNS(NS,'path');pth.setAttribute('d','M'+x0+',24 C'+x0+',90 '+(x0+push)+',95 '+(x0+push)+',125 S'+x0+',160 '+x0+',226');pth.setAttribute('class','fl'+(ax<a+30?' near':''));g.appendChild(pth)}
-    d.querySelector('.val').innerHTML=h.texHTML('K_t=1+2\\times\\frac{'+a+'}{'+b+'}='+K.toFixed(1),false)+' \u00b7 peak '+sm.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sm>=Y?'past yield: a crack starts here':sm>=138?'over the safety line':'holds')+'</b>';inp.value=b}
+    d.querySelector('.val').innerHTML=h.texHTML('K_t=1+2\\times\\frac{'+a+'}{'+b+'}='+K.toFixed(1),true)+'<div class="vtail">peak '+sm.toFixed(0)+' MPa \u00b7 <b class="'+cls+'">'+(sm>=Y?'past yield: a crack starts here':sm>=138?'over the safety line':'holds')+'</b></div>';inp.value=b}
    dragY(s,250,y=>{b=Math.round(Math.max(4,Math.min(40,125-y)));draw()});
    inp.addEventListener('input',()=>{b=+inp.value;draw()});d._set=v=>{b=v;draw()};d._get=()=>({b,K:1+2*a/b});draw()}};
 
@@ -94,7 +94,7 @@
     const ln=q('.lb.n');ln.setAttribute('y',ky(P)+16);ln.textContent='nitrogen '+pn.toFixed(1);const lo=q('.lb.o');lo.setAttribute('y',ky(po+pc)+16);lo.textContent='oxygen '+po.toFixed(1);
     at(q('.hdl'),{cy:ky(P)});at(q('.pt'),{cy:ky(P)});
     const cls=po<16?'warn':'';
-    d.querySelector('.val').innerHTML=h.texHTML('p_{CO_2}='+xc.toFixed(4)+'\\times'+P+'='+pc.toFixed(2)+'\\text{ kPa}',false)+' \u00b7 oxygen <b class="'+cls+'">'+po.toFixed(1)+' kPa</b>'+(cls?' (thin: like high mountains)':'');inp.value=ppm}
+    d.querySelector('.val').innerHTML=h.texHTML('p_{CO_2}='+xc.toFixed(4)+'\\times'+P+'='+pc.toFixed(2)+'\\text{ kPa}',true)+'<div class="vtail">oxygen <b class="'+cls+'">'+po.toFixed(1)+' kPa</b>'+(cls?' (thin: like high mountains)':'')+'</div>';inp.value=ppm}
    dragY(s,240,y=>{P=Math.round(Math.max(30,Math.min(101.3,(220-y)/200*101.3)));draw()});
    inp.addEventListener('input',()=>{ppm=+inp.value;draw()});d._set=(pp,c)=>{if(pp!=null)P=pp;if(c!=null)ppm=c;draw()};d._get=()=>({P,ppm});draw()}};
 

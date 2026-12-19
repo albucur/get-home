@@ -45,7 +45,7 @@ await wait(400);
 
 /* 1. Version badge + Build 2 laws do NOT leak on fresh start */
 const ver=await p.$eval('.ver',e=>e.textContent.trim());
-ok('version badge is BUILD 0.7.0 · v07',ver==='BUILD 0.7.0 · v07',ver);
+ok('version badge is BUILD 0.7.1 · v07.1',ver==='BUILD 0.7.1 · v07.1',ver);
 const b2LeakFresh=await p.evaluate(()=>{
   const st=PW_STORE.get();
   return PW_SC.filter(c=>c.ch===2).some(c=>PW_SCX.unlocked(c,st));
@@ -58,12 +58,21 @@ const b2LeakAfterB1=await p.evaluate(()=>{
 });
 ok('Build 2 laws do NOT leak after Build 1 decrypt',!b2LeakAfterB1);
 
-/* 2. Main Deck Leg 1 jump buttons */
-await go('#/deck/hab',500);
+/* 2. Main Deck pre-RM gating + post-RM 5-Leg silos + 2-line build buttons + v06 gh.budget auto-migration */
+await p.evaluate(()=>localStorage.setItem('gh.budget',JSON.stringify({time:473.9,mat:14})));
+const mig=await p.evaluate(()=>GH.state());
+ok('v06 countdown gh.budget (473.9 sols) auto-migrates to 1 sol / 20 parts',mig.time===1&&mig.mat===20,mig);
+await go('#/deck',500);
+const preSilos=await p.evaluate(()=>document.querySelectorAll('.silo').length);
+ok('Main Deck pre-RM shows only Leg 1 silo',preSilos===1,preSilos);
+await p.evaluate(()=>localStorage.setItem('gh.demo','1'));
+await go('#/deck',500);
 const deckBtns=await p.$$eval('.chplay a',a=>a.map(x=>x.getAttribute('href')));
-ok('Main Deck Leg 1 has Build 1, RM, YI, Build 2 jump buttons',
-  deckBtns.includes('#/hab/1/1')&&deckBtns.includes('#/rm/1')&&deckBtns.includes('#/yi/1')&&deckBtns.includes('#/hab/2/1'),deckBtns);
+const twoLine=await p.evaluate(()=>[...document.querySelectorAll('.sitem')].every(e=>e.querySelector('.si-k')&&e.querySelector('.si-t')));
+ok('Main Deck post-RM/Demo has 5 silos, 2-line build buttons, and Leg 1 jump buttons',
+  (await p.$$('.silo')).length===5&&twoLine&&deckBtns.includes('#/hab/1/1')&&deckBtns.includes('#/rm/1')&&deckBtns.includes('#/yi/1')&&deckBtns.includes('#/hab/2/1'),deckBtns);
 await noScroll('deck hab');
+await p.evaluate(()=>localStorage.removeItem('gh.demo'));
 
 /* 3. Road Mapping (#/rm/1..4) */
 await go('#/rm/1',500);
@@ -77,17 +86,16 @@ await p.click('[data-bin="hermes"]');await wait(120);
 const rm1Done=await p.evaluate(()=>({done:GH_HOOKS.rm.done,ledger:document.querySelector('#ledger').innerText}));
 ok('RM Stage 1: 20+2+6+11 = 39 (+4 margin) unlocks NEXT',rm1Done.done&&/39/.test(rm1Done.ledger)&&/\+4 MARGIN/.test(rm1Done.ledger),rm1Done);
 await noScroll('rm stage 1');await noBanned('rm stage 1');
-await p.screenshot({path:OUT+'05-road-mapping.png'});
 
 await go('#/rm/2',450);
-await p.click('[data-leg="3"]');await wait(80);
-await p.click('[data-fork="early"]');await wait(120);
-ok('RM Stage 2: 5-Leg roadmap + storm fork unlocks NEXT',await p.evaluate(()=>GH_HOOKS.rm.done&&document.querySelectorAll('.rm-leg').length===5));
+await p.evaluate(()=>GH_HOOKS.rm.do.plug());await wait(150);
+const rm2Done=await p.evaluate(()=>({done:GH_HOOKS.rm.done,cols:document.querySelectorAll('.cpb-col').length,ledger:document.querySelector('#ledger').innerText}));
+ok('RM Stage 2: Critical-Path Board (5 cols, 39 parts, +4 margin, storm fork) unlocks NEXT',rm2Done.done&&rm2Done.cols===5&&/39/.test(rm2Done.ledger),rm2Done);
 await noScroll('rm stage 2');await noBanned('rm stage 2');
 
 await go('#/rm/3',450);
-const rm3Grid=await p.evaluate(()=>document.querySelectorAll('#rgrid .rm-score').length===9);
-ok('RM Stage 3: Risk Review #1 formal 3x3 board has 9 score cells',rm3Grid);
+const rm3Grid=await p.evaluate(()=>({scores:document.querySelectorAll('#rgrid .rm-score').length,txt:document.body.innerText}));
+ok('RM Stage 3: Risk Review #1 3x3 board uses "1 to 3" and dedicated formula line',rm3Grid.scores===9&&/1 to 3/.test(rm3Grid.txt)&&!/1[–-]3/.test(rm3Grid.txt));
 await p.click('#rmqz');await wait(200);
 await p.click('.qopt[data-qk="right"]');await wait(150);
 ok('RM Stage 3: Got It Quiz files planning notes',await p.evaluate(()=>GH_HOOKS.quiz&&GH_HOOKS.quiz.solved&&GH_HOOKS.quiz.allShown));
@@ -100,7 +108,7 @@ const rm4=await p.evaluate(()=>({hb:document.querySelector('#hbn').textContent.t
 ok('RM Stage 4: Heartbeat monitor ticks 4 -> 5',rm4.hb==='5'&&rm4.done,rm4);
 await noScroll('rm stage 4');
 await p.click('#next');await wait(450);
-ok('RM Stage 4 NEXT navigates to Yohan Interlude (#/yi/1)',await p.evaluate(()=>location.hash==='#/yi/1'));
+ok('RM Stage 4 NEXT navigates to Yo Interlude (#/yi/1)',await p.evaluate(()=>location.hash==='#/yi/1'));
 
 /* 4. Yohan's Interlude (#/yi/1..3) */
 const yi1=await p.evaluate(()=>{
@@ -151,7 +159,7 @@ const b2s1=await p.evaluate(()=>{
   const txt=document.body.innerText;
   return {msgOn:getComputedStyle(l).display!=='none'&&/MOM/.test(l.textContent),hasSpecs:/1\.8 kPa/.test(txt)&&/3\.1 kPa/.test(txt)};
 });
-ok('Build 2 Stage 1: Rev 2 CO2 specs + Yohan 3.1 kPa spike + Mom white MSG lamp',b2s1.msgOn&&b2s1.hasSpecs,b2s1);
+ok('Build 2 Stage 1: Rev 2 CO2 specs + Yo 3.1 kPa spike + Mom white MSG lamp',b2s1.msgOn&&b2s1.hasSpecs,b2s1);
 await noScroll('build 2 stage 1');await noBanned('build 2 stage 1');
 
 await go('#/hab/2/6',500);
@@ -159,21 +167,25 @@ const b2Algae=await p.evaluate(()=>/ALGAE TANK/.test(document.querySelector('.h-
 ok('Build 2 Stage 6: ALGAE TANK label present',b2Algae);
 await p.click('#opts .opt[data-k="A"]');await wait(100);
 await p.click('#cm');await wait(150);
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 await p.click('#opts .opt[data-k="C"]');await wait(100);
 await p.click('#cm');await wait(150);
 const b2Switch=await p.evaluate(()=>{
   const ids=GH.risks().map(r=>r.id);
-  const rc=document.querySelector('#rslot').innerText;
-  return {removedA:!ids.includes('b2_opt_a'),hasC:ids.includes('b2_opt_c'),hasFields:/COMES DUE IN/.test(rc)&&/MITIGATION/.test(rc)&&/COST/.test(rc)};
+  const rc=document.querySelector('#gh-dlg .rcard');
+  const txt=rc?rc.innerText:'';
+  return {removedA:!ids.includes('b2_opt_a'),hasC:ids.includes('b2_opt_c'),hasHdr:!!(rc&&rc.querySelector('.rcard-lbl')),noDueSpoiler:!/COMES DUE IN/.test(txt),lowerAlgae:/algae tank/.test(txt)&&!/ALGAE TANK/.test(txt)};
 });
-ok('Build 2 Stage 6: Risk Card switching (GH.removeRisk) + structured fields',b2Switch.removedA&&b2Switch.hasC&&b2Switch.hasFields,b2Switch);
+ok('Build 2 Stage 6: Risk Card pop-up switching + explicit header + NO due spoiler + lowercase algae tank',b2Switch.removedA&&b2Switch.hasC&&b2Switch.hasHdr&&b2Switch.noDueSpoiler&&b2Switch.lowerAlgae,b2Switch);
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 await p.click('[data-bk="parts"]');await wait(150);
 const b2Backup=await p.evaluate(()=>{
   const bk=GH.risks().find(r=>r.id==='b2_single_string');
-  const stEl=document.querySelector('#rslot .rcard.reduced');
+  const stEl=document.querySelector('#gh-dlg .rcard.reduced');
   return {reduced:!!(bk&&bk.state==='REDUCED'),greenCard:!!stEl};
 });
-ok('Build 2 Stage 6: Parallel backup scrubber logs REDUCED (green) Risk Card',b2Backup.reduced&&b2Backup.greenCard,b2Backup);
+ok('Build 2 Stage 6: Parallel backup scrubber pops REDUCED (green) Risk Card',b2Backup.reduced&&b2Backup.greenCard,b2Backup);
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 await noScroll('build 2 stage 6');await noBanned('build 2 stage 6');
 await p.screenshot({path:OUT+'08-build2-breathe.png'});
 

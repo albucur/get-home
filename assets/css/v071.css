@@ -1,0 +1,291 @@
+/* GET HOME v07.1 Stage 1: Main Deck Leg silos, Tool Bench + Demo Mode, Road Mapping Critical-Path Board, Formal Risk Review #1, Demo helper strip. */
+/* ===== Main Deck: LEGS tab silos ===== */
+.legsrow{min-height:0}
+.silos{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.silos.pre{grid-template-columns:1fr 360px 1fr;gap:22px;padding:0 10px}
+.silos.pre .silo{grid-column:2}
+.silo{display:flex;flex-direction:column;min-height:0;border-radius:12px;border:1.5px solid var(--gh-line);background:linear-gradient(180deg,rgba(26,40,68,.92),rgba(14,23,41,.95));overflow:hidden}
+.silo.next{border-color:#ff7a1a;box-shadow:0 0 0 1px #ff7a1a,0 0 22px rgba(255,122,26,.28)}
+.silo.done{border-color:rgba(46,204,113,.6)}
+.silo.soon{border-style:dashed;background:rgba(14,23,41,.7)}
+.silo-hd{flex:none;display:flex;flex-direction:column;gap:4px;padding:12px 14px 10px;border-bottom:1px solid var(--gh-hair);background:rgba(10,18,32,.55);position:relative}
+.silo-hd .eyebrow{font-size:14px;letter-spacing:.12em;color:#bcd0ee}
+.silo-hd b{font-size:21px;line-height:1.15;color:#fff}
+.silo.soon .silo-hd b{color:#dbe4f3}
+.silo-hd small{font:600 14px var(--gh-mono);letter-spacing:.08em;color:#a9b8d4}
+.silo-hd .nextchip{position:absolute;right:10px;top:10px;font:700 13px var(--gh-mono);letter-spacing:.14em;color:#1a0d05;background:#ff7a1a;border-radius:3px;padding:3px 6px}
+.silo-hd .bdone{font-size:14px;margin-top:2px}
+.silo-items{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+.sitem{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 10px;border-radius:9px;border:1.5px solid var(--gh-line);background:var(--gh-raised);color:var(--gh-text);text-decoration:none}
+a.sitem:active{transform:translateY(1px)}
+.si-chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #5d7099;display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 var(--gh-sans);color:transparent}
+.sitem.done .si-chk{background:rgba(46,204,113,.18);border-color:#2ecc71;color:#4ade80}
+.si-lbl{flex:1;min-width:0;font:600 17px/1.2 var(--gh-sans);letter-spacing:.02em;color:#eef3fb}
+.silos.pre .si-lbl{font-size:19px}
+.sitem.done .si-lbl{color:#cfeeda}
+.si-done{flex:none;font:700 12px var(--gh-mono);letter-spacing:.12em;color:#4ade80}
+.si-next{flex:none;font:700 12px var(--gh-mono);letter-spacing:.14em;color:#1a0d05;background:#ff7a1a;border-radius:3px;padding:3px 6px}
+.sitem.next{border-color:#ff7a1a;box-shadow:0 0 0 1px rgba(255,122,26,.6)}
+.sitem.locked{border-style:dashed;background:rgba(13,24,42,.6)}
+.sitem.locked .si-lbl{color:#b9c6de}
+.sitem.locked .si-chk{border-color:#46587e}
+.silo-foot{flex:none;padding:0 10px 10px;display:flex}
+.silo-recap{width:100%;justify-content:center;min-height:48px;font-size:17px;letter-spacing:.06em}
+.silo-recap.wait{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:1px dashed #46587e;font:600 14px var(--gh-mono);letter-spacing:.1em;color:#a9b8d4}
+.silo-recap.donebtn{color:#4ade80!important;border-color:rgba(46,204,113,.6)!important}
+.silo-side{align-self:center;display:flex;flex-direction:column;gap:10px;padding:22px 24px;border-radius:12px;border:1px solid var(--gh-hair);background:rgba(14,23,41,.55)}
+.silo-side .eyebrow{color:#bcd0ee}
+.silo-side .side-t{font-size:24px;line-height:1.25;color:#fff;font-weight:600}
+.silo-side .side-n{font-size:19px;line-height:1.35;color:#c5d1e6}
+.silo-side.note{border-style:dashed;border-color:#46587e}
+.silo-side .lockmark{font-size:30px;color:#ff9a52;line-height:1}
+.silos.pre .silo{min-height:420px}
+
+/* ===== Tool Bench ===== */
+.benchwrap{flex:1;min-width:0;min-height:0;display:flex;gap:16px}
+.benchside{width:210px;flex:none;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;border:1.5px solid var(--gh-line);background:var(--gh-panel);align-self:stretch}
+.benchside .b{align-self:flex-start}
+.benchside b{font-size:22px;color:#fff}
+.benchside small{font-size:16px;color:#b9c6de;line-height:1.3}
+.benchwrap .chpage{flex:1;min-width:0;overflow:hidden}
+.benchwrap .tiles{gap:9px}
+.benchwrap .tile{padding:8px 12px;gap:3px}
+.benchwrap .tile b{font-size:18px}
+.benchwrap .tile small{font-size:15px;color:#b9c6de}
+.demorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.demotog{min-width:170px;font-weight:700;letter-spacing:.06em}
+.demotog.on{border-color:#ff7a1a!important;color:#ffb27d!important;background:rgba(255,122,26,.14)!important}
+.benchlink.on{border-color:#ff7a1a}
+
+/* ===== Demo helper strip (bottom bar of active screens) ===== */
+.demostrip{display:flex;align-items:center;gap:8px;flex:none;padding:4px 8px;border-radius:9px;border:1.5px solid rgba(255,122,26,.7);background:rgba(255,122,26,.10)}
+.demostrip .demo-tag{font:800 14px var(--gh-mono);letter-spacing:.16em;color:#ffb27d;padding:0 4px}
+.demostrip .b{min-height:42px;padding:0 12px;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.scr.demo .bar .mono#prompt{font-size:13px}
+
+/* ===== Stage 1 polish: Leg 1 build labels in the 5-silo view wrap tidily after the " · " (one tidy break, never mid-word) ===== */
+.silos:not(.pre) .silo[data-leg="hab"] .si-lbl{font-size:16px;line-height:1.22;text-wrap:balance}
+.silos:not(.pre) .silo[data-leg="hab"] .sitem{gap:8px;padding:8px}
+.silos:not(.pre) .silo[data-leg="hab"] .si-done,.silos:not(.pre) .silo[data-leg="hab"] .si-next{font-size:11px;padding:3px 5px;letter-spacing:.08em}
+.silos.pre .silo-foot:empty{display:none}
+
+/* ===== v07.1 Stage 1: Demo helper strip extras ===== */
+.demo-ans{outline:3px solid #ff7a1a!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,122,26,.28),0 0 18px rgba(255,122,26,.55)!important;position:relative}
+.demostrip.miss{border-color:#fbbf24;animation:cpbBounce .35s}
+.scr.demo .bar .demostrip{margin-left:auto}
+
+/* ===== v07.1 Stage 1: Parts Counter locked into the top HUD ===== */
+.hudparts{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:8px;border:1.5px solid var(--gh-line);background:rgba(10,18,32,.85);font:700 14px var(--gh-mono);letter-spacing:.1em;color:#c9d6ee}
+.hudparts b{font-size:24px;color:#fff}
+.hudparts .u{font-size:13px;color:#c9d6ee}
+.hudparts.locked{border-color:#ff7a1a;box-shadow:0 0 12px rgba(255,122,26,.35)}
+.hudparts.locked .u{color:#ffb27d}
+
+/* ===== v07.1 Stage 1: Mission Critical-Path Board (#/rm/2) ===== */
+.cpb{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.cpb-top{display:flex;gap:12px;align-items:stretch;flex:none}
+.cpb-bins{display:flex;gap:8px;align-items:center;flex:1.35;min-width:0}
+.cpb-bl{flex:none;font-size:14px;color:#ffb27d;max-width:96px;line-height:1.25}
+.cpb-bin{flex:1;min-width:0;padding:8px 10px;min-height:54px;justify-content:center}
+.cpb-bin b{font-size:15px;letter-spacing:.05em}
+.cpb .rm-ledger{flex:1;margin-top:0;font-size:15px;color:#dbe5f7;flex-direction:column;align-items:flex-start;gap:3px;justify-content:center}
+.cpb .rm-ledger b{font-size:18px}
+.cpb-note{font-size:15px;color:#ffd08a;letter-spacing:.04em}
+.cpb-cols{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;padding-bottom:30px}
+.cpb-col{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1.5px solid var(--gh-line);background:linear-gradient(180deg,rgba(20,34,60,.9),rgba(11,20,38,.9))}
+.cpb-col header{display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--gh-hair);padding-bottom:8px}
+.cpb-col header small{font:700 14px var(--gh-mono);letter-spacing:.1em;color:#b9c8e4}
+.cpb-col header b{font-size:19px;line-height:1.2;color:#fff}
+.cpb-col header span{font:600 15px var(--gh-mono);color:#ffd08a}
+.cpb-jobs{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.3;color:#d6e0f2;flex:1}
+.cpb-node{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;border:2px solid #6f86b3;background:#16264a;cursor:pointer;touch-action:none;user-select:none;min-height:84px;justify-content:center}
+.cpb-node small{font:700 13px var(--gh-mono);letter-spacing:.08em;color:#c3d1ea}
+.cpb-node b{font-size:20px;line-height:1.15;color:#fff;letter-spacing:.03em}
+.cpb-ord{font:700 12px var(--gh-mono);letter-spacing:.1em;color:#b9c8e4}
+.cpb-node.sel{border-color:#ffb27d;box-shadow:0 0 0 3px rgba(255,178,125,.35)}
+.cpb-node.reached{border-color:#8fb4ff}
+.cpb-node.lit{border-color:#ff7a1a;background:rgba(255,122,26,.2);box-shadow:0 0 18px rgba(255,122,26,.55)}
+.cpb-node.lit .cpb-ord{color:#ffd0ad}
+.cpb-arrow{position:absolute;right:-26px;bottom:44px;width:26px;height:10px;display:flex;align-items:center;z-index:2}
+.cpb-arrow i{display:block;width:100%;height:4px;background:#5d7099;position:relative;border-radius:2px}
+.cpb-arrow i::after{content:'';position:absolute;right:-1px;top:-5px;border-left:9px solid #5d7099;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.cpb-arrow.lit i{background:#ff7a1a;box-shadow:0 0 10px rgba(255,122,26,.8)}
+.cpb-arrow.lit i::after{border-left-color:#ff7a1a}
+.cpb-hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 15px var(--gh-mono);letter-spacing:.08em;color:#d6e0f2}
+.cpb-cols.bounce .cpb-node{animation:cpbBounce .4s}
+@keyframes cpbBounce{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cpb-ghost{position:absolute;z-index:20;pointer-events:none;transform:translate(-50%,-130%);padding:6px 10px;border-radius:8px;border:2px solid #ff7a1a;background:#1b2c52;color:#fff;font:700 15px var(--gh-mono);white-space:nowrap}
+.cpb-bot{flex:none;display:flex;gap:12px;align-items:stretch;min-height:96px}
+.cpb-msg{flex:1;min-width:0;display:flex;align-items:center;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--gh-line);font-size:19px;line-height:1.3;color:#d6e0f2}
+.cpb-msg:empty::before{content:'KAY: Some jobs must come before others. Draw the arrows, then pick a storm branch.';color:#c3d1ea}
+.cpb-msg.bad{border-style:solid;border-color:#fbbf24;background:rgba(251,191,36,.1);color:#fff3cf}
+.cpb-msg.good{border-style:solid;border-color:#ff7a1a;background:rgba(255,122,26,.1);color:#fff}
+.cpb-fork{flex:1.25;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--gh-line);background:rgba(13,24,42,.82)}
+.cpb-fh{display:flex;align-items:center;gap:12px}
+.cpb-root{font:700 15px var(--gh-mono);letter-spacing:.08em;color:#ffd08a;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,208,138,.5)}
+.cpb-fork .rm-fork{margin-top:0;flex-wrap:nowrap}
+.cpb-branch{flex:1;min-width:0;height:auto;min-height:48px;flex-direction:column;gap:2px;padding:6px 10px;white-space:normal;position:relative}
+.cpb-branch b{font-size:16px;letter-spacing:.05em}
+.cpb-branch span{font-size:14px;letter-spacing:.04em;opacity:.95}
+
+/* ===== v07.1 Stage 1: Formal Risk Review #1 (#/rm/3) ===== */
+.rrv{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.rrv-hd{display:flex;flex-direction:column;gap:2px}
+.rrv-l1{font:800 28px/1.1 var(--gh-sans);letter-spacing:.06em;color:#fff}
+.rrv-l2{font:600 21px/1.2 var(--gh-sans);color:#ffb27d}
+.rrv-formula{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--gh-line);background:rgba(10,18,32,.8);font:700 16px var(--gh-mono);letter-spacing:.06em;color:#e6eefc}
+.rrv-formula .op{color:#ff7a1a;font-size:20px}
+.rrv-grid{flex:1;min-height:0;grid-template-columns:96px repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(0,1fr));gap:7px}
+.rrv-grid .rm-gh{font-size:15px;letter-spacing:.08em;color:#e6eefc;line-height:1.25}
+.rrv-grid .rm-gh.corner{font-size:12px;color:#b9c8e4}
+.rrv-grid .rm-cell{min-height:84px;border-width:1.5px;background:rgba(22,36,66,.92)}
+.rrv-grid .rm-cell.hi{border-color:rgba(255,122,26,.75);background:rgba(255,122,26,.14)}
+.rrv-grid .rm-cell.mid{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.09)}
+.rrv-grid .rm-cell.lo{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.1)}
+.rrv-grid .rm-score{font-size:16px;padding:4px 8px;border-radius:6px;background:#e6eefc;color:#0b1426;font-weight:800}
+.rrv-grid .rm-cell.hi .rm-score{background:#ff7a1a;color:#1a0d02}
+.rrv-grid .rm-pill{font-size:16px;margin-top:22px;padding:5px 8px}
+.cpb-ord{white-space:nowrap}
+.scr.demo .bar .b.pri,.scr.demo .bar #next{white-space:nowrap}
+.scr.demo .bar #next{flex-direction:row;max-width:none}
+.rrv-grid .rm-gh.corner{font-size:12px;line-height:1.3;white-space:nowrap;color:#c3d1ea}
+.benchwrap .tile.benchtest{grid-column:span 2}
+.benchwrap .demorow .b{white-space:nowrap;padding:0 14px;font-size:16px}
+.benchwrap .demotog{min-width:160px}
+.benchwrap .tile.benchtest .demorow .b{padding:0 10px;font-size:15px;letter-spacing:.04em}
+.benchwrap .tile.benchtest .demotog{min-width:140px}
+
+/* =========================================================================
+   GET HOME v07.1 Stage 2:
+   - Two-line silo build buttons across all 5 vertical Leg silos
+   - Demo strip non-truncating bottom bar
+   - 22px dialogue + global secondary text brightness/size floor
+   - Clickable units in surrounding text color with thin underline only
+   - Dedicated-line formulas (.fml, .cut-eq)
+   - Fermi big-art + compact bright buttons layout
+   - Build 1 Airlock relay art top-right layout
+   - DESIGN REVIEW icon + headline box
+   - Unified Risk Card blueprint + Build 2 unclipped backup scrubber
+   ========================================================================= */
+
+/* --- 1. Main Deck 5-silo two-line build buttons --- */
+.silos{gap:10px}
+.silo-items{gap:7px;padding:8px}
+.sitem{gap:8px;min-height:54px;padding:7px 9px;align-items:center}
+.si-chk{width:24px;height:24px;font-size:15px}
+.si-lbl{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.si-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.si-k{font:700 12px/1 var(--gh-mono);letter-spacing:.1em;color:#bcd0ee;text-transform:uppercase}
+.si-t{font:700 16px/1.18 var(--gh-sans);color:#f3f7ff;white-space:normal}
+.sitem.done .si-t{color:#d7f5e1}
+.sitem.locked .si-k{color:#9ab0d4}
+.sitem.locked .si-t{color:#d4dff2}
+.silos.pre .si-k{font-size:13px}
+.silos.pre .si-t{font-size:19px}
+.silos:not(.pre) .silo[data-leg="hab"] .sitem{gap:8px;padding:7px 9px}
+.silos:not(.pre) .silo[data-leg="hab"] .si-lbl{font-size:16px;line-height:1.18}
+.silos:not(.pre) .silo[data-leg="hab"] .si-done,
+.silos:not(.pre) .silo[data-leg="hab"] .si-next{font-size:11px;padding:2px 5px;letter-spacing:.08em}
+
+/* --- 2. Demo strip: never truncate bottom-bar prompt --- */
+.scr.demo .bar{gap:8px;padding:0 14px 4px}
+.scr.demo .bar #prompt{max-width:none;flex:1 1 auto;min-width:0;overflow:visible;white-space:normal;line-height:1.18;font-size:14px;color:#e4edfb}
+.demostrip{gap:6px;padding:3px 6px}
+.demostrip .demo-tag{font-size:12px;letter-spacing:.12em;padding:0 3px}
+.demostrip .b{min-height:36px;height:36px;padding:0 9px;font-size:13.5px;letter-spacing:.04em}
+
+/* --- 3. Global 22px dialogue + bright secondary/helper text floor --- */
+:root,.gh{--gh-body:22px;--gh-body-sm:19px;--gh-dim:#B8C8E3;--gh-faint:#93A6C8}
+.ln,.h-lines,.h-lines .ln,.lead,.gh .gh-kay__text,.rcavi,.rcqq,.sl-txt .ln,.sl-txt p{font-size:22px;line-height:1.38}
+.eyebrow{font-size:14px;color:#C2D4F0;letter-spacing:.12em}
+.bar .mono,#dm,#qzm,#cmm,#rr,#vd,#cnt,.fwork .mono{font-size:14.5px;color:#D8E4F7}
+.h-q{font-size:20px;line-height:1.32;color:#F4F7FC}
+.fwork .fl{font-size:19px;line-height:1.38;color:#EAF0FA;margin-top:6px}
+.opt p,.h-opts .opt p{font-size:19px;line-height:1.32;color:#DCE6F7}
+.opt p.lt{font-size:16px;color:#C6D6EE}
+.opt p.rk{font-size:16px;color:#FDE68A}
+.srow code{font-size:17px;color:#FFFFFF}
+.srow small{font-size:16px;color:#C8D8F0}
+.h-lad .mono,.h-lad .rung small{font-size:15px;color:#C8D8F0}
+.tile small,.bp small,.stile small,.stile2 small,.mem small,.drawer small,.vid small,.qopt .qwhy{font-size:15px;color:#C8D8F0}
+
+/* --- 4. Clickable units: surrounding text color + thin underline only --- */
+button.unit,#sc-tool .hoop-units button.unit{
+  color:inherit!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid currentColor!important;
+  border-radius:0!important;
+  padding:0 1px!important;
+  margin:0!important;
+  font:inherit;
+  cursor:pointer;
+}
+button.unit:hover,button.unit:focus-visible,#sc-tool .hoop-units button.unit:hover{
+  background:rgba(255,255,255,.08)!important;
+  border-bottom-width:2px!important;
+  outline:none;
+}
+
+/* --- 5. Dedicated-line formulas --- */
+.fml,.ln.fml{
+  display:block;
+  margin:6px 0;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid rgba(188,208,238,.35);
+  background:rgba(8,15,30,.78);
+  font:700 18px/1.35 var(--gh-mono);
+  color:#FFFFFF;
+  letter-spacing:.02em;
+}
+.fwork .fml{margin:5px 0;padding:6px 10px;font-size:17px}
+.cut-eq{display:block;font:700 17px/1.3 var(--gh-mono);color:#FFFFFF}
+.cut-pr{display:block;font:500 14.5px/1.25 var(--gh-sans);color:#C6D6EE;margin-top:2px}
+#sc-tool .val .vtail{margin-top:4px;font-size:17px;color:#DCE6F7}
+
+/* --- 6. Fermi layout: full-width header, big art, compact bright buttons --- */
+.fermi-q{padding:10px 14px;flex:none}
+.fermi-mid{display:flex;gap:14px;align-items:center;flex:none}
+.fermi-art{flex:none}
+.fermi-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fopts.compact{display:flex;flex-direction:column;gap:8px}
+.fopts.compact .fopt{min-height:46px;padding:8px 14px;font:700 21px/1.15 var(--gh-mono);color:#FFFFFF;border-color:#5d74a1;background:#1a2c4f}
+.fopts.compact .fopt:hover:not(:disabled){border-color:#ff7a1a;background:#223863}
+.fopts.compact .fopt.on{border-color:#ff7a1a;background:rgba(255,122,26,.2)}
+.fopts.compact .fopt.right{border-color:#4ade80;background:rgba(46,204,113,.16)}
+.fwork{min-height:92px;padding:10px 14px;flex:none}
+
+/* --- 7. Build 1 Airlock: relay panel art top-right, diagram + KAY below --- */
+.airlock-art{width:100%;height:144px;flex:none}
+.airlock-art img{width:100%;height:100%;object-fit:cover}
+.h-right .alsv{height:144px;flex:none}
+
+/* --- 8. DESIGN REVIEW icon + dedicated headline --- */
+.dr-box{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1.5px solid var(--gh-amber);border-radius:10px;background:rgba(242,169,59,.09)}
+.dr-hd{display:flex;align-items:center;gap:8px;font:800 18px/1.1 var(--gh-mono);letter-spacing:.12em;color:#FFD07A}
+.dr-ico{width:22px;height:22px;flex:none;color:#FF9A3C}
+.dr-step{font:600 17px/1.35 var(--gh-sans);color:#F4F7FC}
+
+/* --- 9. Unified Risk Card blueprint + Build 2 Backup Scrubber --- */
+.rcard{border-width:2px;padding:14px 16px;border-radius:10px}
+.rcard-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.rcard-lbl{font:800 13px/1 var(--gh-mono);letter-spacing:.16em;color:#E8F0FC}
+.rcard .rstate{margin-bottom:0;font-size:12px;padding:4px 9px}
+.rcard h4{font-size:21px!important;color:#FFFFFF;margin:2px 0 6px}
+.rcard p{font-size:19px!important;color:#DCE6F7!important;line-height:1.4}
+.rcard .rmeta{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:4px;font-size:16px;color:#D4E1F5}
+.rcard .rmeta b{color:#9EC0EE;font-family:var(--gh-mono);font-size:13px;letter-spacing:.08em;margin-right:6px}
+.rcard.popup{margin-top:4px}
+.trade-act{flex-wrap:nowrap;align-items:center;gap:8px}
+.trade-act .b{white-space:nowrap}
+.b2-backup{margin-top:6px;padding:10px 12px;gap:7px}
+.b2-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.b2-eq{font:700 14px/1.2 var(--gh-mono);color:#FFD07A;padding:2px 8px;border-radius:5px;background:rgba(242,169,59,.14);border:1px solid rgba(242,169,59,.4)}
+.b2-btns{display:flex;gap:6px;flex-wrap:nowrap}
+.b2-btns .chipbtn.sm{flex:1;min-width:0;padding:7px 8px;min-height:38px;font-size:14px;text-align:center;justify-content:center;white-space:nowrap}
+.b2-backup p{font-size:16px!important;color:#D4E1F5!important;line-height:1.32}
+
+/* Keep math pop-up two-column box free of vertical scroll at 1180x820 */
+#sc-tool .box.two .lead,#sc-tool .box.two .int,#sc-tool .box.two p{font-size:19px;line-height:1.32}
+.reads .cut-eq,.reads .cut-pr{text-transform:none;letter-spacing:0}

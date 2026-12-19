@@ -81,9 +81,9 @@ ok('b1 hints: not done until a number is picked',!(await hk()).done);
 for(const k of [310,276]){await setState(1,{yield:null},'#/hab/1/5');await p.click('#pc [data-k="'+k+'"]');await wait(100);ok('b1 hints: pick '+k+' MPa reconverges',(await hk()).done&&(await hk()).state.yield===k)}
 await check('b1 hints','05-hints');
 /* 6 trade-off: each design, and changing your mind refunds */
-for(const k of ['A','B','C']){await fresh('#/hab/1/6');const b0=(await hk()).budget;if(await p.$('#to-all'))await p.click('#to-all');await wait(50);await p.click('#opts .opt[data-k="'+k+'"]');await wait(80);await p.click('#cm');await wait(120);const b1=(await hk()).budget;
+for(const k of ['A','B','C']){await fresh('#/hab/1/6');const b0=(await hk()).budget;if(await p.$('#to-all'))await p.click('#to-all');await wait(50);await p.click('#opts .opt[data-k="'+k+'"]');await wait(80);await p.click('#cm');await wait(120);await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(60);const b1=(await hk()).budget;
  const o=await p.evaluate(k=>GH_HAB.builds[0].stages[5].trade.options.find(x=>x.k===k),k);ok('b1 design '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b1.time-b0.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat&&(await hk()).state.design===k)}
-{const b0=await p.evaluate(()=>({time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}));await p.click('#opts .opt[data-k="A"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;ok('b1 design: switching C to A refunds C and charges A only',Math.abs(b1.time-b0.time-3)<1e-9&&b0.mat-b1.mat===3,b1)}
+{const b0=await p.evaluate(()=>({time:GH_BUDGET.time.now,mat:GH_BUDGET.mat.now}));await p.click('#opts .opt[data-k="A"]');await p.click('#cm');await wait(100);await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(60);const b1=(await hk()).budget;ok('b1 design: switching C to A refunds C and charges A only',Math.abs(b1.time-b0.time-3)<1e-9&&b0.mat-b1.mat===3,b1)}
 await check('b1 design','06-trade');
 /* 7 stress test: every design, every corner */
 const expect={A:{round:'PASS',rounded:'FAIL',sharp:'FAIL'},C:{round:'PASS',rounded:'FAIL',sharp:'FAIL'}};
@@ -133,7 +133,7 @@ r=await runWith(5500,4800);ok('b2 two numbers: too high hits the alarm',r.why===
 ok('b2 two numbers: KAY\u2019s numbers offered after 3 misses',!!(await p.$('#kvb')));await p.click('#kvb');await wait(80);await p.click('#rn');await wait(150);ok('b2 two numbers: KAY\u2019s numbers pass',(await hk()).done);
 await setState(2,{vars2:null,fails:null,ok:null},'#/hab/2/5');r=await runWith(4600,4100);ok('b2 two numbers: a 500 ppm gap is quiet',r.why==='pass'&&r.sw<=20,r);await check('b2 two numbers');
 /* scrubber trade-off */
-for(const k of ['A','B','C']){await fresh('#/hab/2/6');const b0=(await hk()).budget;await p.click('#opts .opt[data-k="'+k+'"]');await p.click('#cm');await wait(100);const b1=(await hk()).budget;const o=await p.evaluate(k=>GH_HAB.builds[1].stages[5].trade.options.find(x=>x.k===k),k);
+for(const k of ['A','B','C']){await fresh('#/hab/2/6');const b0=(await hk()).budget;await p.click('#opts .opt[data-k="'+k+'"]');await p.click('#cm');await wait(100);await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(60);const b1=(await hk()).budget;const o=await p.evaluate(k=>GH_HAB.builds[1].stages[5].trade.options.find(x=>x.k===k),k);
  ok('b2 scrubber '+k+': costs '+o.time+' sols and '+o.mat+' panels',Math.abs(b1.time-b0.time-o.time)<1e-9&&b0.mat-b1.mat===o.mat)}
 await check('b2 scrubber');
 /* field test */
@@ -164,7 +164,7 @@ while(steps++<50){
   const r=await p.evaluate(()=>GH_HOOKS.rm);
   if(r&&!r.done){
    if(r.s===1){for(const bk of ['salv','rover','hermes'])await p.evaluate(k=>GH_HOOKS.rm.do.toggleBin(k),bk)}
-   else if(r.s===2){await p.evaluate(()=>GH_HOOKS.rm.do.pickFork('early'))}
+   else if(r.s===2){await p.evaluate(()=>GH_HOOKS.rm.do.plug&&GH_HOOKS.rm.do.plug())}
    else if(r.s===4){await p.evaluate(()=>GH_HOOKS.rm.do.scan())}
    await wait(120);
   }
@@ -187,7 +187,7 @@ while(steps++<50){
   else if(k==='fermi')await p.click('.fopt');
   else if(k==='sequence'){await D('setOrder',['seal','pump','check','open','out']);await D('run');await wait(1700);await D('lock','AND')}
   else if(k==='hints')await D('pick',276);
-  else if(k==='trade'){await D('choose','A');await D('commit')}
+  else if(k==='trade'){await D('choose','A');await D('commit');await wait(80);await p.evaluate(()=>GH.closeDialog&&GH.closeDialog())}
   else if(k==='stress'){await D('corner','round');await D('run')}
   else if(k==='stories'){await p.evaluate(()=>GH.markSeen('story:comet'));await go(await p.evaluate(()=>location.hash),300)}
   else if(k==='decrypt'){await D('decrypt');await wait(400);await p.click('#sc-file');await wait(800)}

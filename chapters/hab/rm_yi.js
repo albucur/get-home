@@ -72,7 +72,7 @@
  GH.screen('rm',{render(stage,args){
   const N=4,sn=Math.max(1,Math.min(N,parseInt(args[0])||1));
   const all=load(),st=all.rm=all.rm||{};const save=()=>store(all);
-  const TITLES=['PARTS COUNTER','FIVE LEGS, FIFTEEN BUILDS','RISK REVIEW #1','FIVE HEARTBEATS'];
+  const TITLES=['PARTS COUNTER','CRITICAL-PATH BOARD','RISK REVIEW #1','FIVE HEARTBEATS'];
   let done=false;const A={};
   const dots='<span class="idots">'+TITLES.map((_,i)=>'<i class="'+(i<sn?'on':'')+'"></i>').join('')+'</span><span class="mono" style="margin-right:12px">'+sn+' OF '+N+'</span>';
   const nextLbl=sn<N?'NEXT \u25b8':'INVESTIGATE ROVER BAY \u25b8';
@@ -123,36 +123,89 @@
    A.toggleBin=k=>{checked[k]=true;save();drawBins();hk()};
    drawBins();
   }else if(sn===2){
-   /* Stage 2: 5-Leg / 15-Build Nostos Roadmap + Decision Tree Fork */
-   let selLeg=st.leg||1,fork=st.fork||'';
-   layout(art('assets/art/hab/hab_bench.jpg','NOSTOS ROADMAP \u00b7 5 LEGS \u00b7 15 BUILDS',566,318)+bars(),
-    '<div class="eyebrow" style="margin-top:6px">FIVE LEGS \u00b7 TAP A LEG TO INSPECT DEPENDENCIES</div><div class="rm-legs" id="legs"></div><div class="rm-detail" id="ldet"></div>'+
-    '<div class="eyebrow" style="margin-top:8px">DECISION TREE FORK \u00b7 STORM CONTINGENCY</div><div class="rm-fork" id="fork"></div>');
-   addLines([
-    {t:'k',x:'Five Legs, fifteen builds. Every Leg unlocks the next. You can\u2019t make rocket fuel before finding water, and you can\u2019t run a fuel factory without solar power.'},
-    {t:'a',x:'And if a dust storm hits early, our solar margin drops right when we need to charge the rover.'},
-    {t:'k',x:'Pick a contingency branch below so we know which critical-path jobs move first.'}
-   ]);
-   function drawRoadmap(){
-    const L=GH_RM_YI.legs.find(x=>x.n===selLeg)||GH_RM_YI.legs[0];
-    $('#legs').innerHTML=GH_RM_YI.legs.map(x=>'<button type="button" class="rm-leg'+(x.n===selLeg?' on':'')+'" data-leg="'+x.n+'"><small>'+E(x.builds)+'</small><b>'+E(x.name.replace(/^LEG \d+ \u00b7 /,''))+'</b><span>'+E(x.draws)+'</span></button>').join('');
-    $('#ldet').innerHTML='<b>'+E(L.name)+' ('+E(L.sols)+'):</b> '+E(L.detail);
+   /* Stage 2 (v07.1): full-width Mission Critical-Path Board across the 5 Leg columns: inventory bins, tap-or-drag dependency links, storm contingency fork */
+   const checked=st.bins=st.bins||{hab:true};
+   const links=st.links=st.links||[];let fork=st.fork||'',sel=null,msg='',msgBad=false;
+   const NODES=[
+    {k:'water',lbl:'WATER ICE',leg:'Leg 3 \u00b7 Build 6'},
+    {k:'fuel',lbl:'FUEL FACTORY',leg:'Leg 3 \u00b7 Build 7'},
+    {k:'cryo',lbl:'CRYO TANKS',leg:'Leg 4 \u00b7 Build 9'},
+    {k:'engine',lbl:'ENGINE TEST',leg:'Leg 4 \u00b7 Build 10'},
+    {k:'ascent',lbl:'ASCENT',leg:'Leg 5 \u00b7 Builds 12\u201315'}
+   ];
+   const WHY={
+    'fuel>water':'Fuel comes from water. The fuel factory splits water ice into hydrogen and oxygen, so there is nothing to refine until the ice is found.',
+    'cryo>fuel':'The cryo tanks only store fuel. Fill them before the fuel factory runs and there is nothing to put inside.',
+    'engine>cryo':'The engine burns propellant from the cryo tanks. A test fire before the tanks exist has nothing to feed it.',
+    'ascent>engine':'Nobody launches on an untested engine. The ascent waits for the engine test fire.',
+    'water>fuel':'That arrow points backwards. Water comes first: the fuel factory needs the ice.',
+    'fuel>cryo':'That arrow points backwards. Fuel is made first, then stored in the cryo tanks.',
+    'cryo>engine':'That arrow points backwards. The cryo tanks come before the engine test fire.',
+    'engine>ascent':'That arrow points backwards. The engine test fire comes before the ascent.'
+   };
+   F.body.innerHTML='<div class="cpb" id="cpb"><div class="cpb-top"><div class="cpb-bins" id="bins"></div><div class="cpb-ledger rm-ledger" id="ledger"></div></div>'+
+    '<div class="cpb-cols" id="cols"></div>'+
+    '<div class="cpb-bot"><div class="cpb-msg" id="cpmsg" aria-live="polite"></div><div class="cpb-fork"><div class="cpb-fh"><span class="eyebrow">STORM CONTINGENCY \u00b7 DECISION TREE</span><span class="cpb-root">IF A DUST STORM HITS?</span></div><div class="rm-fork" id="fork"></div></div></div></div>';
+   const top=F.root.querySelector('.top');if(top&&!top.querySelector('#hudparts')){const hp=document.createElement('span');hp.className='hudparts';hp.id='hudparts';top.querySelector('.grow').after(hp)}
+   const idx=k=>NODES.findIndex(n=>n.k===k);
+   const linked=(i)=>links.includes(i); /* link i joins node i -> node i+1 */
+   const chainDone=()=>links.length>=NODES.length-1;
+   function hud(){const hp=$('#hudparts');if(!hp)return;let t=0;GH_RM_YI.bins.forEach(b=>{if(checked[b.k])t+=b.delta});
+    const locked=!!(checked.hab&&checked.salv);hp.classList.toggle('locked',locked);
+    hp.innerHTML='<span>PARTS</span><b>'+t+'</b><span class="u">PARTS'+(locked?' \u00b7 LOCKED':'')+'</span>'}
+   function drawBins(){let total=0;
+    $('#bins').innerHTML='<span class="eyebrow cpb-bl">INVENTORY \u00b7 TAP EACH BIN</span>'+GH_RM_YI.bins.map(b=>{const on=!!checked[b.k];if(on)total+=b.delta;
+     return '<button type="button" class="rm-bin cpb-bin'+(on?' on':' nextact')+'" data-bin="'+b.k+'"><b>'+(on?'\u2713 ':'')+E(b.label)+' ('+(b.delta===20?'20':'+'+b.delta)+')</b></button>'}).join('');
+    const diff=total-35,both=checked.hab&&checked.salv;
+    $('#ledger').innerHTML='<span>TALLIED <b>'+total+'</b> / 35 NOMINAL DRAWS</span><b class="'+(diff>=0?'ok':'short')+'">'+(diff>=0?'+'+diff+' MARGIN \u00b7 BOTH RUNS REQUIRED':Math.abs(diff)+' PARTS SHORT')+'</b>'+
+     (both?'<span class="cpb-note">20 + 2 = 22 on hand \u00b7 13 short of 35 before Hermes</span>':'');
+    $$('[data-bin]').forEach(el=>el.onclick=()=>A.toggleBin(el.dataset.bin));hud()}
+   function drawCols(){
+    $('#cols').innerHTML=GH_RM_YI.legs.map((L,li)=>{const nd=NODES[li];const i=li;
+     const reached=i===0||linked(i-1),litOut=linked(i);
+     const arrow=i<4?'<div class="cpb-arrow'+(linked(i)?' lit':'')+'" data-arrow="'+i+'" aria-hidden="true"><i></i></div>':'';
+     return '<section class="cpb-col'+(reached&&chainDone()?' lit':'')+'" data-leg="'+L.n+'"><header><small>'+E(L.builds)+'</small><b>'+E(L.name)+'</b><span>'+E(L.draws)+'</span></header>'+
+      '<ul class="cpb-jobs">'+E(L.detail).split(/\. /).slice(0,1).map(x=>'<li>'+x.replace(/\.$/,'')+'</li>').join('')+'</ul>'+
+      '<div class="cpb-node'+(reached?' reached':'')+(sel===nd.k?' sel':'')+(chainDone()?' lit':'')+'" data-node="'+nd.k+'" tabindex="0" role="button" draggable="false"><small>'+E(nd.leg)+'</small><b>'+E(nd.lbl)+'</b><span class="cpb-ord">'+(i+1)+' OF 5</span></div>'+arrow+'</section>'}).join('')+
+     '<div class="cpb-hint">'+(chainDone()?'\u2713 CRITICAL PATH LIT \u00b7 WATER \u2192 FUEL \u2192 CRYO TANKS \u2192 ENGINE \u2192 ASCENT':'DRAW THE ARROWS: TAP A JOB, THEN THE JOB THAT MUST COME NEXT \u00b7 OR DRAG FROM ONE JOB TO THE NEXT')+'</div>';
+    wireNodes()}
+   function bounce(text){msg=text;msgBad=true;showMsg();const c=$('#cols');c.classList.remove('bounce');void c.offsetWidth;c.classList.add('bounce')}
+   function showMsg(){const m=$('#cpmsg');m.textContent=msg;m.className='cpb-msg'+(msg?(msgBad?' bad':' good'):'')}
+   function tryLink(a,b){if(a===b)return;const ia=idx(a),ib=idx(b);
+    if(ib===ia+1){if(ia>0&&!linked(ia-1)){sel=null;bounce('Not yet: '+NODES[ia].lbl.charAt(0)+NODES[ia].lbl.slice(1).toLowerCase()+' '+(NODES[ia].k==='cryo'?'are':'is')+' not on the chain yet. Link '+NODES[ia-1].lbl.toLowerCase()+' to it first.');return}
+     if(!linked(ia))links.push(ia);links.sort((x,y)=>x-y);st.links=links;save();sel=null;
+     msg=chainDone()?'Critical path complete. The longest chain of must-come-first jobs sets the date: water, fuel, cryo tanks, engine, ascent.':'Linked '+NODES[ia].lbl.toLowerCase()+' \u2192 '+NODES[ib].lbl.toLowerCase()+'. Now link '+NODES[ib].lbl.toLowerCase()+' to the next job.';msgBad=false;
+     drawCols();showMsg();check();hk();return}
+    const w=WHY[a+'>'+b];
+    bounce(w||('Those two jobs are not next to each other on the chain. '+NODES[ia].lbl.charAt(0)+NODES[ia].lbl.slice(1).toLowerCase()+' links only to the job right after it.'));sel=null;drawCols()}
+   function wireNodes(){$$('[data-node]').forEach(el=>{const k=el.dataset.node;
+    el.onclick=()=>{if(el._dragged){el._dragged=false;return}if(sel==null){sel=k;drawCols();msg='Selected '+NODES[idx(k)].lbl.toLowerCase()+'. Now tap the job that comes next.';msgBad=false;showMsg()}else{const a=sel;tryLink(a,k)}};
+    el.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse'&&ev.button!==0)return;const x0=ev.clientX,y0=ev.clientY;let moved=false,ghost=null;
+     const mv=e=>{if(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)>12){moved=true;ghost=document.createElement('div');ghost.className='cpb-ghost';ghost.textContent=NODES[idx(k)].lbl;$('#cpb').appendChild(ghost)}
+      if(ghost){const r=$('#cpb').getBoundingClientRect(),sc=(r.width/$('#cpb').offsetWidth)||1;ghost.style.left=(e.clientX-r.left)/sc+'px';ghost.style.top=(e.clientY-r.top)/sc+'px'}};
+     const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(ghost)ghost.remove();if(!moved)return;el._dragged=true;setTimeout(()=>{el._dragged=false},50);
+      const t=document.elementFromPoint(e.clientX,e.clientY),n=t&&t.closest('[data-node]');if(n&&n.dataset.node!==k)tryLink(k,n.dataset.node);else{sel=null;drawCols()}};
+     addEventListener('pointermove',mv);addEventListener('pointerup',up)})})}
+   function drawFork(){
     $('#fork').innerHTML=[
-     {k:'early',lbl:'IF STORM HITS BEFORE SOL 15 \u2192 PRIORITIZE POWER STATE MACHINE'},
-     {k:'late',lbl:'IF SKIES HOLD CLEAR \u2192 ACCELERATE WATER & ROVER PREP'}
-    ].map(f=>'<button type="button" class="b sm'+(fork===f.k?' pri':(!fork?' nextact':''))+'" data-fork="'+f.k+'">'+E(f.lbl)+'</button>').join('');
-    $$('[data-leg]').forEach(b=>b.onclick=()=>{selLeg=+b.dataset.leg;st.leg=selLeg;save();drawRoadmap();hk()});
-    $$('[data-fork]').forEach(b=>b.onclick=()=>A.pickFork(b.dataset.fork));
-    if(fork){ok('CRITICAL PATH & STORM FORK LOGGED')}else prompt('PICK A STORM CONTINGENCY BRANCH TO CONTINUE');
-   }
-   A.pickFork=k=>{fork=k;st.fork=k;save();addLines([{t:'k',x:k==='early'?'Smart. Power and air stay ahead of the dust. Every choice has a downstream branch.':'Good call — we still keep storm bracing ready on the Risk Board just in case.'}]);drawRoadmap();hk()};
-   drawRoadmap();
+     {k:'early',lbl:'STORM BEFORE SOL 15',then:'THEN: POWER STATE MACHINE FIRST'},
+     {k:'late',lbl:'SKIES HOLD CLEAR',then:'THEN: WATER & ROVER PREP FIRST'}
+    ].map(f=>'<button type="button" class="b sm cpb-branch'+(fork===f.k?' pri':(!fork?' nextact':''))+'" data-fork="'+f.k+'"><b>'+E(f.lbl)+'</b><span>'+E(f.then)+'</span></button>').join('');
+    $$('[data-fork]').forEach(b=>b.onclick=()=>A.pickFork(b.dataset.fork))}
+   function check(){const binsOk=GH_RM_YI.bins.every(b=>checked[b.k]);
+    if(binsOk&&chainDone()&&fork){st.s2=1;save();ok('CRITICAL PATH & STORM FORK LOGGED')}
+    else prompt(!binsOk?'TAP ALL FOUR INVENTORY BINS':!chainDone()?'DRAW THE MUST-COME-FIRST ARROWS':'PICK A STORM CONTINGENCY BRANCH')}
+   A.toggleBin=k=>{checked[k]=true;save();drawBins();check();hk()};
+   A.link=(a,b)=>tryLink(a,b);
+   A.pickFork=k=>{fork=k;st.fork=k;save();drawFork();check();hk()};
+   A.plug=()=>{GH_RM_YI.bins.forEach(b=>{checked[b.k]=true});for(let i=0;i<4;i++)if(!links.includes(i))links.push(i);st.links=links;fork=fork||'early';st.fork=fork;save();msg='Demo: bins tallied, critical path linked, storm branch picked.';msgBad=false;drawBins();drawCols();drawFork();showMsg();check();hk()};
+   drawBins();drawCols();drawFork();check();
   }else if(sn===3){
-   /* Stage 3: Formal Risk Review #1 (3x3 Likelihood x Impact Grid with 1-9 badges ONLY here) + Got It Quiz */
+   /* Stage 3 (v07.1): Formal Risk Review #1 · Mission Baseline · First Risk Audit: bright 3x3 grid + Got It Quiz */
    const active=GH.risks?GH.risks():[];
    const board=active.length?active:[
     {id:'rm_base_1',title:'Hab seam patch aging',state:'OPEN',detail:'Needs periodic inspection across pressure cycles.'},
-    {id:'rm_base_2',title:'Single-string air scrubber',state:'OPEN',detail:'No backup scrubber installed yet — due in Build 2.'}
+    {id:'rm_base_2',title:'Single-string air scrubber',state:'OPEN',detail:'No backup scrubber installed yet.'}
    ];
    const place=(r,i)=>{
     const stU=String(r.state||'OPEN').toUpperCase();
@@ -162,22 +215,27 @@
    const cells=[[],[],[]].map(()=>[[],[],[]]);
    board.forEach((r,i)=>{const p=place(r,i);cells[p.row][p.col].push(r)});
    const scores=[[3,6,9],[2,4,6],[1,2,3]];
-   const rLabels=['HIGH<br>LIKELY','MED<br>LIKELY','LOW<br>LIKELY'];
-   let gridHTML='<div class="rm-gh">RISK<br>BOARD</div><div class="rm-gh">LOW IMPACT</div><div class="rm-gh">MED IMPACT</div><div class="rm-gh">HIGH IMPACT</div>';
+   const rLabels=['3<br>HIGH','2<br>MEDIUM','1<br>LOW'];
+   let gridHTML='<div class="rm-gh corner">SCORE<br>= L \u00d7 I</div><div class="rm-gh">1 \u00b7 LOW</div><div class="rm-gh">2 \u00b7 MEDIUM</div><div class="rm-gh">3 \u00b7 HIGH</div>';
    for(let r=0;r<3;r++){
     gridHTML+='<div class="rm-gh">'+rLabels[r]+'</div>';
     for(let c=0;c<3;c++){
-     const sc=scores[r][c],cls=sc>=6?'hi':(sc<=2?'lo':'');
+     const sc=scores[r][c],cls=sc>=6?'hi':(sc<=2?'lo':'mid');
      const pills=cells[r][c].map(x=>'<span class="rm-pill '+String(x.state||'OPEN').toLowerCase()+'">'+E(x.title)+' ('+E(String(x.state||'OPEN').toUpperCase())+')</span>').join('');
-     gridHTML+='<div class="rm-cell '+cls+'"><span class="rm-score">'+sc+'/9</span>'+pills+'</div>';
+     gridHTML+='<div class="rm-cell '+cls+'"><span class="rm-score s'+sc+'">'+sc+'/9</span>'+pills+'</div>';
     }
    }
-   layout('<div class="pnl"><div class="eyebrow">FORMAL RISK REVIEW #1 \u00b7 3\u00d73 LIKELIHOOD \u00d7 IMPACT (1\u20139)</div><div class="rm-grid" id="rgrid">'+gridHTML+'</div></div>'+bars(),
+   layout('<div class="pnl rrv"><div class="rrv-hd"><div class="rrv-l1">FORMAL RISK REVIEW #1</div><div class="rrv-l2">Mission Baseline \u00b7 First Risk Audit</div></div>'+
+    '<div class="rrv-formula"><span>LIKELIHOOD (1 to 3)</span><span class="op">\u00d7</span><span>IMPACT (1 to 3)</span><span class="op">=</span><span>SCORE (1 to 9)</span></div>'+
+    '<div class="rm-grid rrv-grid" id="rgrid">'+gridHTML+'</div></div>',
     '<div class="row" style="margin-top:8px"><button class="b pri'+(st.rmQuizDone?'':' nextact')+'" id="rmqz" type="button">'+(st.rmQuizDone?'GOT IT QUIZ (REVIEW)':'GOT IT QUIZ \u25b8')+'</button><span class="mono" id="qzm">'+(st.rmQuizDone?'FILED TO GOT IT NOTES':'')+'</span></div>');
    addLines([
-    {t:'k',x:'Risk Review #1. The 1\u20139 score badge lives only on our three formal review boards (Road Mapping, Hermes Manifest, Go/No-Go) — never cluttering individual cards.'},
-    {t:'a',x:'So every trade-off we make stays visible until another build reduces or closes it into the green.'},
-    {t:'k',x:'Exactly. Take the Got It check to file Work Breakdown, Critical Path, Decision Tree, and Risk Grid into your notes.'}
+    {t:'k',x:'Formal Risk Review number one: our mission baseline, the first audit of where we stand.'},
+    {t:'k',x:'Here is the tool. Rate each risk from 1 to 3 for how likely it is, and from 1 to 3 for how bad it would be.'},
+    {t:'f',x:'Likelihood (1 to 3) \u00d7 Impact (1 to 3) = Score (1 to 9)'},
+    {t:'a',x:'So a likely, serious risk scores 9 and goes in the top corner, and that is where we start.'},
+    {t:'k',x:'Exactly. We hold a Formal Risk Review at key decision points, whenever a big choice is about to be locked in. Every trade-off stays on the board until a later build reduces or closes it.'},
+    {t:'k',x:'Take the Got It check to file the planning tools into your notes.'}
    ]);
    A.quiz=()=>openQuizDialog(GH_RM_YI.rmQuiz,st,save,()=>{if($('#rmqz'))$('#rmqz').classList.remove('nextact');if($('#qzm'))$('#qzm').textContent='FILED TO GOT IT NOTES';ok('RISK REVIEW #1 & PLANNING TOOLS FILED')});
    $('#rmqz').onclick=()=>A.quiz();
@@ -194,7 +252,7 @@
     {t:'k',x:'I\u2019m pinging the life-support biometric bus now. Tap to refresh the heartbeat count.'}
    ]);
    A.scan=()=>{
-    if(scanned)return;scanned=true;st.hb5=1;save();
+    if(scanned)return;scanned=true;st.hb5=1;st.done=1;save();
     $('#hb').classList.add('five');$('#hbn').textContent='5';$('#hbt').textContent='FIVE LIFE SIGNS \u2014 SIGNAL IN ROVER TUNNEL';
     $('#hbb').classList.remove('nextact');$('#hbb').textContent='SIGNAL CONFIRMED';
     addLines([
@@ -220,7 +278,7 @@
   const nextLbl=sn<N?'NEXT \u25b8':'BUILD 02 \u00b7 BREATHE \u25b8';
   const backHref=sn>1?'#/yi/'+(sn-1):'#/rm/4';
   const nextHref=sn<N?'#/yi/'+(sn+1):'#/hab/2/1';
-  const F=GH.frame({id:'yi',kicker:'YOHAN\u2019S INTERLUDE \u00b7 SOL 2 LATE MORNING',title:TITLES[sn-1],right:dots,
+  const F=GH.frame({id:'yi',kicker:'YO\u2019S INTERLUDE \u00b7 SOL 2 LATE MORNING',title:TITLES[sn-1],right:dots,
    bar:'<a class="b q" id="bk" href="'+backHref+'">\u25c2 BACK</a><span class="mono" id="prompt"></span><div class="grow"></div><button class="b pri" id="next" type="button" disabled>'+nextLbl+'</button><span style="width:70px"></span>'});
   F.root.classList.add('hab-scr');stage.appendChild(F.root);
   if(GH.lamps){GH.lamps.clearAll();GH.lamps.setDelay(12)}
@@ -241,12 +299,12 @@
    const answered=!!st.yReply;
    const yImg=answered?'assets/art/yohan/yohan_grin.jpg':'assets/art/yohan/yohan_neutral.jpg';
    layout(art('assets/art/hab/yi_yohan_reveal.jpg','ROVER BAY \u00b7 FOIL-BLANKET FORT',566,318)+
-    '<div class="yi-cast"><div class="cast-card yohan"><img id="yimg" src="'+yImg+'" alt="Yohan"><div class="cm"><b>YOHAN \u00b7 AGE 9</b><small>Chief Break-It Officer \u00b7 +30 kg ascent mass logged</small></div></div></div>',
+    '<div class="yi-cast"><div class="cast-card yohan"><img id="yimg" src="'+yImg+'" alt="Yo"><div class="cm"><b>YO \u00b7 AGE 9</b><small>Chief Break-It Officer \u00b7 +30 kg ascent mass logged</small></div></div></div>',
     '<div class="eyebrow" style="margin-top:6px">WHAT DO YOU SAY?</div><div class="row" id="ych" style="margin-top:6px"></div>');
    addLines([
     {t:'c',x:'The rover bay hatch slides open. A gleaming foil-blanket fort fills the corner beside the rover wheel. A nine-year-old in an oversized navy-and-rust hoodie peeks out, holding a half-eaten ration bar.'},
     {t:'y',x:'Took you long enough! My pod slid down the rover chute during landing. I\u2019ve been living in here for twenty-six hours.'},
-    {t:'a',x:'Yohan?! Wait — how did you stay hidden from KAY\u2019s headcount?'},
+    {t:'a',x:'Yo?! Wait — how did you stay hidden from KAY\u2019s headcount?'},
     {t:'y',x:'The rover bay sensor was unplugged until I tripped over it. Also, I\u2019m Chief Break-It Officer now. If it survives me, it survives Mars.'},
     {t:'k',x:'Five heartbeats confirmed. Logging +30 kg for the Build 12 ascent mass budget — and locking the snack drawer.'}
    ]);
@@ -267,13 +325,13 @@
    };
    drawCh();
    if(answered)ok('FIVE SURVIVORS CONFIRMED');
-   else prompt('ANSWER YOHAN TO CONTINUE');
+   else prompt('ANSWER YO TO CONTINUE');
   }else if(sn===2){
    /* Stage 2: Meet Ada (indigo hologram, archived adult KAY core) */
    const logged=!!st.adaLogged;
    const aImg=logged?'assets/art/ada/ada_warm.jpg':'assets/art/ada/ada_neutral.jpg';
    layout('<div class="ada-holo"><img id="aimg" src="'+aImg+'" alt="Ada indigo hologram"><div><div class="eyebrow ada-lbl">ROVER BACKUP CORE \u00b7 INDIGO HOLOGRAM</div><div class="h1" style="font-size:26px;margin:2px 0;color:#c7d2fe">ADA</div><div class="ada-wave"><i style="height:10px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:9px"></i></div><p>Archived adult interface on the rover\u2019s isolated backup core. Named by Mom after Ada Lovelace (1843).</p></div></div>'+
-    '<div class="yi-cast" style="margin-top:10px"><div class="cast-card yohan"><img src="assets/art/yohan/yohan_grin.jpg" alt="Yohan"><div class="cm"><b>YOHAN</b><small>\u201cShe talks way more politely than KAY!\u201d</small></div></div></div>',
+    '<div class="yi-cast" style="margin-top:10px"><div class="cast-card yohan"><img src="assets/art/yohan/yohan_grin.jpg" alt="Yo"><div class="cm"><b>YO</b><small>\u201cShe talks way more politely than KAY!\u201d</small></div></div></div>',
     '<div class="row" style="margin-top:8px"><button class="b pri'+(logged?'':' nextact')+'" id="adab" type="button">'+(logged?'BACKUP LOG PINNED TO NOTES':'INSPECT ADA\u2019S LANDING BACKUP LOG')+'</button></div>');
    addLines([
     {t:'ada',x:'Good morning, {P}. I am Ada — the rover\u2019s backup core. Your mother named me after Ada Lovelace.'},
@@ -297,7 +355,7 @@
    /* Stage 3: yi_sideways_plug.jpg + Yohan focused portrait + Interactive Poka-Yoke fix (net 0 parts: -1 clamp, +1 cable) */
    const step=st.pokaStep||0;
    layout(art('assets/art/hab/yi_sideways_plug.jpg','ROVER TELEMETRY SOCKET \u00b7 JAMMED SIDEWAYS',566,318)+
-    '<div class="yi-cast"><div class="cast-card yohan"><img src="assets/art/yohan/yohan_focused.jpg" alt="Yohan focused"><div class="cm"><b>YOHAN \u00b7 QA TESTER</b><small>\u201cIf it fits sideways, I\u2019m gonna plug it in sideways.\u201d</small></div></div></div>',
+    '<div class="yi-cast"><div class="cast-card yohan"><img src="assets/art/yohan/yohan_focused.jpg" alt="Yo focused"><div class="cm"><b>YO \u00b7 QA TESTER</b><small>\u201cIf it fits sideways, I\u2019m gonna plug it in sideways.\u201d</small></div></div></div>',
     '<div class="eyebrow" style="margin-top:4px">POKA-YOKE FIX \u00b7 MAKE WRONG ASSEMBLY IMPOSSIBLE</div><div class="yi-poka" id="poka"></div>');
    addLines([
     {t:'y',x:'Uh, {P}? I tried plugging the telemetry cable back in and it kind of went in sideways.'},
@@ -325,6 +383,7 @@
     if(n===1)addLines([{t:'a',x:'Plug is out. Completely round pins — nothing stops it from going in 90 degrees off.'}]);
     if(n===2)addLines([{t:'k',x:'D-shaped key collar snapped on. Clamp used (\u22121), rover telemetry cable salvaged (+1). Parts counter stays net zero.'}]);
     if(n===3){
+     st.done=1;save();
      if(GH.fileNotes)GH.fileNotes(['t_poka'],true);
      addLines([{t:'y',x:'Hey! Now it won\u2019t go in sideways even when I push hard!'},{t:'ada',x:'Poka-yoke verified. Telemetry link is clean.'}]);
      if(GH.allNominal)GH.allNominal($('#hl'));

@@ -54,7 +54,7 @@
  GH.screen('recap',{render(stage,args){
   const id=(args&&args[0])||'hab',c=GH_DECK.chapters.find(x=>x.id===id);
   if(!c||!c.recap){location.hash='#/deck';return}
-  const R=c.recap,from=R.from||[id],ready=c.builds.every(GH.buildDone);
+  const R=c.recap,from=R.from||[id],ready=c.builds.every(GH.buildDone)||(GH.demoOn&&GH.demoOn());
   if(ready)GH.fileNotes(GH_NOTES.filter(n=>from.includes(n.leg)&&!n.at.manual&&(!n.at.build||GH.buildDone(n.at.build))).map(n=>n.id),true);
   const pins=GH.notesFiled().filter(n=>from.includes(n.leg));
   const F=GH.frame({id:'recap',kicker:'NOSTOS \u00b7 '+c.kicker,title:R.title,home:false,bar:'<a class="b" href="#/deck/'+id+'">\u25c2 '+E(c.kicker.split(' \u00b7 ')[0])+'</a><span id="prompt"></span><div class="grow"></div><span id="rcgo"></span>'});
@@ -90,7 +90,7 @@
   function draw(){
    const list=tab==='all'?all:all.filter(r=>String(r.state||'OPEN').toUpperCase()===tab);
    const tabBtn=(k,lbl,n)=>'<button type="button" class="ntab'+(tab===k?' on':'')+'" data-rt="'+k+'">'+lbl+' <b>'+n+'</b></button>';
-   let h='<p class="lead libintro">Every engineering trade-off leaves a risk on the board. Track when each comes due, how to mitigate it, and whether it is OPEN, REDUCED, CLOSED, or WORSE.</p>';
+   let h='<p class="lead libintro">Every engineering trade-off leaves a risk on the board. Track each risk as it moves from OPEN to REDUCED, CLOSED, or WORSE.</p>';
    h+='<div class="ntabs" role="tablist">'+
     tabBtn('all','ALL',all.length)+
     tabBtn('OPEN','OPEN',countOf('OPEN'))+

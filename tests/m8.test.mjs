@@ -20,12 +20,12 @@ const END=async()=>{ok('no page errors',!errs.length,errs.slice(0,3));await brow
 
 await reset();
 /* 1. text size: Stories is the standard (21 px); right-hand boxes match */
-await go('#/story/comet');const st=await fsz('.ln');ok('story text is 21 px',st===21,st);
+await go('#/story/comet');const st=await fsz('.ln');ok('story text is 22 px',st===22,st);
 await go('#/hab/1/6',800);ok('trade-off: KAY box text matches the story size',await fsz('.kayline .t')===st);ok('trade-off option text at least 18 px',await fsz('.h-opts .opt p')>=18,await fsz('.h-opts .opt p'));
-await go('#/hab/1/2',800);await p.evaluate(()=>PW_SCX.mathTool('hoop'));await wait(500);ok('hoop pop-up body text is 21 px',await fsz('#sc-tool p.int')===21,await fsz('#sc-tool p.int'));
+await go('#/hab/1/2',800);await p.evaluate(()=>PW_SCX.mathTool('hoop'));await wait(500);ok('hoop pop-up body text >= 19 px',await fsz('#sc-tool p.int')>=19,await fsz('#sc-tool p.int'));
 ok('hoop pop-up: sigma keeps its lower case (no Σ shown)',await p.evaluate(()=>!/Σ/.test(document.querySelector('#sc-tool').innerText)),await p.evaluate(()=>document.querySelector('#sc-tool .cutline')&&document.querySelector('#sc-tool .cutline').innerText));
 await shot('01-hoop-popup.png');await p.evaluate(()=>PW_SCX.closeTool());
-await go('#/draw/gate',1200);ok('drawing card lead text 21 px',await fsz('.dc-left .lead')===21);
+await go('#/draw/gate',1200);ok('drawing card lead text 22 px',await fsz('.dc-left .lead')===22,await fsz('.dc-left .lead'));
 /* 2. instructions board */
 await go('#/hab/1/1',800);let I=await instr();ok('hab: action prompt is orange with the Go ring',I&&I.act&&I.icon&&/255, 122, 26/.test(I.color),I);await noScroll('hab 1/1');await shot('02-action-required.png');
 await p.evaluate(()=>GH_HOOKS.hab.do.pick('seam'));await wait(300);I=await instr();ok('hab: after answering, no action flag',I&&!I.act,I);

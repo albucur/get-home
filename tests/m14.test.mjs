@@ -35,7 +35,7 @@ const ttl=await p.evaluate(()=>{
   return {bgBottom:bg?parseFloat(getComputedStyle(bg).bottom):0,ver:ver?ver.textContent:''};
 });
 ok('title: art slid up with black bottom strip',ttl.bgBottom>=80,ttl);
-ok('title: version is BUILD 0.7.0',/BUILD 0.7.0/.test(ttl.ver),ttl.ver);
+ok('title: version is BUILD 0.7.1',/BUILD 0.7.1/.test(ttl.ver),ttl.ver);
 await noScroll('title');
 await shot('01-title-v06.png');
 
@@ -113,8 +113,9 @@ await p.click('#to-next');await wait(200);
 ok('b1 trade-off: Compare All Three shows A, B, C',await p.evaluate(()=>document.querySelectorAll('#opts .opt').length===3));
 await p.click('#opts .opt[data-k="A"]');await wait(100);
 await p.click('#cm');await wait(300);
-const riskOk=await p.evaluate(()=>({card:!!document.querySelector('#rslot .rcard.open'),state:(document.querySelector('#rslot .rstate')||{}).textContent,saved:GH.risks().length}));
-ok('b1 trade-off: commit slides in amber OPEN Risk Log card and saves it',riskOk.card&&riskOk.state==='OPEN'&&riskOk.saved>=1,riskOk);
+const riskOk=await p.evaluate(()=>{const rc=document.querySelector('#gh-dlg .rcard.open');return {card:!!rc,hdr:rc?!!rc.querySelector('.rcard-lbl'):false,state:(rc&&rc.querySelector('.rstate')||{}).textContent,noSpoiler:rc?!/COMES DUE IN/.test(rc.innerText):false,saved:GH.risks().length}});
+ok('b1 trade-off: commit opens amber OPEN Risk Card pop-up (explicit header, no spoiler) and saves it',riskOk.card&&riskOk.hdr&&riskOk.state==='OPEN'&&riskOk.noSpoiler&&riskOk.saved>=1,riskOk);
+await p.evaluate(()=>GH.closeDialog&&GH.closeDialog());await wait(80);
 await noScroll('b1 trade-off');
 await shot('05-b1-tradeoff-risk-v06.png');
 

@@ -1,0 +1,48 @@
+# GET HOME — Full Game Script & Master File Changelog
+
+This log records every game behavior, story, naming, and interface update made in the live build so the Full Game Script, Master File, and Art Authoring Guide always stay in sync.
+
+---
+
+## v07.1 (BUILD 0.7.1 · v07.1) — Dec 19, 2026 (Staging)
+
+### Character & Naming
+- **Yohan → Yo:** Renamed the 9-year-old younger brother / Chief Break-It Officer from **Yohan** to **Yo** across all player-facing text, dialogue, speaker tags (`YOHAN` → `YO`), Main Deck buttons (`Yo’s Interlude`), and interlude kickers/cards (`YO · AGE 9`, `YO · QA TESTER`). Internal art asset paths (`assets/art/yohan/`) remain unchanged so existing portraits load without file churn. *(Update Full Game Script, Master File, and Art Authoring Guide references from Yohan to Yo.)*
+- **Algae tank casing:** Lowercased `"algae tank"` in all Build 2 dialogue, trade-off prose, and Risk Card text; kept uppercase `"ALGAE TANK · TEST CULTURE"` only on the art badge.
+
+### Main Deck & Progression Gating
+- **Decluttered `LEGS` tab:** Removed inline `THE CODE · THIS LEG` law cards and story tiles from `LEGS`; moved each Leg's builds (with completion checkmarks and `NEXT` indicator) and `LEG N RECAP ▸` directly inside the 5 vertical Leg silos. Kept top nav tabs and the 6 bottom library drawers pinned as a footer.
+- **Two-line Build buttons:** Formatted every build button across all 5 vertical Leg silos as a stacked two-line button (line 1: uppercase kicker such as `BUILD 8` / `BUILD 12` with `DONE`/`NEXT` badge; line 2: readable title-case label such as `Code the Rover Brain` / `Every Gram Counts`).
+- **Pre-Road-Mapping gating:** Before Road Mapping is finished (with Demo Mode OFF), `LEGS` shows only Leg 1 (`Prologue`, `Build 1`, and `Road Mapping` once unlocked) so the 5-Leg mission plan is not spoiled ahead of time. Finishing Road Mapping (or enabling Demo Mode) unlocks all 5 Legs.
+
+### Road Mapping & Formal Risk Review #1 (`#/rm/1..4`)
+- **Interactive Critical-Path Board (`#/rm/2`):** Full-width 5-Leg board (ex-ante builds only, no future surprise spoilers) with tappable inventory bins locking the Parts Counter into the top HUD, tap-or-drag dependency arrows (`Water Ice → Fuel Factory → Cryo Tanks → Engine Test → Ascent`) that bounce invalid orders with a physics/dependency explanation and light up the orange critical path on completion, plus the 2-branch storm contingency decision-tree fork.
+- **Formal Risk Review #1 (`#/rm/3`):** Two-line header (`FORMAL RISK REVIEW #1` / `Mission Baseline · First Risk Audit`), brighter 3×3 grid with `SCORE = L × I` corner label and `/9` badges, `1 to 3` / `1 to 9` wording (replacing `1–3` / `1–9` so dashes never read like minus signs next to `×` and `=`), and the scoring formula on its own dedicated line in both the board header and dialogue.
+
+### Risk Cards & Build 2 Refactor
+- **Post-commit Risk Card pop-up:** Removed the left-column Risk Card slot from Build 1 and Build 2 Trade-off screens so left-side art (`HAB A · WORKBENCH`, `ALGAE TANK · TEST CULTURE`) stays prominent and KAY's box + `COMMIT DESIGN` never clip. Committing a design or toggling Build 2's backup scrubber now opens a unified Risk Card pop-up (with a `VIEW RISK CARD` button kept beside `COMMIT DESIGN` for re-inspection).
+- **Unified Risk Card blueprint:** Every Risk Card (pop-up, `RISK CARDS` tab, and `NOTES` risk log) displays an explicit `RISK CARD` header label beside its status badge (`OPEN`, `REDUCED`, `CLOSED`, `WORSE`).
+- **No future spoilers on open Risk Cards:** Hidden `COMES DUE IN` and future mitigation spoilers on `OPEN` Risk Cards (due timing remains strictly internal in game data for future-build callback pop-ups). Removed future Build 11 blackout spoiler text from Build 2's single-string backup scrubber UI.
+- **Build 2 Optional Parallel Backup Scrubber:** Restructured header, dedicated `p = 0.10 → p² = 0.01` formula tag, and 3-button row (`BUY (−2 PARTS)`, `BUY (+2 SOLS)`, `SKIP (SINGLE-STRING)`) so all controls fit cleanly with zero clipping at `1180×820`.
+- **Budget save auto-migration:** `GH.state()` now detects stale v06 countdown `gh.budget` saves (e.g. `473.9 sols`) and auto-migrates them to `1 sol / 20 parts` (counting up from Sol 1).
+
+### Typography, Formulas, Units & Screen Fixes
+- **Typography & contrast:** Bumped regular dialogue from `21px` to `22px`; raised brightness and size floor across all secondary, helper, subtitle, mono, `THE QUESTION`, `THE CHECK`, Trade-off, code-step, and `FILED IN THE CODE` text.
+- **Clickable units:** Styled clickable units (`kPa`, `MPa`, `kg`, `sols`, etc.) in surrounding text color with only a thin underline (no colored pill/box highlight).
+- **Dedicated-line formulas:** Placed math and chemical formulas on dedicated lines with substitutions and prose explanations on lines below across Build 1 (`Why it split`, `Ballpark: the hatch`, `TOOLS.hoop`, `TOOLS.kt`), Road Mapping (`Risk Review #1`), and Build 2 (`Ballpark: a month of air`, `Field test`, `TOOLS.dalton`).
+- **Fermi screens (Build 1 & Build 2):** Full-width `BALLPARK · NO CALCULATOR` panel at top, enlarged prominent art on the left, compact bright numeric choice buttons on the right, and full-width `THE CHECK` below.
+- **Build 1 Airlock (`THE AIRLOCK: YOUR FIRST CODE`):** Moved `AIRLOCK INTERLOCK · RELAY PANEL` art to the top of the right column above the airlock diagram and KAY's dialogue box so nothing clips at `1180×820`.
+- **`TOOLS.hoop` (`CUT ALONG`):** Removed the horizontal dashed cut line from `END VIEW` so the dashed cut line shows only on `SIDE VIEW` (matching `CUT ACROSS`).
+- **`DESIGN REVIEW` headline:** Added an inline SVG icon and dedicated `DESIGN REVIEW` headline line above the step text on Design Review screens.
+- **Demo Mode:** Added `DEMO MODE` toggle beside `RESET (TEST)` in Tool Bench, unlocking all Legs/Builds/Recap immediately and docking a non-truncating `DEMO` toolbar (`SHOW ANSWER`, `PLUG THEM IN`, `RESET`) on active build, interlude, and recap screens.
+
+---
+
+## v07 (BUILD 0.7.0 · v07a & v07b) — Dec 18–19, 2026 (Live on `main`)
+
+- **Top bar & lamps:** Added Nostos mission patch top-left, 3 dark-panel annunciator lamps (`WARNING`, `CAUTION`, `MSG`), and larger Earth icon with live light delay.
+- **Six library drawers:** Added `RISK CARDS` as the 6th drawer and top nav tab.
+- **Time & Parts model:** Switched time counter to count up (`SOLS ELAPSED`, starting at Sol 1) and Parts counter to 20 parts starting inventory.
+- **Intro Rev 2 & TTS voice:** Updated Intro to Rev 2 script and regenerated 27 voice clips with sound-effect / stage-direction cues visible on screen for muted play but stripped from TTS speech.
+- **Road Mapping & Interlude:** Added Road Mapping (`#/rm/1..4`) and the younger-brother interlude (`#/yi/1..3`, featuring Ada indigo hologram and Poka-Yoke sideways-plug fix).
+- **Build 1 & Build 2 Rev 2 updates:** Added `b1_bootprint` teaser beat before Build 1 Got It Quiz; revised Build 2 (`Breathe`) with Rev 2 CO₂ specs, algae tank option, parallel backup scrubber, and Mystery Step 1 (`REPLAY_FLAG_TRUE`) on decrypt.

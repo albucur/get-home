@@ -26,8 +26,8 @@ await go('#/deck');let d=await p.evaluate(()=>GH_HOOKS.deck);ok('deck: six tabs'
 const tabs=await p.$$eval('.dtab',a=>a.map(x=>x.textContent));ok('deck: tab names',JSON.stringify(tabs)===JSON.stringify(['LEGS','THE CODE','BLUEPRINTS','ORIGIN STORIES','LOST MEMORIES','RISK CARDS']),tabs);
 ok('deck: no Demo anywhere',!/demo/i.test(await p.evaluate(()=>document.body.innerText)));await deckOnTop('deck');await spill('deck');
 await go('#/deck/hab');d=await p.evaluate(()=>GH_HOOKS.deck);
-const hab=await p.evaluate(()=>({mini:document.querySelectorAll('.chpage .mini').length,stories:[...document.querySelectorAll('.chpage .stile2')].map(a=>a.getAttribute('href')),lib:document.querySelectorAll('.libbar .drawer').length,builds:[...document.querySelectorAll('.chpage .mini.locked b')].map(b=>b.textContent)}));
-ok('chapter hab: only its stories (5)',hab.stories.length===5,hab.stories);ok('chapter hab: laws and blueprints of builds 1-2 only',hab.mini>=8&&hab.builds.every(t=>/build (1|2) /.test(t)),hab);
+const hab=await p.evaluate(()=>({silos:document.querySelectorAll('.silo').length,items:document.querySelectorAll('.silo[data-leg=hab] .sitem').length,lib:document.querySelectorAll('.libbar .drawer').length,stories:document.querySelectorAll('.chpage .stile2').length}));
+ok('deck pre-RM: 1 silo (Leg 1 only), 6 bottom drawers, no inline story tiles',hab.silos===1&&hab.items>=2&&hab.lib===6&&hab.stories===0,hab);
 ok('chapter hab: six wide library buttons',hab.lib===6);await spill('chapter hab');await shot('01-main-deck-hab.png');
 await go('#/deck/intro');ok('chapter intro: no stories listed',await p.evaluate(()=>!document.querySelector('.chpage .stile2')));
 /* 2 libraries */
