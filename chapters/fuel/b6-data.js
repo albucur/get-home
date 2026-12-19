@@ -116,6 +116,7 @@ window.GH_B6 = {
         badge: 'HIGHEST EV · LOGS OPEN RISK',
         risk: {
           id: 'r05b_winch_cable',
+          code: 'R-05', /* v13.5: visible Risk Card ID (storage key stays r05b_winch_cable) */
           title: 'Winch cable fatigue',
           status: 'OPEN',
           from: 'Build 6 · Option A (Crater Winch)',

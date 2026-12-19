@@ -1,3 +1,16 @@
+## v13.5 · BUILD 0.13.5 — Leg 3 Recap + Risk Card Pop-up Field Normalization (Dec 19, 2026)
+- **Leg 3 Recap (`#/recap/fuel`)** built to match the Leg 1 and Leg 2 Recaps, in `data/deck.js`, `assets/js/kit/notes.js`, `assets/js/kit/deck.js`:
+  - Pins all 5 Leg 3 notes from Builds 6, 7 and 8 (`b6_dad_smooth`, `b6_gotit`, `b7_gotit`, `b8_dad_ahead`, `b8_gotit`), with `{P}` replaced by the player name. The recap now files the manual Leg 3 notes the same way the Leg 2 Recap does.
+  - Avi's 3-paragraph Leg 3 recap: Find Water, Fuel Factory, Code the Rover Brain, the +6 parts recovery (22 → 28), and ready for Leg 4.
+  - Two quick tap checks (20px, 0.78 unselected opacity), scrambled so the right answers sit in positions 2 and 3, never position 1. Demo Mode `SHOW ANSWER` highlights the right option.
+  - Main Deck: `LEG 3 RECAP ▸` at the bottom of the Leg 3 silo unlocks after Build 8 (always jumpable in Demo Mode; before Build 8 the footer reads `LEG 3 RECAP · AFTER BUILD 8`). Once done, Leg 3 shows `LEG 3 COMPLETED`, the button reads `✓ LEG 3 RECAP · COMPLETED`, and `NEXT` moves to Leg 4. `GH.legDone('fuel')` now closes Leg 3 when Builds 6–8 and the recap are done. The finished recap is linked from the Notes board.
+- **Risk Card pop-up normalization (`GH.openRiskPopup` / `riskCardHTML`, `assets/js/core/app.js`):** badge reads `r.state || r.status || 'OPEN'`, ID reads `r.id || r.code`, explanation reads `r.detail || r.body || r.why`. The pop-up header now shows the card number (`RISK CARD · R-05`, `R-06`, `R-07`). OPEN cards still never show `COMES DUE IN` or future mitigation. `GH.addRisk` accepts `code` as the id and `status` as the state.
+  - Build 6 Option A risk gets `code: 'R-05'` as its visible label; its storage key stays `r05b_winch_cable`.
+  - Build 8 R-07 pop-up now shows its explanation (stored as `body`) and ID (stored as `code`), which were blank before.
+  - Build 7 Option B: removed the future-mitigation sentence “Reducible with Hermes ceramic cell spares if available.” from the OPEN R-06 explanation.
+  - Build 7 now logs OPEN R-06 to the Risk Cards board when Option B is committed (Options A/C log no risk and clear an earlier R-06). Build 8 now logs R-07 (CLOSED or OPEN) to the board when the radio protocol is committed.
+- **Tests:** new `tests/m25_leg3recap.spec.js`; version checks in m4 and m14–m24 updated to 0.13.5. All 25 suites (`m1`–`m25`): **1,516 PASS, 0 FAIL**. Staging only, not published.
+
 ## v13.0 · BUILD 0.13.0 — Build 8: Code the Rover Brain (Dec 19, 2026)
 - **Canon Alignment (Full Game Script Rev 2, pp. 48–51):** Implemented Build 8 (`#/b8/1`..`#/b8/7`, Sol 72 Morning, Leg 3 third build):
   - **Stage 1 (`#/b8/1`):** Rover docking bay opening with Ada’s indigo waveform & reused archived adult KAY portraits (`assets/art/ada/`, indigo `#818cf8` accent), Ada Lovelace 1843 origin beat, disco / “Yo Hockey Warmup” track four joke, `[DAD MEMORY]` (“Stay ahead of the airplane, Avi”), and scrambled M11 gear picker.

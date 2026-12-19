@@ -590,6 +590,10 @@
           st.committed = true;
           st.partsDelta = -4;
           saveSt(st);
+          /* v13.5: log the real OPEN risk R-06 (Option B) to the Risk Cards board; Options A/C log no risk and clear a previous R-06 */
+          { const cOpt = S4.options.find(o => o.id === st.plan);
+            if (cOpt && cOpt.id === 'B' && cOpt.risk) { if (GH.addRisk) GH.addRisk(cOpt.risk); }
+            else if (GH.removeRisk) { GH.removeRisk('R-06'); } }
           if (window.GH_AUDIO) { GH_AUDIO.sfx('ok'); setTimeout(() => GH_AUDIO.sfx('alarm', { vol: 0.4 }), 260); }
           showCommitted(true);
         };
@@ -607,6 +611,10 @@
           st.committed = true;
           st.partsDelta = -4;
           saveSt(st);
+          /* v13.5: log the real OPEN risk R-06 (Option B) to the Risk Cards board; Options A/C log no risk and clear a previous R-06 */
+          { const cOpt = S4.options.find(o => o.id === st.plan);
+            if (cOpt && cOpt.id === 'B' && cOpt.risk) { if (GH.addRisk) GH.addRisk(cOpt.risk); }
+            else if (GH.removeRisk) { GH.removeRisk('R-06'); } }
           showCommitted(true);
         };
         hook.A.answer = 'Option A (+2 sols, clean), Option B (MOXIE, OPEN Risk R-06), or Option C (Kestrel dedicated OXIDIZER share)';

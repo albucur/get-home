@@ -957,6 +957,8 @@
           st.committed = true;
           st.partsDelta = 6;
           saveSt(st);
+          /* v13.5: log Risk Card R-07 (CLOSED with Option A, OPEN with Option B) to the Risk Cards board */
+          { const cOpt = S5.options.find(o => o.id === st.plan); if (cOpt && cOpt.risk && GH.addRisk) GH.addRisk(cOpt.risk); }
           playSfx('ok');
           showCommitted(true);
         };
@@ -982,6 +984,8 @@
           st.committed = true;
           st.partsDelta = 6;
           saveSt(st);
+          /* v13.5: log Risk Card R-07 (CLOSED with Option A, OPEN with Option B) to the Risk Cards board */
+          { const cOpt = S5.options.find(o => o.id === st.plan); if (cOpt && cOpt.risk && GH.addRisk) GH.addRisk(cOpt.risk); }
           renderChk();
           showCommitted(true);
         };

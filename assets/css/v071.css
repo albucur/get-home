@@ -314,3 +314,6 @@ button.unit:hover,button.unit:focus-visible,#sc-tool .hoop-units button.unit:hov
 .opt.dim{opacity:.78}
 .rcopt:disabled:not(.yes){opacity:.78}
 .pk-it.wrong{opacity:.78}
+
+/* v13.5: Risk Card pop-up ID label */
+.rcard-id{font-weight:800;letter-spacing:.1em;color:#ffd58a;margin-left:4px}

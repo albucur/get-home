@@ -112,7 +112,7 @@ window.GH_B7 = {
           title: 'Hot catalyst wear (MOXIE)',
           status: 'OPEN',
           cause: 'Build 7 · Option B — Running the MOXIE solid-oxide CO₂ splitter continuously at 800 °C to close the rocket oxygen margin.',
-          detail: 'Thermal cycling gradually wears the ceramic solid-oxide cells. Reducible with Hermes ceramic cell spares if available.'
+          detail: 'Thermal cycling gradually wears the ceramic solid-oxide cells.'
         }
       },
       {

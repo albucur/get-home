@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.13.0 \u00b7 v13.0';
+ const VERSION='BUILD 0.13.5 \u00b7 v13.5';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -115,20 +115,23 @@ window.GH=(function(){
   setTimeout(()=>{if(fx.parentNode)fx.remove()},1300);
  }
  function risks(){try{return JSON.parse(localStorage.getItem('gh.risks')||'[]')}catch(e){return []}}
- function addRisk(card){if(!card||!card.id)return;const list=risks().filter(x=>x.id!==card.id);list.push(Object.assign({state:'OPEN'},card));try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
+ function addRisk(card){if(!card||!(card.id||card.code))return;if(!card.id)card=Object.assign({},card,{id:card.code});if(!card.state&&card.status)card=Object.assign({},card,{state:card.status});const list=risks().filter(x=>x.id!==card.id);list.push(Object.assign({state:'OPEN'},card));try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
  function removeRisk(id){if(!id)return risks();const list=risks().filter(x=>x.id!==id);try{localStorage.setItem('gh.risks',JSON.stringify(list))}catch(e){}hooks.risks=list;return list}
- function riskCardHTML(r,extra){if(!r)return '';const st=String(r.state||'OPEN').toUpperCase(),cls=st.toLowerCase(),isOpen=(st==='OPEN'||st==='WORSE');
+ /* v13.5: normalize Risk Card fields across builds: badge r.state||r.status, id r.id||r.code, explanation r.detail||r.body||r.why */
+ function riskLabel(r){const a=String(r.id||''),b=String(r.code||'');return (/^R-\d/.test(a)?a:(/^R-\d/.test(b)?b:(a||b)))} /* show the R-xx card number, not an internal storage key */
+ function normRisk(r){return Object.assign({},r,{rid:riskLabel(r),id:r.id||r.code||'',state:String(r.state||r.status||'OPEN').toUpperCase(),detail:r.detail||r.body||r.why||''})}
+ function riskCardHTML(r,extra){if(!r)return '';r=normRisk(r);const st=r.state,cls=st.toLowerCase(),isOpen=(st==='OPEN'||st==='WORSE');
   const meta=[];
   /* v07.1: NEVER show COMES DUE IN or future mitigation spoilers on OPEN cards; r.due stays internal for callback pop-ups. */
   if(!isOpen&&r.mitigation)meta.push('<div><b>STATUS</b> '+units(esc(nm(r.mitigation)))+'</div>');
   if(r.cost)meta.push('<div><b>COST</b> '+units(esc(nm(r.cost)))+'</div>');
-  return '<div class="rcard '+cls+(extra?' '+extra:'')+'" data-risk="'+esc(r.id)+'"><div class="rcard-hd"><span class="rcard-lbl">RISK CARD</span><span class="rstate">'+esc(st)+'</span></div><h4>'+esc(nm(r.title||''))+'</h4><p>'+units(esc(nm(r.detail||'')))+'</p>'+(meta.length?'<div class="rmeta">'+meta.join('')+'</div>':'')+'</div>';}
+  return '<div class="rcard '+cls+(extra?' '+extra:'')+'" data-risk="'+esc(r.id)+'"><div class="rcard-hd"><span class="rcard-lbl">RISK CARD'+(extra==='popup'&&r.rid?' <span class="rcard-id">\u00b7 '+esc(r.rid)+'</span>':'')+'</span><span class="rstate">'+esc(st)+'</span></div><h4>'+esc(nm(r.title||''))+'</h4><p>'+units(esc(nm(r.detail)))+'</p>'+(meta.length?'<div class="rmeta">'+meta.join('')+'</div>':'')+'</div>';}
  function openRiskPopup(r,opts){if(!r||!window.GH||!GH.dialog)return null;opts=opts||{};
-  const st=String(r.state||'OPEN').toUpperCase();
+  const st=String(r.state||r.status||'OPEN').toUpperCase();
   const D=GH.dialog({id:'risk-popup',kicker:'LOGGED TO RISK CARDS',title:opts.title||(st==='REDUCED'||st==='CLOSED'?'Risk updated':'Risk logged on the board'),
    html:riskCardHTML(r,'popup'),
    buttons:[{label:'GOT IT',pri:true}]});
-  hook('riskPopup',{id:r.id,state:st,open:true});return D;}
+  hook('riskPopup',{id:r.id||r.code||'',state:st,open:true});return D;}
  function frame(o){
   const f=el('<div class="scr gh" data-screen="'+esc(o.id||'')+'">'+
    '<div class="top"><img class="top-patch" src="assets/art/title/patch.png" alt="Mission patch"><div class="tblk"><div class="gh-stencil kick">'+esc(o.kicker||'NOSTOS HAB CONTROL')+'</div><div class="ttl">'+esc(o.title||'')+'</div></div><div class="grow"></div>'+

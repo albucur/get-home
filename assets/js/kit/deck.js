@@ -21,7 +21,7 @@
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
  GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))); /* played through, not the vault's demo defaults */
- GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
+ GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
  GH.nextLeg=()=>GH_DECK.chapters.find(c=>!GH.legDone(c));
@@ -40,7 +40,7 @@
  function storyTile(k){const s=GH_STORIES[k];return '<a class="stile2" href="#/story/'+k+'"><img src="'+s.panels[0].img+'" alt=""><span><b>'+E(s.title)+'</b><small>'+E(s.era)+(GH.isSeen('story:'+k)?' \u00b7 READ':'')+'</small></span></a>'}
  function wire(root){root.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const c=PW_SC.find(x=>x.id===b.dataset.card);if(c&&c.kind==='draw')location.hash='#/draw/'+c.draw;else GH.openCard(b.dataset.card)})}
 
- /* v07.1 Stage 1: completion of Road Mapping and Yohan's Interlude (stored in gh.rmyi), Demo Mode (gh.demo) */
+ /* v07.1 Stage 1: completion of Road Mapping and Yo's Interlude (stored in gh.rmyi), Demo Mode (gh.demo) */
  GH.rmDone=()=>{const r=LS('gh.rmyi',{}).rm||{};return !!(r.done||r.hb5)};
  GH.yiDone=()=>{const y=LS('gh.rmyi',{}).yi||{};return !!(y.done||(y.pokaStep||0)>=3)};
  GH.demoOn=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
@@ -127,11 +127,17 @@
      if(it.k==='BUILD 8')return mkF(b8,b8Open,isN8,'#/b8/1','b8','8','BUILD 8');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
-    return '<section class="silo'+(b6Open?'':' soon')+(isNF?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isNF?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+    /* v13.5: Leg 3 Recap (#/recap/fuel) closes Leg 3 once Builds 6, 7 and 8 are done (Demo Mode shows it any time) */
+    const l3ready=b6&&b7&&b8,l3done=GH.legDone('fuel'),l3show=l3ready||demo,l3recapNext=l3ready&&!l3done;
+    const l3foot=l3show?'<a class="b silo-recap'+(l3done?' donebtn':l3recapNext?' pri':'')+'" href="#/recap/fuel" data-recap="fuel">'+(l3done?'\u2713 ':'')+'LEG 3 RECAP'+(l3done?' \u00b7 COMPLETED':' \u25b8')+'</a>'
+     :'<span class="silo-recap wait">'+(b7?'LEG 3 RECAP \u00b7 AFTER BUILD 8':(b6?'BUILD 7 READY \u00b7 FUEL FACTORY':'LEG 3 \u00b7 IN PROGRESS'))+'</span>';
+    return '<section class="silo'+(b6Open?'':' soon')+(l3done?' done':'')+(isNF||l3recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l3done?'<span class="bdone" data-legdone="fuel"><span class="bigchk">\u2713</span>LEG 3 COMPLETED</span>':(isNF||l3recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+
+     '<div class="silo-items chplay">'+fItems+'</div>'+
+     '<div class="silo-foot">'+l3foot+'</div></section>';
      '<div class="silo-items chplay">'+fItems+'</div>'+
      '<div class="silo-foot"><span class="silo-recap wait">'+(b8?'LEG 3 BUILDS COMPLETE · LEG 4 NEXT':(b7?'BUILD 8 READY · CODE THE ROVER BRAIN':(b6?'BUILD 7 READY · FUEL FACTORY':'LEG 3 · IN PROGRESS')))+'</span></div></section>';
    }
-   const isN=i===1&&l2done;
+   const isN=c.id==='ascent'&&GH.legDone('fuel'); /* v13.5: Leg 4 is NEXT once Leg 3 is completed */
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
     '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+
     '<div class="silo-foot"><span class="silo-recap wait">NOT BUILT YET</span></div></section>'}).join('');

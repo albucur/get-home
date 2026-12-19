@@ -215,3 +215,17 @@
   - Try tapping two crates on the `#/b8/4` Mars map (or `SWAP B ↔ C`) after `GREEDY NEAREST-NEIGHBOR` and watching the orange X untangle into the `28% GREEN` loop.
   - Check Ada’s indigo styling (`#818cf8`) vs KAY’s cyan (`#7ee8ff`) and listen to Ada’s voice lines on `#/b8/1`.
 - **Final fixes (Dec 19, 2026):** R-07 `status`→`state`; Stage 7 holos open via `PW_SCX.mathTool`; m4/m15 version regex fixed to 0.13.0; m1 sweep clicks visible `.kbtn` for the checksum holo; judgment call: `b8_gotit` note shortened to ≤130 chars (Got It answer unchanged). Known gap for discussion: R-07 pop-up shows the CLOSED/OPEN badge and title but its explanation text is stored as `body` (popup reads `detail`) and its id as `code` (popup reads `id`), so the explanation line is blank. All 24 suites: **1,452 PASS, 0 FAIL**. Staging only, not published.
+
+
+### Leg 3 Recap + Risk Card Pop-up Fix (`BUILD 0.13.5 · v13.5`) — Dec 19, 2026 (staging only, not published)
+- **Built:** Leg 3 Recap `#/recap/fuel` (all 5 pinned Leg 3 notes with `{P}` replaced, Avi's 3-paragraph recap, two scrambled quick checks with right answers in positions 2 and 3, 20px / 0.78 options, Demo Mode `SHOW ANSWER`), the Main Deck `LEG 3 RECAP ▸` button (unlocks after Build 8, jumpable in Demo Mode), Leg 3 `COMPLETED`, `✓ LEG 3 RECAP · COMPLETED`, and `NEXT` on Leg 4. Risk Card pop-ups now read `state`/`status`, `id`/`code` and `detail`/`body`/`why`, and show the card number in the header.
+- **Risk board wiring:** Build 7 Option B logs OPEN R-06 and Build 8 logs R-07 to the Risk Cards board. Before this, neither build called `GH.addRisk`. Build 7 Options A and C log no risk and clear an earlier R-06.
+- **Decisions / assumptions logged for Gerry:**
+  1. **R-05 label:** Build 6's winch risk is stored under the internal key `r05b_winch_cable`. I added `code: 'R-05'` so the pop-up shows R-05, and kept the storage key so the existing removal logic still works.
+  2. **R-06 future-spoiler trim (as instructed):** removed “Reducible with Hermes ceramic cell spares if available.” from the OPEN R-06 explanation.
+  3. **Leg 3 recap wording:** the script has no Leg 3 Recap text, so Avi's 3 paragraphs and the two quick checks (winch cable tension; mod-10 checksum) were written to match the Leg 1 and Leg 2 recap style.
+  4. **Footer before Build 8:** reads `LEG 3 RECAP · AFTER BUILD 8` (Build 7 done) instead of the old `BUILD 8 READY · CODE THE ROVER BRAIN`.
+  5. Build 7 Options A and C pop-ups show the IDs `R-06-NONE` and `R-06-KESTREL`, although neither logs a real risk. Left unchanged; flag for discussion.
+- **Set aside:** none.
+- **Playtest for Gerry (iPad landscape):** finish Build 8, open `LEG 3 RECAP ▸` on the Leg 3 silo, try a wrong answer then the right one on both checks, and confirm Leg 3 COMPLETED and Leg 4 NEXT. Commit Build 6 Option A, Build 7 Option B and Build 8 Options A/B and check each Risk Card pop-up (header, badge, ID, explanation, no spoiler), then check the RISK CARDS drawer for R-06 and R-07.
+- **Test results:** all 25 Playwright suites (`m1`–`m25`) at 1180×820: **1,516 PASS, 0 FAIL** (`m25_leg3recap`: 64 PASS, 0 FAIL).

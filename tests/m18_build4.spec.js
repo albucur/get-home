@@ -67,7 +67,7 @@ try {
 
   /* 0. Version badge */
   const ver = await p.evaluate(() => (document.querySelector('.ver') || {}).textContent?.trim() || '');
-  ok('version is BUILD 0.13.0 · v13.0', ver === 'BUILD 0.13.0 · v13.0', ver);
+  ok('version is BUILD 0.13.5 · v13.5', ver === 'BUILD 0.13.5 · v13.5', ver);
 
   /* 1. Main Deck unlocks Build 4 when Build 3 is done (and in Demo Mode) */
   await p.evaluate(() => {
