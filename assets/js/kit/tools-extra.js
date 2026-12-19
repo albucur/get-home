@@ -440,4 +440,69 @@
     ih2.addEventListener('input',()=>{h2=+ih2.value;draw()});
     d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{top=b.dataset.t;draw()});
     d._set=v=>{h2=Number(v)||24;top='top';draw()};d._get=()=>({co2,h2,top});draw()}};
+
+  /* v13.0 · BUILD 8 HOLO POP-UPS: route (A* / BFS / DFS) & checksum (Mod-10 Radio Integrity) */
+  TOOLS.route={title:'route search: Stack vs Queue vs A*',label:'ROUTE SEARCH HOLO',
+   def:'f(n) = g(n) + w\,h(n)',
+   cue:'Switch between LIFO Stack, FIFO Queue, Dijkstra, and A* (or slide heuristic weight w) to watch checked squares and sand hits change live.',
+   line:'Swapping one frontier rule inside find_path(start, goal) changes everything: A* at w = 1.0 cuts checked squares by 76% with zero sand pits, while an overestimating w = 5.0 panics into soft sand.',
+   build(T,d,h){let st='astar',w=1.0;
+    const M={
+     dfs:{chk:106,cost:168,sand:7,bar:90,col:'#ff9468',note:'Dives down dead-end canyon & backtracks'},
+     bfs:{chk:118,cost:34,sand:3,bar:100,col:'#7ee8ff',note:'Even ripple, ignores soft sand (cost 8)'},
+     dijkstra:{chk:136,cost:17,sand:0,bar:100,col:'#a5b4fc',note:'Skirts sand cleanly, checks 136 squares'},
+     astar1:{chk:28,cost:17,sand:0,bar:24,col:'#48e09b',note:'Cuts checked squares 76% · 0 sand pits!'},
+     astar5:{chk:16,cost:34,sand:3,bar:14,col:'#ff6b62',note:'Overestimated w panics straight into sand!'}
+    };
+    const svg='<svg class="rsv" viewBox="0 0 320 116" aria-label="Search strategy checked squares and sand trap comparison"><rect x="4" y="4" width="312" height="108" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<text x="16" y="24" fill="#c7d2fe" font-size="11" font-weight="800" font-family="monospace">SQUARES CHECKED (16×12 MARS GRID)</text>'+
+     '<rect x="16" y="32" width="288" height="18" rx="4" fill="#0c1d36" stroke="#2c537a"/>'+
+     '<rect class="rbar" x="16" y="32" width="70" height="18" rx="4" fill="#48e09b"/>'+
+     '<text class="rchk" x="298" y="45" text-anchor="end" fill="#ffffff" font-size="11" font-weight="900" font-family="monospace"></text>'+
+     '<text class="rmet" x="16" y="74" fill="#ffe09c" font-size="12" font-weight="800" font-family="monospace"></text>'+
+     '<text class="rnote" x="16" y="96" fill="#dbeafe" font-size="11" font-weight="700" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<div class="krow"><button type="button" class="kbtn" data-s="dfs">LIFO DFS</button><button type="button" class="kbtn" data-s="bfs">FIFO BFS</button><button type="button" class="kbtn" data-s="dijkstra">DIJKSTRA</button><button type="button" class="kbtn" data-s="astar">A*</button></div>'+
+     '<label class="sl">A* Heuristic Weight w <input type="range" class="iw" min="1" max="5" step="1" value="1" aria-label="A star heuristic weight 1 to 5"></label>');
+    const s=d.querySelector('.rsv'),iw=d.querySelector('.iw');
+    function draw(){
+     const key=st==='astar'?(w>=4?'astar5':'astar1'):st;
+     const m=M[key];
+     s.querySelector('.rbar').setAttribute('width',String(Math.round((m.bar/100)*288)));
+     s.querySelector('.rbar').setAttribute('fill',m.col);
+     s.querySelector('.rchk').textContent=m.chk+' squares';
+     s.querySelector('.rmet').textContent='TERRAIN COST: '+m.cost+'   ·   SAND PITS HIT: '+m.sand;
+     s.querySelector('.rnote').textContent=m.note;
+     d.querySelector('.val').innerHTML='<b>'+st.toUpperCase()+(st==='astar'?' (w='+w.toFixed(1)+')':'')+'</b> · '+m.chk+' sq, '+m.sand+' sand<div class="vtail"><b>'+(m.sand===0&&m.chk<=35?'Optimal A* route':'Compare checked sq & sand')+'</b></div>';
+     iw.value=String(w);d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===st))}
+    iw.addEventListener('input',()=>{w=+iw.value;st='astar';draw()});
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{st=b.dataset.s;draw()});
+    d._set=v=>{st=String(v||'astar');w=1;draw()};d._get=()=>({st,w});draw()}};
+
+  TOOLS.checksum={title:'mod-10 waypoint checksum',label:'CHECKSUM HOLO',
+   def:'\text{checksum} = (d_1+d_2+d_3+d_4) \bmod 10',
+   cue:'Toggle ridge static (X = 48 → X = 98) and watch Ada’s mod-10 digit sum catch the corrupted cliff coordinate.',
+   line:'Adding the digits of X = 48, Y = 12 gives 15 → checksum 5. When static flips 48 to 98, Ada sums 9+8+1+2 = 20 → 0 ≠ 5, rejects the packet, and requests a resend.',
+   build(T,d,h){let stat=false;
+    const svg='<svg class="csv" viewBox="0 0 320 116" aria-label="Mod-10 checksum packet verification diagram"><rect x="4" y="4" width="312" height="108" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<rect x="14" y="18" width="132" height="44" rx="6" fill="#10294a" stroke="#7ee8ff" stroke-width="2"/>'+
+     '<text x="80" y="36" text-anchor="middle" fill="#7ee8ff" font-size="10" font-weight="800" font-family="monospace">SENT PACKET</text>'+
+     '<text x="80" y="53" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900" font-family="monospace">48, 12 · CHK 5</text>'+
+     '<rect class="crx" x="174" y="18" width="132" height="44" rx="6" fill="#10294a" stroke="#48e09b" stroke-width="2"/>'+
+     '<text x="240" y="36" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="800" font-family="monospace">ADA RECEIVED</text>'+
+     '<text class="crxt" x="240" y="53" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900" font-family="monospace"></text>'+
+     '<text class="cver" x="160" y="92" text-anchor="middle" fill="#48e09b" font-size="11" font-weight="900" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<div class="krow"><button type="button" class="kbtn" data-m="clean">CLEAN PACKET (48, 12)</button><button type="button" class="kbtn" data-m="static">INJECT STATIC (98, 12)</button></div>');
+    const s=d.querySelector('.csv');
+    function draw(){
+     const rx=stat?'98, 12 · SUM 20→0':'48, 12 · SUM 15→5';
+     s.querySelector('.crxt').textContent=rx;
+     s.querySelector('.crx').setAttribute('stroke',stat?'#ff6b62':'#48e09b');
+     s.querySelector('.cver').setAttribute('fill',stat?'#ff948d':'#7bffbe');
+     s.querySelector('.cver').textContent=stat?'0 ≠ 5 · PACKET REJECTED · RESEND REQUESTED':'5 = 5 · CHECKSUM VERIFIED · SAFE TO DRIVE';
+     d.querySelector('.val').innerHTML='<b>'+(stat?'9+8+1+2 = 20 → 0 ≠ 5':'4+8+1+2 = 15 → 5 = 5')+'</b><div class="vtail"><b>'+(stat?'Static caught before cliff!':'Verified waypoint')+'</b></div>';
+     d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.m===(stat?'static':'clean')))}
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{stat=b.dataset.m==='static';draw()});
+    d._set=v=>{stat=v==='static';draw()};d._get=()=>({stat});draw()}};
 })();

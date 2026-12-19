@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7'];
+ const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7','b8'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -39,6 +39,9 @@
   if(f==='b4'){
    document.querySelectorAll('[data-pid="mylar_probe"],.b4-qopt[data-qk="right"],.b4-qopt[data-mk="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
+  if(f==='b8'){
+   document.querySelectorAll('[data-pid="core"],[data-oid="right"],[data-plan="A"],[data-st="astar"],#b8swapbc').forEach(b=>{b.classList.add('demo-ans');n++});
+   return n}
   if(f==='b6'){
    document.querySelectorAll('[data-pick="winchkit"],[data-q="right"],[data-opt="right"],[data-plan="A"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
@@ -71,6 +74,7 @@
   if(f==='b4'&&h.b4){const A=h.b4.do||{};if(A.plug)A.plug();return}
   if(f==='b6'&&h.b6){const A=h.b6.A||{};if(A.plug)A.plug();return}
  if(f==='b7'&&h.b7){const A=h.b7.A||{};if(A.plug)A.plug();return}
+ if(f==='b8'&&h.b8){const A=h.b8.A||{};if(A.plug)A.plug();return}
   if(f==='hm'&&h.hm){const A=h.hm.A||{},S=h.hm.stage;
    if(S==='scene'&&A.hoodieOff)A.hoodieOff();
    if(S==='knapsack'&&A.plug)A.plug();

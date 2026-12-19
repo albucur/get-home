@@ -218,3 +218,28 @@
     limits: 'Requires DC current above ~1.23 V (practically ~1.8 V with overpotential) and a conductive electrolyte.', bonus: ''
   });
 })();
+
+/* v13.0 · BUILD 8: CODE THE ROVER BRAIN — Code Law #15 (Route Search Function & Checksum Integrity) */
+(function(){
+  PW_SC_BUILDS[8] = 'BUILD 8 · CODE THE ROVER BRAIN';
+  if (PW_SC_ORDER.indexOf(8) < 0) {
+    const i7 = PW_SC_ORDER.indexOf(7);
+    PW_SC_ORDER.splice(i7 >= 0 ? i7 + 1 : PW_SC_ORDER.length, 0, 8);
+  }
+  PW_SC_KAY['8.1'] = 'Good search heuristics save steps, untangling multi-stop loops saves energy, and checksums catch corrupted data before hardware obeys a lie.';
+  PW_SC.push({
+    id: 'c15_route', ch: 8, sub: 1, b: 'BUILD 8 · CODE THE ROVER BRAIN', topic: 'Logic', kind: 'law', tools: ['route', 'checksum'],
+    title: 'Route Search Function & Checksum Integrity',
+    plain: 'A modular find_path(start, goal) function swaps only its frontier rule: LIFO Stack (DFS) dives deep, FIFO Queue (BFS) ripples evenly, Dijkstra tracks terrain cost, and A* adds an admissible distance heuristic to cut checked squares by over 70% while skirting soft sand. Uncrossing a multi-stop loop saves battery, and a mod-10 digit-sum checksum rejects corrupted radio waypoints before the rover moves.',
+    eq: '\\S{f}{f(n)} = \\S{g}{g(n)} + \\S{h}{h(n)}\qquad \\S{c}{\text{checksum}} = \left(\\sum d_i\right) \bmod 10', eqFull: null,
+    sym: [
+      ['f', 'f(n)', 'total estimated priority score for candidate square n', 'cost'],
+      ['g', 'g(n)', 'terrain cost paid so far (dust 1, gravel 3, soft sand 8)', 'cost'],
+      ['h', 'h(n)', 'heuristic distance remaining to goal square', 'squares'],
+      ['c', 'checksum', 'last digit (mod 10) of waypoint digit sum for radio integrity', '0 to 9']
+    ],
+    ex: 'On Ada’s 16×12 Mars grid, BFS checks 118 squares and crosses soft sand; A* (w = 1.0) checks 28 squares (−76%) with zero sand traps. Waypoint 48, 12 sums 4+8+1+2 = 15 → checksum 5; static-flipped 98, 12 sums 20 → 0 ≠ 5 and is rejected.',
+    who: 'Ada Lovelace (1843 algorithm); Edsger Dijkstra (1959); Hart, Nilsson & Raphael (A*, 1968)', when: '1843; 1959; 1968',
+    limits: 'An overestimating heuristic (w > 1) can panic into high-cost terrain; a simple mod-10 checksum detects single-digit errors so you can resend, rather than correcting them automatically.', bonus: ''
+  });
+})();

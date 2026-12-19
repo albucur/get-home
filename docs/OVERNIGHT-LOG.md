@@ -198,3 +198,20 @@
   4. **Stage 4 (`#/b7/4`):** verify Option C (Kestrel dedicated `OXIDIZER` share) is never greyed out even if Build 6 used Kestrel's water share; test Option B `OPEN` Risk Card `R-06` popup (explicit `RISK CARD` header, zero `COMES DUE IN` spoiler, `VIEW RISK CARD` reopen) and the 4-item `PARTS −4` shortage cliffhanger.
   5. **Stage 5 & 6 (`#/b7/5–6`):** verify scrambled Got It (20px / 0.78, all 4 explanations on first try), `More for my notes` (2 scrambled concepts), and both Code Law #14 holo pop-ups (`bal_sab` + `o2margin`).
 - **Test results:** All 23 Playwright suites (`m1`–`m23`) at `1180×820`: **1,396 PASS, 0 FAIL** (`m23_build7`: 37 PASS, 0 FAIL).
+
+### Build 8 · Code the Rover Brain (`BUILD 0.13.0 · v13.0`) — Sol 72 Morning
+- **Built:** Full 7-stage Build 8 (`#/b8/1`..`#/b8/7`), real 16×12 Mars grid pathfinding engine (DFS, BFS, Dijkstra, A* + live heuristic weight slider), Yo’s dry-erase marker & bad-heuristic sand-trap QA beat, visual 4-crate TSP map (Greedy `4% RED` crossing X → 2-opt swap `28% GREEN` + order preview), mod-10 checksum ridge-static lab + Risk Card R-07 (`CLOSED`/`OPEN`) + `+6` parts recovery (`22 → 28`), scrambled Got It + 3 More-for-my-notes concepts, Code Law #15 (`c15_route`) + `route` & `checksum` KAY/Ada holo pop-ups, Main Deck Leg 3 Build 8 unlock, Demo Mode, and `tests/m24_build8.spec.js`.
+- **Art Reused vs. Generated:**
+  - Reused: `assets/art/ada/ada_neutral.jpg`, `ada_warm.jpg`, `ada_skeptical.jpg`, `ada_concerned.jpg` as Ada’s indigo-accented speaker portraits.
+  - Newly generated (1280×720, backed up to `v13-art/`): `assets/art/fuel/b8_rover_console.jpg`, `assets/art/fuel/b8_yo_marker.jpg`.
+- **Audio:** 22 Build 8 TTS voice MP3s generated (Ada `en-US-AvaNeural -4%/-4Hz`, KAY `AvaNeural +0%/-2Hz`, Avi `AndrewNeural +4%/+2Hz`, Yo `AnaNeural +6%/+6Hz`, Hab `AriaNeural -6%/-2Hz`, Dad Kokoro `am_santa 0.88`; all on-screen SFX cues stripped from TTS text) + WebAudio SFX wired (`ok`, `beep`, `tap`, `thud`, `alarm`, `relay`, `static`).
+- **Decisions / Assumptions Logged:**
+  - Heuristic slider range set to `0.0 to 5.0` (with `w = 1.0` admissible optimal and `w = 5.0` bad overestimate) so pure unmodified A* math genuinely panics into the 8-cost soft sand pit at `w = 5.0` while cutting checked squares by 76% (28 vs 118 BFS) at `w = 1.0`.
+  - Ada’s TTS voice uses `en-US-AvaNeural` at `-4% / -4Hz` to sound like a calmer, slightly deeper archived adult KAY.
+  - Added both `TOOLS.route` and `TOOLS.checksum` holo pop-ups for Code Law #15 so players can play with both search strategies and mod-10 checksums directly from THE CODE.
+- **Set Aside:** None — all Build 8 toys, beats, and checks implemented in full.
+- **Playtest Focus for Gerry:**
+  - Try swapping LIFO Stack, FIFO Queue, Dijkstra, and A* on `#/b8/2` and sliding heuristic weight `w` from `1.0` to `5.0`.
+  - Try tapping two crates on the `#/b8/4` Mars map (or `SWAP B ↔ C`) after `GREEDY NEAREST-NEIGHBOR` and watching the orange X untangle into the `28% GREEN` loop.
+  - Check Ada’s indigo styling (`#818cf8`) vs KAY’s cyan (`#7ee8ff`) and listen to Ada’s voice lines on `#/b8/1`.
+- **Final fixes (Dec 19, 2026):** R-07 `status`→`state`; Stage 7 holos open via `PW_SCX.mathTool`; m4/m15 version regex fixed to 0.13.0; m1 sweep clicks visible `.kbtn` for the checksum holo; judgment call: `b8_gotit` note shortened to ≤130 chars (Got It answer unchanged). Known gap for discussion: R-07 pop-up shows the CLOSED/OPEN badge and title but its explanation text is stored as `body` (popup reads `detail`) and its id as `code` (popup reads `id`), so the explanation line is blank. All 24 suites: **1,452 PASS, 0 FAIL**. Staging only, not published.

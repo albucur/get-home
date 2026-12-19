@@ -20,7 +20,7 @@
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
- GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)))); /* played through, not the vault's demo defaults */
+ GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))); /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
@@ -111,9 +111,9 @@
      '<div class="silo-foot">'+l2foot+'</div></section>';
    }
    if(c.id==='fuel'){
-    const b6=GH.buildDone(6),b7=GH.buildDone(7);
-    const b6Open=l2done||demo,b7Open=b6||demo;
-    const isN6=b6Open&&!b6,isN7=b6&&!b7,isNF=isN6||isN7;
+    const b6=GH.buildDone(6),b7=GH.buildDone(7),b8=GH.buildDone(8);
+    const b6Open=l2done||demo,b7Open=b6||demo,b8Open=b7||demo;
+    const isN6=b6Open&&!b6,isN7=b6&&!b7,isN8=b7&&!b8,isNF=isN6||isN7||isN8;
     const fItems=(c.items||[]).map(it=>{
      const mkF=(done,open,nxt,href,item,bld,k)=>{
       if(open){
@@ -124,11 +124,12 @@
      };
      if(it.k==='BUILD 6')return mkF(b6,b6Open,isN6,'#/b6/1','b6','6','BUILD 6');
      if(it.k==='BUILD 7')return mkF(b7,b7Open,isN7,'#/b7/1','b7','7','BUILD 7');
+     if(it.k==='BUILD 8')return mkF(b8,b8Open,isN8,'#/b8/1','b8','8','BUILD 8');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
     return '<section class="silo'+(b6Open?'':' soon')+(isNF?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isNF?'<span class="nextchip">NEXT</span>':'')+'</header>'+
      '<div class="silo-items chplay">'+fItems+'</div>'+
-     '<div class="silo-foot"><span class="silo-recap wait">'+(b7?'BUILD 8 NEXT · COMING SOON':(b6?'BUILD 7 READY · FUEL FACTORY':'LEG 3 · IN PROGRESS'))+'</span></div></section>';
+     '<div class="silo-foot"><span class="silo-recap wait">'+(b8?'LEG 3 BUILDS COMPLETE · LEG 4 NEXT':(b7?'BUILD 8 READY · CODE THE ROVER BRAIN':(b6?'BUILD 7 READY · FUEL FACTORY':'LEG 3 · IN PROGRESS')))+'</span></div></section>';
    }
    const isN=i===1&&l2done;
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
