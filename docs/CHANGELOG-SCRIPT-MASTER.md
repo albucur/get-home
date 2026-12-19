@@ -4,6 +4,18 @@ This log records every game behavior, story, naming, and interface update made i
 
 ---
 
+## v08.0 (BUILD 0.8.0 · v08.0) — Dec 19, 2026 (Staging) — Build 3: Keep the Lights On
+
+- **Build 3 playable (`#/b3/1..7`):** Leg 2 opens with the dust-storm power crisis and bus-hardware picker; Toy 3A String Builder (series / hybrid / parallel, cable I²R heat); Toy 3B State Machine with DAY / NIGHT / STORM load masks, trigger rules, Musk Step 2 delete of the dead weather mast, and a 10-sol storm run; Yo's branch-breaker overload beat with the conditional Build 1 B storm-shelter Risk Card callback; Long-Term Power Plan trade-off (A big solar, B RTG, C hybrid) with post-commit Risk Card pop-up; Got It quiz + More for My Notes; Grid Nominal wrap that decrypts the Build 3 laws.
+- **Main Deck:** Leg 2 silo links BUILD 3 after Build 2 (or in Demo Mode) and shows DONE when finished.
+- **THE CODE:** new Build 3 law cards — Ohm's Law & Wire Heat (I²R), Finite State Machine (Storm Power Control), Sun Angle — with new KAY holo pop-up tools **OHM & I²R** (bus voltage 24 / 72 / 144 V vs cable heat) and **STATE MACHINE** (triggers and loads per state).
+- **Units:** tappable A, Ω, Wh, kWh and Ah with explanations.
+- **Audio:** 17 Build 3 voice lines; storm wind and power-sag sound effects.
+- **Art:** reused earlier dust storm, Kestrel lander/RTG, night brownout, night lit and panel-pose art; new power-bench and Yo-breaker art.
+- **Quiz order:** Build 3 picker and quiz answers stay scrambled so the right answer is never first.
+
+---
+
 ## v07.2 (BUILD 0.7.2 · v07.2) — Dec 19, 2026 (Staging)
 
 ### Interface polish

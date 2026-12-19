@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.7.2 · v07.2';
+ const VERSION='BUILD 0.8.0 · v08.0';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -28,7 +28,7 @@ window.GH=(function(){
   node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.innerHTML=(a?GORING:'')+'<span class="ins-t">'+(a?'<span class="sr">ACTION REQUIRED: </span>':'')+esc(text)+'</span>';
   hooks.instr={text,act:a}}
  /* units in running text: a number followed by a unit becomes tap-to-explain (M10). Input is already-escaped HTML. */
- const UNITRE=/(\d[\d,.]*)(\s|&nbsp;|\u00a0)?(MPa|kPa|Pa|ppm|kW|kg|tonnes|tonne|mm|cm|m|N|J|W|°C|min|sols|sol|V)(?![A-Za-z0-9₂°])/g;
+ const UNITRE=/(\d[\d,.]*)(\s|&nbsp;|\u00a0)?(MPa|kPa|Pa|ppm|kWh|kW|Wh|Ah|kg|tonnes|tonne|mm|cm|m|N|J|W|°C|min|sols|sol|V|A|Ω)(?![A-Za-z0-9₂°])/g;
  function unitTip(u){const U=(window.GH_UNITS&&window.GH_UNITS.u&&window.GH_UNITS.u[u]);return U?(U.name+' ('+U.what+'): '+U.def):u}
  function units(h){return String(h).replace(UNITRE,(m,n,sp,u)=>{const tip=esc(unitTip(u));return n+(sp||'')+'<button type="button" class="unit" data-unit="'+u+'" data-tip="'+tip+'" title="'+tip+'" aria-label="'+u+': what is it?">'+u+'</button>'})}
  /* KAY's line, cyan only for her */

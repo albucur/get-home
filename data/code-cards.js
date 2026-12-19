@@ -47,3 +47,33 @@
  ex:'The sensor wobbles about 300 ppm top to bottom. ON at 4,600 and OFF at 4,000 leaves a 600 ppm gap: the fan switches a handful of times in 20 minutes instead of hundreds.',
  who:'The on-off controller with a dead band, as in a home thermostat',when:'everyday control',
  limits:'The gap must be wider than the sensor noise, but every extra ppm of gap lets the CO\u2082 swing further. A sensor stuck at one value fools any rule; that needs a second sensor.',bonus:''})})();
+
+/* Build 3 laws: Code Law #5 (Ohm's Law & Wire Heat I²R) and Code Law #6 (Finite State Machine) */
+(function(){
+  const idx = PW_SC.findIndex(c => c.id === 'sunangle');
+  const pos = idx >= 0 ? idx : PW_SC.length;
+  PW_SC.splice(pos, 0,
+    {
+      id: 'ohm_loss', ch: 3, sub: 1, b: 'BUILD 3 · POWER', topic: 'Power', kind: 'law',
+      title: 'Ohm’s Law & Wire Heat (I²R)', tools: ['ohm'],
+      plain: 'Current times resistance gives voltage drop, and wire heat grows with the square of current. Raising voltage lets you deliver the same watts at lower current — slashing cable heat loss.',
+      eq: 'V = \\S{I}{I}\\cdot\\S{R}{R},\\qquad P_{\\text{loss}} = \\S{I}{I}^2\\cdot\\S{R}{R}',
+      eqFull: null,
+      sym: [['V','V','voltage push across the bus','volt (V)'],['I','I','current flowing in the cable','amp (A)'],['R','R','cable resistance','ohm (Ω)'],['P','P_{\\text{loss}}','power wasted as wire heat','watt (W)']],
+      ex: 'Push 1,200 W down a 0.66 Ω cable: at 24 V you need 50 A (1,650 W burned as heat!). At 144 V you need only 8.3 A — just 46 W lost.',
+      who: 'Georg Ohm (1827); James Prescott Joule (1841)', when: '1827; 1841',
+      limits: 'Applies to ohmic conductors at steady DC; real cables also warm up and slightly increase resistance as they heat.', bonus: ''
+    },
+    {
+      id: 'fsm_power', ch: 3, sub: 1, b: 'BUILD 3 · POWER', topic: 'Logic', kind: 'law',
+      title: 'Finite State Machine (Storm Power Control)', tools: ['fsm'],
+      plain: 'A state machine defines a small set of explicit modes (DAY, NIGHT, STORM), which loads are allowed in each mode, and clean trigger rules that switch between them — so critical life support can never land in a half-broken state.',
+      eq: '\\text{State} + \\text{Trigger} \\longrightarrow \\text{Next State} + \\text{Active Load Mask}',
+      eqFull: null,
+      sym: [['S','\\text{State}','current operating mode (DAY, NIGHT, STORM)','mode'],['T','\\text{Trigger}','sensor rule (e.g., Dust > 70%)','boolean'],['M','\\text{Load Mask}','exact relays kept ON in that mode','bitmask']],
+      ex: 'When dust exceeds 70%, the controller jumps cleanly from DAY to STORM, shedding the workshop welder and grow lights while keeping the med pods and CO₂ scrubber locked ON.',
+      who: 'Edward F. Moore & George H. Mealy (1955–1956); real flight-software discipline', when: '1955',
+      limits: 'Triggers need hysteresis or confirmation timers so noisy sensors cannot thrash back and forth between states.', bonus: ''
+    }
+  );
+})();

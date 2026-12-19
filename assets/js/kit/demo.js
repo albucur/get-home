@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap'];
+ const ACTIVE=['hab','rm','yi','recap','b3'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -33,6 +33,9 @@
    if(S.kind==='fermi'){const X=S.fermi;document.querySelectorAll('.fopt').forEach(b=>{if(Math.abs(Math.log10(+b.dataset.v/X.answer))<0.5){b.classList.add('demo-ans');n++}});return n}
    if(S.kind==='sequence'){document.querySelectorAll('#ilb [data-l]').forEach(b=>{if(b.dataset.l==='AND'){b.classList.add('demo-ans');n++}});return n}
    return 0}
+  if(f==='b3'){
+   document.querySelectorAll('[data-pid="relays_cable"],[data-topo="series"],[data-rule="r_storm"],.b3-qopt[data-qk="right"],.b3-qopt[data-mk="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
+   return n}
   if(f==='recap'){
    const qq=(document.querySelector('.rcq .rcqq')||{}).textContent||'';
    const q=recapChecks().find(x=>x.q===qq);if(!q)return 0;
@@ -54,6 +57,7 @@
    if(A.toggleBin)GH_RM_YI.bins.forEach(b=>A.toggleBin(b.k));
    if(A.quiz&&!h.rm.state.rmQuizDone){A.quiz();const r=document.querySelector('#gh-dlg .qopt[data-qk="right"]');if(r)r.click();if(GH.closeDialog)GH.closeDialog()}
    if(A.scan)A.scan();return}
+  if(f==='b3'&&h.b3){const A=h.b3.do||{};if(A.plug)A.plug();return}
   if(f==='yi'&&h.yi){const A=h.yi.do||{};
    if(A.reply&&!h.yi.state.yReply)A.reply('hours');
    if(A.inspect)A.inspect();

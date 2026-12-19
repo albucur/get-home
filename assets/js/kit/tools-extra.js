@@ -129,4 +129,63 @@
  TOOLS.bal_sab=balanceTool({def:'\\ce{CO2 + H2 -> CH4 + H2O}',split:2,
   sp:[{f:'CO2',a:{C:1,O:2}},{f:'H2',a:{H:2}},{f:'CH4',a:{C:1,H:4}},{f:'H2O',a:{H:2,O:1}}],
   mass:'Balanced: 44 g of CO\u2082 and 8 g of hydrogen make 16 g of methane and 36 g of water. Scale it up and you have the card\u2019s per-kilogram numbers.'});
+ /* v08.0 Build 3. OHM & I²R: same 1,200 W down a 0.66 Ω cable at 24, 72 or 144 V */
+ TOOLS.ohm={title:'wire heat (I\u00b2R)',label:'OHM & I\u00b2R',
+  def:'V=I\\,R,\\qquad P_{\\text{loss}}=I^2\\,R',
+  cue:'Slide the bus voltage from 24 V to 144 V. Same 1,200 W load, same 0.66 \u03a9 cable: watch the current, and the heat glowing in the cable.',
+  line:'The load needs 1,200 W. Current is power divided by voltage, so raising the voltage lowers the current. The cable turns current squared times resistance into heat, so half the current makes a quarter of the heat. That is why long power lines run at high voltage.',
+  line2:'Cable resistance here: 0.66 \u03a9. At 24 V the cable burns 1,650 W as heat, more than the load gets. At 144 V it loses only about 46 W.',
+  build(T,d,h){
+   const VS=[24,72,144],P=1200,R=0.66;let k=0;
+   const svg='<svg viewBox="0 0 320 230" class="ohmsv" aria-label="Solar field on the left, long cable in the middle, hab load on the right; the cable glows with the heat it loses.">'+
+    '<rect class="obx" x="8" y="62" width="64" height="76" rx="8"/><text class="tk" x="40" y="96" text-anchor="middle">SOLAR</text><text class="tk" x="40" y="116" text-anchor="middle">FIELD</text>'+
+    '<rect class="obx" x="248" y="62" width="64" height="76" rx="8"/><text class="tk" x="280" y="96" text-anchor="middle">HAB</text><text class="tk" x="280" y="116" text-anchor="middle">1,200 W</text>'+
+    '<line class="cab glow" x1="72" y1="100" x2="248" y2="100"/><line class="cab core" x1="72" y1="100" x2="248" y2="100"/>'+
+    '<text class="tk" x="160" y="52" text-anchor="middle">0.66 \u03a9 CABLE</text>'+
+    '<text class="oloss" x="160" y="150" text-anchor="middle"></text>'+
+    '<text class="tk" x="160" y="182" text-anchor="middle">CURRENT I</text><rect class="obar" x="60" y="190" width="200" height="14" rx="4"/><rect class="ofill" x="60" y="190" height="14" rx="4"/></svg>';
+   shell(T,d,h,svg,'<label class="sl">bus voltage <input type="range" min="0" max="2" step="1" value="0" aria-label="Bus voltage: 24, 72 or 144 volts"></label>'+
+    '<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn vbtn" data-k="0" type="button">24 V</button><button class="btn vbtn" data-k="1" type="button">72 V</button><button class="btn vbtn" data-k="2" type="button">144 V</button></div>');
+   const s=d.querySelector('svg[class$="sv"]'),q=x=>s.querySelector(x),inp=d.querySelector('input');
+   function draw(){const V=VS[k],I=P/V,loss=I*I*R,frac=loss/1650;
+    q('.glow').setAttribute('stroke-width',(6+26*Math.sqrt(frac)).toFixed(1));q('.glow').setAttribute('opacity',(0.15+0.75*Math.sqrt(frac)).toFixed(2));
+    q('.oloss').textContent=Math.round(loss).toLocaleString('en-US')+' W lost as heat';
+    q('.ofill').setAttribute('width',Math.max(4,200*I/50).toFixed(1));
+    d.querySelector('.val').innerHTML=h.texHTML('I=\\dfrac{1{,}200\\text{ W}}{'+V+'\\text{ V}}='+I.toFixed(1)+'\\text{ A}\\qquad P_{\\text{loss}}=I^2R\\approx '+Math.round(loss).toLocaleString('en-US')+'\\text{ W}',true)+
+     '<div class="vtail"><b class="'+(loss>P?'crit':loss>100?'warn':'')+'">'+(loss>P?'the cable burns more than the load gets':loss>100?'a big slice lost in the cable':'almost all the power arrives')+'</b></div>';
+    d.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));inp.value=k}
+   inp.addEventListener('input',()=>{k=+inp.value;draw()});
+   d.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});
+   d._set=v=>{k=Math.max(0,Math.min(2,v|0));draw()};d._get=()=>({V:VS[k]});draw()}};
+
+ /* v08.0 Build 3. FINITE STATE MACHINE: DAY, NIGHT, STORM and the loads allowed in each */
+ TOOLS.fsm={title:'finite state machine',label:'STATE MACHINE',
+  def:'\\text{State}+\\text{Trigger}\\longrightarrow\\text{Next State}',
+  cue:'Tap a trigger to move between DAY, NIGHT and STORM, or slide through the three states. Watch which loads stay on in each state.',
+  line:'A state machine keeps a short list of modes, the loads allowed in each mode, and clear trigger rules that switch between them. Because every mode is written out, life support can never land in a half-broken state, and a storm can never quietly switch off the med pods.',
+  line2:'Triggers: solar below 200 W takes DAY to NIGHT. Dust above 70% takes DAY or NIGHT to STORM. Clear sky with solar at least 200 W brings it back to DAY.',
+  build(T,d,h){
+   const ST=['DAY','NIGHT','STORM'];let s0='DAY';
+   const on={DAY:{life:1,heater:1,lights:1,welder:1},NIGHT:{life:1,heater:1,lights:0,welder:0},STORM:{life:1,heater:1,lights:1,welder:0}};
+   const L=[['life','LIFE SUPPORT',900],['heater','HAB HEATER',400],['lights','GROW LIGHTS',600],['welder','WORKSHOP WELDER',800]];
+   const svg='<svg viewBox="0 0 320 250" class="fsmsv" aria-label="Three state boxes, DAY, NIGHT and STORM, joined by trigger arrows, above the four loads that are on or shed in the current state.">'+
+    '<g class="stn" data-st="DAY"><rect x="8" y="14" width="84" height="40" rx="9"/><text x="50" y="39" text-anchor="middle">DAY</text></g>'+
+    '<g class="stn" data-st="NIGHT"><rect x="118" y="14" width="84" height="40" rx="9"/><text x="160" y="39" text-anchor="middle">NIGHT</text></g>'+
+    '<g class="stn" data-st="STORM"><rect x="228" y="14" width="84" height="40" rx="9"/><text x="270" y="39" text-anchor="middle">STORM</text></g>'+
+    '<line class="tr" x1="94" y1="34" x2="116" y2="34"/>'+
+    '<path class="tr" d="M50,56 C50,76 270,76 270,58" fill="none"/><text class="tk" x="160" y="72" text-anchor="middle">Dust &gt; 70%</text>'+
+    '<g class="lrows"></g></svg>';
+   shell(T,d,h,svg,'<label class="sl">state <input type="range" min="0" max="2" step="1" value="0" aria-label="State: DAY, NIGHT or STORM"></label>'+
+    '<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn tbtn" data-to="NIGHT" type="button">SOLAR &lt; 200 W</button><button class="btn tbtn" data-to="STORM" type="button">DUST &gt; 70%</button><button class="btn tbtn" data-to="DAY" type="button">CLEAR SKY</button></div>');
+   const s=d.querySelector('svg[class$="sv"]'),inp=d.querySelector('input'),g=s.querySelector('.lrows');
+   function draw(){s.querySelectorAll('.stn').forEach(n=>n.classList.toggle('on',n.dataset.st===s0));
+    g.innerHTML='';let tot=0;L.forEach((l,i)=>{const y=92+i*38,isOn=!!on[s0][l[0]];if(isOn)tot+=l[2];
+     const r=document.createElementNS(NS,'g');r.setAttribute('class','lrow '+(isOn?'on':'off'));
+     r.innerHTML='<rect x="8" y="'+y+'" width="304" height="30" rx="7"/><text x="20" y="'+(y+20)+'">'+l[1]+'</text><text x="300" y="'+(y+20)+'" text-anchor="end">'+(isOn?'ON \u00b7 ':'SHED \u00b7 ')+l[2]+' W</text>';g.appendChild(r)});
+    d.querySelector('.val').innerHTML='<b>'+s0+'</b>: '+L.filter(l=>on[s0][l[0]]).length+' of 4 loads on \u00b7 '+tot.toLocaleString('en-US')+' W<div class="vtail"><b>life support stays ON in every state</b></div>';
+    inp.value=ST.indexOf(s0)}
+   inp.addEventListener('input',()=>{s0=ST[+inp.value];draw()});
+   d.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{s0=b.dataset.to;draw()});
+   s.querySelectorAll('.stn').forEach(n=>n.addEventListener('click',()=>{s0=n.dataset.st;draw()}));
+   d._set=v=>{s0=ST[Math.max(0,Math.min(2,v|0))];draw()};d._get=()=>({state:s0});draw()}};
 })();

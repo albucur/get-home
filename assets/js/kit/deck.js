@@ -18,7 +18,7 @@
  /* progress (M9): a build is done when its laws are decrypted in play; the prologue when the intro hands off; a leg when all its builds are done
     and, if the leg has a recap (data/deck.js recap), when its recap checks are answered. Orange marks the next step: the first leg or build not done. */
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
- GH.buildDone=n=>!!(LS('gh.hab',{})['b'+n]||{}).decrypted; /* played through, not the vault's demo defaults */
+ GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted; /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c||c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
@@ -73,7 +73,26 @@
     '<p class="side-n">Finish Build 1, then Road Mapping lays out the whole mission.</p></div>'+leg1+
     '<div class="silo-side note"><div class="lockmark" aria-hidden="true">\u25c8</div><p class="side-t">The full mission roadmap unlocks in Road Mapping.</p><p class="side-n">You will lay the whole road home out yourself.</p></div></div>';
   }
+  const b3=GH.buildDone(3);
+  const b3Open=demo||legDone||b2;
   const others=GH_DECK.chapters.filter(c=>c.soon).map((c,i)=>{
+   if(c.id==='power'){
+    const isN=legDone&&!b3;
+    const pItems=(c.items||[]).map(it=>{
+     if(it.k==='BUILD 3'){
+      if(b3Open){
+       const badge=b3?'<span class="si-done">DONE</span>':(isN?'<span class="si-next">NEXT</span>':'');
+       return '<a class="sitem'+(b3?' done':'')+(isN?' next':'')+'" href="#/b3/1" data-item="b3" data-build="3">'+
+        '<span class="si-chk" aria-hidden="true">'+(b3?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">BUILD 3</span>'+badge+'</span><span class="si-t">'+E(it.t)+'</span></span></a>';
+      }
+      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">BUILD 3</span></span><span class="si-t">'+E(it.t)+'</span></span></div>';
+     }
+     return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
+    }).join('');
+    return '<section class="silo'+(b3Open?'':' soon')+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+     '<div class="silo-items chplay">'+pItems+'</div>'+
+     '<div class="silo-foot"><span class="silo-recap wait">'+(b3?'BUILD 4 · COMING NEXT':'LEG 2 · BUILD 3 LIVE')+'</span></div></section>';
+   }
    const isN=i===0&&legDone;
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
     '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+

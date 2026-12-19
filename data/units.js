@@ -77,6 +77,26 @@ window.GH_UNITS={
   V:{sym:'V',name:'volt',what:'electrical push',
    def:'Electrical potential difference — how hard a battery pushes current through a circuit.',
    eq:'1\\text{ V} = 1\\,\\frac{\\text{J}}{\\text{C}}',
-   feel:'The airlock relay coil runs on 24 V — safe to touch, strong enough to snap a mechanical latch.'}
+   feel:'The airlock relay coil runs on 24 V — safe to touch, strong enough to snap a mechanical latch.'},
+  A:{sym:'A',name:'ampere (amp)',what:'electrical current',
+   def:'Rate of electric charge flowing through a wire — one coulomb per second.',
+   eq:'I = \\frac{P}{V}',
+   feel:'A workshop power strip trips at 15 A so the wire inside the wall never overheats.'},
+  'Ω':{sym:'Ω',name:'ohm',what:'electrical resistance',
+   def:'How strongly a wire or load resists electric current.',
+   eq:'R = \\frac{V}{I}',
+   feel:'Even a fraction of an ohm in a long cable wastes serious watts as heat when current is high.'},
+  Wh:{sym:'Wh',name:'watt-hour',what:'stored energy',
+   def:'One watt of power delivered steadily for one hour (3,600 joules).',
+   eq:'1\\text{ Wh} = 1\\text{ W} \\times 1\\text{ h}',
+   feel:'Power (watts) is how fast you pour; watt-hours is how big the battery bucket is.'},
+  kWh:{sym:'kWh',name:'kilowatt-hour',what:'stored energy',
+   def:'One thousand watt-hours — enough to run a 1 kW load for one hour.',
+   eq:'1\\text{ kWh} = 1{,}000\\text{ Wh}',
+   feel:'The hab battery bank holds 24 kWh — your lifeline through a Martian night or dust storm.'},
+  Ah:{sym:'Ah',name:'amp-hour',what:'battery charge capacity',
+   def:'How many amps a battery can supply for one hour at its rated voltage.',
+   eq:'\\text{Energy (Wh)} = V \\times \\text{Ah}',
+   feel:'Wiring batteries in parallel doubles Ah at the same voltage; wiring in series doubles voltage at the same Ah.'}
  }
 };

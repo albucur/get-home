@@ -23,5 +23,8 @@ window.GH_NOTES=[
  {id:'c_ada',leg:'hab',kind:'clue',at:{manual:true},text:'Ada saved an uncorrupted landing backup log on the backup core. Timestamps look odd.'},
  {id:'t_poka',leg:'hab',kind:'take',at:{manual:true},text:'Poka-yoke: make the wrong assembly physically impossible \u2014 a D-shaped collar beats a warning sticker.'},
  {id:'t_b2_quiz',leg:'hab',kind:'take',at:{manual:true},text:'Each gas contributes its own partial pressure, and a two-threshold deadband stops an IF/ELSE controller from chattering.'},
- {id:'c_replay',leg:'hab',kind:'clue',at:{manual:true},text:'Descent-log fragment from Build 2: REPLAY_FLAG_TRUE, \u201c\u2026Noted. Proceed with\u2014\u201d. Who was talking?'}
+ {id:'c_replay',leg:'hab',kind:'clue',at:{manual:true},text:'Descent-log fragment from Build 2: REPLAY_FLAG_TRUE, \u201c\u2026Noted. Proceed with\u2014\u201d. Who was talking?'},
+ {id:'d_threefoot',leg:'power',kind:'dad',at:{manual:true},text:'Focus on your three-foot world, {P}. Too loud? Too big? Focus on what’s right in front of you.'},
+ {id:'t_b3_delete',leg:'power',kind:'take',at:{manual:true},text:'Design review step 2: delete dead parts first — unplugging the snapped mast saved 40 W and +1 relay.'},
+ {id:'t_b3_quiz',leg:'power',kind:'take',at:{build:3},text:'Higher voltage moves power with less current heat loss, and a state machine keeps critical loads alive when conditions change.'}
 ];
