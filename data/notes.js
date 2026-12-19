@@ -16,5 +16,12 @@ window.GH_NOTES=[
  {id:'t_hyst',leg:'hab',kind:'take',at:{build:2},text:'A fan that flips on and off needs a gap: on high, off low, gap wider than the sensor\u2019s wobble. That\u2019s hysteresis.'},
  {id:'t_pp',leg:'hab',kind:'take',at:{build:2},text:'Each gas in the air pushes for itself. That\u2019s partial pressure.'},
  {id:'t_b1_quiz',leg:'hab',kind:'take',at:{manual:true},text:'A pressurized cylinder pulls twice as hard around its hoop as along its length, and a hardware interlock blocks unsafe states.'},
- {id:'d_work',leg:'hab',kind:'dad',at:{manual:true},text:'Work the problem, Avi. Stay calm. Break it into steps. Do the next one.'}
+ {id:'d_work',leg:'hab',kind:'dad',at:{manual:true},text:'Work the problem, {P}. Stay calm. Break it into steps. Do the next one.'},
+ {id:'d_next',leg:'hab',kind:'dad',at:{manual:true},text:'What\u2019s next after next. Always look two moves past the wrench in your hand.'},
+ {id:'t_rm_quiz',leg:'hab',kind:'take',at:{manual:true},text:'Break a huge crisis into ordered steps and see what\u2019s next after next before spending scarce parts.'},
+ {id:'t_rm_tools',leg:'hab',kind:'take',at:{manual:true},text:'Four planning tools: Work Breakdown, Critical Path, Decision Tree, and Risk Grid.'},
+ {id:'c_ada',leg:'hab',kind:'clue',at:{manual:true},text:'Ada saved an uncorrupted landing backup log on the backup core. Timestamps look odd.'},
+ {id:'t_poka',leg:'hab',kind:'take',at:{manual:true},text:'Poka-yoke: make the wrong assembly physically impossible \u2014 a D-shaped collar beats a warning sticker.'},
+ {id:'t_b2_quiz',leg:'hab',kind:'take',at:{manual:true},text:'Each gas contributes its own partial pressure, and a two-threshold deadband stops an IF/ELSE controller from chattering.'},
+ {id:'c_replay',leg:'hab',kind:'clue',at:{manual:true},text:'Descent-log fragment from Build 2: REPLAY_FLAG_TRUE, \u201c\u2026Noted. Proceed with\u2014\u201d. Who was talking?'}
 ];

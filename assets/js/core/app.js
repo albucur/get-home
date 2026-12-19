@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.7.0 · v07a';
+ const VERSION='BUILD 0.7.0 · v07';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -37,6 +37,8 @@ window.GH=(function(){
   if(b.t==='d'){return '<p class="ln dad"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">DAD SAYS</span>'+units(esc(nm(b.x)))+'</p>'}
   if(b.t==='m'){return '<p class="ln sys"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><span class="dad-tag">MOM · RECORDED</span>'+units(esc(nm(b.x)))+'</p>'}
   if(b.t==='n'){return '<p class="ln nom"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='ada'){return '<p class="ln ada"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><b class="who"><i></i>ADA</b>'+units(esc(nm(b.x)))+'</p>'}
+  if(b.t==='y'){return '<p class="ln yoh"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'><b class="who">YOHAN</b>'+units(esc(nm(b.x)))+'</p>'}
   const W={a:['av',NAME.toUpperCase()],k:['ky','KAY'],c:['cap',''],s:['sys','']}[b.t]||['cap',''];
   return '<p class="ln '+W[0]+'"'+(b.vid?' data-vid="'+esc(b.vid)+'"':'')+'>'+(W[1]?'<b class="who">'+(b.t==='k'?'<i></i>':'')+esc(W[1])+'</b>':'')+units(esc(nm(b.x)))+'</p>'}
 
@@ -49,7 +51,7 @@ window.GH=(function(){
  const LIBS={code:'THE CODE',blueprints:'BLUEPRINTS',stories:'ORIGIN STORIES',memories:'LOST MEMORIES',notes:'NOTES',risks:'RISK CARDS'};
  function fam(h){const id=(h||'').replace(/^#\/?/,'').split('/')[0]||'title';
   if(id==='title'||id==='deck')return 'home';if(LIBS[id])return 'lib';return id}
- const BACKLABEL={recap:'BACK TO RECAP',hab:'BACK TO BUILD',intro:'BACK TO INTRO',story:'BACK TO STORY',draw:'BACK TO BLUEPRINT',lib:'BACK TO LIBRARY',home:'BACK TO DECK'};
+ const BACKLABEL={recap:'BACK TO RECAP',hab:'BACK TO BUILD',rm:'BACK TO ROAD MAPPING',yi:'BACK TO INTERLUDE',intro:'BACK TO INTRO',story:'BACK TO STORY',draw:'BACK TO BLUEPRINT',lib:'BACK TO LIBRARY',home:'BACK TO DECK'};
  function prevEntry(){const t=trail();return t.length>=2?t[t.length-2]:null}
  function backInfo(){const p=prevEntry();if(!p)return null;const f=fam(p.h);let label=BACKLABEL[f]||'BACK';
   if(f==='lib'){const id=p.h.replace(/^#\/?/,'').split('/')[0];label='BACK TO '+LIBS[id]}return {h:p.h,label}}
@@ -137,7 +139,7 @@ window.GH=(function(){
  /* ---------- the permanent control strip, top right on every screen and above every overlay ----------
    Back to wherever you came from (when there is somewhere), MAIN DECK (always), sound. Room is left for more permanent controls. */
  function strip(){let s=document.getElementById('ghstrip');if(!s){s=el('<div id="ghstrip" class="gh" role="toolbar" aria-label="Always here"></div>');document.body.appendChild(s)}
-  const bi=backInfo(),here=fam(location.hash),showBack=bi&&here!=='intro'&&here!=='hab'&&here!=='home'&&fam(bi.h)!==here&&fam(bi.h)!=='home';
+  const bi=backInfo(),here=fam(location.hash),showBack=bi&&here!=='intro'&&here!=='hab'&&here!=='rm'&&here!=='yi'&&here!=='home'&&fam(bi.h)!==here&&fam(bi.h)!=='home';
   s.innerHTML=(showBack?'<button class="b navb backb" type="button" data-act="back">\u25c2 '+esc(bi.label)+'</button>':'')+
    (here==='home'&&/deck/.test(location.hash)?'<a class="b navb deckb here" href="#/deck" data-act="deck">MAIN DECK</a>':'<a class="b navb deckb" href="#/deck" data-act="deck">\u25c2 MAIN DECK</a>')+muteBtn();
   document.documentElement.style.setProperty('--stripw',Math.ceil(s.getBoundingClientRect().width/(+s.dataset.k||1))+'px')}
@@ -160,7 +162,7 @@ window.GH=(function(){
   const reopen=track(hash);
   try{if(leave)leave()}catch(e){console.error(e)}leave=null;
   document.querySelectorAll('#sc-tool,#sc-holo').forEach(x=>x.remove());const dl=document.getElementById('sc-detail');if(dl)dl.classList.remove('on');
-  try{const f=fam(hash);if(f==='intro'||f==='hab')localStorage.setItem('gh.chapter',f==='intro'?'intro':'hab')}catch(e){}
+  try{const f=fam(hash);if(f==='intro'||f==='hab'||f==='rm'||f==='yi')localStorage.setItem('gh.chapter',f==='intro'?'intro':'hab')}catch(e){}
   const s=stage();s.innerHTML='';document.body.dataset.screen=screens[id]?id:'title';
   const r=def.render(s,args)||{};leave=r.leave||null;
   strip();if(reopen)setTimeout(()=>openCard(reopen),60);
@@ -175,7 +177,7 @@ window.GH=(function(){
  function swipe(node,onLeft,onRight){let x0=null,y0=0;node.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
   node.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?onLeft():onRight()}})}
  function start(){
-  ['GH_INTRO','GH_HAB','GH_STORIES','GH_TRADEOFF','GH_HINTS','GH_KAYKIT','GH_MEMORIES'].forEach(k=>applyName(window[k]));
+  ['GH_INTRO','GH_HAB','GH_RM_YI','GH_STORIES','GH_TRADEOFF','GH_HINTS','GH_KAYKIT','GH_MEMORIES'].forEach(k=>applyName(window[k]));
   document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('button.unit');if(u&&GH.unitPop){e.stopPropagation();e.preventDefault();GH.unitPop(u.dataset.unit)}},true);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
    if(a==='back'){e.preventDefault();back()}else if(a==='mute'){e.preventDefault();setMuted(!muted())}});

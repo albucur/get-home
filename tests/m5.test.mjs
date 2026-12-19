@@ -22,7 +22,7 @@ async function spill(tag){const s=await p.evaluate(()=>{const out=[];document.qu
 await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();sessionStorage.clear();localStorage.setItem('gh.mute','1')});await p.goto(URL0+'#/title');await p.evaluate(()=>document.fonts.ready);await wait(500);
 
 /* 1 Main Deck */
-await go('#/deck');let d=await p.evaluate(()=>GH_HOOKS.deck);ok('deck: six tabs',d&&d.tabs===6&&(await p.$('.dtab')).length===6);
+await go('#/deck');let d=await p.evaluate(()=>GH_HOOKS.deck);ok('deck: six tabs',d&&d.tabs===6&&(await p.$$('.dtab')).length===6);
 const tabs=await p.$$eval('.dtab',a=>a.map(x=>x.textContent));ok('deck: tab names',JSON.stringify(tabs)===JSON.stringify(['LEGS','THE CODE','BLUEPRINTS','ORIGIN STORIES','LOST MEMORIES','RISK CARDS']),tabs);
 ok('deck: no Demo anywhere',!/demo/i.test(await p.evaluate(()=>document.body.innerText)));await deckOnTop('deck');await spill('deck');
 await go('#/deck/hab');d=await p.evaluate(()=>GH_HOOKS.deck);
@@ -58,7 +58,7 @@ ok('story last panel: NEXT goes back to the build',/BACK TO BUILD/.test(await p.
 await p.click('#fin');await wait(700);ok('story last panel: returns to stage 8',(await where())==='#/hab/1/8');
 await go('#/deck');await go('#/story/comet',700);await p.evaluate(n=>GH_HOOKS.story.go(n-1),st.N);await wait(300);ok('story from the deck: last panel offers NEXT STORY',/NEXT STORY/.test(await p.$eval('#fin',e=>e.textContent)));
 /* last screens */
-await go('#/hab/1/11',800);ok('build 1 last screen: NEXT is build 2',/BREATHE/.test(await p.$eval('#next',e=>e.textContent)));
+await go('#/hab/1/11',800);ok('build 1 last screen: NEXT is Road Mapping',/ROAD MAPPING/.test(await p.$eval('#next',e=>e.textContent)));
 await go('#/hab/2/11',800);ok('build 2 last screen: NEXT is MAIN DECK',/MAIN DECK/.test(await p.$eval('#next',e=>e.textContent)));
 await go('#/intro/10',800);for(let k=0;k<12;k++){await p.evaluate(()=>{const h=GH_HOOKS.intro;if(h.pending)h.act();else h.next()});await wait(200)}
 ok('intro last screen: START BUILD 1 and MAIN DECK',await p.evaluate(()=>!!document.querySelector('a[href="#/hab/1/1"]')&&/MAIN DECK/.test(document.querySelector('.i-hand').innerText)));

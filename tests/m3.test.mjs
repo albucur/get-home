@@ -111,7 +111,7 @@ await p.click('#dc');await wait(600);ok('b1 decrypt: LAW DECRYPTED hologram',!!(
 await p.click('#sc-file');await wait(900);ok('b1 decrypt: filed, NEXT open',(await hk()).done);await check('b1 review');
 /* 10 watch: two checked videos, real URLs, then build 2 */
 await go('#/hab/1/11');const vids=await p.$$eval('.vid',a=>a.map(x=>x.getAttribute('href')));ok('b1 watch: two YouTube links from the plan',vids.length===2&&vids.every(u=>/^https:\/\/www\.youtube\.com\/watch\?v=/.test(u)),vids);
-await check('b1 watch','11-watch');await p.click('#next');await wait(400);h=await hk();ok('b1 last NEXT opens build 2',h.b===2&&h.s===1);
+await check('b1 watch','11-watch');await p.click('#next');await wait(400);h=await hk();ok('b1 last NEXT opens Road Mapping',await p.evaluate(()=>location.hash==='#/rm/1'));
 
 /* ================= BUILD 2 ================= */
 for(const k of ['motor','sensor','line']){await fresh('#/hab/2/1');await p.click('#ch [data-k="'+k+'"]');await wait(100);ok('b2 crisis: answer '+k+' reconverges',(await hk()).done&&(await hk()).state.guess===k)}
@@ -158,7 +158,29 @@ await go('#/hab/2/11');ok('b2 watch: two YouTube links',(await p.$$('.vid[href^=
 
 /* ================= the straight walk: NEXT through both builds from a fresh start ================= */
 await fresh('#/hab/1/1');let steps=0;const kinds=new Set();
-while(steps++<40){h=await hk();if(!h)break;kinds.add(h.b+':'+h.kind);
+while(steps++<50){
+ const curH=await p.evaluate(()=>location.hash);
+ if(/^#\/rm\//.test(curH)){
+  const r=await p.evaluate(()=>GH_HOOKS.rm);
+  if(r&&!r.done){
+   if(r.s===1){for(const bk of ['salv','rover','hermes'])await p.evaluate(k=>GH_HOOKS.rm.do.toggleBin(k),bk)}
+   else if(r.s===2){await p.evaluate(()=>GH_HOOKS.rm.do.pickFork('early'))}
+   else if(r.s===4){await p.evaluate(()=>GH_HOOKS.rm.do.scan())}
+   await wait(120);
+  }
+  await p.click('#next');await wait(350);continue;
+ }
+ if(/^#\/yi\//.test(curH)){
+  const y=await p.evaluate(()=>GH_HOOKS.yi);
+  if(y&&!y.done){
+   if(y.s===1){await p.evaluate(()=>GH_HOOKS.yi.do.reply('hours'))}
+   else if(y.s===2){await p.evaluate(()=>GH_HOOKS.yi.do.inspect())}
+   else if(y.s===3){for(const k of [1,2,3])await p.evaluate(n=>GH_HOOKS.yi.do.doPoka(n),k)}
+   await wait(120);
+  }
+  await p.click('#next');await wait(350);continue;
+ }
+ h=await hk();if(!h)break;kinds.add(h.b+':'+h.kind);
  if(!h.done){const k=h.kind;
   if(k==='talk')await D('pick',(await p.evaluate(()=>GH_HAB.builds[GH_HOOKS.hab.b-1].stages[GH_HOOKS.hab.s-1].ask.opts[0].k)));
   else if(k==='cut'){await D('pick','around');await D('cut','along');await D('cut','around')}

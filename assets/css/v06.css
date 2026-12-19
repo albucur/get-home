@@ -161,3 +161,82 @@ button.unit[data-tip]:hover::after,button.unit[data-tip]:focus-visible::after{
 #sc-tool .hoop-units{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 4px;font-size:15px;color:var(--gh-dim)}
 #sc-tool .hoop-units .hu-lbl{font:700 11px/1 var(--gh-mono);letter-spacing:.1em;color:var(--gh-dim)}
 #sc-tool .hoop-units button.unit{padding:2px 7px;border-radius:5px;border:1px solid rgba(156,196,242,.38);font-size:14px}
+
+/* === v07b: Ada indigo hologram, Yohan portraits, Road Mapping (RM), Yohan's Interlude (YI), Build 2 backup === */
+:root{--gh-indigo:#818cf8;--gh-indigo-dim:rgba(129,140,248,.16);--gh-indigo-line:rgba(129,140,248,.52);--gh-yohan:#f59e0b}
+
+/* Dialogue speaker lines: Ada (indigo, never KAY's cyan) & Yohan (warm rust-amber) */
+.ln.ada{border-left:3px solid var(--gh-indigo);padding-left:10px;background:rgba(99,102,241,.09);border-radius:0 6px 6px 0}
+.ln.ada .who{color:var(--gh-indigo)}
+.ln.ada .who i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gh-indigo);margin-right:6px;box-shadow:0 0 8px var(--gh-indigo)}
+.ln.yoh{border-left:3px solid var(--gh-yohan);padding-left:10px;background:rgba(245,158,11,.08);border-radius:0 6px 6px 0}
+.ln.yoh .who{color:#fbbf24}
+
+/* Portrait cards for Yohan & Ada (indigo hologram tint for Ada) */
+.yi-cast{display:flex;gap:10px;align-items:stretch;margin:6px 0}
+.cast-card{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--gh-line);background:rgba(11,20,36,.78);flex:1;min-width:0}
+.cast-card img{width:84px;height:84px;object-fit:cover;border-radius:8px;flex:0 0 auto;border:1.5px solid var(--gh-line)}
+.cast-card .cm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cast-card .cm b{font:700 13px/1.1 var(--gh-mono);letter-spacing:.1em}
+.cast-card .cm small{font-size:17px;line-height:1.25;color:var(--gh-dim)}
+
+.cast-card.yohan{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.07)}
+.cast-card.yohan img{border-color:rgba(245,158,11,.7)}
+.cast-card.yohan .cm b{color:#fbbf24}
+
+.cast-card.ada,.ada-holo{border-color:var(--gh-indigo-line);background:linear-gradient(135deg,rgba(67,56,202,.24),rgba(17,24,48,.88));box-shadow:0 0 18px rgba(99,102,241,.22)}
+.cast-card.ada img,.ada-holo img{border:2px solid var(--gh-indigo);filter:sepia(1) hue-rotate(196deg) saturate(1.9) brightness(1.06) contrast(1.05);box-shadow:0 0 14px rgba(129,140,248,.45)}
+.cast-card.ada .cm b,.ada-holo .ada-lbl{color:var(--gh-indigo)}
+.ada-holo{position:relative;border-radius:12px;padding:12px;display:flex;gap:14px;align-items:center;border:1.5px solid var(--gh-indigo-line)}
+.ada-holo img{width:168px;height:168px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.ada-wave{display:flex;gap:3px;align-items:flex-end;height:20px;margin:6px 0 4px}
+.ada-wave i{display:block;width:4px;border-radius:2px;background:var(--gh-indigo);opacity:.85}
+.ada-holo p{font-size:19px;line-height:1.35;color:var(--gh-text);margin:4px 0 0}
+
+/* Road Mapping (RM): inventory bins, ledger, 5-leg roadmap, decision fork, Risk Review #1 3x3 grid */
+.rm-bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.rm-bin{text-align:left;padding:9px 11px;border-radius:9px;border:1.5px solid var(--gh-line);background:rgba(13,24,42,.82);color:var(--gh-text);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,background .15s}
+.rm-bin b{font:700 13px/1.15 var(--gh-mono);letter-spacing:.08em;color:var(--gh-paper)}
+.rm-bin span{font-size:18px;line-height:1.25;color:var(--gh-dim)}
+.rm-bin.on{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.rm-bin.on b{color:#4ade80}
+.rm-ledger{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:9px 12px;border-radius:9px;border:1px solid var(--gh-line);background:rgba(10,18,32,.85);margin-top:8px;font-family:var(--gh-mono);font-size:13px}
+.rm-ledger b{font-size:16px}
+.rm-ledger .ok{color:#4ade80}
+.rm-ledger .short{color:#fbbf24}
+
+.rm-legs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:6px}
+.rm-leg{padding:8px 9px;border-radius:9px;border:1.5px solid var(--gh-line);background:rgba(13,24,42,.82);color:var(--gh-text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.rm-leg.on{border-color:var(--gh-orange);background:rgba(255,122,26,.12)}
+.rm-leg small{font:700 11px/1 var(--gh-mono);letter-spacing:.08em;color:var(--gh-dim)}
+.rm-leg b{font-size:15px;line-height:1.2;color:var(--gh-paper)}
+.rm-leg span{font-size:14px;line-height:1.2;color:var(--gh-dim)}
+.rm-detail{padding:10px 12px;border-radius:9px;border:1px solid var(--gh-line);background:rgba(10,18,32,.85);margin-top:8px;font-size:19px;line-height:1.35}
+.rm-fork{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+/* Risk Review #1 formal 3x3 board (1-9 likelihood x impact badge ONLY inside formal review boards) */
+.rm-grid{display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;align-items:stretch}
+.rm-gh{font:700 11px/1.1 var(--gh-mono);letter-spacing:.08em;color:var(--gh-dim);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.rm-cell{min-height:66px;padding:6px 7px;border-radius:8px;border:1px solid var(--gh-line);background:rgba(13,24,42,.78);display:flex;flex-direction:column;gap:4px;position:relative}
+.rm-cell.hi{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.10)}
+.rm-cell.lo{border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.08)}
+.rm-score{position:absolute;top:5px;right:6px;font:700 11px/1 var(--gh-mono);padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);color:var(--gh-paper)}
+.rm-pill{font-size:14px;line-height:1.2;padding:3px 6px;border-radius:5px;background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.5);color:#fde68a;margin-top:14px}
+.rm-pill.reduced,.rm-pill.closed{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.55);color:#86efac}
+
+.rm-hb{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(245,158,11,.55);background:rgba(245,158,11,.09);margin-top:8px}
+.rm-hb .hb-num{font:800 38px/1 var(--gh-mono);color:#fbbf24;min-width:56px;text-align:center}
+.rm-hb.five{border-color:#22c55e;background:rgba(34,197,94,.10)}
+.rm-hb.five .hb-num{color:#4ade80}
+
+/* Yohan's Interlude: Poka-Yoke interactive steps */
+.yi-poka{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.yi-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;border:1.5px solid var(--gh-line);background:rgba(13,24,42,.82);font-size:19px;line-height:1.3}
+.yi-step.done{border-color:#22c55e;background:rgba(34,197,94,.11)}
+.yi-step.done b{color:#4ade80}
+
+/* Build 2 optional parallel backup scrubber bar */
+.b2-backup{margin-top:8px;padding:9px 12px;border-radius:9px;border:1.5px solid var(--gh-line);background:rgba(13,24,42,.85);display:flex;flex-direction:column;gap:6px}
+.b2-backup .b2-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.b2-backup p{font-size:18px;line-height:1.32;margin:0;color:var(--gh-dim)}
+.b2-backup.on{border-color:#22c55e;background:rgba(34,197,94,.10)}

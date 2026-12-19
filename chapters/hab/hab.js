@@ -29,12 +29,13 @@
     if(S.alarm){GH.lamps.setWarn(true);if(GH.audio)GH.audio.sfx('alarm',{loop:true,vol:.38})}
     else{GH.lamps.setWarn(true,true)}
    } else if(bn===1&&sn>=7&&st.passed){GH.lamps.setWarn(false)}
-   if(S.dadNote){GH.lamps.setMessage(true,'DAD SAYS');if(GH.fileNotes)GH.fileNotes([S.dadNote],true)}
+   if(S.momMsg){GH.lamps.setMessage(true,'MOM')}
+   else if(S.dadNote){GH.lamps.setMessage(true,'DAD SAYS');if(GH.fileNotes)GH.fileNotes([S.dadNote],true)}
    else if(S.alarm){GH.lamps.setMessage(true,'HAB')}
    else{GH.lamps.setMessage(false)}
   }
   const $=s=>F.root.querySelector(s),$$=s=>[...F.root.querySelectorAll(s)];
-  function backHref(){if(sn>1)return '#/hab/'+bn+'/'+(sn-1);if(bn>1)return '#/hab/'+(bn-1)+'/'+H.builds[bn-2].stages.length;return '#/intro/10'}
+  function backHref(){if(sn>1)return '#/hab/'+bn+'/'+(sn-1);if(bn===2)return '#/yi/3';if(bn>1)return '#/hab/'+(bn-1)+'/'+H.builds[bn-2].stages.length;return '#/intro/10'}
   function nextHref(){if(sn<N)return '#/hab/'+bn+'/'+(sn+1);return S.next?S.next.href:'#/deck'}
   $('#next').onclick=()=>{if(!done)return;location.hash=nextHref()};
   function prompt(x,passive){GH.instr($('#prompt'),x,!passive)}
@@ -167,17 +168,30 @@
      $$('#opts .opt').forEach(b=>b.onclick=()=>{sel=o;draw()});
      $('#cm').disabled=!sel||sel===pick;$('#cmm').textContent=sel?'COMMIT TO '+sel.k+'?':'STEP THROUGH ALL THREE, OR COMPARE';
     } else {
-     $('#opts').innerHTML=(T.paced?'<div class="row" style="margin-bottom:4px"><span class="eyebrow">COMPARE ALL THREE</span><div class="grow"></div><button class="b sm" type="button" id="to-walk">WALK ONE BY ONE</button></div>':'')+T.options.map(o=>cardHTML(o,true)).join('');
+     const bkMode=st.backupMode||'';
+     const bkHTML=T.backup?'<div class="b2-backup'+(bkMode==='parts'||bkMode==='sols'?' on':'')+'" id="b2bk"><div class="b2-bh"><span class="eyebrow">OPTIONAL PARALLEL BACKUP SCRUBBER + SECOND SENSOR (p = 0.10 \u2192 p\u00b2 = 0.01)</span><div class="row" style="gap:6px"><button type="button" class="chipbtn sm'+(bkMode==='parts'?' on':'')+'" data-bk="parts">BUY (\u22122 PARTS)</button><button type="button" class="chipbtn sm'+(bkMode==='sols'?' on':'')+'" data-bk="sols">BUY (+2 SOLS)</button><button type="button" class="chipbtn sm'+(bkMode==='skip'?' on':'')+'" data-bk="skip">SKIP (SINGLE-STRING)</button></div></div><p>'+(bkMode==='parts'||bkMode==='sols'?'Parallel backup active \u2014 Single-string scrubber risk REDUCED (green).':bkMode==='skip'?'Skipped \u2014 Single-string scrubber risk logged OPEN (comes due in Build 11 blackout).':'Buying parallel redundancy drops combined failure odds from 10% to 1%. Pay in parts or sols, or skip.')+'</p></div>':'';
+     $('#opts').innerHTML=(T.paced?'<div class="row" style="margin-bottom:4px"><span class="eyebrow">COMPARE ALL THREE</span><div class="grow"></div><button class="b sm" type="button" id="to-walk">WALK ONE BY ONE</button></div>':'')+T.options.map(o=>cardHTML(o,true)).join('')+bkHTML;
      if($('#to-walk'))$('#to-walk').onclick=()=>{step=0;draw()};
      $$('#opts .opt').forEach(b=>b.onclick=()=>A.choose(b.dataset.k));
-     $('#cm').disabled=!sel||sel===pick;$('#cm').textContent=sel&&sel!==pick?'COMMIT TO '+sel.k+'?':'COMMIT DESIGN';
+     $$('[data-bk]').forEach(b=>b.onclick=()=>A.backup(b.dataset.bk));
+     const canCommit=!!(sel&&sel!==pick);
+     $('#cm').disabled=!canCommit;$('#cm').classList.toggle('nextact',canCommit);$('#cm').textContent=canCommit?'COMMIT TO '+sel.k+'?':'COMMIT DESIGN';
      if($('#opts')._scu)$('#opts')._scu.update();
-     $('#cmm').textContent=sel?(sel===pick?'DESIGN '+sel.k+' COMMITTED':'COSTS '+sel.time+' SOLS AND '+sel.mat+' PANELS'):'PICK A DESIGN';
+     $('#cmm').textContent=sel?(sel===pick?'DESIGN '+sel.k+' COMMITTED':'COSTS '+sel.time+' SOLS AND '+sel.mat+' PARTS'):'PICK A DESIGN';
     }
     hk()}
    A.choose=k=>{step=T.options.length;sel=T.options.find(o=>o.k===k);draw()};
    A.compare=()=>{step=T.options.length;draw()};
-   A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t-=pick.time;m+=pick.mat;if(pick.riskCard&&GH.removeRisk)GH.removeRisk(pick.riskCard.id)}t+=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
+   A.backup=mode=>{if(!T.backup)return;const prev=st.backupMode||'';if(prev===mode)return;
+    const b=GH.state();let t=b.time,m=b.mat;
+    if(prev==='parts')m+=2;else if(prev==='sols')t-=2;
+    if(mode==='parts')m-=2;else if(mode==='sols')t+=2;
+    GH.saveState({time:t,mat:m});st.backupMode=mode;save();
+    const card=(mode==='parts'||mode==='sols')?T.backup.reduced:T.backup.open;
+    if(GH.addRisk&&card)GH.addRisk(card);
+    const rs=$('#rslot');if(rs&&GH.riskCardHTML&&card)rs.innerHTML=GH.riskCardHTML(card,'slide-in');
+    draw()};
+   A.commit=()=>{if(!sel||sel===pick)return;const b=GH.state();let t=b.time,m=b.mat;if(pick){t-=pick.time;m+=pick.mat}T.options.forEach(o=>{if(o.riskCard&&GH.removeRisk)GH.removeRisk(o.riskCard.id)});t+=sel.time;m-=sel.mat;GH.saveState({time:t,mat:m});pick=sel;st[T.save]=pick.k;save();
     $('#ky').innerHTML=GH.kay(T.after[pick.k],'kay_smirk.jpg');showRisk(pick);draw();ok('DESIGN '+pick.k+' COMMITTED')};
    $('#cm').onclick=()=>A.commit();if(pick)showRisk(pick);draw();if(pick)ok('DESIGN '+pick.k+' COMMITTED');else prompt(T.paced?'WALK THROUGH EACH OPTION, THEN COMMIT':'PICK AND COMMIT A DESIGN')};
 
@@ -238,7 +252,7 @@
    function openQuiz(){if(!QZ)return;
     let mode='main',mIdx=0,picked={};
     const renderBody=(root)=>{
-     const cur=mode==='main'?{concept:'BUILD 01 · GOT IT NOTE',q:QZ.prompt,choices:QZ.choices}:QZ.more[mIdx];
+     const cur=mode==='main'?{concept:'BUILD 0'+bn+' \u00b7 GOT IT NOTE',q:QZ.prompt,choices:QZ.choices}:QZ.more[mIdx];
      const doneThis=!!picked[mode+':'+mIdx];
      const list=cur.choices.map(c=>{
       const cls=doneThis?(c.ok?'right':(picked[mode+':'+mIdx]===c.k?'wrong':'')):(picked['w:'+mode+':'+mIdx+':'+c.k]?'wrong':'');
@@ -261,9 +275,9 @@
     renderBody(D.root);GH.hook('quiz',{mode:'main',mIdx:0,solved:!!st.quizDone,allShown:!!st.quizDone});return D;
    }
    A.quiz=openQuiz;
-   A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok('LAWS FILED IN THE CODE')};
+   A.decrypt=()=>{PW_STORE.done(S.decrypt.n);PW_SCX.decrypted(S.decrypt.n,S.decrypt.k);st.decrypted=1;save();$('#dc').classList.remove('nextact');$('#dm').textContent='FILED IN THE CODE';if(S.mysteryClue&&GH.fileNotes)GH.fileNotes([S.mysteryClue],true);if(bn===2&&GH.allNominal)GH.allNominal($('#hl'));if($('#qzbtn')){$('#qzbtn').classList.add('pri');if(!st.quizDone)$('#qzbtn').classList.add('nextact')}ok('LAWS FILED IN THE CODE')};
    $('#dc').onclick=()=>A.decrypt();if($('#qzbtn'))$('#qzbtn').onclick=()=>A.quiz();
-   if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok()}else prompt('DECRYPT THE LAWS TO GO ON')};
+   if(st.decrypted){$('#dm').textContent='FILED IN THE CODE';if($('#qzbtn'))$('#qzbtn').classList.add('pri');ok()}else{$('#dc').classList.add('nextact');prompt('DECRYPT THE LAWS TO GO ON')}};
 
   /* BOOTPRINT TEASER BEAT + GOT IT QUIZ (v07a Rev 2) */
   K.bootprint=()=>{const QZ=S.quiz;
@@ -349,7 +363,7 @@
     $$('[data-f]').forEach(b=>b.onclick=()=>A.toggle(b.dataset.f));return r}
    A.toggle=k=>{on[k]=!on[k];save();const r=draw();if(!r.holds)st.tipped=1;
     const all3=X.faults.every(f=>on[f.k]);
-    if(all3&&r.holds){if(!done){addLines([{t:'k',x:X.pass}]);st.ok=1;save();ok('FIELD TEST PASSED');resBtn();A.result()}}
+    if(all3&&r.holds){if(!done){addLines([{t:'k',x:X.pass}]);if(GH.allNominal)GH.allNominal($('#hl'));st.ok=1;save();ok('FIELD TEST PASSED');resBtn();A.result()}}
     else if(!r.holds){const L=$('#hl');if(!L.dataset.said){addLines([{t:'k',x:r.blind?X.stuck:X.tip}]);L.dataset.said=1}}
     hk();return r};
    /* closing beat (M9): KAY's result and a validation pop-up before the stories */
