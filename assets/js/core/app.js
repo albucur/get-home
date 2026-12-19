@@ -2,7 +2,7 @@
    navigation trail (every Back/Close returns exactly where the player came from), screen frame, scrolling text panels, player name, test hooks.
    Plain JS, no build step. Screens register with GH.screen(id, {render(stage, args)}); content lives in /data. */
 window.GH=(function(){
- const VERSION='BUILD 0.7.1 · v07.1';
+ const VERSION='BUILD 0.7.2 · v07.2';
  const screens={},hooks={};window.GH_HOOKS=hooks;
  const stage=()=>document.getElementById('stage');
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -161,6 +161,13 @@ window.GH=(function(){
   node.addEventListener('scroll',upd,{passive:true});
   const toEnd=()=>{node.scrollTop=node.scrollHeight;upd()};
   node._scu={update:upd,toEnd};setTimeout(upd,50);return node._scu}
+ /* v07.2: badges and kickers joined by " · " are split on purpose into a title line and subtitle line(s), one part per line,
+    so they never wrap mid-phrase (e.g. "ALGAE TANK · TEST" / "CULTURE"). A space between the parts keeps textContent readable. */
+ function splitDots(root){(root||document).querySelectorAll('.art .tg, .silo-hd .eyebrow').forEach(elm=>{
+   if(elm.querySelector('.dot-title'))return;const t=(elm.textContent||'').trim();if(t.indexOf(' · ')<0)return;
+   const parts=t.split(' · ').map(x=>x.trim()).filter(Boolean);if(parts.length<2)return;
+   elm.classList.add('splitdot');elm.innerHTML=parts.map((x,i)=>'<span class="'+(i?'dot-sub':'dot-title')+'">'+esc(x)+'</span>').join(' ')})}
+ let dotQ=false;new MutationObserver(()=>{if(dotQ)return;dotQ=true;setTimeout(()=>{dotQ=false;splitDots()},0)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
  let leave=null;
  function route(){
   const hash=location.hash||'#/title';

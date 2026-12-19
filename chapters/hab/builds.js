@@ -103,25 +103,25 @@ window.GH_HAB={status:'v07',P:88,R_M:2.0,YIELD:276,
     prompt:'So, what goes in your Got It notes?',
     noteId:'t_b1_quiz',
     choices:[
-     {k:'right',ok:true,x:'A pressurized cylinder pulls twice as hard around its hoop as along its length, and a hardware interlock blocks unsafe states before software can fail.',why:'Spot on. Filed to your Got It notes.'},
      {k:'irrel',ok:false,x:'Mars gravity is about thirty-eight percent of Earth\u2019s.',why:'True, which helps us lift heavy panels, but gravity isn\u2019t why the cylinder split lengthwise.'},
+     {k:'right',ok:true,x:'A pressurized cylinder pulls twice as hard around its hoop as along its length, and a hardware interlock blocks unsafe states before software can fail.',why:'Spot on. Filed to your Got It notes.'},
      {k:'close',ok:false,x:'Cylinders tear lengthwise because the metal is thinner along the seam.',why:'Even a perfectly uniform cylinder splits lengthwise — hoop stress is geometrically twice axial stress.'},
      {k:'goofy',ok:false,x:'Always weld the airlock shut and live inside forever.',why:'Zero leaks, zero chance of ever getting home. Let\u2019s keep the doors working.'}
     ],
     more:[
      {concept:'Hoop vs. Axial Stress',q:'If you double the radius of a pressurized pipe while keeping pressure and wall thickness the same, what happens to the hoop stress?',
       choices:[
-       {k:'right',ok:true,x:'It doubles — bigger cylinders need thicker walls or stronger hoops.',why:'Exact. Hoop stress scales with pressure times radius divided by thickness.'},
        {k:'irrel',ok:false,x:'The pipe holds more air.',why:'True — volume goes up four times — but that doesn\u2019t tell you how hard the wall is pulled.'},
        {k:'close',ok:false,x:'It stays the same because the pressure didn\u2019t change.',why:'Same pressure pushing over twice the diameter pulls twice as hard on the seam.'},
+       {k:'right',ok:true,x:'It doubles — bigger cylinders need thicker walls or stronger hoops.',why:'Exact. Hoop stress scales with pressure times radius divided by thickness.'},
        {k:'goofy',ok:false,x:'It turns into a sphere out of peer pressure.',why:'Spheres are great pressure vessels, but aluminum doesn\u2019t origami itself.'}
       ]},
      {concept:'Boolean Interlock Logic',q:'We want the outer airlock latch to fire ONLY when Inner Door is Closed (A=1) AND Outer Button is Pressed (B=1). Which gate matches?',
       choices:[
-       {k:'right',ok:true,x:'An AND gate — both conditions must be true at the same time.',why:'Clean and safe. If Inner Door is open (0), output stays 0.'},
        {k:'irrel',ok:false,x:'A 24 V battery.',why:'Power runs the circuit, but the battery doesn\u2019t enforce the safety rule.'},
        {k:'close',ok:false,x:'An OR gate so either switch can trigger the door.',why:'An OR gate would let the outer door pop open even when the inner door is wide open.'},
-       {k:'goofy',ok:false,x:'A random number generator to keep astronauts alert.',why:'Exciting for three seconds, fatal on the fourth.'}
+       {k:'goofy',ok:false,x:'A random number generator to keep astronauts alert.',why:'Exciting for three seconds, fatal on the fourth.'},
+       {k:'right',ok:true,x:'An AND gate — both conditions must be true at the same time.',why:'Clean and safe. If Inner Door is open (0), output stays 0.'}
       ]}
     ]
    }},
@@ -212,25 +212,25 @@ window.GH_HAB={status:'v07',P:88,R_M:2.0,YIELD:276,
     prompt:'So, what goes in your Got It notes from Build 2?',
     noteId:'t_b2_quiz',
     choices:[
-     {k:'right',ok:true,x:'Each gas contributes its own partial pressure, and a two-threshold deadband stops an IF/ELSE controller from chattering.',why:'Exact. Dalton\u2019s law and hysteresis filed to your Got It notes.'},
      {k:'irrel',ok:false,x:'Earth\u2019s atmosphere is about 78% nitrogen.',why:'True, and good context, but nitrogen percentage doesn\u2019t explain why the scrubber fan chattered.'},
      {k:'close',ok:false,x:'Just set the single switch-on threshold higher so the fan turns on less often.',why:'Moving one threshold still lets sensor noise cross that single line and chatter the relay.'},
+     {k:'right',ok:true,x:'Each gas contributes its own partial pressure, and a two-threshold deadband stops an IF/ELSE controller from chattering.',why:'Exact. Dalton\u2019s law and hysteresis filed to your Got It notes.'},
      {k:'goofy',ok:false,x:'Tell Yo to hold his breath until Build 12.',why:'Not a sustainable life-support strategy. Keep the deadband and the backup.'}
     ],
     more:[
      {concept:'Dalton\u2019s Law (Partial Pressure)',q:'At 88 kPa cabin pressure, what partial pressure corresponds to ~4.5% CO\u2082 (our alarm threshold)?',
       choices:[
-       {k:'right',ok:true,x:'About 4.0 kPa (0.045 \u00d7 88 kPa \u2248 3.96 kPa).',why:'Spot on. Partial pressure = gas fraction \u00d7 total pressure.'},
        {k:'irrel',ok:false,x:'About 88 kPa.',why:'88 kPa is the total cabin air pressure — if CO\u2082 were 88 kPa, there would be no oxygen at all.'},
+       {k:'right',ok:true,x:'About 4.0 kPa (0.045 \u00d7 88 kPa \u2248 3.96 kPa).',why:'Spot on. Partial pressure = gas fraction \u00d7 total pressure.'},
        {k:'close',ok:false,x:'About 0.5 kPa.',why:'0.5 kPa is our nominal safe target (~0.57%), well below the 4.0 kPa alarm.'},
        {k:'goofy',ok:false,x:'Zero, because CO\u2082 is invisible.',why:'Invisible gases still push hard on your lungs. Trust the sensor.'}
       ]},
      {concept:'Hysteresis Deadband',q:'If your CO\u2082 sensor wobbles by 300 ppm peak-to-peak, how wide must the ON\u2013OFF deadband be?',
       choices:[
-       {k:'right',ok:true,x:'Wider than 300 ppm (e.g. 400\u2013600 ppm), so normal wobble never crosses both lines.',why:'Clean and quiet. The gap swallows the noise.'},
        {k:'irrel',ok:false,x:'Exactly 0 ppm.',why:'Zero gap is a single threshold — guaranteed chatter.'},
        {k:'close',ok:false,x:'About 150 ppm.',why:'Smaller than the 300 ppm peak-to-peak wobble, so the fan still chatters.'},
-       {k:'goofy',ok:false,x:'Unplug the sensor so it stops wobbling.',why:'Congratulations, you just invented the stuck-at-zero failure mode.'}
+       {k:'goofy',ok:false,x:'Unplug the sensor so it stops wobbling.',why:'Congratulations, you just invented the stuck-at-zero failure mode.'},
+       {k:'right',ok:true,x:'Wider than 300 ppm (e.g. 400\u2013600 ppm), so normal wobble never crosses both lines.',why:'Clean and quiet. The gap swallows the noise.'}
       ]}
     ]
    }},

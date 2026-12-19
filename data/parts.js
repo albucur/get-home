@@ -9,7 +9,7 @@ window.GH_PARTS={
   kevlar:{name:'Kevlar cloth',qty:'2 m\u00b2',img:'assets/art/intro/tile_kevlar.jpg'},
   cartridge:{name:'LiOH canisters',qty:'6',img:'assets/art/intro/tile_cartridge.jpg'},
   tool:{name:'Rivet tool',qty:'1',img:'assets/art/intro/tile_tool.jpg'}},
- sets:{intro:['sealant','plate','clamps','kevlar','cartridge','tool'],b1:['sealant','plate','clamps','kevlar','tool'],b2:['cartridge','sealant','clamps','tool']},
+ sets:{intro:['plate','clamps','sealant','kevlar','cartridge','tool'],b1:['sealant','plate','clamps','kevlar','tool'],b2:['cartridge','sealant','clamps','tool']},
  uses:{
   tear:{set:'intro',title:'The wall is leaking. What do you grab?',ask:'You have minutes, not hours. Pick the one thing that stops the hiss right now.',answer:'sealant',
    right:'Tape. Fast, ugly, and it works for now.',

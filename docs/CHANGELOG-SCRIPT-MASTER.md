@@ -4,6 +4,21 @@ This log records every game behavior, story, naming, and interface update made i
 
 ---
 
+## v07.2 (BUILD 0.7.2 · v07.2) — Dec 19, 2026 (Staging)
+
+### Interface polish
+- **Two-line `·` badges and kickers:** Art badges (`.art .tg`) and Leg silo kickers joined by ` · ` are now split on purpose into separate lines, one part per line (for example `LEG 2` / `POWER & COMMS`, `ALGAE TANK` / `TEST CULTURE`, `CO₂ SCRUBBER` / `1.8 kPa` / `FAN CHATTERING`), so they never wrap mid-phrase. The parts stay separated by a space in the underlying text.
+- **Art badge size:** Raised the art badge font from `13px` to `15px`, in bright `#EAF2FF`.
+- **Unselected quiz choices:** Raised unselected/disabled choices (Got It quiz options, question chips, Fermi ballpark buttons, trade-off cards, Leg Recap quick-check options, wrong parts-picker tiles) from `0.4` to `0.78` opacity; quiz options and chips are now `20px` (Fermi buttons `21px`).
+
+### Answer order
+- **Correct answer never predictably first:** Reordered the Got It quizzes and their follow-up questions (Build 1, Build 2, Road Mapping) so the correct choice sits in position 2, 3 or 4, varying between questions. The intro parts picker (`What do you grab?`) now lists sealant tape third instead of first. Fermi ballpark buttons keep their ascending numeric order; their closest answers are already in positions 3 (Build 1, ~90,000 kg) and 2 (Build 2, ~30 kg). Leg 1 Recap quick checks already had the correct answer in positions 2 and 3. Demo Mode `SHOW ANSWER` matches choices by key, so it stays accurate after reordering.
+
+### Origin Story art
+- **KAY chest patch:** In the Apollo 13 (`p4_hab_manual`) and Biosphere 2 (`p3_hab_sink`) hab panels, KAY's crescent-moon chest patch was replaced with the Nostos mission patch. The rest of each frame is unchanged. The other Origin Story hab panels with KAY (Bios-3 `p3_hab_lamps`, Comet `p2_hab_ballpark`, tea leaves `p3_hab_tea`) show no visible crescent patch, so they were left as they were.
+
+---
+
 ## v07.1 (BUILD 0.7.1 · v07.1) — Dec 19, 2026 (Staging)
 
 ### Character & Naming

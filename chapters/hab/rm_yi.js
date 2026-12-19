@@ -12,17 +12,17 @@
    prompt:'So, what goes in your Got It notes from Road Mapping?',
    noteId:'t_rm_quiz',
    choices:[
-    {k:'right',ok:true,x:'Break a huge crisis into ordered steps and see what\u2019s next after next before spending scarce parts.',why:'Exact. Work Breakdown, Critical Path, Decision Tree, and Risk Grid filed to your notes.'},
     {k:'irrel',ok:false,x:'Mars has two tiny moons named Phobos and Deimos.',why:'True, and great trivia, but moons don\u2019t tell us how to stretch 22 parts across 35 nominal draws.'},
+    {k:'right',ok:true,x:'Break a huge crisis into ordered steps and see what\u2019s next after next before spending scarce parts.',why:'Exact. Work Breakdown, Critical Path, Decision Tree, and Risk Grid filed to your notes.'},
     {k:'close',ok:false,x:'Always build the biggest rocket parts first and figure out life support later.',why:'Dependencies run the other way: no air and power means nobody lives long enough to launch.'},
     {k:'goofy',ok:false,x:'Hide the parts counter so you never have to feel stressed.',why:'Bold strategy. Terrible survival rate. Keep the ledger visible.'}
    ],
    more:[
     {concept:'Critical Path & Dependencies',q:'Why can\u2019t we skip the rover run (Build 8) if Hermes is already bringing 11 parts in Build 12?',
      choices:[
-      {k:'right',ok:true,x:'Hab + Hermes alone is only 33 parts against 35 nominal draws — we strictly need both the rover drop (+6) and Hermes (+11) to clear 35 with margin.',why:'Spot on. 22 + 11 = 33 (still short); 22 + 6 + 11 = 39 (+4 margin).'},
       {k:'irrel',ok:false,x:'The rover has nice seats.',why:'Comfortable, yes. Not why it\u2019s on the critical path.'},
       {k:'close',ok:false,x:'Because Hermes doesn\u2019t carry any spares.',why:'Hermes brings 5 cargo spares plus 6 salvageable parts — still not enough without the rover drop.'},
+      {k:'right',ok:true,x:'Hab + Hermes alone is only 33 parts against 35 nominal draws — we strictly need both the rover drop (+6) and Hermes (+11) to clear 35 with margin.',why:'Spot on. 22 + 11 = 33 (still short); 22 + 6 + 11 = 39 (+4 margin).'},
       {k:'goofy',ok:false,x:'Because KAY gets bored if we don\u2019t drive somewhere.',why:'I have plenty to do right here, Chief. The math demands the rover run.'}
      ]}
    ]

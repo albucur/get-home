@@ -289,3 +289,28 @@ button.unit:hover,button.unit:focus-visible,#sc-tool .hoop-units button.unit:hov
 /* Keep math pop-up two-column box free of vertical scroll at 1180x820 */
 #sc-tool .box.two .lead,#sc-tool .box.two .int,#sc-tool .box.two p{font-size:19px;line-height:1.32}
 .reads .cut-eq,.reads .cut-pr{text-transform:none;letter-spacing:0}
+
+/* =========================================================================
+   GET HOME v07.2 polish patches:
+   - intentional title/subtitle split on " · " badges and Leg silo kickers
+   - art badge (.art .tg) font floor 15px, bright
+   - unselected/disabled quiz choices readable (opacity .78) at 20px
+   ========================================================================= */
+.art .tg{font-size:15px;line-height:1.25;color:#EAF2FF;padding:5px 8px}
+.art .tg.splitdot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:calc(100% - 24px)}
+.art .tg .dot-title,.art .tg .dot-sub{display:block;white-space:nowrap;max-width:100%}
+.art .tg .dot-sub{color:#D6E4F8}
+.silo-hd .eyebrow.splitdot{display:flex;flex-direction:column;gap:2px}
+.silo-hd .eyebrow .dot-title,.silo-hd .eyebrow .dot-sub{display:block;white-space:nowrap}
+.silo-hd .eyebrow .dot-sub{font-size:15px;letter-spacing:.1em;color:#D6E4F8}
+
+.h-chips .chipbtn{font-size:20px}
+.h-chips .chipbtn:disabled{opacity:.78}
+.h-chips .chipbtn.on:disabled{opacity:1}
+.qopt{font-size:20px!important}
+.qopt:disabled:not(.right):not(.wrong){opacity:.78}
+.fopt{font-size:21px}
+.fopt:disabled:not(.on):not(.right){opacity:.78}
+.opt.dim{opacity:.78}
+.rcopt:disabled:not(.yes){opacity:.78}
+.pk-it.wrong{opacity:.78}
