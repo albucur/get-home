@@ -98,4 +98,41 @@
     who: 'Joseph Fourier (conduction, 1822); Josef Stefan & Ludwig Boltzmann (radiation, 1879)', when: '1822; 1879',
     limits: 'Radiation scales with absolute temperature in Kelvin (T⁴). Dual-probe sanity checks catch single-sensor faults only when the two probes are independent and not sharing the same cold bridge.', bonus: ''
   });
+
+  /* BUILD 5 · PHONE HOME (Code Law #8 Inverse-Square Signal Drop & Code Law #9 Loop with Condition) */
+  PW_SC_BUILDS[5] = 'BUILD 5 · PHONE HOME';
+  if (PW_SC_ORDER.indexOf(5) < 0) {
+    const i4 = PW_SC_ORDER.indexOf(4);
+    PW_SC_ORDER.splice(i4 >= 0 ? i4 + 1 : PW_SC_ORDER.length, 0, 5);
+  }
+  PW_SC_KAY['5.1'] = 'Space does not muffle radio waves—it just spreads them over a bigger sphere. Aim narrow and let a loop do the sweeping.';
+  PW_SC.push({
+    id: 'b5_invsq', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Comms', tools: ['invsq'],
+    title: 'Inverse-Square Signal Drop & Light Delay',
+    plain: 'Radio energy spreads out over the surface of a growing sphere, so signal strength drops with the square of distance (1 / d²). Narrowing the dish beam focuses gain G to beat the distance loss, while light speed c sets an unavoidable round-trip delay.',
+    eq: 'S \\propto \\dfrac{\\S{G}{G}}{\\S{d}{d}^2}\\qquad t_{\\text{RT}} = \\dfrac{2\\,\\S{d}{d}}{\\S{c}{c}}', eqFull: null,
+    sym: [
+      ['S', 'S', 'received signal strength at the dish', 'relative power / dBm'],
+      ['G', 'G', 'antenna dish gain (higher for a narrower beam)', 'ratio / dB'],
+      ['d', 'd', 'Earth–Mars distance along their orbits', 'AU or km'],
+      ['c', 'c', 'speed of light in vacuum (300,000 km/s)', 'km/s']
+    ],
+    ex: 'Move Earth 3× farther away and the signal falls by 3² = 9× (−9.5 dB). At 1.45 AU (217 million km), one-way light delay is 12 min 05 s — 24 min 10 s round-trip.',
+    who: 'Johannes Kepler (elliptical orbits, 1609); James Clerk Maxwell & Heinrich Hertz (radio waves, 1865–1888)', when: '1609; 1888',
+    limits: 'Assumes line-of-sight through vacuum. When the Sun passes directly between Earth and Mars (solar conjunction), plasma noise blocks the link regardless of dish gain.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'b5_loop', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Logic', tools: ['scanloop'],
+    title: 'Loop with Condition (Sky-Scan Search)',
+    plain: 'A WHILE condition wrapped around nested FOR loops automates a systematic search across azimuth and elevation, recording the strongest peak and stopping as soon as carrier lock exceeds threshold. Step size must be no wider than the dish beam, or the scan can skip right over Earth.',
+    eq: '\\text{WHILE } \\S{S}{S} < \\S{T}{T_{\\text{lock}}}:\\; \\text{step}(\\S{dt}{\\Delta\\theta})', eqFull: null,
+    sym: [
+      ['S', 'S', 'measured carrier signal strength at current pointing', 'dBm'],
+      ['T', 'T_{\\text{lock}}', 'minimum signal threshold required for carrier lock', 'dBm'],
+      ['dt', '\\Delta\\theta', 'angular step size of each dish move (1°, 2°, or 5°)', 'degrees (°)']
+    ],
+    ex: 'With a 2° narrow beam, a 5° scan step jumps straight over Earth at (48°, 22°). A 2° step hits the peak cleanly while using far less battery than a 1° micro-sweep.',
+    who: 'Structured control flow & Deep Space Network conical-scan tracking', when: '1960s',
+    limits: 'Always include a loop bound or timeout so a dead transmitter or blocked sky never drains the battery spinning forever.', bonus: ''
+  });
 })();

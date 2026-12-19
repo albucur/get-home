@@ -62,3 +62,39 @@
   3. **Stage 4 Trade-Off (`#/b4/4`):** Test committing Single Probe to verify the `RISK CARD` pop-up (`OPEN`, zero `COMES DUE IN` spoiler) and the `VIEW RISK CARD` button, and check the Build 3 RTG 20% bonus line when Build 3 Option B is active.
   4. **Code Law #7 Holo Pop-up (`#/b4/6` or THE CODE):** Open `Three Heat Paths & Sensor Redundancy` and launch the `Three heat paths` KAY holo pop-up.
 - **Test results:** All 18 Playwright suites (`m1`–`m18`) at `1180×820`: **1,102 PASS, 0 FAIL**.
+
+## Medical Interlude (`MED`) & Build 5: Phone Home (`BUILD 0.10.0 · v10.0`)
+- **What was built:**
+  - **Medical Interlude at `#/med/1` … `#/med/4`** (`chapters/power/med-data.js`, `med.js`, `med.css`), Full Game Script Rev 2 pp. 31–33:
+    1. Sol 17 Morning galley: Yo's mild fever (38.3 °C, vitals 99% green), KAY's "think structurally".
+    2. **7-Step Structured Diagnosis Board:** 7-step tracker, 4 evidence pins (drag or tap to pin), 4 hypothesis cards (A bad cabin air and B hypothermia eliminated, C dusty frost tummy bug confirmed, D ordinary viral bug monitored), Yo's sample-bag confession, Surgeon's weight-based dose card (20 / 28 / 45 kg → 200 / 280 / 450 mg), care protocol, 2-hour verify, Step 7 debrief (sample bags on the top shelf). 0 parts spent, no Risk Card.
+    3. Scrambled Got It quiz (right answer in position 3, all explanations shown) + More for My Notes.
+    4. Wrap with `START BUILD 5 · PHONE HOME ▸`.
+  - **Build 5 at `#/b5/1` … `#/b5/7`** (`chapters/power/b5-data.js`, `b5.js`, `b5.css`), Rev 2 pp. 34–37 + p. 8 conditional Nearby-Cache Digging Panel:
+    1. Dead carrier crisis + scrambled M11 picker (transistor driver right, position 3, −3 parts).
+    2. **Toy 5A Transistor Switch Board:** 0–5 V base slider (switches above 0.7 V), collector bus buttons, live current-flow drawing and load meter.
+    3. **Toy 5B Kepler Refresher & Dish-Scan Loop:** 0–26 month calendar slider (Earth/Mars ellipses, distance, light delay, 1/d² bar); beam 30° / 10° / 2°, step 1° / 2° / 5°, WHILE/FOR scan with live sky heatmap and SNR; lock at (48°, 22°).
+    4. Yo's light-delay mic test.
+    5. Dish plan A / B / C (A logs OPEN Risk Card "Hair-trigger dish pointing" via post-commit pop-up; C −2 parts or +3 sols, with the conditional digging panel), Houston relay on the white Message lamp, Mystery **Clue Step 2** (14:02 vs 14:19).
+    6. Scrambled Got It quiz + More for My Notes (2 concept questions).
+    7. Wrap: Code Laws #8 (Inverse-Square Signal Drop & Light Delay) and #9 (Loop with Condition) decrypted, each with a KAY holo pop-up (`invsq`, `scanloop`).
+  - **Main Deck:** new `MED` item in the Leg 2 silo; Build 4 → MED → Build 5 progression (Demo Mode opens all); footer steps `LEG 2 · MED INTERLUDE LIVE` → `LEG 2 · BUILD 5 LIVE` → `LEG 2 · ALL BUILDS COMPLETE`.
+  - **Units:** tappable mA, dB, dBm, AU added.
+  - **Audio:** 29 new voice MP3s (11 MED, 18 Build 5, incl. Houston and the digging beat; SFX cues stripped from TTS). 5 new SFX: `medbeep`, `carrier`, `static`, `servo`, `clang`.
+- **Art reused vs. newly generated:**
+  - *Reused:* `assets/art/yohan/yohan_grin.jpg` (MED wrap) and `assets/art/hab/b1_bootprint.jpg` (digging panel).
+  - *Newly generated (5 images, `1280×720`, backed up to persistent store `v10-art/`):* `med_yo_galley.jpg`, `b5_comms_dish.jpg`, `b5_transistor_bench.jpg`, `b5_yo_mic.jpg`, `b5_dish_lock.jpg` (the two exterior dish shots carry an understated US flag, per their alt text).
+- **Assumptions / decisions logged:**
+  - MED is its own Leg 2 deck item between Build 4 and Build 5, and Build 5 opens only after MED is finished (or in Demo Mode).
+  - MED evidence pins can be dragged onto a hypothesis or tapped then tapped onto it, so touch play is easy.
+  - Leg 2 footer text after Build 5 reads `LEG 2 · ALL BUILDS COMPLETE`.
+  - Test fixes in the wrap-up: `tests/m4.test.mjs` still expected version 0.9.0 and now expects 0.10.0. `tests/m1.test.mjs` checks that every KAY pop-up is "live" by moving a slider or stepper; the new `scanloop` pop-up only has step buttons, so m1 now clicks an unselected button in a pop-up that has no slider. No game behavior changed by either fix.
+- **Anything set aside:** None known.
+- **Playtest areas for Gerry:**
+  1. **MED Stage 2 (`#/med/2`):** Pin all 4 evidence cards, eliminate/confirm hypotheses, try the 20 kg and 45 kg doses, then the correct 28 kg → 280 mg dose, verify after 2 h and run the debrief. Check Yo's likeness in `med_yo_galley.jpg`.
+  2. **Build 5 Toy 5A (`#/b5/2`):** Slide the base voltage through 0.7 V and switch collector buses; check the current-flow drawing reads clearly.
+  3. **Build 5 Toy 5B (`#/b5/3`):** Slide the Kepler calendar; try a 5° step with the 2° beam (should skip Earth) and a 2° step (should lock); check the heatmap.
+  4. **Build 5 Stage 5 (`#/b5/5`):** Commit Option A and check the Risk Card pop-up (OPEN, no spoiler); try Option C and the digging panel; check the Houston Message lamp and Clue Step 2.
+  5. **THE CODE / Stage 7 (`#/b5/7`):** Open Code Laws #8 and #9 and their holo pop-ups.
+  6. **Main Deck:** Play Build 4 → MED → Build 5 and check NEXT / DONE badges and the footer text; listen to the new voices and SFX.
+- **Test results:** All 19 Playwright suites (`m1`–`m19`) at `1180×820`: **1,156 PASS, 0 FAIL**.

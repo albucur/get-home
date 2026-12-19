@@ -97,6 +97,22 @@ window.GH_UNITS={
   Ah:{sym:'Ah',name:'amp-hour',what:'battery charge capacity',
    def:'How many amps a battery can supply for one hour at its rated voltage.',
    eq:'\\text{Energy (Wh)} = V \\times \\text{Ah}',
-   feel:'Wiring batteries in parallel doubles Ah at the same voltage; wiring in series doubles voltage at the same Ah.'}
+   feel:'Wiring batteries in parallel doubles Ah at the same voltage; wiring in series doubles voltage at the same Ah.'},
+  mA:{sym:'mA',name:'milliampere',what:'tiny electrical current',
+   def:'One thousandth of an ampere — the whisper of current a computer pin can safely output.',
+   eq:'1{,}000\\text{ mA} = 1\\text{ A}',
+   feel:'A microcontroller pin safely supplies ~10 to 20 mA — enough to switch a transistor gate, not enough to power a dish directly.'},
+  dB:{sym:'dB',name:'decibel',what:'logarithmic ratio',
+   def:'A log scale for comparing signal power ratios: +10 dB means 10× the power, −6 dB means a quarter of the power.',
+   eq:'\\Delta\\text{dB} = 10\\log_{10}\\!\\left(\\frac{P_2}{P_1}\\right)',
+   feel:'Doubling distance cuts radio signal by 4× — that is −6 dB on the comms meter.'},
+  dBm:{sym:'dBm',name:'decibel-milliwatt',what:'radio signal strength',
+   def:'Radio power measured in decibels relative to 1 milliwatt (0 dBm = 1 mW).',
+   eq:'P_{\\text{dBm}} = 10\\log_{10}\\!\\left(\\frac{P}{1\\text{ mW}}\\right)',
+   feel:'Deep-space carriers arriving from Earth are tiny: −85 dBm to −64 dBm is a crisp lock.'},
+  AU:{sym:'AU',name:'astronomical unit',what:'solar-system distance',
+   def:'Average distance from Earth to the Sun — about 149.6 million km (8.3 light-minutes).',
+   eq:'1\\text{ AU} \\approx 1.496 \\times 10^8\\text{ km}',
+   feel:'Earth and Mars swing between ~0.5 AU (4 min light delay) and ~2.5 AU (22 min light delay).'}
  }
 };

@@ -1,4 +1,4 @@
-/* M18 test: Get Home Build 4 — Don't Freeze (BUILD 0.9.0 · v09.0)
+/* M18 test: Get Home Build 4 — Don't Freeze (BUILD 0.10.0 · v10.0)
    Covers all 6 stages (#/b4/1..6), every control/readout of the Heat Leak & Lying Thermostat Simulator,
    Yo's gel-pack QA beat + Dad Memory (no white Message lamp), Build 3 RTG bonus, Risk Card popup (zero spoiler),
    scrambled Got It + More for my notes, Code Law #7 + KAY holo pop-up (heat3), Main Deck progression,
@@ -67,7 +67,7 @@ try {
 
   /* 0. Version badge */
   const ver = await p.evaluate(() => (document.querySelector('.ver') || {}).textContent?.trim() || '');
-  ok('version is BUILD 0.9.0 · v09.0', ver === 'BUILD 0.9.0 · v09.0', ver);
+  ok('version is BUILD 0.10.0 · v10.0', ver === 'BUILD 0.10.0 · v10.0', ver);
 
   /* 1. Main Deck unlocks Build 4 when Build 3 is done (and in Demo Mode) */
   await p.evaluate(() => {

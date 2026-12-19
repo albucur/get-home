@@ -4,6 +4,27 @@ This log records every game behavior, story, naming, and interface update made i
 
 ---
 
+## v10.0 — Medical Interlude (MED) & Build 5: Phone Home (`BUILD 0.10.0 · v10.0`, Dec 19, 2026)
+- **Added Medical Interlude (`#/med/1..4`)** faithful to Full Game Script Rev 2 (pp. 31–33), in `chapters/power/med-data.js`, `med.js`, `med.css`:
+  - **Stage 1 (`#/med/1`):** Sol 17 Morning, hab galley: Yo's fever (38.3 °C, vitals 99% green), KAY steers Avi to "think structurally" and open the Seven Steps; new art `med_yo_galley.jpg` with a two-line badge.
+  - **Stage 2 (`#/med/2`):** **7-Step Structured Diagnosis Board**: 7-step tracker, 4 evidence pins (drag or tap to pin onto hypotheses A–D), 4 hypothesis cards (A bad cabin air, B hypothermia eliminated; C dusty frost tummy bug confirmed; D ordinary viral bug monitored), Yo's sample-bag confession, the Surgeon's weight-based pediatric dose card (20 kg → 200 mg / 28 kg → 280 mg / 45 kg → 450 mg), care protocol, 2-hour recovery verify, and Step 7 debrief (top-shelf sample bags, poka-yoke). No parts spent, no Risk Card logged.
+  - **Stage 3 (`#/med/3`):** Scrambled Got It quiz (right answer in position 3, all 4 explanations shown) + `MORE FOR MY NOTES` concept question (right answer in position 2); files `t_med_quiz` to Avi's Notes.
+  - **Stage 4 (`#/med/4`):** Wrap (reused `yohan_grin.jpg`), status green, `START BUILD 5 · PHONE HOME ▸`.
+- **Added Build 5 (`#/b5/1..7`)** faithful to Full Game Script Rev 2 (pp. 34–37 + p. 8 conditional Nearby-Cache Digging Panel), in `chapters/power/b5-data.js`, `b5.js`, `b5.css`:
+  - **Stage 1 (`#/b5/1`):** Sol 20 Afternoon dead carrier crisis (blown transmitter driver chip) + scrambled M11 Part & Tool Picker (relay / jumper / transistor driver / paint; transistor right, in position 3, −3 parts). New art `b5_comms_dish.jpg`.
+  - **Stage 2 (`#/b5/2`):** **Toy 5A Transistor Switch Board**: base toggle + 0–5 V base slider (switches above 0.7 V), collector bus selector, live SVG current flow and load meter. New art `b5_transistor_bench.jpg`.
+  - **Stage 3 (`#/b5/3`):** **Toy 5B Kepler Refresher & Dish-Scan Loop**: 0–26 month calendar slider with Earth/Mars ellipses, distance, 4–22 min light delay and 1/d² signal bar; dish-scan loop (WHILE signal below threshold, nested FOR azimuth/elevation), beam width 30° / 10° / 2°, step 1° / 2° / 5°, live sky heatmap and SNR; locks at (48°, 22°), round-trip delay 24 min 10 s.
+  - **Stage 4 (`#/b5/4`):** Yo's light-delay mic test ("Space needs faster Wi-Fi"). New art `b5_yo_mic.jpg`.
+  - **Stage 5 (`#/b5/5`):** Dish plan trade-off A narrow-beam high-gain (OPEN Risk Card "Hair-trigger dish pointing", post-commit pop-up, no spoiler) / B medium-gain compromise / C dual-dish backup + ground relay mast (−2 parts or +3 sols, Risk REDUCED), with the conditional Nearby-Cache Digging Panel (reused `b1_bootprint.jpg`, clang SFX); Houston relay on the white Message lamp; Mystery **Clue Step 2** (14:02 vs 14:19, seventeen minutes backwards), filed as `c_b5_clue2`. New art `b5_dish_lock.jpg`.
+  - **Stage 6 (`#/b5/6`):** Scrambled Got It quiz (right answer in position 3) + `MORE FOR MY NOTES` (two concept questions, right answers in positions 4 and 2); files `t_b5_quiz`.
+  - **Stage 7 (`#/b5/7`):** Wrap: decrypts **Code Law #8** (Inverse-Square Signal Drop & Light Delay, KAY holo pop-up `invsq` with distance slider and beam buttons) and **Code Law #9** (Loop with Condition / Sky-Scan Search, KAY holo pop-up `scanloop` with 1° / 2° / 5° step buttons).
+- **Main Deck:** Leg 2 silo gains a `MED` item; progression Build 4 → MED → Build 5 (Demo Mode opens all), NEXT / DONE badges, footer steps through `LEG 2 · MED INTERLUDE LIVE` → `LEG 2 · BUILD 5 LIVE` → `LEG 2 · ALL BUILDS COMPLETE`.
+- **Units:** tappable mA, dB, dBm, AU added.
+- **Audio:** 29 new TTS voice MP3s (11 MED, 18 Build 5 incl. Houston and the digging beat; SFX/stage-direction cues stripped from TTS); 5 new SFX (`medbeep`, `carrier`, `static`, `servo`, `clang`), plus existing tap, ok, relay, send.
+- **Art:** 5 new `1280×720` images (`med_yo_galley`, `b5_comms_dish`, `b5_transistor_bench`, `b5_yo_mic`, `b5_dish_lock`), backed up to persistent store `v10-art/`; reused `yohan_grin.jpg` and `b1_bootprint.jpg`.
+- **Version:** `BUILD 0.10.0 · v10.0`; version checks in m4, m14, m15, m16, m17, m18 updated. m1's pop-up check now also clicks an unselected button in a pop-up that has no slider (needed for `scanloop`).
+- **Verification:** All 19 Playwright suites (`m1`–`m19`) passed at `1180×820`: **1,156 PASS, 0 FAIL**.
+
 ## v09.0 — Build 4: Don't Freeze (`BUILD 0.9.0 · v09.0`, Dec 19, 2026)
 - **Added Build 4 (`#/b4/1..6`)** faithful to Full Game Script Rev 2 (pp. 28–30):
   - **Stage 1 (`#/b4/1`):** Sol 16 Night crisis (outside −90 °C, heater bay 40 °C, cabin sensor reading 6 °C bolted to cold aluminum hull rib) + scrambled M11 Visual Part & Tool Picker (Mylar roll + second thermistor; ground insulation stays on Mars, zero launch mass).

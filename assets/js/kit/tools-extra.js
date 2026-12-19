@@ -218,4 +218,65 @@
    d.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{fin=b.dataset.f;draw()});
    d._set=v=>{ins=Math.max(0,Math.min(15,+v||0));draw()};d._get=()=>({ins,fin});draw()}};
 
+ /* BUILD 5 · INVERSE-SQUARE SIGNAL & LIGHT DELAY HOLO TOOL */
+ TOOLS.invsq={title:'inverse-square signal drop & light delay',label:'1/d² & DELAY',
+  def:'S\propto\dfrac{G}{d^2}\qquad t_{\text{RT}}=\dfrac{2\,d}{c}',
+  cue:'Drag distance d (AU) or switch dish beam to watch 1/d² signal and light delay move.',
+  line:'Radio energy spreads over a sphere whose surface area grows with distance squared. Double the distance and signal falls to one quarter. Narrowing the dish focuses gain G, while light speed c sets an unavoidable round-trip delay.',
+  line2:'Mars and Earth swing from 0.5 AU (8 min round-trip) to 2.5 AU (42 min round-trip).',
+  build(T,d,h){
+   let dAU=1.45,beam='narrow';
+   const B={wide:{l:'Wide 30°',g:1},narrow:{l:'Narrow 2°',g:6}};
+   const svg='<svg class="insv" viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="Radio wave sphere and signal bar">' +
+    '<circle cx="44" cy="56" r="10" fill="#ff7852"/><text x="44" y="84" text-anchor="middle" fill="#ffb394" font-size="11" font-weight="700">MARS</text>' +
+    '<circle class="w1" cx="44" cy="56" r="28" fill="none" stroke="#6bd4ff" stroke-width="1.5" opacity=".6"/>' +
+    '<circle class="w2" cx="44" cy="56" r="56" fill="none" stroke="#6bd4ff" stroke-width="1.2" opacity=".4"/>' +
+    '<line class="ray" x1="54" y1="56" x2="210" y2="56" stroke="#7effba" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+    '<circle class="earth" cx="210" cy="56" r="9" fill="#59b8ff" stroke="#fff" stroke-width="1.5"/>' +
+    '<text class="elbl" x="210" y="84" text-anchor="middle" fill="#93d8ff" font-size="11" font-weight="700">EARTH</text>' +
+    '<rect x="20" y="96" width="280" height="10" rx="5" fill="#0d1b33" stroke="#3c6088"/><rect class="sbar" x="20" y="96" width="120" height="10" rx="5" fill="#7effba"/></svg>';
+   shell(T,d,h,svg,
+    '<label class="sl">Distance d (AU) <input type="range" min="0.5" max="2.5" step="0.05" value="1.45" aria-label="Earth Mars distance in AU"></label>' +
+    '<div class="row" style="justify-content:flex-start;gap:8px"><button class="btn bbtn" data-b="wide" type="button">Wide 30° (1× gain)</button><button class="btn bbtn" data-b="narrow" type="button">Narrow 2° (6× gain)</button></div>');
+   const s=d.querySelector('svg[class$="sv"]'),inp=d.querySelector('input');
+   function draw(){
+    const rt=+(dAU*8.317*2).toFixed(1),rel=Math.min(100,Math.round((B[beam].g*26)/(dAU*dAU)));
+    const ex=Math.round(92+(dAU-0.5)*102);
+    s.querySelector('.earth').setAttribute('cx',String(ex));s.querySelector('.elbl').setAttribute('x',String(ex));
+    s.querySelector('.ray').setAttribute('x2',String(ex));s.querySelector('.sbar').setAttribute('width',String(Math.max(10,Math.round(rel*2.8))));
+    d.querySelector('.val').innerHTML='<b>'+dAU.toFixed(2)+' AU · '+B[beam].l+'</b>: '+rel+'% link · '+rt+' min RT<div class="vtail"><b>double d → 1/4 signal (1/d²)</b></div>';
+    inp.value=String(dAU);d.querySelectorAll('.bbtn').forEach(b=>b.classList.toggle('on',b.dataset.b===beam))}
+   inp.addEventListener('input',()=>{dAU=+inp.value;draw()});
+   d.querySelectorAll('.bbtn').forEach(b=>b.onclick=()=>{beam=b.dataset.b;draw()});
+   d._set=v=>{dAU=Math.max(0.5,Math.min(2.5,+v||1.45));draw()};d._get=()=>({dAU,beam});draw()}};
+
+ /* BUILD 5 · SKY-SCAN LOOP STEP SIZE HOLO TOOL */
+ TOOLS.scanloop={title:'WHILE / FOR sky-scan loop step size',label:'SKY-SCAN LOOP',
+  def:'\text{WHILE } S<T_{\text{lock}}:\;\text{step}(\Delta\theta)',
+  cue:'Pick scan step size (1° / 2° / 5°) to see if the loop hits or skips Earth’s 2° beam.',
+  line:'A systematic loop sweeps azimuth and elevation so you never hunt blindly by hand. Your step size must be no wider than the target beam, or the dish jumps straight over Earth.',
+  line2:'2° matches a 2° narrow beam cleanly; 1° uses extra battery; 5° skips the peak.',
+  build(T,d,h){
+   let step=2;
+   const svg='<svg class="slsv" viewBox="0 0 320 108" width="320" height="108" role="img" aria-label="Dish scan grid">' +
+    '<rect x="16" y="10" width="288" height="84" rx="8" fill="#071122" stroke="#3c6088"/>' +
+    '<circle cx="160" cy="52" r="14" fill="rgba(126,255,186,.22)" stroke="#7effba" stroke-width="2"/>' +
+    '<text x="160" y="56" text-anchor="middle" fill="#7effba" font-size="11" font-weight="800">EARTH</text>' +
+    '<g class="pts"></g></svg>';
+   shell(T,d,h,svg,
+    '<div class="row" style="justify-content:flex-start;gap:8px"><button class="btn sbtn" data-s="1" type="button">Step 1° (fine)</button><button class="btn sbtn" data-s="2" type="button">Step 2° (match)</button><button class="btn sbtn" data-s="5" type="button">Step 5° (coarse)</button></div>');
+   const s=d.querySelector('svg[class$="sv"]'),g=s.querySelector('.pts');
+   function draw(){
+    const hit=step<=2,pts=[];
+    const dx=step===1?18:(step===2?36:72);
+    for(let x=28;x<=292;x+=dx){
+      const isHit=hit&&Math.abs(x-160)<=16;
+      pts.push('<circle cx="'+x+'" cy="52" r="'+(isHit?6:4)+'" fill="'+(isHit?'#7effba':(hit?'#6bd4ff':'#ff9478'))+'"/>');
+    }
+    g.innerHTML=pts.join('');
+    d.querySelector('.val').innerHTML='<b>Step '+step+'°</b>: '+(hit?'LOCKED ON EARTH (48°, 22°)':'SKIPPED RIGHT OVER EARTH')+'<div class="vtail"><b>'+(step===1?'accurate, higher battery':(step===2?'sweet spot: matches 2° beam':'step > beam width misses peak'))+'</b></div>';
+    d.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',+b.dataset.s===step))}
+   d.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{step=+b.dataset.s;draw()});
+   d._set=v=>{step=[1,2,5].includes(+v)?+v:2;draw()};d._get=()=>({step});draw()}};
+
 })();

@@ -1,0 +1,54 @@
+/* GET HOME · Medical Interlude (MED · Sol 17 Morning · 7-Step Structured Diagnosis) */
+.med-wrap{height:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:14px;padding:12px 16px;overflow:hidden}
+.med-col{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.med-col.R{overflow-y:auto;padding-right:4px}
+.med-art{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(114,226,255,.28);background:#09111f;flex:0 0 auto}
+.med-art img{width:100%;height:100%;object-fit:cover;display:block}
+.med-art .tg{position:absolute;left:10px;bottom:10px;background:rgba(7,14,28,.88);border:1px solid rgba(114,226,255,.45);border-radius:8px;padding:6px 10px;font-size:15px;line-height:1.25;color:#eef6ff;display:flex;flex-direction:column;gap:2px}
+.med-art .tg .tg-top{font-weight:700;letter-spacing:.06em;color:#ffd08a}
+.med-art .tg .tg-sub{font-size:13px;color:#cfe7ff}
+.med-vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.med-v{background:rgba(12,24,44,.9);border:1px solid rgba(120,210,255,.28);border-radius:10px;padding:8px 10px;text-align:center}
+.med-v small{display:block;font-size:12px;letter-spacing:.06em;color:#b8d7f5}
+.med-v b{display:block;font-size:20px;color:#eef6ff;margin-top:2px}
+.med-v.ok{border-color:rgba(82,230,155,.55);background:rgba(12,42,32,.65)}
+.med-v.ok b{color:#7effba}
+.med-v.warn{border-color:rgba(255,190,85,.6);background:rgba(52,36,12,.68)}
+.med-v.warn b{color:#ffd27a}
+.med-dlg{display:flex;flex-direction:column;gap:8px}
+.med-line{background:rgba(13,25,46,.88);border-left:4px solid #6bd4ff;border-radius:8px;padding:9px 12px;font-size:22px;line-height:1.34;color:#f2f8ff}
+.med-line.kay{border-left-color:#ffd08a;background:rgba(22,30,52,.9)}
+.med-line.yo{border-left-color:#ff9468;background:rgba(36,24,38,.9)}
+.med-line .who{font-size:14px;font-weight:800;letter-spacing:.08em;color:#93e4ff;margin-right:6px}
+.med-line.kay .who{color:#ffd08a}
+.med-line.yo .who{color:#ffb38a}
+.med-cue{font-size:14px;color:#b8d8f8;background:rgba(10,22,40,.8);border:1px dashed rgba(120,200,255,.35);border-radius:8px;padding:6px 10px}
+.med-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.med-st{background:rgba(12,24,44,.9);border:1px solid rgba(120,200,255,.25);border-radius:8px;padding:5px 4px;text-align:center;font-size:12px;color:#c2dcf5;line-height:1.2}
+.med-st b{display:block;font-size:13px;color:#ffd08a}
+.med-st.done{border-color:rgba(82,230,155,.65);background:rgba(14,48,36,.8);color:#d7ffea}
+.med-st.done b{color:#7effba}
+.med-pins{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.med-pin{background:rgba(20,42,74,.92);border:1px solid rgba(114,226,255,.5);border-radius:9px;padding:7px 10px;color:#f0f8ff;font-size:15px;font-weight:700;cursor:grab;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.med-pin.sel{border-color:#ffd08a;box-shadow:0 0 0 2px rgba(255,208,138,.45);background:rgba(52,44,18,.92)}
+.med-pin.used{opacity:.58;border-color:rgba(82,230,155,.5);background:rgba(14,44,32,.75);cursor:default}
+.med-hyps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.med-hyp{background:rgba(12,24,44,.92);border:1px solid rgba(120,200,255,.32);border-radius:10px;padding:8px 10px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.med-hyp.elim{opacity:.48;border-color:rgba(160,180,200,.25);background:rgba(10,16,28,.7)}
+.med-hyp.match{border-color:#7effba;background:rgba(14,48,36,.78)}
+.med-hyp h4{margin:0 0 3px;font-size:15px;color:#ffd08a;display:flex;justify-content:space-between}
+.med-hyp p{margin:0;font-size:14px;color:#e4f2ff;line-height:1.28}
+.med-hyp .tag{font-size:12px;font-weight:800;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.12)}
+.med-hyp.elim .tag{background:rgba(255,110,110,.25);color:#ffb0b0}
+.med-hyp.match .tag{background:rgba(82,230,155,.28);color:#8dffcb}
+.med-card{background:rgba(12,25,48,.92);border:1px solid rgba(120,200,255,.32);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+.med-card h3{margin:0;font-size:15px;letter-spacing:.05em;color:#ffd08a}
+.med-fb{background:rgba(12,26,48,.9);border:1px solid rgba(120,200,255,.35);border-radius:10px;padding:9px 12px;font-size:16px;line-height:1.35;color:#eef6ff}
+.med-fb.ok{border-color:rgba(82,230,155,.6);background:rgba(12,48,36,.82);color:#e2fff0}
+.med-fb.warn{border-color:rgba(255,190,85,.6);background:rgba(52,36,12,.8)}
+.med-qopts{display:flex;flex-direction:column;gap:8px}
+.med-qopt{background:rgba(15,30,54,.92);border:1px solid rgba(120,200,255,.36);border-radius:10px;padding:10px 13px;color:#f0f8ff;font-size:20px;line-height:1.3;text-align:left;cursor:pointer;opacity:.78;transition:opacity .15s,border-color .15s}
+.med-qopt:hover,.med-qopt.picked,.med-qopt.right,.med-qopt.shown{opacity:1}
+.med-qopt.right{border-color:#7effba;background:rgba(14,52,38,.88)}
+.med-qopt.wrong{border-color:#ff9478;background:rgba(56,22,22,.82)}
+.med-qexp{font-size:15px;line-height:1.32;color:#d6ebff;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.15)}

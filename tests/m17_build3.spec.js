@@ -1,4 +1,4 @@
-/* M17 test: Get Home Build 3 — Keep the Lights On (BUILD 0.9.0 · v09.0) */
+/* M17 test: Get Home Build 3 — Keep the Lights On (BUILD 0.10.0 · v10.0) */
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -53,7 +53,7 @@ const path = require('node:path');
 
   /* 1. Version & Main Deck Leg 2 Silo */
   const ver = await p.evaluate(() => GH.VERSION);
-  ok('version is BUILD 0.9.0 · v09.0', ver === 'BUILD 0.9.0 · v09.0', ver);
+  ok('version is BUILD 0.10.0 · v10.0', ver === 'BUILD 0.10.0 · v10.0', ver);
   const b3Link = await p.evaluate(() => {
     const a = document.querySelector('[data-leg="power"] a[data-item="b3"]');
     return a ? a.getAttribute('href') : null;
