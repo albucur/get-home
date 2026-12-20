@@ -287,3 +287,46 @@
     limits: 'Strength and toughness depend on temperature, so the curve must be measured at the real operating temperature.', bonus: ''
   });
 })();
+
+
+/* v15.0 · BUILD 10: LIGHT THE FIRE — Code Law #18 (Continuity in a Nozzle · Structural Truss & Beam Section) and #19 (Resonance + reused Build 3 Finite State Machine) */
+(function(){
+  PW_SC_BUILDS[10] = 'BUILD 10 · LIGHT THE FIRE';
+  if (PW_SC_ORDER.indexOf(10) < 0) {
+    const i9 = PW_SC_ORDER.indexOf(9);
+    PW_SC_ORDER.splice(i9 >= 0 ? i9 + 1 : PW_SC_ORDER.length, 0, 10);
+  }
+  PW_SC_KAY['10.1'] = 'The same mass flows through every slice of the nozzle each second, so a narrow throat speeds the gas up to Mach 1 and the widening bell speeds it up further. Triangles make a frame rigid, and steel placed far from the center makes a beam stiff.';
+  PW_SC_KAY['10.2'] = 'A structure shakes hardest when a push repeats at its own natural frequency. Stiffen it to move that frequency away. A state machine keeps every ignition step in order, with an ABORT exit from every active state.';
+  PW_SC.push({
+    id: 'c18_nozzle', ch: 10, sub: 1, b: 'BUILD 10 · LIGHT THE FIRE', topic: 'Propulsion & Structures', kind: 'law', tools: ['nozzle', 'trussbeam'],
+    title: 'Continuity in a Nozzle · Structural Truss & Beam Section',
+    plain: 'Continuity says the same mass of gas passes every slice of the nozzle each second. Where the area A shrinks, the speed v must rise, so the throat squeezes the hot gas up to Mach 1; past the throat, supersonic gas speeds up further as the bell widens, and thrust is mass flow times exhaust speed. A square frame can fold sideways, but triangles cannot, so diagonal braces turn the test-stand frame into a rigid truss. For the same mass of steel, an I-beam puts most of its steel far from the center and bends far less than a flat plate.',
+    eq: '\\dot{\\S{m}{m}} = \\S{r}{\\rho}\\cdot \\S{A}{A}\\cdot \\S{v}{v}\\qquad F = \\dot{\\S{m}{m}}\\cdot \\S{ve}{v_e}', eqFull: null,
+    sym: [
+      ['m', '\\dot{m}', 'mass flow rate: mass of gas passing a slice each second', 'kg/s'],
+      ['r', '\\rho', 'density of the gas', 'kg/m³'],
+      ['A', 'A', 'cross-sectional area of the nozzle at that slice', 'm²'],
+      ['v', 'v', 'speed of the gas at that slice', 'm/s'],
+      ['ve', 'v_e', 'exhaust speed at the bell exit', 'm/s'],
+      ['F', 'F', 'rocket thrust', 'N']
+    ],
+    ex: 'On the Engine Bench at the start: mass flow 143.97 kg/s times exhaust speed 4222 m/s gives about 607.9 kN of thrust. A flat bar of the same mass bends like a ruler, while the I-beam barely twitches.',
+    who: 'Carl Gustaf Patrik de Laval (converging-diverging nozzle, 1888); structural truss analysis (MIT 2.001)', when: '1888',
+    limits: 'Continuity assumes steady flow; a bell matched to one ambient pressure is under-expanded or over-expanded at other pressures.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c19_resonance', ch: 10, sub: 2, b: 'BUILD 10 · LIGHT THE FIRE', topic: 'Vibration & Logic', kind: 'law', tools: ['resonance', 'fsm'],
+    title: 'Resonance + Reused Build 3 Finite State Machine',
+    plain: 'Every structure rings at its own natural frequency f₀, set by its stiffness k and its mass m. When the engine rumble matches that frequency, each push lands in rhythm and the shaking grows, like pushing a swing at the right beat. Stiffening the stand raises f₀ away from the 42 Hz rumble. The ignition sequence reuses the Build 3 finite state machine: the next state depends only on the current state and the trigger, and every active state has an ABORT exit to SAFE.',
+    eq: '\\S{f0}{f_0} = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{\\S{k}{k}}{\\S{m}{m}}}\\qquad \\text{State} + \\text{Trigger} \\rightarrow \\text{Next State}', eqFull: null,
+    sym: [
+      ['f0', 'f_0', 'natural frequency of the stand', 'Hz'],
+      ['k', 'k', 'stiffness of the stand', 'N/m'],
+      ['m', 'm', 'mass of the stand and engine', 'kg']
+    ],
+    ex: 'The bare square frame rings at 42 Hz, right on the engine rumble. Two diagonal braces, the I-beam section and full stand stiffness shift it to 78 Hz, into the green zone (76 Hz and up).',
+    who: 'Resonance (MIT 6.002 L15; NCEES FE §9); finite state machines', when: 'modern',
+    limits: 'The simple formula describes one main mode; a real stand has several natural frequencies, and damping limits how far the shaking grows.', bonus: ''
+  });
+})();

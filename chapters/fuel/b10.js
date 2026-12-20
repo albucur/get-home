@@ -26,6 +26,8 @@
   const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); s.touched = s.touched || {}; s.beamSeen = s.beamSeen || {}; s.braces = s.braces || []; s.wired = s.wired || []; s.picked = s.picked || []; s.mn = s.mn || {}; return s; } catch (e) { return DEF(); } };
   const saveSt = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const sfx = (n, o) => { if (GH.audio && GH.audio.sfx) GH.audio.sfx(n, o); };
+  /* Option C's card has no R-number in the script: the pop-up shows a clean FILM-COOLED THROAT label instead of the internal storage id. */
+  const popupRisk = r => (r && r.id === 'b10_engine') ? Object.assign({}, r, { id: 'FILM-COOLED THROAT', code: '' }) : r;
   const voice = src => { if (src && GH.audio && GH.audio.voice) GH.audio.voice(V + src); };
 
   function bindScroll(el) {
@@ -156,8 +158,8 @@
     const plume = '<polygon points="' + xe + ',' + (cx - Re).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx - Math.min(146, Re * spread)).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx + Math.min(146, Re * spread)).toFixed(1) + ' ' + xe + ',' + (cx + Re).toFixed(1) + '" fill="' + plumeCol + '"/>';
     const label = m.tuned ? 'SHOCK DIAMONDS LOCKED · GREEN' : (m.plume === 'right' && !m.hot ? 'PLUME MATCHED · MIXTURE OFF PEAK (KEEP O/F 3.0 TO 3.8)' : (m.plume === 'under' ? 'UNDER-EXPANDED PLUME (BELL TOO NARROW FOR THIS PRESSURE)' : (m.sep ? 'OVER-EXPANDED · FLOW SEPARATES FROM THE BELL WALL' : 'OVER-EXPANDED PLUME (BELL TOO WIDE FOR THIS PRESSURE)')));
     const tried = ALL4.filter(k => st.touched && st.touched[k]).length;
-    return '<svg viewBox="0 0 640 392" width="640" height="392" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
-      '<rect x="2" y="2" width="636" height="388" rx="12" fill="#050f20" stroke="#2c537a"/>' +
+    return '<svg viewBox="0 0 640 366" width="640" height="366" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="2" y="2" width="636" height="362" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="18" y="28" fill="#8ee8ff" font-size="16" font-weight="900" font-family="monospace">TOY 10A · ENGINE BENCH · NOZZLE FLOW &amp; CONTINUITY</text>' +
       plume + bands + diamonds +
       '<path d="' + wall + '" stroke="#dbeafe" stroke-width="4" fill="none"/><path d="' + wallB + '" stroke="#dbeafe" stroke-width="4" fill="none"/>' +
@@ -171,7 +173,6 @@
       '<g transform="translate(18,326)">' + [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map((M, i) => '<rect x="' + (i * 30) + '" y="0" width="30" height="14" fill="' + machColor(M) + '"/>').join('') +
       '<text x="0" y="32" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 0</text><text x="120" y="32" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 2</text><text x="270" y="32" text-anchor="end" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 4+</text>' +
       '<text x="330" y="12" fill="' + (triedAll(st) ? '#7bffbe' : '#ffe09c') + '" font-size="14" font-weight="900" font-family="monospace" data-tried>CONTROLS TRIED: ' + tried + ' OF 4</text></g>' +
-      '<text x="18" y="382" fill="' + (m.tuned ? '#7bffbe' : '#ffe09c') + '" font-size="16" font-weight="900" font-family="monospace" data-plume>' + label + '</text>' +
       '</svg>';
   }
 
@@ -185,7 +186,7 @@
       '<span>Exit Mach ' + m.Me.toFixed(2) + '</span>' +
       '<span>Exit pressure ' + m.pe.toFixed(2) + ' kPa</span>' +
       '<span>Mars ambient ' + PA + ' kPa</span>' +
-      '<span>Exit pressure ÷ ambient = ' + m.ratio.toFixed(2) + '</span></div>' +
+      '<span class="b10-nowrap">Exit pressure ÷ ambient = ' + m.ratio.toFixed(2) + '</span></div>' +
       '<div class="b10-readcol"><span class="b10-eqonly">ṁ = ρ·A·v</span>' +
       '<span>ṁ = ' + m.mdot.toFixed(2) + ' kg/s</span>' +
       '<span class="b10-eqonly">F = ṁ·v_e</span>' +
@@ -238,15 +239,15 @@
       : (st.beam === 'tube' ? '<circle cx="120" cy="66" r="24" fill="none" stroke="#c9704a" stroke-width="9"/>'
         : '<path d="M84 40 H156 V52 H126 V80 H156 V92 H84 V80 H114 V52 H84 Z" fill="#c9704a" stroke="#ffb08a" stroke-width="2"/>');
     const bend = B.bend;
-    return '<svg viewBox="0 0 580 150" width="580" height="150" preserveAspectRatio="xMidYMid meet" aria-label="Beam section comparison, identical mass: ' + B.name + '">' +
-      '<rect x="2" y="2" width="576" height="146" rx="12" fill="#050f20" stroke="#2c537a"/>' +
+    return '<svg viewBox="0 0 620 150" width="620" height="150" preserveAspectRatio="xMidYMid meet" aria-label="Beam section comparison, identical mass: ' + B.name + '">' +
+      '<rect x="2" y="2" width="616" height="146" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="16" y="24" fill="#8ee8ff" font-size="14" font-weight="900" font-family="monospace">BEAM SECTION · IDENTICAL MASS OF STEEL</text>' +
       sect + '<text x="120" y="126" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + B.name.toUpperCase() + ' · CROSS-SECTION</text>' +
       '<path d="M230 60 Q400 ' + (60 + bend * 2) + ' 560 60" stroke="' + (bend < 10 ? '#48e09b' : (bend < 30 ? '#ffd166' : '#ff7e75')) + '" stroke-width="' + (st.beam === 'flat' ? 8 : 12) + '" fill="none" stroke-linecap="round"/>' +
       '<line x1="230" y1="60" x2="560" y2="60" stroke="#8aa4c4" stroke-width="1.5" stroke-dasharray="5 5"/>' +
       '<path d="M395 30 V' + (58 + bend) + '" stroke="#ffe09c" stroke-width="3" marker-end="url(#b10arr)"/>' +
       '<defs><marker id="b10arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#ffe09c"/></marker></defs>' +
-      '<text x="395" y="140" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + (st.beam === 'flat' ? 'FLAT BAR BENDS LIKE A RULER' : (st.beam === 'tube' ? 'ROUND TUBE BENDS LESS' : 'I-BEAM BARELY TWITCHES')) + ' · DEFLECTION ' + (bend / 10).toFixed(1) + ' mm</text>' +
+      '<text x="425" y="140" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + (st.beam === 'flat' ? 'FLAT BAR BENDS LIKE A RULER' : (st.beam === 'tube' ? 'ROUND TUBE BENDS LESS' : 'I-BEAM BARELY TWITCHES')) + ' · DEFLECTION ' + (bend / 10).toFixed(1) + ' mm</text>' +
       '</svg>';
   }
   function fftSvg(st) {
@@ -583,7 +584,7 @@
         }
         const r01cSettled = () => !inPlay || !!st.r01c;
         function r01cHTML() {
-          if (!inPlay) return '<div class="b10-r01 none" id="b10r01na">BUILD 1 C FIRE RISK · NOT IN PLAY. Build 1 Option C was not chosen, so no static spark trips the wiring alarm.</div>';
+          if (!inPlay) return ''; /* Build 1 C not chosen: the R-01C beat is absent entirely */
           if (st.r01c) return '<div class="b10-r01 green" id="b10r01done">RISK CARD · R-01C · FIRE RISK UNTIL LAUNCH · CLOSED (GREEN) · ' + (st.r01c === 'purge' ? 'INERT PURGE &amp; WIRING CHECK RUN · +1 SOL' : 'PURGE &amp; WIRING CHECK SKIPPED · +4 SOLS') + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn" id="b10vr01c">VIEW RISK CARD</button></div>';
           return '<div class="b8-line alarm b10-line" id="b10spark"><div class="b10-who"><span>ALARM</span></div><p class="b8-txt">' + E(S.sparkAlarm) + '</p></div>' +
@@ -691,8 +692,8 @@
             }
             sfx('ok'); draw(true);
           };
-          if ($('#b10vrisk')) $('#b10vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(o.risk); };
-          if (openPopup && cur && cur.k !== 'B' && GH.openRiskPopup) GH.openRiskPopup(cur.risk);
+          if ($('#b10vrisk')) $('#b10vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(popupRisk(o.risk)); };
+          if (openPopup && cur && cur.k !== 'B' && GH.openRiskPopup) GH.openRiskPopup(popupRisk(cur.risk));
           setNext(!!st.committed, st.committed ? 'Build committed — file your Got It notes.' : 'Choose a flight-chamber build and commit it.');
           wireSpeech(F.body); bindScroll($('#b10s6r'));
         }

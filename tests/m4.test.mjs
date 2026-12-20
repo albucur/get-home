@@ -30,7 +30,7 @@ for(const [W,H,tag] of [[1180,820,'ipad'],[1180,740,'safari']]){
  const p=await page(W,H);
  /* title */
  await fills(p,tag+' title',W,H);await strip(p,tag+' title');ok(tag+' title: no Demo',!/demo/i.test(await words(p)));ok(tag+' title: Main Deck button',/MAIN DECK/.test(await words(p)));
- ok(tag+' title: version 0.14.0',await p.evaluate(()=>/BUILD 0\.14\.0/.test(document.querySelector('.ver').textContent)));
+ ok(tag+' title: version 0.15.0',await p.evaluate(()=>/BUILD 0\.15\.0/.test(document.querySelector('.ver').textContent)));
  if(tag==='ipad')await shot(p,'01-title.png');if(tag==='safari')await shot(p,'01b-title-safari-toolbar.png');
  /* intro beat 2: big art, scroller, header count */
  await go(p,'#/intro/2',900);await fills(p,tag+' intro2',W,H);await strip(p,tag+' intro2');

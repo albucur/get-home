@@ -312,3 +312,8 @@
 .b10-stat small{white-space:nowrap}
 .b10-stat .b10-statf{color:#ffe09c;font-size:12px}
 .b10-storyhd{font-family:var(--mono,monospace);font-size:13px;font-weight:800;letter-spacing:.06em;color:#9ed8ff;margin-top:4px}
+
+/* v15.0 fixes: one plume label (readout panel only), ratio line kept on one line, beam-section drawing fits its box */
+.b10-readcol .b10-nowrap{white-space:nowrap}
+#b10beam svg{width:100%;height:auto;display:block;max-width:100%}
+#b10beam{overflow:hidden;max-width:100%}

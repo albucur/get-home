@@ -1,4 +1,4 @@
-/* M20 test: Get Home Leg 2 Recap (BUILD 0.14.0 · v14.0)
+/* M20 test: Get Home Leg 2 Recap (BUILD 0.15.0 · v15.0)
    Covers the Main Deck Leg 2 silo button LEG 2 RECAP, #/recap/power (pinned Leg 2 notes, Avi's recap, two scrambled quick checks),
    Demo Mode SHOW ANSWER, Leg 2 COMPLETED, the Leg 3 NEXT hand-off, and the notes board recap link.
    Run: cd tests && node m20_leg2recap.spec.js */
@@ -39,7 +39,7 @@ const deckState = () => p.evaluate(() => {
 const leg1 = () => p.evaluate(() => { localStorage.setItem('gh.introDone', '1'); localStorage.setItem('gh.rmyi', JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); localStorage.setItem('gh.hab', JSON.stringify({ b1: { decrypted: 1 }, b2: { decrypted: 1 } })); localStorage.setItem('gh.legs', JSON.stringify({ hab: 1 })); });
 
 await p.goto(URL0 + "#/deck"); await wait(900);
-ok("version is BUILD 0.14.0 · v14.0", await p.evaluate(() => GH.VERSION === "BUILD 0.14.0 · v14.0"));
+ok("version is BUILD 0.15.0 · v15.0", await p.evaluate(() => GH.VERSION === "BUILD 0.15.0 · v15.0"));
 
 /* data checks */
 const D = await p.evaluate(() => { const c = GH_DECK.chapters.find(x => x.id === 'power'); return c.recap; });
