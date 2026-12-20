@@ -505,4 +505,67 @@
      d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.m===(stat?'static':'clean')))}
     d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{stat=b.dataset.m==='static';draw()});
     d._set=v=>{stat=v==='static';draw()};d._get=()=>({stat});draw()}};
+
+  /* v14.0 · BUILD 9 KAY HOLO POP-UPS: idealgas (Ideal Gas Law & Latent Heat) & stressstrain (Stress–Strain & FoS) */
+  TOOLS.idealgas={title:'ideal gas law & latent heat boil-off',label:'IDEAL GAS & BOIL-OFF HOLO',
+   def:'P\\cdot V = n\\cdot R\\cdot T\\qquad Q = m\\cdot L',
+   cue:'Slide the MLI foil layers and cryocooler watts, then warm the closed tank with sunlight and watch boil-off push the pressure up.',
+   line:'Heat leaking in is absorbed as latent heat and boils liquid into gas. In a closed tank the extra gas molecules raise n, so pressure climbs toward the relief valve.',
+   build(T,d,h){let mli=5,cool=0,sun=false;
+    const svg='<svg class="igsv" viewBox="0 0 320 118" aria-label="Closed tank pressure and boil-off holo"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<rect x="20" y="20" width="56" height="84" rx="22" fill="#12304f" stroke="#9ed8ff" stroke-width="2"/><rect class="igliq" x="24" y="58" width="48" height="42" rx="18" fill="#6fc3ff" opacity=".8"/>'+
+     '<rect x="100" y="24" width="200" height="18" rx="5" fill="#0a182d" stroke="#2c537a"/><rect class="igp" x="100" y="24" width="60" height="18" rx="5" fill="#48e09b"/><line x1="256" y1="20" x2="256" y2="46" stroke="#ff4d44" stroke-width="3"/>'+
+     '<text class="igpt" x="100" y="60" fill="#fff" font-size="12" font-weight="900" font-family="monospace"></text>'+
+     '<text class="igb" x="100" y="80" fill="#ffe09c" font-size="12" font-weight="800" font-family="monospace"></text>'+
+     '<text class="ign" x="100" y="100" fill="#c7d2fe" font-size="11" font-weight="800" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">MLI foil layers <input type="range" class="imli" min="0" max="30" step="5" value="5" aria-label="MLI foil layers 0 to 30"></label>'+
+     '<label class="sl">Cryocooler watts <input type="range" class="icool" min="0" max="150" step="10" value="0" aria-label="Cryocooler 0 to 150 watts"></label>'+
+     '<div class="krow"><button type="button" class="kbtn" data-s="0">TANK IN THE SHADE</button><button type="button" class="kbtn" data-s="1">SUNLIGHT ON CLOSED TANK</button></div>');
+    const s=d.querySelector('.igsv');
+    function draw(){
+     const heat=120/(1+0.45*mli), net=Math.max(0,heat-cool), boil=net*86400/213000;
+     const p=sun?Math.min(640,200+net*3.6):200;
+     s.querySelector('.igp').setAttribute('width',String(Math.round(200*p/640)));
+     s.querySelector('.igp').setAttribute('fill',p>=500?'#ff4d44':p>=440?'#ffb454':'#48e09b');
+     s.querySelector('.igpt').textContent='Pressure '+Math.round(p)+' kPa · relief valve 500 kPa';
+     s.querySelector('.igb').textContent='Heat leak '+heat.toFixed(0)+' W · boil-off '+boil.toFixed(1)+' kg/day';
+     s.querySelector('.ign').textContent=sun?(p>=500?'RELIEF VALVE OPEN — n climbed fast':'Sunlight adds latent heat → more gas n'):'Closed tank holding at 200 kPa';
+     d.querySelector('.val').innerHTML='<b>P·V = n·R·T</b> · '+mli+' MLI layers · cooler '+cool+' W<div class="vtail"><b>'+(boil<5?'Boil-off well controlled':'Cut heat leak with MLI or the cooler')+'</b></div>';
+     d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',(b.dataset.s==='1')===sun));
+     d.querySelector('.imli').value=String(mli);d.querySelector('.icool').value=String(cool)}
+    d.querySelector('.imli').addEventListener('input',e=>{mli=+e.target.value;draw()});
+    d.querySelector('.icool').addEventListener('input',e=>{cool=+e.target.value;draw()});
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{sun=b.dataset.s==='1';draw()});
+    d._set=v=>{sun=true;draw()};d._get=()=>({mli,cool,sun});draw()}};
+
+  TOOLS.stressstrain={title:'stress–strain curve & factor of safety',label:'STRESS–STRAIN HOLO',
+   def:'\\sigma_{\\text{design}} = \\dfrac{\\sigma_{\\text{ultimate}}}{\\text{FoS}}',
+   cue:'Pick a metal and chill it from +20 °C to −183 °C, then pull it and watch a ductile curve stretch or a brittle one snap.',
+   line:'Carbon steel stretches at room temperature but snaps brittle at −183 °C. 304L stainless stays tough all the way down. The factor of safety keeps design stress below ultimate strength.',
+   build(T,d,h){let mat='cs',T0=20,fos=1.5;
+    const svg='<svg class="sssv" viewBox="0 0 320 118" aria-label="Stress–strain curve holo"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<line x1="30" y1="12" x2="30" y2="96" stroke="#8fb8de" stroke-width="2"/><line x1="30" y1="96" x2="306" y2="96" stroke="#8fb8de" stroke-width="2"/>'+
+     '<polyline class="ssc" fill="none" stroke="#48e09b" stroke-width="3.5" points=""/>'+
+     '<text class="sst" x="168" y="111" text-anchor="middle" fill="#dbeafe" font-size="10" font-weight="800" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<div class="krow"><button type="button" class="kbtn" data-m="cs">CARBON STEEL</button><button type="button" class="kbtn" data-m="ss">304L STAINLESS</button></div>'+
+     '<label class="sl">Temperature <input type="range" class="itmp" min="-190" max="20" step="1" value="20" aria-label="Temperature −190 °C to +20 °C"></label>'+
+     '<label class="sl">Factor of safety <input type="range" class="ifos" min="1" max="4" step="0.5" value="1.5" aria-label="Factor of safety 1 to 4"></label>');
+    const s=d.querySelector('.sssv');
+    function draw(){
+     const bf=mat==='cs'?Math.max(0,Math.min(1,(-20-T0)/80)):0;
+     const ef=mat==='cs'?0.24*(1-bf)+0.012*bf:0.45-0.08*Math.max(0,(20-T0)/210);
+     const uts=(mat==='cs'?450:650)*(1+(mat==='cs'?0.25:0.55)*Math.max(0,(20-T0)/210));
+     const pts=[];for(let i=0;i<=40;i++){const e=ef*i/40;let y;if(e<0.002)y=uts*0.62*e/0.002;else{const x=(e-0.002)/Math.max(1e-6,ef-0.002);y=(bf>0.6)?uts*(0.62+0.38*x):uts*(0.62+0.38*Math.pow(x,0.55))}pts.push((30+e/0.5*276).toFixed(1)+','+(96-y/1200*84).toFixed(1))}
+     const brittle=bf>0.6;
+     s.querySelector('.ssc').setAttribute('points',pts.join(' '));s.querySelector('.ssc').setAttribute('stroke',brittle?'#ff7e75':'#48e09b');
+     s.querySelector('.sst').textContent=(mat==='cs'?'Carbon steel':'304L stainless')+' at '+T0+' °C · '+(brittle?'SNAP! BRITTLE':'STRETCHES · TOUGH')+' · '+(ef*100).toFixed(1)+'%';
+     d.querySelector('.val').innerHTML='<b>Design stress = '+uts.toFixed(0)+' / '+fos.toFixed(1)+' = '+(uts/fos).toFixed(0)+' MPa</b><div class="vtail"><b>'+(brittle?'Brittle: avoid for LOX':'Tough at this temperature')+'</b></div>';
+     d.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.dataset.m===mat));
+     d.querySelector('.itmp').value=String(T0);d.querySelector('.ifos').value=String(fos)}
+    d.querySelectorAll('.kbtn').forEach(b=>b.onclick=()=>{mat=b.dataset.m;draw()});
+    d.querySelector('.itmp').addEventListener('input',e=>{T0=+e.target.value;draw()});
+    d.querySelector('.ifos').addEventListener('input',e=>{fos=+e.target.value;draw()});
+    d._set=v=>{T0=-183;draw()};d._get=()=>({mat,T0,fos});draw()}};
 })();

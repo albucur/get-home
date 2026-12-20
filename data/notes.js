@@ -36,5 +36,8 @@ window.GH_NOTES=[
  {id:'b6_gotit',leg:'fuel',kind:'take',at:{build:6},text:'Shallow cables multiply tension, gears trade speed for force at the same work, and a diode lets current go one way.'},
  {id:'b7_gotit',leg:'fuel',kind:'take',at:{build:7},text:'Fuel-making is strict atom bookkeeping\u2014watch your limiting reagent, pay the energy per kilogram, and close the oxygen margin.'},
  {id:'b8_dad_ahead',leg:'fuel',kind:'dad',at:{manual:true},text:'Stay ahead of the airplane, {P}. Think about what happens next before it happens. Don\u2019t let the ship surprise you.'},
- {id:'b8_gotit',leg:'fuel',kind:'take',at:{build:8},text:'Good heuristics save steps, untangling loops saves energy, and checksums catch bad data before hardware obeys a lie.'}
+ {id:'b8_gotit',leg:'fuel',kind:'take',at:{build:8},text:'Good heuristics save steps, untangling loops saves energy, and checksums catch bad data before hardware obeys a lie.'},
+ {id:'c_b9_clue3',leg:'ascent',kind:'clue',at:{manual:true},text:'Clue Step 3: Ada\u2019s backup clock shows the \u201c14:19\u201d timestamp matches the exact millisecond the hab scheduler queue froze during entry.'},
+ {id:'b9_dad_right',leg:'ascent',kind:'dad',at:{manual:true},text:'If it doesn\u2019t look right, it isn\u2019t right, {P}. A strange reading deserves a check, not a shrug.'},
+ {id:'b9_gotit',leg:'ascent',kind:'take',at:{build:9},text:'Test materials at their real temperature, verify alarms with a second sensor, and don\u2019t force precise models onto incomplete data.'}
 ];

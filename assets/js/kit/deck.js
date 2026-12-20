@@ -20,7 +20,7 @@
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
- GH.buildDone=n=>n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))); /* played through, not the vault's demo defaults */
+ GH.buildDone=n=>n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)))))); /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
@@ -137,7 +137,21 @@
      '<div class="silo-items chplay">'+fItems+'</div>'+
      '<div class="silo-foot"><span class="silo-recap wait">'+(b8?'LEG 3 BUILDS COMPLETE · LEG 4 NEXT':(b7?'BUILD 8 READY · CODE THE ROVER BRAIN':(b6?'BUILD 7 READY · FUEL FACTORY':'LEG 3 · IN PROGRESS')))+'</span></div></section>';
    }
-   const isN=c.id==='ascent'&&GH.legDone('fuel'); /* v13.5: Leg 4 is NEXT once Leg 3 is completed */
+   if(c.id==='ascent'){ /* v14.0: Leg 4 Build 9 unlocks after the Leg 3 Recap (jumpable in Demo Mode) */
+    const b9=GH.buildDone(9),b9Open=GH.legDone('fuel')||demo,isN9=b9Open&&!b9;
+    const aItems=(c.items||[]).map(it=>{
+     if(it.k==='BUILD 9'){
+      if(b9Open){const badge=b9?'<span class="si-done">DONE</span>':(isN9?'<span class="si-next">NEXT</span>':'');
+       return '<a class="sitem'+(b9?' done':'')+(isN9?' next':'')+'" href="#/b9/1" data-item="b9" data-build="9"><span class="si-chk" aria-hidden="true">'+(b9?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">BUILD 9</span>'+badge+'</span><span class="si-t">'+E(it.t)+'</span></span></a>';}
+      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">BUILD 9</span></span><span class="si-t">'+E(it.t)+'</span></span></div>';
+     }
+     return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
+    }).join('');
+    return '<section class="silo'+(b9Open?'':' soon')+(isN9?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN9?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+     '<div class="silo-items chplay">'+aItems+'</div>'+
+     '<div class="silo-foot"><span class="silo-recap wait">'+(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET'))+'</span></div></section>';
+   }
+   const isN=false;
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
     '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+
     '<div class="silo-foot"><span class="silo-recap wait">NOT BUILT YET</span></div></section>'}).join('');

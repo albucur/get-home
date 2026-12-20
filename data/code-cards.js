@@ -243,3 +243,47 @@
     limits: 'An overestimating heuristic (w > 1) can panic into high-cost terrain; a simple mod-10 checksum detects single-digit errors so you can resend, rather than correcting them automatically.', bonus: ''
   });
 })();
+
+/* v14.0 · BUILD 9: COLD STORAGE — Code Law #16 (Ideal Gas Law & Latent Heat) and #17 (Stress–Strain & Factor of Safety) */
+(function(){
+  PW_SC_BUILDS[9] = 'BUILD 9 · COLD STORAGE';
+  if (PW_SC_ORDER.indexOf(9) < 0) {
+    const i8 = PW_SC_ORDER.indexOf(8);
+    PW_SC_ORDER.splice(i8 >= 0 ? i8 + 1 : PW_SC_ORDER.length, 0, 9);
+  }
+  PW_SC_KAY['9.1'] = 'Latent heat boils the liquid, and the ideal gas law turns trapped boil-off into pressure. Keep heat out, or vent before the tank pops.';
+  PW_SC_KAY['9.2'] = 'Test materials at the temperature they will live in: cold can turn a tough metal brittle. Leave a factor of safety between design stress and ultimate strength.';
+  PW_SC.push({
+    id: 'c16_idealgas', ch: 9, sub: 1, b: 'BUILD 9 · COLD STORAGE', topic: 'Thermodynamics', kind: 'law', tools: ['idealgas'],
+    title: 'Ideal Gas Law & Latent Heat of Vaporization',
+    plain: 'Heat leaking into a cryogenic tank is absorbed as latent heat, boiling liquid into gas without warming it much. Inside a closed tank of fixed volume, every bit of boiled-off liquid adds gas molecules, so n climbs and the ideal gas law drives the pressure straight up toward the relief valve. Multi-layer insulation and a cryocooler cut the heat leak and the boil-off.',
+    eq: '\\S{P}{P}\\cdot \\S{V}{V} = \\S{n}{n}\\cdot \\S{R}{R}\\cdot \\S{T}{T}\\qquad \\S{Q}{Q} = \\S{m}{m}\\cdot \\S{L}{L}', eqFull: null,
+    sym: [
+      ['P', 'P', 'pressure of the gas above the liquid', 'kPa'],
+      ['V', 'V', 'gas volume inside the closed tank', 'm³'],
+      ['n', 'n', 'amount of gas (molecules) in the tank', 'mol'],
+      ['R', 'R', 'ideal gas constant, 8.314', 'J/(mol·K)'],
+      ['T', 'T', 'absolute temperature of the gas', 'K'],
+      ['Q', 'Q', 'heat absorbed to boil the liquid', 'kJ'],
+      ['m', 'm', 'mass of liquid boiled off', 'kg'],
+      ['L', 'L', 'latent heat of vaporization (about 213 kJ/kg for oxygen)', 'kJ/kg']
+    ],
+    ex: 'Boiling 1 kg of liquid oxygen makes about 31 mol of gas. At the same pressure that liquid took about 0.9 L; as gas at room conditions it would fill about 700 L, hundreds of times more.',
+    who: 'Benoît Paul Émile Clapeyron (ideal gas law, 1834); Joseph Black (latent heat, 1761)', when: '1761; 1834',
+    limits: 'The ideal gas law is a good approximation for the cold, low-pressure gas above the liquid; real gases deviate near liquefaction.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c17_stress', ch: 9, sub: 2, b: 'BUILD 9 · COLD STORAGE', topic: 'Materials', kind: 'law', tools: ['stressstrain'],
+    title: 'Stress–Strain & Factor of Safety',
+    plain: 'A stress–strain curve shows how a material stretches as it is pulled. A ductile metal stretches a lot and bends before it breaks; a brittle one snaps after almost no stretch. Carbon steel turns brittle at liquid-oxygen temperature (−183 °C), while 304L stainless stays tough. The factor of safety keeps the design stress well below the ultimate strength, and a proof test at 1.5× working pressure checks the real tank.',
+    eq: '\\S{sd}{\\sigma_{\\text{design}}} = \\dfrac{\\S{su}{\\sigma_{\\text{ultimate}}}}{\\S{fos}{\\text{FoS}}}', eqFull: null,
+    sym: [
+      ['sd', '\\sigma_{\\text{design}}', 'highest stress the design is allowed to carry', 'MPa'],
+      ['su', '\\sigma_{\\text{ultimate}}', 'ultimate strength: stress where the material breaks', 'MPa'],
+      ['fos', '\\text{FoS}', 'factor of safety', 'ratio']
+    ],
+    ex: '304L stainless with ultimate strength about 650 MPa and FoS 1.5: design stress about 433 MPa. A 4 mm wall on a 1.5 m radius tank at the 300 kPa proof pressure carries about 113 MPa, well below it.',
+    who: 'Stress–strain testing (MIT 2.001; OpenStax University Physics 1 §12.3)', when: 'modern',
+    limits: 'Strength and toughness depend on temperature, so the curve must be measured at the real operating temperature.', bonus: ''
+  });
+})();
