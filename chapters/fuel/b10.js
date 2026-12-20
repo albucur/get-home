@@ -19,7 +19,7 @@
     of: 2.5, pc: 20, throat: 90, eps: 12, touched: {}, locked: false, triedLock: false,
     yoTap: false, alarmed: false, braces: [], beam: 'flat', beamSeen: { flat: true }, stiff: 10, stiffMoved: false, shook: false, resGreen: false,
     dadSeen: false, wired: [], fsmRan: false, fsmDone: false, abortSeen: false,
-    sparkSeen: false, r01c: null, fired: false, fireDone: false, aborted: false, momSeen: false,
+    sparkSeen: false, r01c: null, fired: false, fireDone: false, aborted: false, abortFrom: null, momSeen: false,
     plan: null, committed: false, partsPaid: false,
     gotIt: null, mn: {}, done: false
   });
@@ -268,7 +268,7 @@
   /* SCRAMBLED wiring palette: not in sequence order */
   const PALETTE = ['IGNITE', 'SAFE', 'SHUTDOWN', 'PURGE', 'FIRING', 'ARMED'];
   function fsmSvg(active, aborted) {
-    const W = 580, H = 250;
+    const W = 580, H = 256;
     const pos = { SAFE: [80, 70], PURGE: [230, 70], ARMED: [380, 70], IGNITE: [380, 180], FIRING: [230, 180], SHUTDOWN: [80, 180] };
     const nx = { SAFE: 'PURGE', PURGE: 'ARMED', ARMED: 'IGNITE', IGNITE: 'FIRING', FIRING: 'SHUTDOWN', SHUTDOWN: 'SAFE' };
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="Ignition state machine: SAFE, PURGE, ARMED, IGNITE, FIRING, SHUTDOWN, with ABORT from every active state">' +
@@ -283,13 +283,14 @@
     s += '<rect x="470" y="95" width="96" height="60" rx="12" fill="' + (aborted ? '#7a1d1d' : '#3a1418') + '" stroke="#ff7e75" stroke-width="3"/>' +
       '<text x="518" y="122" text-anchor="middle" fill="#ffd2ce" font-size="17" font-weight="900" font-family="monospace">ABORT</text>' +
       '<text x="518" y="142" text-anchor="middle" fill="#ffd2ce" font-size="11" font-weight="800" font-family="monospace">→ SAFE</text>';
-    ['PURGE', 'ARMED', 'IGNITE', 'FIRING'].forEach(k => { const A = pos[k]; s += '<line x1="' + (k === 'ARMED' || k === 'IGNITE' ? A[0] + 56 : A[0] + 40) + '" y1="' + A[1] + (k === 'PURGE' || k === 'ARMED' ? 22 : -22) + '" x2="' + (k === 'PURGE' || k === 'FIRING' ? 500 : 472) + '" y2="' + (k === 'PURGE' || k === 'ARMED' ? 100 : 150) + '" stroke="#ff7e75" stroke-width="2" stroke-dasharray="5 4" opacity=".85" marker-end="url(#b10fr)"/>'; });
+    ['PURGE', 'ARMED', 'IGNITE', 'FIRING'].forEach(k => { const A = pos[k]; s += '<line x1="' + (k === 'ARMED' || k === 'IGNITE' ? A[0] + 56 : A[0] + 40) + '" y1="' + (A[1] + (k === 'PURGE' || k === 'ARMED' ? 22 : -22)) + '" x2="' + (k === 'PURGE' || k === 'FIRING' ? 500 : 472) + '" y2="' + (k === 'PURGE' || k === 'ARMED' ? 100 : 150) + '" stroke="#ff7e75" stroke-width="2" stroke-dasharray="5 4" opacity=".85" marker-end="url(#b10fr)"/>'; });
     SEQ.forEach(k => {
       const A = pos[k], on = active === k;
       s += '<g class="b10-fsn' + (on ? ' on' : '') + '" data-fsn="' + k + '"><rect x="' + (A[0] - 58) + '" y="' + (A[1] - 26) + '" width="116" height="52" rx="12" fill="' + (on ? '#1f7a52' : '#10294a') + '" stroke="' + (on ? '#7bffbe' : '#4f7ea8') + '" stroke-width="' + (on ? 4 : 2) + '"/>' +
         '<text x="' + A[0] + '" y="' + (A[1] + 6) + '" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="monospace">' + k + '</text></g>';
     });
-    s += '<text x="290" y="236" text-anchor="middle" fill="#ffb3ad" font-size="13" font-weight="800" font-family="monospace">RED DASHED: AUTOMATIC ABORT FROM ANY ACTIVE STATE IF CHAMBER PRESSURE OR VIBRATION SPIKES</text>';
+    s += '<text x="290" y="228" text-anchor="middle" fill="#ffb3ad" font-size="13" font-weight="800" font-family="monospace">RED DASHED: AUTOMATIC ABORT FROM ANY ACTIVE STATE</text>' +
+      '<text x="290" y="244" text-anchor="middle" fill="#ffb3ad" font-size="13" font-weight="800" font-family="monospace">IF CHAMBER PRESSURE OR VIBRATION SPIKES</text>';
     s += '</svg>';
     return s;
   }
@@ -474,7 +475,7 @@
           };
           $$('[data-brace]').forEach(b => { b.onclick = () => { const k = b.dataset.brace; if (!st.braces.includes(k)) st.braces.push(k); else st.braces = st.braces.filter(x => x !== k); saveSt(st); sfx('clang', { vol: 0.5 }); draw(); }; });
           $$('[data-beam]').forEach(b => { b.onclick = () => { st.beam = b.dataset.beam; st.beamSeen[st.beam] = true; saveSt(st); sfx('tap'); draw(); }; });
-          const sl = $('#b10stiff'); if (sl) sl.oninput = () => { st.stiff = +sl.value; st.stiffMoved = true; st.shook = false; saveSt(st); $('#b10fft').innerHTML = fftSvg(st); $('#b10fn').textContent = 'NATURAL FREQUENCY ' + resonance(st) + ' Hz'; $('#b10stv').textContent = st.stiff + '%'; check(); };
+          const sl = $('#b10stiff'); if (sl) sl.oninput = () => { st.stiff = +sl.value; st.stiffMoved = true; st.shook = false; saveSt(st); $('#b10fft').innerHTML = fftSvg(st); const tw = $('#b10truss'); if (tw) tw.innerHTML = trussSvg(st, shaking); $('#b10fn').textContent = 'NATURAL FREQUENCY ' + resonance(st) + ' Hz'; $('#b10stv').textContent = st.stiff + '%'; check(); };
           const sh = $('#b10shake'); if (sh) sh.onclick = () => {
             st.shook = true; saveSt(st); shaking = true;
             const f2 = resonance(st); sfx(Math.abs(f2 - 42) < 6 ? 'bong' : 'hum', { vol: 0.7 });
@@ -494,7 +495,7 @@
           else if (st.alarmed && !st.shook) msg = 'Press SHAKE THE STAND to see the FFT peak.';
           setNext(ready, ready ? 'Resonance damped — brief the ignition sequence.' : msg);
         }
-        hook.A.plug = () => { st.yoTap = true; st.alarmed = true; st.braces = ['d1', 'd2']; st.beam = 'ibeam'; st.beamSeen = { flat: true, tube: true, ibeam: true }; st.stiff = 100; st.shook = true; saveSt(st); draw(); };
+        hook.A.plug = () => { st.yoTap = true; st.alarmed = true; st.braces = ['d1', 'd2']; st.beam = 'ibeam'; st.beamSeen = { flat: true, tube: true, ibeam: true }; st.stiff = 100; st.stiffMoved = true; st.shook = true; saveSt(st); draw(); };
         draw();
         return;
       }
@@ -582,8 +583,11 @@
             '<div class="b8-col"><div class="b8-scroll" id="b10s5r"><div class="b8-hd"><span>IGNITION TELEMETRY PREP</span><span>SOLS ELAPSED: ' + bud.time + '</span></div>' +
             r01cHTML() +
             '<div class="b8-box"><div class="b8-hd"><span>STATIC FIRE · 3.0 S FULL COMBUSTION</span><span>STATE MACHINE</span></div>' +
-            '<div class="b8-row"><button type="button" class="b8-btn' + (r01cSettled() && !st.fireDone ? ' pri' : '') + '" id="b10firebtn"' + (r01cSettled() ? '' : ' disabled') + '>' + (st.fireDone ? 'FIRE AGAIN · REPLAY' : 'READY… 3, 2, 1— FIRE!') + '</button></div>' +
-            '<div class="b10-fsmfb" id="b10firestat">' + (st.fireDone ? 'Clean shutdown. Thrust 100% nominal.' : (r01cSettled() ? 'Press FIRE to run the wired ignition sequence.' : 'Settle the Build 1 C fire risk before lighting the engine.')) + '</div></div>' +
+            '<div class="b8-row"><button type="button" class="b8-btn' + (r01cSettled() && !st.fireDone ? ' pri' : '') + '" id="b10firebtn"' + (r01cSettled() ? '' : ' disabled') + '>' + (st.fireDone ? 'FIRE AGAIN · REPLAY' : 'READY… 3, 2, 1— FIRE!') + '</button>' +
+            '<button type="button" class="b8-btn warn b10-abortbtn" id="b10abortbtn"' + (r01cSettled() ? '' : ' disabled') + '>ABORT</button>' +
+            '<button type="button" class="b8-btn" id="b10spikebtn"' + (r01cSettled() ? '' : ' disabled') + '>SIMULATE SENSOR SPIKE → AUTO-ABORT</button></div>' +
+            (st.aborted ? '<div class="b8-sfx" id="b10abortcue">SFX CUE (MUTED PLAY): abort alarm · valves slam shut · nitrogen purge hiss</div>' : '') +
+            '<div class="b10-fsmfb" id="b10firestat">' + (st.aborted && !st.fireDone ? 'ABORT from ' + E(st.abortFrom || 'the sequence') + ' → SAFE. The engine is safe and unpowered. Press FIRE to run the sequence again.' : (st.fireDone ? 'Clean shutdown. Thrust 100% nominal.' : (r01cSettled() ? 'Press FIRE to run the wired ignition sequence. ABORT or a sensor spike drops any active state straight to ABORT, then SAFE.' : 'Settle the Build 1 C fire risk before lighting the engine.'))) + '</div></div>' +
             (st.fireDone ? S.after.map(lineHTML).join('') +
               '<div class="b8-row"><button type="button" class="b8-btn' + (st.momSeen ? '' : ' pri') + '" id="b10mom">' + (st.momSeen ? '▶ REPLAY MOM’S MESSAGE' : '✉ WHITE MESSAGE LAMP BLINKS · PLAY MESSAGE') + '</button></div>' +
               (st.momSeen ? '<div class="b8-sfx">WHITE MESSAGE LAMP · RECORDED PLAYBACK</div>' + lineHTML(S.mom) + S.tail.map(lineHTML).join('') : '') : '') +
@@ -593,15 +597,40 @@
           if ($('#b10skip')) $('#b10skip').onclick = () => { closeR01C('skip'); sfx('ok'); draw(); if (GH.openRiskPopup) GH.openRiskPopup(r01cCard()); };
           if ($('#b10vr01c')) $('#b10vr01c').onclick = () => { const c = r01cCard(); if (c && GH.openRiskPopup) GH.openRiskPopup(c); };
           $('#b10firebtn').onclick = runFire;
+          const ab = $('#b10abortbtn'); if (ab) ab.onclick = () => doAbort('manual');
+          const sp = $('#b10spikebtn'); if (sp) sp.onclick = () => doAbort('spike');
           if ($('#b10mom')) $('#b10mom').onclick = () => { st.momSeen = true; saveSt(st); if (GH.lamps) GH.lamps.setMessage(true, 'MOM'); sfx('chime', { vol: 0.7 }); voice(S.mom.voice); draw(); };
           check();
           wireSpeech(F.body); bindScroll($('#b10s5r'));
         }
         function setPhase(k) { phase = k; const w = $('#b10fire'); if (w) w.innerHTML = fireSvg(burnT, phase); $$('[data-chip]').forEach(c => c.classList.toggle('on', c.dataset.chip === k)); const s = $('#b10firestat'); if (s) s.textContent = 'STATE: ' + k + (SEQ_DESC[k] ? ' · ' + SEQ_DESC[k] : ''); }
+        let running = false, demoTimers = [];
+        const ACTIVE = ['PURGE', 'ARMED', 'IGNITE', 'FIRING'];
+        function clearTimers() { timers.forEach(clearInterval); timers.forEach(clearTimeout); timers = []; demoTimers.forEach(clearTimeout); demoTimers = []; }
+        /* ABORT from any active state (Build 3 discipline). Before a run, ABORT shows the path from SAFE's next state is not active,
+           so a spike demo first steps into PURGE, then aborts from there. */
+        function doAbort(kind) {
+          if (!r01cSettled()) return;
+          if (!running) {
+            if (kind !== 'spike') { const s = $('#b10firestat'); if (s) s.textContent = 'Nothing is running. Press FIRE, then press ABORT during PURGE, ARMED, IGNITE or FIRING — or press SIMULATE SENSOR SPIKE to watch the auto-ABORT.'; sfx('beep', { vol: 0.4 }); return; }
+            running = true; clearTimers(); setPhase('PURGE'); sfx('hiss', { vol: 0.5 });
+            demoTimers.push(setTimeout(() => abortNow('spike', 'PURGE'), 900));
+            return;
+          }
+          abortNow(kind, phase);
+        }
+        function abortNow(kind, from) {
+          clearTimers(); running = false; burnT = 0;
+          st.aborted = true; st.abortFrom = from; saveSt(st);
+          setPhase('ABORT'); sfx('alarm', { vol: 0.6 });
+          const s = $('#b10firestat'); if (s) s.textContent = (kind === 'spike' ? 'SENSOR SPIKE during ' : 'ABORT pressed during ') + from + ' → ABORT: valves closed, igniter off.';
+          timers.push(setTimeout(() => { sfx('hiss', { vol: 0.4 }); }, 700));
+          timers.push(setTimeout(() => { setPhase('SAFE'); draw(); }, 1500));
+        }
         function runFire() {
           if (!r01cSettled()) return;
-          timers.forEach(clearInterval); timers.forEach(clearTimeout); timers = [];
-          st.fired = true; saveSt(st);
+          clearTimers(); running = true;
+          st.fired = true; st.aborted = false; saveSt(st);
           const steps = [['SAFE', 0], ['PURGE', 800], ['ARMED', 1700], ['IGNITE', 2500]];
           steps.forEach(([k, t]) => timers.push(setTimeout(() => { setPhase(k); sfx(k === 'PURGE' ? 'hiss' : (k === 'IGNITE' ? 'spark' : 'relay'), { vol: 0.5 }); }, t)));
           timers.push(setTimeout(() => {
@@ -611,7 +640,7 @@
             timers.push(iv);
           }, 3300));
           timers.push(setTimeout(() => { setPhase('SHUTDOWN'); sfx('hiss', { vol: 0.4 }); }, 6500));
-          timers.push(setTimeout(() => { st.fireDone = true; saveSt(st); sfx('ok'); draw(); }, 7300));
+          timers.push(setTimeout(() => { running = false; st.fireDone = true; saveSt(st); sfx('ok'); draw(); }, 7300));
         }
         function check() {
           const ready = st.fireDone && st.momSeen;
@@ -631,7 +660,7 @@
             '<div class="b8-col"><div class="b8-scroll" id="b10s6r"><div class="b8-hd"><span>TRADE-OFF · FLIGHT-CHAMBER BUILD</span><span>RISK CARDS</span></div>' +
             '<div class="b8-trade">' + S.options.map(o => '<button type="button" class="b8-opt' + (st.plan === o.k ? ' sel' : '') + '" data-plan="' + o.k + '"' + (st.committed ? ' disabled' : '') + '><div class="ohd"><span>' + E(o.name) + '</span><span class="otag">' + E(o.cost) + '</span></div><div class="osum">' + E(o.desc) + '</div></button>').join('') + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn pri" id="b10commit"' + (st.committed ? ' disabled' : '') + '>' + (st.committed ? 'BUILD COMMITTED ✓' : 'COMMIT BUILD') + '</button>' +
-            (st.committed ? '<button type="button" class="b8-btn" id="b10vrisk">VIEW RISK CARD</button>' : '') + '</div>' +
+            (st.committed && st.plan !== 'B' ? '<button type="button" class="b8-btn" id="b10vrisk">VIEW RISK CARD</button>' : '') + '</div>' +
             (st.committed && cur ? '<div class="' + (cur.k === 'A' ? 'b10-amber' : 'b8-green') + '" id="b10cstat">✓ COMMITTED ' + E(cur.name) + (cur.k === 'A' ? ' · OPEN Risk Card logged: “Throat thermal margin”.' : (cur.k === 'C' ? ' · Engine risk kept REDUCED.' : ' · Discussed static trade-off: heavier, gentler on the metal.')) + '</div>' : '') +
             '</div></div></div>';
           $$('[data-plan]').forEach(b => { b.onclick = () => { if (st.committed) return; st.plan = b.dataset.plan; saveSt(st); draw(); }; });
@@ -640,13 +669,13 @@
             st.committed = true; saveSt(st);
             const o = S.options.find(x => x.k === st.plan);
             if (GH.addRisk) {
-              GH.removeRisk && GH.removeRisk('b10_throat'); GH.removeRisk && GH.removeRisk('b10_opt_b'); GH.removeRisk && GH.removeRisk('b10_engine');
-              GH.addRisk(o.risk);
+              ['b10_throat', 'b10_opt_b', 'b10_engine'].forEach(id => { GH.removeRisk && GH.removeRisk(id); });
+              if (o.k !== 'B') GH.addRisk(o.risk);
             }
             sfx('ok'); draw(true);
           };
           if ($('#b10vrisk')) $('#b10vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(o.risk); };
-          if (openPopup && cur && GH.openRiskPopup) GH.openRiskPopup(cur.risk);
+          if (openPopup && cur && cur.k !== 'B' && GH.openRiskPopup) GH.openRiskPopup(cur.risk);
           setNext(!!st.committed, st.committed ? 'Build committed — file your Got It notes.' : 'Choose a flight-chamber build and commit it.');
           wireSpeech(F.body); bindScroll($('#b10s6r'));
         }
@@ -689,7 +718,7 @@
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('BUILD 10 COMPLETE', 'LIGHT THE FIRE · −4 PARTS NOMINAL') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b10s8r"><div class="b8-green">✓ STATIC FIRE COMPLETE · RESONANCE DAMPED AT 78 Hz · IGNITION STATE MACHINE PROVEN</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>INTERACTIVE HOLO SIMS</span></div><div class="b8-laws">' +
-          D.stage8.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span><span class="leq">' + E(L.eq) + '</span></div><div class="b8-row">' +
+          D.stage8.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b10-leql">' + E(q) + '</span>').join('') + '</div><div class="b8-row">' +
             L.tools.map(t => '<button type="button" class="b8-btn pri" data-holo="' + t + '">' + E(L.labels[t]) + '</button>').join('') + '</div></div>').join('') +
           '</div></div>' +
           '<div class="b8-box"><div class="b8-hd"><span>NEXT ON THE ROADMAP</span><span>LEG 4</span></div><p class="b8-sub">Build 10 is checked off on Main Deck. Next up in Leg 4: Build 11, Feed the Beast.</p></div></div></div></div>';

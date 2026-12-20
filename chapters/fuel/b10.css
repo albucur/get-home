@@ -289,3 +289,14 @@
 .b10-amber{background:rgba(64,44,10,.9);border:1px solid #f0b44a;border-radius:11px;padding:10px 12px;font-size:16px;font-weight:700;color:#ffe2a8;line-height:1.35}
 @keyframes b10shake{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(-1 * var(--dx,4px)))}75%{transform:translateX(var(--dx,4px))}}
 .b10-shake{animation:b10shake .12s linear infinite}
+
+/* v15.0 layout fixes */
+/* keep every toy drawing at its viewBox aspect ratio (no stretched nozzle / state machine) */
+.b10-svgwrap svg{width:100%;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.b10-svgwrap{overflow:hidden}
+/* ▼ MORE gets its own row under the scroll area and never covers content */
+.b8-col > .b10-more{position:static;flex:0 0 auto;align-self:flex-end;margin:2px 6px 0 0;z-index:2}
+.b8-col > .b10-more.hide{display:none}
+.b8-law .b10-leql{display:block;white-space:nowrap}
+.b10-abortbtn{border-color:#ff7e75!important;color:#ffd2ce!important;background:rgba(90,20,24,.9)!important}
+.b10-abortbtn:disabled{opacity:.45}

@@ -134,8 +134,8 @@ window.GH_B10 = {
 
   stage8: {
     laws: [
-      { num: 'CODE LAW #18', name: 'Continuity in a Nozzle · Structural Truss & Beam Section', eq: 'Mass flow = ρ · A · v', tools: ['nozzle', 'trussbeam'], labels: { nozzle: 'NOZZLE CONTINUITY HOLO', trussbeam: 'TRUSS & BEAM HOLO' } },
-      { num: 'CODE LAW #19', name: 'Resonance + Reused Build 3 Finite State Machine', eq: 'f₀ = (1 / 2π) · √(k / m) · State + Trigger → Next State', tools: ['resonance', 'fsm'], labels: { resonance: 'RESONANCE HOLO', fsm: 'STATE MACHINE HOLO' } }
+      { num: 'CODE LAW #18', name: 'Continuity in a Nozzle · Structural Truss & Beam Section', eqs: ['Mass flow = ρ · A · v'], tools: ['nozzle', 'trussbeam'], labels: { nozzle: 'NOZZLE CONTINUITY HOLO', trussbeam: 'TRUSS & BEAM HOLO' } },
+      { num: 'CODE LAW #19', name: 'Resonance + Reused Build 3 Finite State Machine', eqs: ['f₀ = (1 / 2π) · √(k / m)', 'State + Trigger → Next State'], tools: ['resonance', 'fsm'], labels: { resonance: 'RESONANCE HOLO', fsm: 'STATE MACHINE HOLO' } }
     ]
   }
 };
