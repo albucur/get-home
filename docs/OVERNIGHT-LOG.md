@@ -284,3 +284,16 @@
 
 #### Test results
 - All 27 suites (`m1`–`m27`) at 1180×820, rerun after the step 6 title split: **1,748 PASS, 0 FAIL** (`m27_b10`: 87 PASS, 0 FAIL).
+
+## Run 3 (Dec 20, evening) — Build 11 · Feed the Beast (`BUILD 0.16.0 · v16.0`) — piecemeal blocks, staging only
+
+Gerry (Dec 20, 6:40 PM ET): build Build 11 in small blocks (art, then toys, etc.), push each to GitHub, keep track of what each block achieved. 6:45 PM ET: keep the art as is and keep chipping away.
+Gerry approved (6:17 PM ET): blackout escalation follows the ledger. Swap "boil-off drift" for "throat thermal margin" in KAY's blackout list. Board: OPEN R-02/R-03/R-06 become WORSE, REDUCED stay REDUCED; R-08 unchanged until Build 15; OPEN R-09 becomes REDUCED if the feed toy ends cavitation-free, else WORSE.
+
+### Block checklist
+- [x] Block 1 · Art: `assets/art/ascent/b11_feed_bench.jpg` (1280×720), pushed to staging (`3bbdcae`). Kept as is per Gerry.
+- [ ] Block 2 · Toys: Toy 11A Pascal Hydraulic Jack, Toy 11B Pipe Drop, Cavitation Pump & Series Chain.
+- [ ] Block 3 · Story screens and dialogue (opening, Yo fourth-wall line, cavitation alarm, Musk Step 4, series reliability, blackout alarm).
+- [ ] Block 4 · Blackout risk escalation per ledger, trade-off A/B/C with risk cards.
+- [ ] Block 5 · Quizzes, Code Laws #20–#22, voices and SFX.
+- [ ] Block 6 · Deck unlock, Demo Mode, version bump, full suites, changelog.
