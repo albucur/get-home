@@ -39,5 +39,7 @@ window.GH_NOTES=[
  {id:'b8_gotit',leg:'fuel',kind:'take',at:{build:8},text:'Good heuristics save steps, untangling loops saves energy, and checksums catch bad data before hardware obeys a lie.'},
  {id:'c_b9_clue3',leg:'ascent',kind:'clue',at:{manual:true},text:'Clue Step 3: Ada\u2019s backup clock shows the \u201c14:19\u201d timestamp matches the exact millisecond the hab scheduler queue froze during entry.'},
  {id:'b9_dad_right',leg:'ascent',kind:'dad',at:{manual:true},text:'If it doesn\u2019t look right, it isn\u2019t right, {P}. A strange reading deserves a check, not a shrug.'},
- {id:'b9_gotit',leg:'ascent',kind:'take',at:{build:9},text:'Test materials at their real temperature, verify alarms with a second sensor, and don\u2019t force precise models onto incomplete data.'}
+ {id:'b9_gotit',leg:'ascent',kind:'take',at:{build:9},text:'Test materials at their real temperature, verify alarms with a second sensor, and don\u2019t force precise models onto incomplete data.'},
+ {id:'b10_dad_brief',leg:'ascent',kind:'dad',at:{manual:true},text:'Brief it before you fly it, {P}. Say the plan out loud. A hole in the plan is easier to hear than to discover later.'},
+ {id:'b10_gotit',leg:'ascent',kind:'take',at:{build:10},text:'Nozzles accelerate exhaust past Mach 1 for maximum thrust, stiffening shifts resonance out of danger, and a state machine guards every ignition step.'}
 ];

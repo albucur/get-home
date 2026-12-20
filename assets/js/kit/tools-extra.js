@@ -568,4 +568,78 @@
     d.querySelector('.itmp').addEventListener('input',e=>{T0=+e.target.value;draw()});
     d.querySelector('.ifos').addEventListener('input',e=>{fos=+e.target.value;draw()});
     d._set=v=>{T0=-183;draw()};d._get=()=>({mat,T0,fos});draw()}};
+
+  /* v15.0 · BUILD 10 KAY HOLO POP-UPS: nozzle (Continuity in a Nozzle), trussbeam (Truss & Beam Section), resonance (Resonance). Build 3's fsm holo is reused for Code Law #19. */
+  TOOLS.nozzle={title:'continuity in a nozzle & rocket thrust',label:'NOZZLE CONTINUITY HOLO',
+   def:'\\dot{m} = \\rho\\cdot A\\cdot v\\qquad F = \\dot{m}\\cdot v_e',
+   cue:'Slide the nozzle station from the chamber through the throat to the bell exit and watch the same mass flow squeeze through every slice.',
+   line:'Continuity: the same mass passes every slice each second, so where the area A shrinks the speed v must rise. At the throat the gas reaches Mach 1; past the throat, supersonic gas speeds up as the bell widens.',
+   build(T,d,h){let x=0;const mdot=12;
+    const svg='<svg class="nzsv" viewBox="0 0 320 118" aria-label="Nozzle continuity holo"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<path class="nzw" d="" fill="rgba(80,150,220,.25)" stroke="#dbeafe" stroke-width="2"/><line class="nzx" x1="0" y1="14" x2="0" y2="104" stroke="#ffe09c" stroke-width="2.5"/>'+
+     '<text class="nzt" x="160" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="900" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,'<label class="sl">Nozzle station <input type="range" class="nzs" min="0" max="100" step="1" value="0" aria-label="Nozzle station from chamber to bell exit"></label>');
+    const s=d.querySelector('.nzsv');
+    const half=(t)=>{ if(t<0.35) return 34; if(t<0.5){const u=(t-0.35)/0.15;return 34-(34-11)*(0.5-0.5*Math.cos(Math.PI*u));} const u=(t-0.5)/0.5; return 11+(40-11)*Math.pow(u,0.7); };
+    function draw(){
+     let top='M20,'+(59-half(0));for(let i=0;i<=50;i++){const t=i/50;top+=' L'+(20+t*280).toFixed(1)+','+(59-half(t)).toFixed(1);}
+     for(let i=50;i>=0;i--){const t=i/50;top+=' L'+(20+t*280).toFixed(1)+','+(59+half(t)).toFixed(1);}
+     s.querySelector('.nzw').setAttribute('d',top+' Z');
+     const t=x/100, r=half(t), A=Math.PI*r*r, v=mdot*1000/A*40;
+     s.querySelector('.nzx').setAttribute('x1',String(20+t*280));s.querySelector('.nzx').setAttribute('x2',String(20+t*280));
+     const where=t<0.35?'CHAMBER · SLOW, SUBSONIC':(t<0.52?'THROAT · MACH 1':'BELL · SUPERSONIC, STILL SPEEDING UP');
+     s.querySelector('.nzt').textContent=where;
+     d.querySelector('.val').innerHTML='<b>ṁ = ρ·A·v = '+mdot+' kg/s (same at every slice)</b><div class="vtail"><b>Area '+(A/100).toFixed(1)+' · speed about '+v.toFixed(0)+' m/s</b></div>';
+     d.querySelector('.nzs').value=String(x)}
+    d.querySelector('.nzs').addEventListener('input',e=>{x=+e.target.value;draw()});
+    d._set=v=>{x=+v||0;draw()};d._get=()=>({x});draw()}};
+
+  TOOLS.trussbeam={title:'structural truss & beam section',label:'TRUSS & BEAM HOLO',
+   def:'\\text{Triangle} = \\text{rigid truss}\\qquad I = \\int y^2\\,dA',
+   cue:'Add diagonal braces to turn the square frame into triangles, then switch beam sections of identical mass and push down on the beam.',
+   line:'A square frame can fold sideways; triangles cannot, so braces turn a frame into a rigid truss (tension steel-blue, compression rust-orange). For the same mass of steel, an I-beam puts most of the steel far from the center, so it bends far less than a flat plate.',
+   build(T,d,h){let br=0,beam='flat';
+    const svg='<svg class="tbsv" viewBox="0 0 320 118" aria-label="Truss and beam section holo"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/><g class="tbg"></g></svg>';
+    shell(T,d,h,svg,'<div class="krow"><button type="button" class="kbtn tbbr">ADD / REMOVE DIAGONAL BRACES</button></div>'+
+     '<div class="krow"><button type="button" class="kbtn" data-b="flat">FLAT PLATE</button><button type="button" class="kbtn" data-b="tube">ROUND TUBE</button><button type="button" class="kbtn" data-b="ibeam">I-BEAM</button></div>');
+    const g=d.querySelector('.tbg');
+    function draw(){
+     const sh=br===0?14:(br===1?5:0);
+     let o='<line x1="'+(40+sh)+'" y1="22" x2="'+(120+sh)+'" y2="22" stroke="#8aa4c4" stroke-width="5"/><line x1="40" y1="100" x2="120" y2="100" stroke="#8aa4c4" stroke-width="5"/>'+
+      '<line x1="40" y1="100" x2="'+(40+sh)+'" y2="22" stroke="'+(br?'#c8642f':'#8aa4c4')+'" stroke-width="5"/><line x1="120" y1="100" x2="'+(120+sh)+'" y2="22" stroke="'+(br?'#c8642f':'#8aa4c4')+'" stroke-width="5"/>';
+     if(br>=1)o+='<line x1="40" y1="100" x2="'+(120+sh)+'" y2="22" stroke="#4f8fd6" stroke-width="4"/>';
+     if(br>=2)o+='<line x1="120" y1="100" x2="'+(40+sh)+'" y2="22" stroke="#4f8fd6" stroke-width="4"/>';
+     const bend={flat:26,tube:12,ibeam:4}[beam];
+     o+='<path d="M175 62 Q240 '+(62+bend*1.6)+' 305 62" fill="none" stroke="'+(beam==='ibeam'?'#48e09b':'#ffd166')+'" stroke-width="7" stroke-linecap="round"/>';
+     o+='<text x="80" y="114" text-anchor="middle" fill="#dbeafe" font-size="10" font-weight="800" font-family="monospace">'+(br===2?'TRIANGULATED · RIGID':(br===1?'ONE BRACE':'SQUARE FRAME FOLDS'))+'</text>';
+     o+='<text x="240" y="114" text-anchor="middle" fill="#dbeafe" font-size="10" font-weight="800" font-family="monospace">'+({flat:'FLAT PLATE',tube:'ROUND TUBE',ibeam:'I-BEAM'}[beam])+' · BEND '+(bend/10).toFixed(1)+' mm</text>';
+     g.innerHTML=o;
+     d.querySelector('.val').innerHTML='<b>'+br+' diagonal brace'+(br===1?'':'s')+' · '+({flat:'flat plate',tube:'round tube',ibeam:'I-beam'}[beam])+' of identical mass</b><div class="vtail"><b>'+(br===2&&beam==='ibeam'?'Rigid truss and stiff beam: natural frequency pushed up':'Add braces and move steel away from the center')+'</b></div>';
+     d.querySelectorAll('.kbtn[data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b===beam))}
+    d.querySelector('.tbbr').onclick=()=>{br=(br+1)%3;draw()};
+    d.querySelectorAll('.kbtn[data-b]').forEach(b=>b.onclick=()=>{beam=b.dataset.b;draw()});
+    d._set=v=>{br=2;beam=v||'ibeam';draw()};d._get=()=>({br,beam});draw()}};
+
+  TOOLS.resonance={title:'resonance & natural frequency',label:'RESONANCE HOLO',
+   def:'f_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}',
+   cue:'Slide the stand stiffness k and watch the natural frequency move away from the engine’s 42 Hz rumble.',
+   line:'Every structure rings at its own natural frequency. When the engine’s 42 Hz rumble matches it, each push lands in rhythm and the shaking grows, like pushing a swing at the right beat. Stiffening the stand raises its natural frequency so the match breaks.',
+   build(T,d,h){let k=10;
+    const svg='<svg class="rssv" viewBox="0 0 320 118" aria-label="Resonance curve holo"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<line x1="24" y1="96" x2="306" y2="96" stroke="#8fb8de" stroke-width="2"/><line class="rs42" x1="0" y1="14" x2="0" y2="96" stroke="#ff7e75" stroke-width="2" stroke-dasharray="4 3"/>'+
+     '<polyline class="rsc" points="" fill="none" stroke="#ffd166" stroke-width="3"/><text class="rst" x="160" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="900" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,'<label class="sl">Stand stiffness k <input type="range" class="rsk" min="0" max="100" step="1" value="10" aria-label="Stand stiffness 0 to 100"></label>');
+    const s=d.querySelector('.rssv'), X=f=>24+(f-10)/110*282;
+    function draw(){
+     const f0=42*(0.8+0.45*k/100)/0.845;
+     let pts=[];for(let f=10;f<=120;f+=1){const r=f/f0;const a=1/Math.sqrt(Math.pow(1-r*r,2)+Math.pow(0.12*r,2));pts.push(X(f).toFixed(1)+','+(96-Math.min(80,a*9)).toFixed(1))}
+     s.querySelector('.rsc').setAttribute('points',pts.join(' '));
+     s.querySelector('.rs42').setAttribute('x1',String(X(42)));s.querySelector('.rs42').setAttribute('x2',String(X(42)));
+     const ok=f0>=70, near=Math.abs(f0-42)<6;
+     s.querySelector('.rsc').setAttribute('stroke',ok?'#48e09b':(near?'#ff7e75':'#ffd166'));
+     s.querySelector('.rst').textContent='Natural frequency '+f0.toFixed(0)+' Hz · engine 42 Hz · '+(ok?'GREEN: RESONANCE DAMPED':(near?'RESONANCE: SHAKING AMPLIFIES':'MOVING AWAY'));
+     d.querySelector('.val').innerHTML='<b>f₀ = (1 / 2π)·√(k / m) = '+f0.toFixed(0)+' Hz</b><div class="vtail"><b>'+(ok?'Far above 42 Hz: the engine can’t push in rhythm':'Stiffen the stand to raise f₀')+'</b></div>';
+     d.querySelector('.rsk').value=String(k)}
+    d.querySelector('.rsk').addEventListener('input',e=>{k=+e.target.value;draw()});
+    d._set=v=>{k=+v||0;draw()};d._get=()=>({k});draw()}};
 })();
