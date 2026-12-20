@@ -1,5 +1,34 @@
 # STATUS · GET HOME app
 
+## Published v15.0 (BUILD 0.15.0 · v15.0), Sun Dec 20 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.15.0 · v15.0.
+- **What's live now (v15.0): everything in v13.5 (Legs 1, 2 and 3) plus the first two Leg 4 builds.**
+  - **Build 9 · Cold Storage** (`#/b9/1..8`, v14.0): cryo yard opening and Yo's gasket beat; Tank Lab stress–strain tester (step 2) and boil-off / Shared Bulkhead / 1.5× proof-test tabs (step 3, all 8 Tank Lab controls); sensor cross-check with Sensor A vs Sensor B and the frost-plume camera, plus Dad Memory (step 4); R-01 payoff (step 5): if Build 1 Option A was mitigated (Shared Bulkhead, or R-01 already REDUCED) there is no extra cost and R-01 closes, otherwise Avi chooses −2 extra parts or +4 sols, with the Nearby-Cache Digging Panel for 2 tank plates; Hermes radiation alert and unknown unknowns; Ada Mystery Step 3; trade-off A/B/C with R-08; scrambled Got It quiz; Code Laws #16 and #17 holos. R-04 "Single thermal sensor" is handled on the RISK CARDS board only: if OPEN it becomes WORSE when Build 9 ends, if REDUCED it stays REDUCED.
+  - **Build 10 · Light the Fire** (`#/b10/1..8`, v15.0): test stand opening, Eureka #4 and M11 picker; Toy 10A Engine Bench (4 sliders; changing mixture ratio or chamber pressure changes the flame; green once all four sliders are moved and the shock diamonds lock); Yo's wrench tap and Toy 10B truss / I-beam / resonance lab (all 4 controls visible without scrolling); Dad Memory and the Build 3 ignition state-machine board with DRY RUN THE SEQUENCE and SIMULATE SENSOR SPIKE → ABORT; R-01C spark-alarm payoff, only if Build 1 Option C was chosen: Avi picks the inert purge and wiring check (+1 sol) or skips it (+4 sols), R-01C closes either way; 3.0 s static fire with manual ABORT and sensor-spike auto-abort; Mom laundry message; trade-off A/B/C with R-09; scrambled quizzes; Code Laws #18 and #19 holos.
+  - Both builds: Main Deck Leg 4 unlocks in order, Demo Mode, new voice MP3s and sound effects, one new art panel each (`b9_cryo_yard.jpg`, `b10_test_stand.jpg`).
+  - **Docs:** decisions and assumptions for Builds 9 and 10 are in docs/OVERNIGHT-LOG.md (Run 2); the script and Master File changelog is docs/CHANGELOG-SCRIPT-MASTER.md.
+- **Test results:** fresh clean clone of staging; all 27 Playwright suites (m1 to m27) run one at a time at 1180×820: 1,748 PASS, 0 FAIL (m26 Build 9: 123 PASS; m27 Build 10: 87 PASS).
+- Archive: site-v15.0.tar.gz (+ .sha256, verified) in release-archives and in the bot store (split into parts under 100 MiB). site-v07.1 dropped, so v13.5 and v15.0 remain. Backup of the previous live version (v13.5) kept on a backup/main branch; only the 2 newest backups kept.
+
+## Please test v15.0 on the iPad (landscape)
+1. Build 9, Tank Lab: on step 2 move the stress–strain tester controls; on step 3 open all three tabs (boil-off, Shared Bulkhead, proof test) and check every control and button is visible.
+2. Build 9, step 4: run the sensor cross-check (Sensor A vs Sensor B and the frost-plume camera).
+3. Build 9, R-01 payoff (step 5): with Build 1 Option A taken and not mitigated, try −2 extra parts and, on a fresh run, +4 sols with the digging panel (grab the 2 tank plates and check the panel closes); with Shared Bulkhead on, check there is no extra cost.
+4. Build 9, R-04: finish Build 9 and open the RISK CARDS board; R-04 should read WORSE if it was OPEN, and stay REDUCED if it was reduced.
+5. Build 10, step 2 Engine Bench: move all four sliders, watch the flame change with mixture ratio and chamber pressure, and tune the nozzle until the shock diamonds lock.
+6. Build 10, step 3: Yo's wrench tap, then the truss / I-beam / resonance lab; check all four controls are visible without scrolling and watch the resonance peak move.
+7. Build 10, step 4: wire the ignition states, press DRY RUN THE SEQUENCE, and try SIMULATE SENSOR SPIKE → ABORT.
+8. Build 10, step 5: run the 3.0 s static fire; try the manual ABORT and the sensor-spike auto-abort, then FIRE again.
+9. Build 10, R-01C spark alarm: only if Build 1 Option C was chosen, the spark alarm should appear; try the purge and wiring check (+1 sol) and, on a fresh run, skipping it (+4 sols). Without Build 1 Option C the beat should not appear.
+10. Build 10, step 6 trade-off: commit each option on separate runs and check the pop-ups and the RISK CARDS board.
+11. THE CODE: check Code Laws #16, #17, #18 and #19 are listed and their holo cards open.
+12. Main Deck: check the Leg 4 silo unlocks Build 9 after Leg 3 Recap, then Build 10 after Build 9.
+
+## Waits on Gerry (v15.0)
+- iPad playtest of v15.0 (please-test list above).
+- Review of the decisions and assumptions in docs/OVERNIGHT-LOG.md, Run 2 (Builds 9 and 10).
+- Next: Build 11, Feed the Beast (blackout risk escalation follows the Risk Card ledger, as Gerry decided Dec 20).
+
 ## Published v13.5 (BUILD 0.13.5 · v13.5), Sat Dec 19 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.13.5 · v13.5.
 - **What's live now (v13.5): Legs 1, 2 and 3 complete.**
