@@ -1,3 +1,22 @@
+## v14.0 · BUILD 0.14.0 — Build 9: Cold Storage (Leg 4, first build) (Dec 20, 2026, staging only)
+- **Added Build 9: Cold Storage (`#/b9/1..8`)**, faithful to Full Game Script Rev 2 pp. 52–55, in `chapters/fuel/b9-data.js`, `b9.js`, `b9.css`:
+  - **Step 1:** Sol 110 night cryo tank yard (new 1280×720 panel `assets/art/ascent/b9_cryo_yard.jpg`: twin frosted tanks, frost plumes, small US flag). Scene line, Avi, KAY, Yo's cryo-glove gasket beat with on-screen `*TINK!*` (stripped from TTS) and a TAP YO'S FROZEN GASKET button. Nominal −3 parts charged once.
+  - **Step 2:** Tank Lab stress–strain tester (upgrade of the Build 1 pressure toy; Build 1's toy unchanged). Material selector (Carbon Steel / 304L Stainless / Al-Li / Composite), temperature slider −190 °C to +20 °C with ROOM +20 °C and LOX −183 °C presets, wall thickness 2 mm to 12 mm, PULL SPECIMEN. The live curve ends in SNAP! BRITTLE or STRETCHED · TOUGH; earlier pulls stay as dashed comparison curves. Needs carbon steel at +20 °C, carbon steel at −183 °C and 304L at −183 °C.
+  - **Step 3:** Tank Lab with three tabs (boil-off & pressure / Shared Bulkhead · Musk Step 3 / 1.5× proof test). MLI foil layers, cryocooler 0 W to 150 W, Shared Bulkhead toggle, sunlight warming of the closed LOX tank, 1.5× Proof Test. Live pressure gauge with red relief valve at 500 kPa, boil-off bar, heat leak, wall hoop stress. Ideal Gas Law on its own line. Shared Bulkhead deletes a dome, saves 2 structural panels and unlocks MUSK STEP 3. Proof test fails for brittle carbon steel, passes (green badge) with 304L. R-01 card shown, green when mitigated.
+  - **Step 4:** LOX alarm on Sensor A, Dad Memory (never lights the white Message lamp), Sensor A vs Sensor B cross-check plus frost-plume camera (frost jet on Valve 3), seal tightened. White Message lamp with Houston's Hermes radiation-storm alert, J-O3 Circe's pigs / bacon joke, unknown-unknowns beat (no Build 12 foreshadowing), Ada's indigo Mystery Step 3 clue filed to Avi's Notes.
+  - **Step 5:** Build 1 A panel risk (R-01) payoff per Gerry's decision, including the conditional Nearby-Cache Digging Panel (exactly 2 tank plates).
+  - **Step 6:** Trade-off A/B/C: A logs OPEN R-08 "Daily boil-off drift"; B discussed static trade-off; C keeps tank risk REDUCED. Risk Card pop-up only after commit.
+  - **Step 7:** Got It (right answer position 3) + MORE FOR MY NOTES (right answers positions 2 and 4); all four explanations shown even on a first-try right pick; "point" replaces the banned word.
+  - **Step 8:** Wrap, Code Laws #16 and #17 with KAY holo pop-ups (`idealgas`, `stressstrain`); R-04 board-only handling.
+- **Main Deck:** Leg 4 `BUILD 9 · Cold Storage` unlocks after the Leg 3 Recap (jumpable in Demo Mode). **Demo Mode:** strip, SHOW ANSWER, PLUG THEM IN on `#/b9`.
+- **Notes:** `c_b9_clue3`, `b9_dad_right`, `b9_gotit`. **Audio:** 25 voice MP3s plus SFX.
+- **Tests:** new `tests/m26_b9.spec.js`; older version checks updated to 0.14.0. Staging only, not published.
+- **Layout fixes (Dec 20 finish pass):**
+  - Digging panel (attached to `<body>`): any existing `#b9DigModal` is removed before step 5 redraws and whenever the player leaves step 5; it disappears after GRAB THE 2 TANK PLATES. m26 gained cleanup checks.
+  - Generated art is no longer cropped: steps 1, 5, 6 and 8 show the whole 16:9 `b9_cryo_yard.jpg` (frame matches the image, `object-fit: contain`, wider art column). The digging panel art is also shown whole (16:9 on top, dialogue in two columns below, grab button visible).
+  - Step 3 Tank Lab: controls column widened and spacing tightened (text sizes unchanged) so the Shared Bulkhead, sunlight and proof-test buttons show in full on all three tabs; all controls kept.
+  - ▼ MORE cue moved into its own row under each scrolling panel so it never covers text or controls; step 5 payoff header split onto intentional lines.
+
 ## v13.5 · BUILD 0.13.5 — Leg 3 Recap + Risk Card Pop-up Field Normalization (Dec 19, 2026)
 - **Leg 3 Recap (`#/recap/fuel`)** built to match the Leg 1 and Leg 2 Recaps, in `data/deck.js`, `assets/js/kit/notes.js`, `assets/js/kit/deck.js`:
   - Pins all 5 Leg 3 notes from Builds 6, 7 and 8 (`b6_dad_smooth`, `b6_gotit`, `b7_gotit`, `b8_dad_ahead`, `b8_gotit`), with `{P}` replaced by the player name. The recap now files the manual Leg 3 notes the same way the Leg 2 Recap does.

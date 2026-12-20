@@ -229,3 +229,31 @@
 - **Set aside:** none.
 - **Playtest for Gerry (iPad landscape):** finish Build 8, open `LEG 3 RECAP ▸` on the Leg 3 silo, try a wrong answer then the right one on both checks, and confirm Leg 3 COMPLETED and Leg 4 NEXT. Commit Build 6 Option A, Build 7 Option B and Build 8 Options A/B and check each Risk Card pop-up (header, badge, ID, explanation, no spoiler), then check the RISK CARDS drawer for R-06 and R-07.
 - **Test results:** all 25 Playwright suites (`m1`–`m25`) at 1180×820: **1,516 PASS, 0 FAIL** (`m25_leg3recap`: 64 PASS, 0 FAIL).
+
+
+## Run 2 (Dec 20) — Build 9 · Cold Storage (`BUILD 0.14.0 · v14.0`) — staging only, not published
+
+### Gerry's approved decisions
+- **3:17 PM ET — R-01 payoff (Build 1 Option A, "Fewer panels left for fuel tanks"):** follows the Build 9 header (p. 52) and parts table (p. 88). If mitigated (Shared Bulkhead on, or card already REDUCED), there is no extra cost and R-01 goes straight to CLOSED. Otherwise Avi chooses **−2 extra parts** or **+4 sols**, and the Nearby-Cache Digging Panel opens for exactly 2 tank plates when paying in sols / when parts are at zero.
+- **3:17 PM ET — KAY quiz explanation (p. 55):** "lesson" changed to "point" ("not the engineering point itself").
+- **3:27 PM ET — R-04 "Single thermal sensor":** handled on the Risk Cards board only. If OPEN, it becomes WORSE when Build 9 ends; if REDUCED, it stays REDUCED. No new beat was added to Build 9.
+
+### Assumptions / layout decisions (please review)
+- Tank Lab is split across steps 2 (stress–strain tester) and 3 (boil-off, Shared Bulkhead, proof test). Step 3 uses three tabs so all 8 scripted Tank Lab controls fit; material, temperature and wall thickness repeat on step 3.
+- The sensor cross-check (Sensor A vs Sensor B + frost-plume camera) is on step 4.
+- Tank Lab numbers tuned by us: working pressure 200 kPa, proof pressure 300 kPa, relief valve 500 kPa, tank radius 1.5 m, factor of safety 1.5.
+- "Hermes spares" counts as mitigation only if R-01 is already REDUCED, because the Hermes manifest has no panel-spares tag.
+- Builds 4–8 never changed the parts counter, so the step 5 parts balance starts from the nominal −3 Build 9 draw.
+- The digging panel reuses the Build 5 digging dialogue and art (`b1_bootprint.jpg`).
+- The R-01 payoff has its own step 5.
+- The R-04 WORSE card text was written by us.
+- Step 1: Yo's gasket button sits below the fold; the visible ▼ MORE cue leads to it.
+- Houston's voice uses Aria, as in Build 5.
+- Only one new art panel, `b9_cryo_yard.jpg`; no separate Yo gasket panel.
+- The ▼ MORE cue sits in its own row under each scrolling panel, so it never covers text or controls. The step 5 payoff header is split onto intentional lines.
+
+### Layout fixes (Dec 20, finish pass)
+- **Digging panel cleanup:** the step 5 digging panel is attached to `<body>` (so it sits above the fixed MAIN DECK strip). Any existing `#b9DigModal` is now removed before step 5 redraws, before any Build 9 step renders, and on leaving step 5 (hash change to any other step, Main Deck or browser Back). It disappears after GRAB THE 2 TANK PLATES. Covered by new m26 checks (repeated resizes, leaving to steps 6/4/3 and the deck, browser Back, simulated stale duplicate).
+- **Art no longer cropped:** steps 1, 5, 6 and 8 show the whole 1280×720 `b9_cryo_yard.jpg` (frame matches the 16:9 image, `object-fit: contain`), with the art column widened so the art stays prominent. The digging panel art (`b1_bootprint.jpg`) was also cropped by its tall frame; the panel now puts the whole 16:9 image on top with the dialogue in two columns below and the grab button visible.
+- **Step 3 tabs:** the controls column was widened and spacing tightened (text sizes unchanged, dialogue stays 22px) so the Shared Bulkhead, sunlight and proof-test buttons are fully visible on all three tabs, with every Tank Lab control kept.
+- **Other screens:** step 4's BACK button label wraps onto two lines because of the long prompt; this was already the case before these fixes and was left unchanged.

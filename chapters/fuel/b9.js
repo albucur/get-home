@@ -32,13 +32,16 @@
 
   function bindScroll(el) {
     if (!el) return;
-    let btn = el.querySelector('.b9-more');
+    /* ▼ MORE sits in its own row under the scroll area (never over text or controls) */
+    const host = el.parentElement;
+    let btn = el._b9more || (host && host.querySelector(':scope > .b9-more'));
     if (!btn) {
       btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'b9-more hide'; btn.textContent = '▼ MORE';
       btn.onclick = () => el.scrollBy({ top: 180, behavior: 'smooth' });
-      el.appendChild(btn);
+      if (host) host.insertBefore(btn, el.nextSibling); else el.appendChild(btn);
     }
+    el._b9more = btn;
     const upd = () => {
       const need = el.scrollHeight - el.clientHeight > 14;
       const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
@@ -55,7 +58,7 @@
       '<div class="b9-who"><span class="b9-who-l">' + ava + '<span>' + E(l.who) + '</span></span>' + sayBtn(l.voice) + '</div>' +
       '<p class="b8-txt">' + U(l.text) + (extra || '') + '</p></div>';
   }
-  const artHTML = (a) => '<div class="b8-art"><img src="' + E(a.img) + '" alt="' + E(a.alt) + '"><div class="tg"><b>' + E(a.badgeTop) + '</b><span>' + E(a.badgeSub) + '</span></div></div>';
+  const artHTML = (a) => '<div class="b8-art b9-fit"><img src="' + E(a.img) + '" alt="' + E(a.alt) + '"><div class="tg"><b>' + E(a.badgeTop) + '</b><span>' + E(a.badgeSub) + '</span></div></div>';
 
   /* ===== Build 1 A risk helpers ===== */
   function b1Design() { try { return ((JSON.parse(localStorage.getItem('gh.hab') || '{}').b1) || {}).design || null; } catch (e) { return null; } }
@@ -215,10 +218,16 @@
     return o;
   }
 
+  /* Step 5 digging panel is attached to <body> (above the fixed MAIN DECK strip), so it must be removed
+     explicitly on redraws and whenever the player leaves the step. */
+  const dropDig = () => document.querySelectorAll('#b9DigModal').forEach(m => m.remove());
+  window.addEventListener('hashchange', () => { if (!/^#\/?b9\/5\b/.test(location.hash || '')) dropDig(); });
+
   /* ===== SCREEN ===== */
   GH.screen('b9', {
     render(stage, args) {
       const n = Math.max(1, Math.min(TOTAL, parseInt(args[0], 10) || 1));
+      dropDig(); /* the step 5 digging panel lives on <body>: clear any leftover before drawing a Build 9 step */
       const st = loadSt();
       const F = GH.frame({
         id: 'b9-' + n, kicker: D.kicker, kickerSub: D.kickerSub, title: D.title,
@@ -513,7 +522,7 @@
           } else {
             const parts = GH.state().mat;
             body = '<div class="b9-r01">RISK CARD · R-01 · FEWER PANELS LEFT FOR FUEL TANKS · OPEN (AMBER). Build 1 Option A comes due here: choose how to pay for the missing tank plates.</div>' +
-              '<div class="b8-box"><div class="b8-hd"><span>BUILD 1 A COMES DUE · PARTS LEFT: ' + parts + '</span><span>−2 EXTRA PARTS OR +4 SOLS</span></div>' +
+              '<div class="b8-box"><div class="b8-hd b9-hd5"><span><span>BUILD 1 A COMES DUE</span><span>PARTS LEFT: ' + parts + '</span></span><span class="r"><span>−2 EXTRA PARTS</span><span>OR +4 SOLS</span></span></div>' +
               '<div class="b8-row"><button type="button" class="b8-btn pri" id="b9payparts"' + (parts < 2 ? ' disabled' : '') + '>PAY −2 EXTRA PARTS' + (parts < 2 ? ' (OUT OF PARTS)' : '') + '</button>' +
               '<button type="button" class="b8-btn' + (parts < 2 ? ' pri' : '') + '" id="b9paysols">PAY +4 SOLS (NEARBY-CACHE DIG · 2 TANK PLATES)</button></div>' +
               (parts < 2 ? '<div class="b8-pfb bad">0 parts left for 2 extra tank plates — the Nearby-Cache Digging Panel opens.</div>' : '') + '</div>';
@@ -522,14 +531,15 @@
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML({ img: 'assets/art/ascent/b9_cryo_yard.jpg', alt: 'Cryogenic tank yard at night.', badgeTop: 'BUILD 1 PANEL RISK', badgeSub: 'R-01 · FEWER PANELS LEFT FOR FUEL TANKS' }) +
             '<div class="b8-pfb">Nominal Build 9 draw: −3 parts (tank plates / cryocooler valves). Parts left: ' + bud.mat + ' · sols elapsed: ' + bud.time + '.</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b9s5r"><div class="b8-hd"><span>BUILD 1 A PAYOFF</span><span>RISK CARD R-01</span></div>' + body + '</div></div></div>';
+          dropDig(); /* never stack a second panel on redraw (Demo, resize, re-render) */
           if (digOpen) {
             const G = D.digging;
             const m = document.createElement('div'); m.className = 'b9-modal'; m.id = 'b9DigModal';
             m.innerHTML = '<div class="b9-mbox"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ffd08a;font-size:18px;letter-spacing:.06em">NEARBY-CACHE DIGGING PANEL (+4 SOLS · EXACT 2 TANK PLATES)</b><span style="color:#ff9e9e;font-weight:800;font-size:14px">PAYING IN SOLS (+4)</span></div>' +
-              '<div class="b8-art" style="height:170px;flex:none"><img src="' + G.art + '" alt="Red Martian dust twenty paces from the airlock"><div class="tg"><b>TWENTY PACES FROM AIRLOCK</b><span>PRE-LANDING SURVEY CRATE (NOT HERMES DROP)</span></div></div>' +
+              '<div class="b8-art b9-digart"><img src="' + G.art + '" alt="Red Martian dust twenty paces from the airlock"><div class="tg"><b>TWENTY PACES FROM AIRLOCK</b><span>PRE-LANDING SURVEY CRATE (NOT HERMES DROP)</span></div></div>' +
               '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(G.sfxCue) + '</div>' + G.lines.map(l => lineHTML(l)).join('') +
               '<button type="button" class="b pri" id="b9DigDone" style="align-self:flex-end;padding:10px 18px;font-size:16px">GRAB THE 2 TANK PLATES (+4 SOLS) ▸</button></div>';
-            F.root.appendChild(m);
+            document.body.appendChild(m); /* above the fixed MAIN DECK strip */
             m.querySelector('#b9DigDone').onclick = finishDig;
             wireSpeech(m);
           }

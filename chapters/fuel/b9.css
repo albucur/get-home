@@ -124,7 +124,7 @@
 .b9-law .leq{font-family:var(--mono,monospace);font-size:15px;color:#ffe09c}
 
 /* Scroll cue */
-.b9-more{position:sticky;bottom:0;align-self:flex-end;background:#ff8426;color:#081222;font-family:var(--mono,monospace);font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px;border:none;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.b9-more{position:static;flex:none;align-self:flex-end;margin-top:-4px;background:#ff8426;color:#081222;font-family:var(--mono,monospace);font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px;border:none;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .b9-more.hide{display:none}
 
 /* ===== v14.0 · BUILD 9: COLD STORAGE ===== */
@@ -171,3 +171,50 @@
 .b9-lamp i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;display:inline-block}
 .b9-steps{display:flex;gap:6px;flex-wrap:wrap}
 .b9-risk-inline{margin-top:4px}
+
+/* Build 9 step 5: payoff header split onto intentional lines (no mid-phrase wrap) */
+.b9-hd5{align-items:flex-start}
+.b9-hd5 > span{display:flex;flex-direction:column;gap:2px}
+.b9-hd5 > span.r{align-items:flex-end;text-align:right}
+/* Build 9 digging panel: sit below the fixed MAIN DECK strip, fit 1180x820 with the grab button visible */
+.b9-modal{z-index:10001;padding:14px 18px}
+.b9-mbox{max-height:792px;overflow-y:auto}
+/* two columns so the art stays prominent and the grab button is visible without scrolling */
+.b9-mbox{width:min(1120px,97vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;row-gap:10px;align-content:start}
+.b9-mbox > :first-child{grid-column:1 / -1}
+.b9-mbox .b8-art{grid-column:1;grid-row:2 / 9; /* header row + 7 right-column items (sfx, 5 lines, button) */height:auto!important;min-height:0!important;align-self:stretch}
+.b9-mbox .b8-sfx,.b9-mbox .b8-line,.b9-mbox > button{grid-column:2}
+.b9-mbox > button{justify-self:end}
+.b9-mbox .b8-line,.b9-mbox .b9-line{padding:7px 12px}
+.b9-mbox .b9-digart{position:relative}
+.b9-mbox .b9-digart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* v14.0 layout fixes (Dec 20): generated art is never cropped — frame matches the 1280x720 (16:9) image */
+.b8-art.b9-fit{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:16 / 9}
+.b8-art.b9-fit img{object-fit:contain}
+.b8-grid:has(> .b8-col > .b9-fit){grid-template-columns:1.32fr .88fr}
+
+/* digging panel: whole 16:9 art on top (never cropped), SFX cue, then dialogue in two columns with the grab button bottom right */
+.b9-mbox{width:min(1144px,97vw);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+.b9-mbox .b8-art.b9-digart{grid-column:1 / -1;grid-row:auto;width:480px;max-width:100%;justify-self:center;align-self:start;aspect-ratio:16 / 9;position:relative}
+.b9-mbox .b9-digart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.b9-mbox .b8-sfx{grid-column:1 / -1}
+.b9-mbox > :first-child{grid-row:1}
+.b9-mbox .b8-art.b9-digart{grid-row:2}
+.b9-mbox .b8-sfx{grid-row:3}
+.b9-mbox > .b8-line:nth-child(4){grid-column:1;grid-row:4}
+.b9-mbox > .b8-line:nth-child(5){grid-column:1;grid-row:5}
+.b9-mbox > .b8-line:nth-child(6){grid-column:1;grid-row:6}
+.b9-mbox > .b8-line:nth-child(7){grid-column:2;grid-row:4}
+.b9-mbox > .b8-line:nth-child(8){grid-column:2;grid-row:5}
+.b9-mbox > button{grid-column:2;grid-row:6;align-self:end}
+
+/* step 3 Tank Lab: give the controls column more width and tighten spacing (text sizes unchanged) so every Tank Lab button shows in full */
+.b8-grid.wide:has(#b9labr .b9-tabs [data-tab="bulk"]){grid-template-columns:.92fr 1.18fr}
+#b9labr{gap:6px}
+#b9labr .b9-tab{padding:5px 8px}
+#b9labr .b8-box{padding:7px 10px}
+#b9labr .b9-ctl{gap:4px 12px}
+#b9labr .b9-lab{gap:2px}
+#b9labr .b9-mat{padding:5px 9px}
+#b9labr .b9-tg{padding:5px 10px}
