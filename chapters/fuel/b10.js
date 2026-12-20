@@ -247,7 +247,7 @@
       '<line x1="230" y1="60" x2="560" y2="60" stroke="#8aa4c4" stroke-width="1.5" stroke-dasharray="5 5"/>' +
       '<path d="M395 30 V' + (58 + bend) + '" stroke="#ffe09c" stroke-width="3" marker-end="url(#b10arr)"/>' +
       '<defs><marker id="b10arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#ffe09c"/></marker></defs>' +
-      '<text x="425" y="140" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + (st.beam === 'flat' ? 'FLAT BAR BENDS LIKE A RULER' : (st.beam === 'tube' ? 'ROUND TUBE BENDS LESS' : 'I-BEAM BARELY TWITCHES')) + ' · DEFLECTION ' + (bend / 10).toFixed(1) + ' mm</text>' +
+      '<text x="415" y="140" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + (st.beam === 'flat' ? 'FLAT BAR BENDS LIKE A RULER' : (st.beam === 'tube' ? 'ROUND TUBE BENDS LESS' : 'I-BEAM BARELY TWITCHES')) + ' · DEFLECTION ' + (bend / 10).toFixed(1) + ' mm</text>' +
       '</svg>';
   }
   function fftSvg(st) {
@@ -274,7 +274,9 @@
       '<circle cx="' + X(42) + '" cy="' + Y(0.2 + resp) + '" r="6" fill="' + col + '"/>' +
       '<text x="562" y="42" text-anchor="end" fill="#fff" font-size="13" font-weight="900" font-family="monospace">SHAKING ×' + amp.toFixed(1) + '</text>' +
       '<line x1="' + X(f) + '" y1="30" x2="' + X(f) + '" y2="150" stroke="#9ed8ff" stroke-width="2.5"/>' +
-      '<text x="' + Math.min(505, Math.max(60, X(f))) + '" y="42" text-anchor="middle" fill="#cfeaff" font-size="13" font-weight="900" font-family="monospace">STAND f₀ ' + f + ' Hz</text>' +
+      (Math.abs(f - 42) < 9
+        ? '<text x="' + (X(f) + 14) + '" y="42" text-anchor="start" fill="#cfeaff" font-size="13" font-weight="900" font-family="monospace">STAND f₀ ' + f + ' Hz</text>'
+        : '<text x="' + Math.min(505, Math.max(60, X(f))) + '" y="42" text-anchor="middle" fill="#cfeaff" font-size="13" font-weight="900" font-family="monospace">STAND f₀ ' + f + ' Hz</text>') +
       '</svg>';
   }
 
@@ -578,7 +580,7 @@
           const detail = how === 'purge'
             ? 'Closed in Build 10: a static spark tripped the hab wiring alarm during ignition telemetry prep; the inert purge and wiring check were run (+1 sol).'
             : 'Closed in Build 10: a static spark tripped the hab wiring alarm during ignition telemetry prep; the purge and wiring check were skipped and the wiring was made safe the long way (+4 sols).';
-          if (GH.addRisk) GH.addRisk(Object.assign({}, c, { id: c.id || 'R-01C', code: 'R-01C', state: 'CLOSED', detail, mitigation: detail }));
+          if (GH.addRisk) GH.addRisk(Object.assign({}, c, { id: c.id || 'R-01C', code: 'R-01C', state: 'CLOSED', detail, mitigation: '' })); /* status text lives in detail only, so the risk pop-up shows it once */
           const b = GH.state(); GH.saveState({ time: b.time + (how === 'purge' ? 1 : 4), mat: b.mat });
           st.r01c = how; saveSt(st);
         }
@@ -676,7 +678,7 @@
           const cur = S.options.find(o => o.k === st.plan);
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('FLIGHT-CHAMBER BUILD', 'CHOOSE THE ENGINE TRADE-OFF') + lineHTML(S.avi) + '</div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b10s6r"><div class="b8-hd"><span>TRADE-OFF · FLIGHT-CHAMBER BUILD</span><span>RISK CARDS</span></div>' +
-            '<div class="b8-trade">' + S.options.map(o => '<button type="button" class="b8-opt' + (st.plan === o.k ? ' sel' : '') + '" data-plan="' + o.k + '"' + (st.committed ? ' disabled' : '') + '><div class="ohd"><span>' + E(o.name) + '</span><span class="otag">' + E(o.cost) + '</span></div><div class="osum">' + E(o.desc) + '</div></button>').join('') + '</div>' +
+            '<div class="b8-trade">' + S.options.map(o => '<button type="button" class="b8-opt' + (st.plan === o.k ? ' sel' : '') + '" data-plan="' + o.k + '"' + (st.committed ? ' disabled' : '') + '><div class="ohd b10-ohd"><span class="b10-oname">' + E(String(o.name).split(' · ')[0]) + '</span><span class="otag b10-otag">' + String(o.cost).split(' · ').map(E).join('<br>') + '</span><span class="b10-osub">' + String(o.name).split(' · ').slice(1).map(E).join(' · ') + '</span></div><div class="osum">' + E(o.desc) + '</div></button>').join('') + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn pri" id="b10commit"' + (st.committed ? ' disabled' : '') + '>' + (st.committed ? 'BUILD COMMITTED ✓' : 'COMMIT BUILD') + '</button>' +
             (st.committed && st.plan !== 'B' ? '<button type="button" class="b8-btn" id="b10vrisk">VIEW RISK CARD</button>' : '') + '</div>' +
             (st.committed && cur ? '<div class="' + (cur.k === 'A' ? 'b10-amber' : 'b8-green') + '" id="b10cstat">✓ COMMITTED ' + E(cur.name) + (cur.k === 'A' ? ' · OPEN Risk Card logged: “Throat thermal margin”.' : (cur.k === 'C' ? ' · Engine risk kept REDUCED.' : ' · Discussed static trade-off: heavier, gentler on the metal.')) + '</div>' : '') +

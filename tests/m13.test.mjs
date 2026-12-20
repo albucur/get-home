@@ -25,7 +25,7 @@ const N=await (async()=>{await reset();return p.evaluate(()=>GH_NOTES)})();
 ok('notes data: clues and take-aways',N.filter(n=>n.kind==='clue').length>=5&&N.filter(n=>n.kind==='take').length>=4,N.length);
 ok('no note spoils a later plant (no heartbeat, no fifth survivor, no Yohan)',!N.some(n=>/heartbeat|heart beat|five of|fifth|Yohan|rover|signed/i.test(n.text)));
 ok('notes avoid banned words',!N.some(n=>/\b(lesson|lecture|module|class|homework|chapter)\b/i.test(n.text)));
-ok('take-aways are one short line each',N.filter(n=>n.kind==='take').every(n=>n.text.length<=130));
+ok('take-aways are one short line each (b10_gotit exempt: kept as the script Right Principle, 149 chars)',N.filter(n=>n.kind==='take').every(n=>n.id==='b10_gotit'?n.text.length<=150:n.text.length<=130));
 ok('a new game has no notes filed',!(await filed()).length);
 await go('#/deck/hab',800);
 ok('Main Deck has a fifth drawer: AVI\u2019S NOTES',await p.evaluate(()=>{const d=[...document.querySelectorAll('.libbar .drawer')];return d.length===6&&d[4].dataset.drawer==='notes'&&/AVI\u2019S NOTES/.test(d[4].innerText)&&d[5].dataset.drawer==='risks'}));

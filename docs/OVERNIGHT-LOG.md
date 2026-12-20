@@ -257,3 +257,30 @@
 - **Art no longer cropped:** steps 1, 5, 6 and 8 show the whole 1280×720 `b9_cryo_yard.jpg` (frame matches the 16:9 image, `object-fit: contain`), with the art column widened so the art stays prominent. The digging panel art (`b1_bootprint.jpg`) was also cropped by its tall frame; the panel now puts the whole 16:9 image on top with the dialogue in two columns below and the grab button visible.
 - **Step 3 tabs:** the controls column was widened and spacing tightened (text sizes unchanged, dialogue stays 22px) so the Shared Bulkhead, sunlight and proof-test buttons are fully visible on all three tabs, with every Tank Lab control kept.
 - **Other screens:** step 4's BACK button label wraps onto two lines because of the long prompt; this was already the case before these fixes and was left unchanged.
+
+### Build 10 · Light the Fire (`BUILD 0.15.0 · v15.0`) — Dec 20, 2026 (staging only, not published)
+
+#### Gerry's approved decisions
+- **4:45 PM ET — Build 1 Option C fire risk (R-01C) comes due in Build 10:** if Build 1 Option C was chosen, a static spark trips the hab wiring alarm during ignition telemetry prep; Avi chooses the inert purge and wiring check (**+1 sol**) or skips it (**+4 sols**); R-01C closes either way. If Build 1 Option C was not chosen, the beat is absent entirely.
+
+#### Assumptions / layout decisions (please review)
+- **Toys split across steps:** Toy 10A Engine Bench is on step 2; Toy 10B truss, I-beam and resonance lab is on step 3 (after Yo's wrench tap and the alarm); the Build 3 ignition state-machine board is on step 4. The static fire itself is on step 5.
+- **Step 4 "DRY RUN THE SEQUENCE" button:** after wiring the six states, Avi presses it to step the highlight through the sequence; the step turns done after the dry run. SIMULATE SENSOR SPIKE → ABORT sits beside it.
+- **Step 5 ABORT controls:** a manual ABORT button and SIMULATE SENSOR SPIKE → AUTO-ABORT were added so the abort path from every active state can be tried on the live fire; after an abort, FIRE runs the sequence again.
+- **Toy 10B controls moved:** once the alarm sounds, the Toy 10B controls move above the story so all four are visible without scrolling.
+- **Engine Bench tuned numbers (not in the script):** chamber 10 to 100 bar, throat 50 to 120 mm, bell expansion ratio 10 to 800 on a log slider, Mars ambient 0.6 kPa. The plume counts as matched when exit pressure ÷ ambient is 0.8 to 1.25; the peak mixture is O/F 3.0 to 3.8. Step 2 turns green only when all four sliders have been moved and the nozzle is tuned.
+- **Resonance tuned numbers (not in the script):** the bare frame rings at 42 Hz; two braces + I-beam + 100% stiffness reach exactly 78 Hz (the script's STATUS GREEN line). The FFT green zone starts at 76 Hz.
+- **Option C pop-up label:** Option C's engine-risk card has no R-number in the script, so its pop-up shows "FILM-COOLED THROAT" instead of the internal storage id `b10_engine`.
+- **Nominal −4 parts** (nozzle throat rings, igniter coils, test-stand struts) is charged once on step 1.
+- **Step 6 titles:** each option title is split so "Option A/B/C" sits on the first line and the rest of the title on a second full-width line; the cost tag splits its "·" phrase onto separate lines.
+- **Quiz wording:** the resonance concept's irrelevant explanation was restored to the script's "Aesthetics don’t damp 42 Hz vibrations."
+- **R-01C card text:** the closed-card detail was written by us for each choice (purge +1 sol, skipped +4 sols) and is stored in `detail` only, so the pop-up shows it once.
+- **Art and audio:** one new art panel, `b10_test_stand.jpg`; 20 new voice MP3s; new SFX `bong`, `chime` and `roar`.
+
+#### Fixes found while testing (Dec 20, finish pass)
+- **Slider style leak:** the `b10.css` rule for slider styling used a bare `.b8-box input[type=range]` selector and changed the Build 9 Tank Lab sliders; it is now scoped to Build 10 screens.
+- **m13 test-only change:** `b10_gotit` keeps the script's 149-character Right Principle word for word, so m13 now allows up to 150 characters for that note only; every other take-away stays limited to 130.
+- **m27 deck checks:** the Leg 4 silo only renders once the roadmap is open, so m27 now opens the roadmap before checking that Build 10 is locked or open; a sanity check that Build 9 itself is open was added.
+
+#### Test results
+- All 27 suites (`m1`–`m27`) at 1180×820, rerun after the step 6 title split: **1,748 PASS, 0 FAIL** (`m27_b10`: 87 PASS, 0 FAIL).

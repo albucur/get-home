@@ -68,13 +68,16 @@ const dd = await p.goto(URL0).then(() => p.evaluate(() => window.GH_B10));
 ok("Quiz right answers scrambled (Got It pos 2, resonance pos 4, FSM pos 3)", dd.stage7.gotIt.opts.findIndex(o => o.right) === 1 && dd.stage7.moreNotes[0].opts.findIndex(o => o.right) === 3 && dd.stage7.moreNotes[1].opts.findIndex(o => o.right) === 2);
 ok("Picker right parts scrambled (positions 2, 4, 6)", dd.stage1.picker.map((o, i) => o.right ? i : -1).filter(i => i >= 0).join() === "1,3,5");
 
-// 1. deck unlock
+// 1. deck unlock (the Leg 4 silo only renders once the roadmap is open, as in m26)
+const roadmap = async () => { await p.evaluate(() => { localStorage.setItem("gh.legs", JSON.stringify({ hab: 1, power: 1, fuel: 1 })); localStorage.setItem("gh.introDone","1"); localStorage.setItem("gh.hab", JSON.stringify({ b1: { decrypted: 1 }, b2: { decrypted: 1 } })); localStorage.setItem("gh.rmyi", JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); localStorage.setItem("gh.yi", JSON.stringify({ done: 1 })); ["gh.b3","gh.b4","gh.med","gh.b5","gh.hm"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: 1 }))); ["gh.b6","gh.b7","gh.b8"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: true }))); }); await p.reload(); await wait(400); };
 await fresh({ demo: false });
+await roadmap();
 await p.evaluate(() => localStorage.setItem("gh.b9", JSON.stringify({ done: false })));
 await p.reload(); await go("#/deck");
 ok("Deck: Build 10 locked before Build 9 is done", !(await p.$('a[data-item="b10"]')));
 await p.evaluate(() => localStorage.setItem("gh.b9", JSON.stringify({ done: true })));
 await p.reload(); await go("#/deck");
+ok("Deck: Build 9 itself open (sanity)", !!(await p.$('a[data-item="b9"]')));
 ok("Deck: Build 10 open after Build 9 done", !!(await p.$('a[data-item="b10"]')));
 await fresh({ demo: true });
 await go("#/deck");
@@ -140,7 +143,7 @@ ok("Step 4: Dad Memory + KAY Build 3 callback", /Brief it before you fly it/.tes
 ok("Step 4: state palette present", (await p.$$("[data-state]")).length >= 6);
 const order = ["SAFE", "PURGE", "ARMED", "IGNITE", "FIRING", "SHUTDOWN"];
 for (const k of order) await click('[data-state="' + k + '"]');
-await wait(4200);
+await click("#b10dry"); await wait(4200);
 ok("Step 4: wired sequence runs to dry-run done", !!(await ls("gh.b10")).fsmDone, await ls("gh.b10"));
 await fit("step 4");
 

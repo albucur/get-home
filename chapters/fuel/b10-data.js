@@ -115,7 +115,7 @@ window.GH_B10 = {
         q: 'Why did adding a diagonal stiffening brace stop the 42 Hz engine vibration from shaking the test stand apart?',
         /* SCRAMBLED: right at index 3 (position 4) */
         opts: [
-          { id: 'irrel', right: false, tag: 'NOT THIS ONE', text: 'It made the stand look cooler.', why: 'Looks don’t damp 42 Hz vibrations.' },
+          { id: 'irrel', right: false, tag: 'NOT THIS ONE', text: 'It made the stand look cooler.', why: 'Aesthetics don’t damp 42 Hz vibrations.' },
           { id: 'close', right: false, tag: 'CLOSE, NOT QUITE', text: 'It turned off the engine’s vibration completely.', why: 'The engine still rumbles at 42 Hz; the stand just stopped amplifying it.' },
           { id: 'goofy', right: false, tag: 'NICE TRY', text: 'It scared the sound waves away.', why: 'Sound waves are fearless.' },
           { id: 'right', right: true, tag: 'RIGHT PRINCIPLE', text: 'It raised the stand’s natural frequency far above 42 Hz so the engine stopped pushing it in rhythm.', why: 'Exact—break the frequency match and resonance collapses.' }
