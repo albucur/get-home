@@ -156,8 +156,8 @@
     const plume = '<polygon points="' + xe + ',' + (cx - Re).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx - Math.min(146, Re * spread)).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx + Math.min(146, Re * spread)).toFixed(1) + ' ' + xe + ',' + (cx + Re).toFixed(1) + '" fill="' + plumeCol + '"/>';
     const label = m.tuned ? 'SHOCK DIAMONDS LOCKED · GREEN' : (m.plume === 'right' && !m.hot ? 'PLUME MATCHED · MIXTURE OFF PEAK (KEEP O/F 3.0 TO 3.8)' : (m.plume === 'under' ? 'UNDER-EXPANDED PLUME (BELL TOO NARROW FOR THIS PRESSURE)' : (m.sep ? 'OVER-EXPANDED · FLOW SEPARATES FROM THE BELL WALL' : 'OVER-EXPANDED PLUME (BELL TOO WIDE FOR THIS PRESSURE)')));
     const tried = ALL4.filter(k => st.touched && st.touched[k]).length;
-    return '<svg viewBox="0 0 640 440" width="640" height="440" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
-      '<rect x="2" y="2" width="636" height="436" rx="12" fill="#050f20" stroke="#2c537a"/>' +
+    return '<svg viewBox="0 0 640 392" width="640" height="392" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="2" y="2" width="636" height="388" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="18" y="28" fill="#8ee8ff" font-size="16" font-weight="900" font-family="monospace">TOY 10A · ENGINE BENCH · NOZZLE FLOW &amp; CONTINUITY</text>' +
       plume + bands + diamonds +
       '<path d="' + wall + '" stroke="#dbeafe" stroke-width="4" fill="none"/><path d="' + wallB + '" stroke="#dbeafe" stroke-width="4" fill="none"/>' +
@@ -172,9 +172,24 @@
       '<text x="0" y="32" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 0</text><text x="120" y="32" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 2</text><text x="270" y="32" text-anchor="end" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 4+</text>' +
       '<text x="330" y="12" fill="' + (triedAll(st) ? '#7bffbe' : '#ffe09c') + '" font-size="14" font-weight="900" font-family="monospace" data-tried>CONTROLS TRIED: ' + tried + ' OF 4</text></g>' +
       '<text x="18" y="382" fill="' + (m.tuned ? '#7bffbe' : '#ffe09c') + '" font-size="16" font-weight="900" font-family="monospace" data-plume>' + label + '</text>' +
-      '<text x="18" y="404" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">Exit Mach ' + m.Me.toFixed(2) + ' · exit pressure ' + m.pe.toFixed(2) + ' kPa · Mars ambient ' + PA + ' kPa · exit ÷ ambient = ' + m.ratio.toFixed(2) + '</text>' +
-      '<text x="18" y="428" fill="#ffe09c" font-size="15" font-weight="900" font-family="monospace">ṁ = ρ·A·v = ' + m.mdot.toFixed(2) + ' kg/s&#160;&#160;&#160;F = ṁ·v_e = ' + m.mdot.toFixed(2) + ' × ' + m.ve.toFixed(0) + ' m/s = ' + (m.F / 1000).toFixed(1) + ' kN</text>' +
       '</svg>';
+  }
+
+  /* Step 2 readouts live under the drawing as short stacked lines; every formula sits on its own line with its numbers below. */
+  function nozzleReadouts(st) {
+    const m = engine(st);
+    const label = m.tuned ? 'SHOCK DIAMONDS LOCKED · GREEN' : (m.plume === 'right' && !m.hot ? 'PLUME MATCHED · MIXTURE OFF PEAK (KEEP O/F 3.0 TO 3.8)' : (m.plume === 'under' ? 'UNDER-EXPANDED PLUME (BELL TOO NARROW FOR THIS PRESSURE)' : (m.sep ? 'OVER-EXPANDED · FLOW SEPARATES FROM THE BELL WALL' : 'OVER-EXPANDED PLUME (BELL TOO WIDE FOR THIS PRESSURE)')));
+    return '<div class="b10-nozread" id="b10nozread">' +
+      '<div class="b10-plumelabel' + (m.tuned ? ' ok' : '') + '">' + label + '</div>' +
+      '<div class="b10-readgrid"><div class="b10-readcol">' +
+      '<span>Exit Mach ' + m.Me.toFixed(2) + '</span>' +
+      '<span>Exit pressure ' + m.pe.toFixed(2) + ' kPa</span>' +
+      '<span>Mars ambient ' + PA + ' kPa</span>' +
+      '<span>Exit pressure ÷ ambient = ' + m.ratio.toFixed(2) + '</span></div>' +
+      '<div class="b10-readcol"><span class="b10-eqonly">ṁ = ρ·A·v</span>' +
+      '<span>ṁ = ' + m.mdot.toFixed(2) + ' kg/s</span>' +
+      '<span class="b10-eqonly">F = ṁ·v_e</span>' +
+      '<span>F = ' + m.mdot.toFixed(2) + ' × ' + m.ve.toFixed(0) + ' m/s = ' + (m.F / 1000).toFixed(1) + ' kN</span></div></div></div>';
   }
 
   /* ===== TOY 10B: TRUSS, I-BEAM & RESONANCE MODEL =====
@@ -256,7 +271,7 @@
       '<text x="' + X(98) + '" y="168" text-anchor="middle" fill="#7bffbe" font-size="12" font-weight="900" font-family="monospace">GREEN ZONE 76 Hz+</text>' +
       '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="3"/>' +
       '<circle cx="' + X(42) + '" cy="' + Y(0.2 + resp) + '" r="6" fill="' + col + '"/>' +
-      '<text x="' + (X(42) + 12) + '" y="' + (Y(0.2 + resp) + 4) + '" fill="#fff" font-size="13" font-weight="900" font-family="monospace">SHAKING ×' + amp.toFixed(1) + '</text>' +
+      '<text x="562" y="42" text-anchor="end" fill="#fff" font-size="13" font-weight="900" font-family="monospace">SHAKING ×' + amp.toFixed(1) + '</text>' +
       '<line x1="' + X(f) + '" y1="30" x2="' + X(f) + '" y2="150" stroke="#9ed8ff" stroke-width="2.5"/>' +
       '<text x="' + Math.min(505, Math.max(60, X(f))) + '" y="42" text-anchor="middle" fill="#cfeaff" font-size="13" font-weight="900" font-family="monospace">STAND f₀ ' + f + ' Hz</text>' +
       '</svg>';
@@ -397,12 +412,12 @@
             '<div class="b10-stat"><small>EXIT MACH</small><b id="b10me">' + m.Me.toFixed(2) + '</b></div>' +
             '<div class="b10-stat"><small>MASS FLOW ṁ</small><b id="b10md">' + m.mdot.toFixed(2) + ' kg/s</b></div>' +
             '<div class="b10-stat"><small>EXHAUST v_e</small><b id="b10ve">' + m.ve.toFixed(0) + ' m/s</b></div>' +
-            '<div class="b10-stat ' + (m.tuned ? 'ok' : '') + '"><small>THRUST F = ṁ·v_e</small><b id="b10f">' + (m.F / 1000).toFixed(1) + ' kN</b></div></div>' +
+            '<div class="b10-stat ' + (m.tuned ? 'ok' : '') + '"><small>THRUST</small><small class="b10-statf">F = ṁ·v_e</small><b id="b10f">' + (m.F / 1000).toFixed(1) + ' kN</b></div></div>' +
             '<div class="b10-tried" id="b10triedl">Controls tried: ' + ALL4.map(k => '<span class="' + (st.touched[k] ? 'ok' : '') + '">' + (st.touched[k] ? '✓ ' : '○ ') + ({ of: 'O/F', pc: 'chamber pressure', throat: 'throat', eps: 'bell' }[k]) + '</span>').join(' · ') + '</div>' +
             '<div class="b10-lock ' + (st.locked ? 'ok' : '') + '" id="b10lock">' + (st.locked ? '✓ SHOCK DIAMONDS LOCKED GREEN · EXHAUST VELOCITY IN THE GREEN' : 'Tune the throat and bell until the shock diamonds lock green for Mars’s thin air. Keep O/F near 3.0 to 3.8 for a hot, fast exhaust.') + '</div>';
         }
         function draw() {
-          F.body.innerHTML = '<div class="b8-grid wide b10-toy"><div class="b8-col"><div class="b10-svgwrap" id="b10noz">' + nozzleSvg(st) + '</div></div>' +
+          F.body.innerHTML = '<div class="b8-grid wide b10-toy"><div class="b8-col"><div class="b10-svgwrap" id="b10noz">' + nozzleSvg(st) + '</div>' + nozzleReadouts(st) + '</div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b10s2r"><div class="b8-hd"><span>TOY 10A · ENGINE BENCH</span><span>NOZZLE FLOW &amp; CONTINUITY</span></div>' +
             '<div class="b8-box" id="b10ctl">' + controls() + '</div>' +
             (st.locked ? lineHTML(S.avi) : '<p class="b8-sub">' + E(S.toyPlay) + '</p>') +
@@ -412,6 +427,7 @@
         }
         function refresh() {
           const w = $('#b10noz'); if (w) w.innerHTML = nozzleSvg(st);
+          const rd = $('#b10nozread'); if (rd) rd.outerHTML = nozzleReadouts(st);
           const c = $('#b10ctl'); if (c) c.innerHTML = controls();
           const m = engine(st);
           const all = triedAll(st);
@@ -446,10 +462,6 @@
           const f = resonance(st);
           F.body.innerHTML = '<div class="b8-grid wide b10-toy"><div class="b8-col"><div class="b10-svgwrap" id="b10truss">' + trussSvg(st, shaking) + '</div><div id="b10fft">' + fftSvg(st) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b10s3r">' +
-            lineHTML(S.yo) +
-            '<div class="b8-row"><button type="button" class="b8-btn' + (st.yoTap ? '' : ' pri') + '" id="b10tap">' + (st.yoTap ? 'TAP THE STRUT AGAIN' : 'YO TAPS THE STRUT WITH A WRENCH') + '</button></div>' +
-            (st.yoTap ? '<div class="b8-sfx">SFX CUE (MUTED PLAY): *BONG-G-G!* — the strut rings like a bell</div>' : '') +
-            (st.alarmed ? '<div class="b8-line alarm b10-line"><div class="b10-who"><span>ALARM</span></div><p class="b8-txt">' + E(S.alarm) + '</p></div>' + S.lines.map(lineHTML).join('') : '') +
             (st.alarmed ? '<div class="b8-box"><div class="b8-hd"><span>TOY 10B · TRUSS BUILDER</span><span>TRIANGULATE THE FRAME</span></div>' +
               '<div class="b8-row"><button type="button" class="b8-btn' + (st.braces.includes('d1') ? ' on' : ' pri') + '" data-brace="d1">' + (st.braces.includes('d1') ? '✓ ' : '') + 'DIAGONAL BRACE ╱</button>' +
               '<button type="button" class="b8-btn' + (st.braces.includes('d2') ? ' on' : ' pri') + '" data-brace="d2">' + (st.braces.includes('d2') ? '✓ ' : '') + 'DIAGONAL BRACE ╲</button></div>' +
@@ -462,6 +474,11 @@
               '<input type="range" id="b10stiff" min="0" max="100" step="1" value="' + st.stiff + '" aria-label="Stand stiffness 0 to 100 percent">' +
               '<div class="b8-row"><button type="button" class="b8-btn pri" id="b10shake">SHAKE THE STAND · RESONANCE SHAKER</button><span class="b10-fn" id="b10fn">NATURAL FREQUENCY ' + f + ' Hz</span></div>' +
               '</div>' : '') +
+            (st.alarmed ? '<div class="b10-storyhd">STORY · YO’S WRENCH TAP & THE 42 Hz ALARM</div>' : '') +
+            lineHTML(S.yo) +
+            '<div class="b8-row"><button type="button" class="b8-btn' + (st.yoTap ? '' : ' pri') + '" id="b10tap">' + (st.yoTap ? 'TAP THE STRUT AGAIN' : 'YO TAPS THE STRUT WITH A WRENCH') + '</button></div>' +
+            (st.yoTap ? '<div class="b8-sfx">SFX CUE (MUTED PLAY): *BONG-G-G!* — the strut rings like a bell</div>' : '') +
+            (st.alarmed ? '<div class="b8-line alarm b10-line"><div class="b10-who"><span>ALARM</span></div><p class="b8-txt">' + E(S.alarm) + '</p></div>' + S.lines.map(lineHTML).join('') : '') +
             (st.resGreen ? '<div class="b8-green" id="b10resgreen">STATUS GREEN · ' + E(S.statusGreen) + '</div>' : '') +
             '</div></div></div>';
           $('#b10tap').onclick = () => {

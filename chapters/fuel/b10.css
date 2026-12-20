@@ -300,3 +300,15 @@
 .b8-law .b10-leql{display:block;white-space:nowrap}
 .b10-abortbtn{border-color:#ff7e75!important;color:#ffd2ce!important;background:rgba(90,20,24,.9)!important}
 .b10-abortbtn:disabled{opacity:.45}
+
+/* v15.0 step 2: readouts under the nozzle drawing, short stacked lines, formulas on their own lines */
+#b10noz.b10-svgwrap{flex:0 1 auto;min-height:0}
+.b10-nozread{flex:0 0 auto;background:#050f20;border:1px solid #2c537a;border-radius:12px;padding:8px 14px 9px;display:flex;flex-direction:column;gap:4px}
+.b10-plumelabel{font-family:var(--mono,monospace);font-size:16px;font-weight:900;color:#ffe09c}
+.b10-plumelabel.ok{color:#7bffbe}
+.b10-readgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:4px 18px}
+.b10-readcol{display:flex;flex-direction:column;gap:1px;font-family:var(--mono,monospace);font-size:15px;font-weight:800;color:#e6f2ff;line-height:1.3}
+.b10-readcol .b10-eqonly{color:#ffe09c;font-weight:900;font-size:16px}
+.b10-stat small{white-space:nowrap}
+.b10-stat .b10-statf{color:#ffe09c;font-size:12px}
+.b10-storyhd{font-family:var(--mono,monospace);font-size:13px;font-weight:800;letter-spacing:.06em;color:#9ed8ff;margin-top:4px}
