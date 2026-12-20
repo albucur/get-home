@@ -16,10 +16,10 @@
 
   const DEF = () => ({
     picked: [], pickFb: null,
-    of: 2.5, pc: 20, throat: 90, eps: 4, touched: {}, locked: false,
-    yoTap: false, alarmed: false, braces: [], beam: 'flat', beamSeen: {}, stiff: 10, shook: false, resGreen: false,
+    of: 2.5, pc: 20, throat: 90, eps: 12, touched: {}, locked: false, triedLock: false,
+    yoTap: false, alarmed: false, braces: [], beam: 'flat', beamSeen: { flat: true }, stiff: 10, stiffMoved: false, shook: false, resGreen: false,
     dadSeen: false, wired: [], fsmRan: false, fsmDone: false, abortSeen: false,
-    sparkSeen: false, r01c: null, fired: false, fireDone: false, momSeen: false,
+    sparkSeen: false, r01c: null, fired: false, fireDone: false, aborted: false, momSeen: false,
     plan: null, committed: false, partsPaid: false,
     gotIt: null, mn: {}, done: false
   });
@@ -70,9 +70,13 @@
   }
 
   /* ===== TOY 10A: ENGINE BENCH MODEL =====
-     Tuning values (not in the script): chamber 10 to 100 bar, throat 50 to 120 mm, expansion ratio 2 to 60,
-     Mars ambient 0.6 kPa. Exit Mach from the area–Mach relation (γ ≈ 1.25); exit pressure from isentropic flow. */
+     Tuning values (not in the script): chamber 10 to 100 bar, throat 50 to 120 mm, bell expansion ratio 10 to 800 (log slider),
+     Mars ambient 0.6 kPa. Exit Mach from the area–Mach relation (γ ≈ 1.25); exit pressure from isentropic flow.
+     Matched (pe = Mars ambient) needs a bell of about 90 (10 bar) to 540 (100 bar); the plume is under-expanded below that and over-expanded above it. */
   const G = 1.25, PA = 0.6;
+  const EPS_MIN = 10, EPS_MAX = 800;
+  const epsFromSlider = v => Math.round(EPS_MIN * Math.pow(EPS_MAX / EPS_MIN, (+v) / 1000));
+  const sliderFromEps = e => Math.round(1000 * Math.log(e / EPS_MIN) / Math.log(EPS_MAX / EPS_MIN));
   function exitMach(eps) {
     let lo = 1.0001, hi = 8;
     for (let i = 0; i < 60; i++) {
@@ -93,8 +97,11 @@
     const ratio = pe / PA;
     const plume = ratio > 1.25 ? 'under' : (ratio < 0.8 ? 'over' : 'right');
     const hot = st.of >= 3.0 && st.of <= 3.8;
-    return { Me, pe, mdot, ve, F, ratio, plume, hot, locked: plume === 'right' && hot && Me >= 3 };
+    const sep = pe < 0.4 * PA; /* gross over-expansion: the plume separates from the bell wall */
+    return { Me, pe, mdot, ve, F, ratio, plume, hot, sep, tuned: plume === 'right' && hot && Me >= 3 };
   }
+  const ALL4 = ['of', 'pc', 'throat', 'eps'];
+  const triedAll = st => ALL4.every(k => st.touched && st.touched[k]);
   function machColor(M) {
     /* live Mach-number color map: blue (slow) → cyan → yellow → orange → red (fast) */
     const stops = [[0, 30, 70, 160], [0.5, 40, 150, 220], [1, 60, 210, 200], [2, 240, 220, 80], [3, 255, 150, 50], [4.2, 235, 60, 50]];
@@ -104,77 +111,91 @@
   }
   function nozzleSvg(st) {
     const m = engine(st);
-    const cx = 300, x0 = 40, xc = 150, xt = 215, xe = 330;
-    const Rc = 70, Rt = Math.max(12, Math.min(34, st.throat * 0.3)), Re = Math.min(118, Rt * Math.sqrt(st.eps));
+    const cx = 170, x0 = 44, xc = 130, xt = 196, xe = 372;
+    const Rc = 66, Rt = Math.max(16, Math.min(38, st.throat * 0.3)), Re = Math.min(128, Rt * Math.sqrt(st.eps));
     const top = x => {
       if (x < xc) return Rc;
       if (x < xt) { const t = (x - xc) / (xt - xc); return Rc - (Rc - Rt) * (0.5 - 0.5 * Math.cos(Math.PI * t)); }
       const t = (x - xt) / (xe - xt); return Rt + (Re - Rt) * Math.pow(t, 0.7);
     };
+    /* Mach at a station: subsonic and rising in the converging part, Mach 1 at the throat, supersonic and rising in the bell */
     const machAt = x => {
-      if (x < xt - 12) return 0.25 + 0.35 * Math.max(0, (x - xc) / (xt - xc));
+      if (x < xt - 6) {
+        if (x < xc) return 0.2;
+        const rr = top(x) / Rt; /* local area ratio A/A* */
+        return Math.max(0.2, Math.min(0.98, 1 / (rr * rr) * 1.0));
+      }
       if (x <= xt + 4) return 1.0;
-      return 1 + (m.Me - 1) * Math.pow((x - xt) / (xe - xt), 0.8);
+      const lr = Math.pow(top(x) / Rt, 2);
+      return 1 + (m.Me - 1) * Math.min(1, (lr - 1) / Math.max(0.01, st.eps - 1));
     };
     let bands = '';
     for (let x = x0; x < xe; x += 4) {
       const r1 = top(x), r2 = top(x + 4.5);
-      bands += '<polygon points="' + x + ',' + (cx - r1) + ' ' + (x + 4.5) + ',' + (cx - r2) + ' ' + (x + 4.5) + ',' + (cx + r2) + ' ' + x + ',' + (cx + r1) + '" fill="' + machColor(machAt(x)) + '"/>';
+      bands += '<polygon points="' + x + ',' + (cx - r1).toFixed(1) + ' ' + (x + 4.5) + ',' + (cx - r2).toFixed(1) + ' ' + (x + 4.5) + ',' + (cx + r2).toFixed(1) + ' ' + x + ',' + (cx + r1).toFixed(1) + '" fill="' + machColor(machAt(x)) + '"/>';
     }
     let wall = 'M' + x0 + ',' + (cx - Rc); for (let x = x0; x <= xe; x += 5) wall += ' L' + x + ',' + (cx - top(x)).toFixed(1);
     let wallB = 'M' + x0 + ',' + (cx + Rc); for (let x = x0; x <= xe; x += 5) wallB += ' L' + x + ',' + (cx + top(x)).toFixed(1);
-    /* exhaust plume + shock diamonds */
-    const spread = m.plume === 'under' ? 1.35 : (m.plume === 'over' ? 0.62 : 1.0);
-    const plen = 230;
-    const plumeCol = m.locked ? 'rgba(72,224,155,.35)' : 'rgba(150,190,255,.25)';
-    const dcol = m.locked ? '#48e09b' : (m.plume === 'under' ? '#ffb454' : '#9ed8ff');
+    /* exhaust plume + shock diamonds. Under-expanded: plume balloons outward; over-expanded: plume pinches inward;
+       matched: straight column with crisp diamonds that turn green when locked. O/F tints the flame; chamber pressure sets its brightness. */
+    const spread = m.plume === 'under' ? Math.min(1.45, 1 + 0.12 * Math.log(Math.max(1, m.ratio))) : (m.plume === 'over' ? Math.max(0.5, 1 - 0.16 * Math.log(Math.max(1, 1 / Math.max(0.01, m.ratio)))) : 1.0);
+    const plen = Math.min(250, 120 + 1.3 * st.pc);
+    const bright = 0.45 + 0.55 * (st.pc - 10) / 90;
+    const flameTint = st.of < 3.0 ? '#ffb35c' : (st.of > 3.8 ? '#b9a6ff' : '#9fd0ff');
+    const plumeCol = m.tuned ? 'rgba(72,224,155,' + (0.22 + 0.25 * bright).toFixed(2) + ')' : (st.of < 3.0 ? 'rgba(255,170,90,' + (0.12 + 0.25 * bright).toFixed(2) + ')' : 'rgba(150,190,255,' + (0.12 + 0.28 * bright).toFixed(2) + ')');
+    const dcol = m.tuned ? '#48e09b' : (m.plume === 'under' ? '#ffb454' : (m.plume === 'over' ? '#c9a6ff' : flameTint));
     let diamonds = '';
     const nD = 5, dl = plen / nD;
+    const startX = m.sep ? xe - 40 : xe + 6; /* separated flow: diamonds start inside the bell */
     for (let i = 0; i < nD; i++) {
-      const xa = xe + 6 + i * dl, xb = xa + dl, xm = (xa + xb) / 2;
-      const wa = Re * (1 + (spread - 1) * (i / nD)) * 0.82, wb = Re * spread * (i % 2 ? 0.55 : 0.7);
-      diamonds += '<polygon class="b10-diamond" points="' + xa + ',' + (cx - wa) + ' ' + xm + ',' + (cx - wb * 0.35) + ' ' + xb + ',' + (cx - wa) + ' ' + xm + ',' + (cx + wb * 0.35) + '" fill="' + dcol + '" opacity="' + (0.95 - i * 0.13) + '"/>';
-      diamonds += '<polygon points="' + xa + ',' + (cx - wa) + ' ' + xb + ',' + (cx - wa) + ' ' + xm + ',' + (cx + wb * 0.35) + ' ' + xm + ',' + (cx - wb * 0.35) + '" fill="' + dcol + '" opacity="' + (0.5 - i * 0.07) + '" transform="translate(0,' + (wa * 0.0) + ')"/>';
+      const xa = startX + i * dl, xb = xa + dl, xm = (xa + xb) / 2;
+      const base = m.sep ? Re * 0.55 : Re;
+      const wa = Math.min(140, base * (1 + (spread - 1) * (i / nD))) * 0.82, wb = Math.min(140, base * spread) * (i % 2 ? 0.5 : 0.66);
+      diamonds += '<polygon class="b10-diamond" points="' + xa.toFixed(1) + ',' + (cx - wa).toFixed(1) + ' ' + xm.toFixed(1) + ',' + (cx - wb * 0.35).toFixed(1) + ' ' + xb.toFixed(1) + ',' + (cx - wa).toFixed(1) + ' ' + xm.toFixed(1) + ',' + (cx + wb * 0.35).toFixed(1) + '" fill="' + dcol + '" opacity="' + ((0.55 + 0.4 * bright) - i * 0.12).toFixed(2) + '"/>';
     }
-    const plume = '<polygon points="' + xe + ',' + (cx - Re) + ' ' + (xe + plen) + ',' + (cx - Re * spread) + ' ' + (xe + plen) + ',' + (cx + Re * spread) + ' ' + xe + ',' + (cx + Re) + '" fill="' + plumeCol + '"/>';
-    const label = m.locked ? 'SHOCK DIAMONDS LOCKED · GREEN' : (m.plume === 'under' ? 'UNDER-EXPANDED PLUME (BELL TOO NARROW)' : (m.plume === 'over' ? 'OVER-EXPANDED PLUME (BELL TOO WIDE)' : (m.hot ? 'PLUME MATCHED' : 'MIXTURE OFF PEAK')));
-    return '<svg viewBox="0 0 580 600" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
-      '<rect x="2" y="2" width="576" height="596" rx="12" fill="#050f20" stroke="#2c537a"/>' +
+    const plume = '<polygon points="' + xe + ',' + (cx - Re).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx - Math.min(146, Re * spread)).toFixed(1) + ' ' + (xe + plen).toFixed(1) + ',' + (cx + Math.min(146, Re * spread)).toFixed(1) + ' ' + xe + ',' + (cx + Re).toFixed(1) + '" fill="' + plumeCol + '"/>';
+    const label = m.tuned ? 'SHOCK DIAMONDS LOCKED · GREEN' : (m.plume === 'right' && !m.hot ? 'PLUME MATCHED · MIXTURE OFF PEAK (KEEP O/F 3.0 TO 3.8)' : (m.plume === 'under' ? 'UNDER-EXPANDED PLUME (BELL TOO NARROW FOR THIS PRESSURE)' : (m.sep ? 'OVER-EXPANDED · FLOW SEPARATES FROM THE BELL WALL' : 'OVER-EXPANDED PLUME (BELL TOO WIDE FOR THIS PRESSURE)')));
+    const tried = ALL4.filter(k => st.touched && st.touched[k]).length;
+    return '<svg viewBox="0 0 640 440" width="640" height="440" class="b10-noz" aria-label="Engine bench: De Laval nozzle side view with live Mach-number color map and exhaust shock diamonds" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="2" y="2" width="636" height="436" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="18" y="28" fill="#8ee8ff" font-size="16" font-weight="900" font-family="monospace">TOY 10A · ENGINE BENCH · NOZZLE FLOW &amp; CONTINUITY</text>' +
-      '<g transform="translate(0,8)">' + plume + bands.replace(/polygon/g, 'polygon') + diamonds +
+      plume + bands + diamonds +
       '<path d="' + wall + '" stroke="#dbeafe" stroke-width="4" fill="none"/><path d="' + wallB + '" stroke="#dbeafe" stroke-width="4" fill="none"/>' +
       '<rect x="' + (x0 - 14) + '" y="' + (cx - Rc - 4) + '" width="16" height="' + (2 * Rc + 8) + '" rx="4" fill="#27476b" stroke="#9ed8ff" stroke-width="2"/>' +
-      '<text x="' + (x0 + 40) + '" y="' + (cx + 6) + '" fill="#fff" font-size="15" font-weight="900" font-family="monospace">CHAMBER</text>' +
+      '<text x="' + (x0 + 34) + '" y="' + (cx + 6) + '" fill="#fff" font-size="15" font-weight="900" font-family="monospace">CHAMBER</text>' +
       '<line x1="' + xt + '" y1="' + (cx - Rt - 26) + '" x2="' + xt + '" y2="' + (cx - Rt - 4) + '" stroke="#ffe09c" stroke-width="2"/>' +
-      '<text x="' + xt + '" y="' + (cx - Rt - 32) + '" text-anchor="middle" fill="#ffe09c" font-size="14" font-weight="900" font-family="monospace">THROAT · MACH 1</text>' +
-      '<text x="' + (xe - 10) + '" y="' + (cx + Re + 24) + '" text-anchor="middle" fill="#cfe6ff" font-size="14" font-weight="800" font-family="monospace">BELL EXIT</text>' +
-      '</g>' +
+      '<text x="' + (xt + 8) + '" y="' + (cx - Rt - 32) + '" text-anchor="middle" fill="#ffe09c" font-size="14" font-weight="900" font-family="monospace">THROAT · MACH 1</text>' +
+      '<text x="' + (xe - 6) + '" y="' + (cx + Re + 22) + '" text-anchor="end" fill="#cfe6ff" font-size="14" font-weight="800" font-family="monospace">BELL EXIT</text>' +
+      '<text x="470" y="52" text-anchor="middle" fill="#cfe6ff" font-size="13" font-weight="800" font-family="monospace">EXHAUST PLUME</text>' +
       /* Mach legend */
-      '<g transform="translate(18,470)">' + [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map((M, i) => '<rect x="' + (i * 30) + '" y="0" width="30" height="14" fill="' + machColor(M) + '"/>').join('') +
-      '<text x="0" y="32" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 0</text><text x="120" y="32" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 2</text><text x="270" y="32" text-anchor="end" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 4+</text></g>' +
-      '<text x="18" y="530" fill="' + (m.locked ? '#7bffbe' : '#ffe09c') + '" font-size="16" font-weight="900" font-family="monospace" data-plume>' + label + '</text>' +
-      '<text x="18" y="556" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">Exit Mach ' + m.Me.toFixed(2) + ' · exit pressure ' + m.pe.toFixed(2) + ' kPa · Mars ambient ' + PA + ' kPa</text>' +
-      '<text x="18" y="580" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">Mass flow ṁ = ρ·A·v = ' + m.mdot.toFixed(2) + ' kg/s · exhaust v_e = ' + m.ve.toFixed(0) + ' m/s · thrust F = ṁ·v_e = ' + (m.F / 1000).toFixed(1) + ' kN</text>' +
+      '<g transform="translate(18,326)">' + [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map((M, i) => '<rect x="' + (i * 30) + '" y="0" width="30" height="14" fill="' + machColor(M) + '"/>').join('') +
+      '<text x="0" y="32" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 0</text><text x="120" y="32" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 2</text><text x="270" y="32" text-anchor="end" fill="#dbeafe" font-size="13" font-weight="800" font-family="monospace">MACH 4+</text>' +
+      '<text x="330" y="12" fill="' + (triedAll(st) ? '#7bffbe' : '#ffe09c') + '" font-size="14" font-weight="900" font-family="monospace" data-tried>CONTROLS TRIED: ' + tried + ' OF 4</text></g>' +
+      '<text x="18" y="382" fill="' + (m.tuned ? '#7bffbe' : '#ffe09c') + '" font-size="16" font-weight="900" font-family="monospace" data-plume>' + label + '</text>' +
+      '<text x="18" y="404" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">Exit Mach ' + m.Me.toFixed(2) + ' · exit pressure ' + m.pe.toFixed(2) + ' kPa · Mars ambient ' + PA + ' kPa · exit ÷ ambient = ' + m.ratio.toFixed(2) + '</text>' +
+      '<text x="18" y="428" fill="#ffe09c" font-size="15" font-weight="900" font-family="monospace">ṁ = ρ·A·v = ' + m.mdot.toFixed(2) + ' kg/s&#160;&#160;&#160;F = ṁ·v_e = ' + m.mdot.toFixed(2) + ' × ' + m.ve.toFixed(0) + ' m/s = ' + (m.F / 1000).toFixed(1) + ' kN</text>' +
       '</svg>';
   }
 
   /* ===== TOY 10B: TRUSS, I-BEAM & RESONANCE MODEL =====
-     Tuning values (not in the script): bare square frame rings at 42 Hz; each diagonal brace and stiffer beam
-     sections raise the natural frequency; the stiffness slider spans ×0.8 to ×1.25. Green at 70 Hz and up. */
-  const BEAM = { flat: { k: 1.0, name: 'Flat plate', bend: 46 }, tube: { k: 1.35, name: 'Round tube', bend: 22 }, ibeam: { k: 1.62, name: 'I-beam', bend: 7 } };
-  function resonance(st) {
-    const nb = st.braces.length;
-    const f = 42 * (nb === 0 ? 1 : (nb === 1 ? 1.22 : 1.42)) * BEAM[st.beam].k / 1.62 * (0.8 + 0.45 * st.stiff / 100) * 1.62 / 1.25 * 1.0;
-    return Math.round(f);
-  }
+     f₀ = (1 / 2π)·√(k / m): the natural frequency rises with the square root of stiffness.
+     Tuning values (not in the script): the bare square frame with the flat-plate section at the starting stiffness (10%) rings at
+     exactly 42 Hz, matching the engine rumble. Each diagonal brace, each stiffer beam section (identical mass) and the stiffness
+     slider raise k. Two braces + I-beam + stiffness 100% reaches exactly 78 Hz (the script's STATUS GREEN line).
+     Relative stiffness: braces ×1 / ×1.27 / ×1.55; beam flat ×1, tube ×1.30, I-beam ×1.62; slider ×0.94 at 0% to ×1.374 at 100% (×1 at 10%). */
+  const BEAM = { flat: { k: 1.0, name: 'Flat plate', bend: 46 }, tube: { k: 1.30, name: 'Round tube', bend: 22 }, ibeam: { k: 1.62, name: 'I-beam', bend: 7 } };
+  const BRACE_K = [1, 1.27, 1.55];
+  function stiffK(p) { return p <= 10 ? 0.94 + 0.06 * p / 10 : 1 + 0.3737 * (p - 10) / 90; }
+  function relStiff(st) { return BRACE_K[Math.min(2, st.braces.length)] * BEAM[st.beam].k * stiffK(st.stiff); }
+  function resonance(st) { return Math.round(42 * Math.sqrt(relStiff(st))); }
   function ampFactor(f) { const r = 42 / f; return 1 / Math.sqrt(Math.pow(1 - r * r, 2) + Math.pow(2 * 0.06 * r, 2)); }
   function trussSvg(st, shake) {
     const nb = st.braces.length, f = resonance(st), amp = ampFactor(f);
     const green = st.resGreen;
-    const dx = shake ? Math.min(16, amp * 1.6) : 0;
+    const dx = shake ? Math.max(1.2, Math.min(18, amp * 2.1)) : 0;
     const TL = [150, 110], TR = [430, 110], BL = [150, 330], BR = [430, 330];
     const mem = (a, b, kind, off) => '<line x1="' + (a[0] + (off || 0)) + '" y1="' + a[1] + '" x2="' + (b[0] + (off || 0)) + '" y2="' + b[1] + '" stroke="' + (kind === 'T' ? '#4f8fd6' : (kind === 'C' ? '#c8642f' : '#8aa4c4')) + '" stroke-width="' + (kind ? 11 : 9) + '" stroke-linecap="round"/>';
-    let s = '<svg viewBox="0 0 580 420" aria-label="Test-stand truss: tension members steel-blue, compression members rust-orange">' +
+    let s = '<svg viewBox="0 0 580 420" width="580" height="420" preserveAspectRatio="xMidYMid meet" aria-label="Test-stand truss: tension members steel-blue, compression members rust-orange">' +
       '<rect x="2" y="2" width="576" height="416" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="18" y="28" fill="#8ee8ff" font-size="16" font-weight="900" font-family="monospace">TOY 10B · TRUSS, I-BEAM &amp; RESONANCE LAB</text>' +
       '<rect x="60" y="340" width="460" height="22" fill="#5a2e1c" stroke="#a35a38" stroke-width="2"/>';
@@ -202,7 +223,7 @@
       : (st.beam === 'tube' ? '<circle cx="120" cy="66" r="24" fill="none" stroke="#c9704a" stroke-width="9"/>'
         : '<path d="M84 40 H156 V52 H126 V80 H156 V92 H84 V80 H114 V52 H84 Z" fill="#c9704a" stroke="#ffb08a" stroke-width="2"/>');
     const bend = B.bend;
-    return '<svg viewBox="0 0 580 150" aria-label="Beam section comparison, identical mass: ' + B.name + '">' +
+    return '<svg viewBox="0 0 580 150" width="580" height="150" preserveAspectRatio="xMidYMid meet" aria-label="Beam section comparison, identical mass: ' + B.name + '">' +
       '<rect x="2" y="2" width="576" height="146" rx="12" fill="#050f20" stroke="#2c537a"/>' +
       '<text x="16" y="24" fill="#8ee8ff" font-size="14" font-weight="900" font-family="monospace">BEAM SECTION · IDENTICAL MASS OF STEEL</text>' +
       sect + '<text x="120" y="126" text-anchor="middle" fill="#e6f2ff" font-size="14" font-weight="800" font-family="monospace">' + B.name.toUpperCase() + ' · CROSS-SECTION</text>' +
@@ -216,26 +237,28 @@
   function fftSvg(st) {
     const f = resonance(st), amp = ampFactor(f);
     const X = hz => 40 + (hz - 10) / 110 * 520, Y = a => 150 - Math.min(1, a / 9) * 125;
+    const resp = Math.min(8.6, amp);
     let pts = [];
     for (let hz = 10; hz <= 120; hz += 0.5) {
-      const r = hz / f;
-      const a = 0.25 + 8.3 * Math.exp(-Math.pow((hz - f) / 2.2, 2)) * Math.min(1, amp / 8.3) + 0.6 * Math.exp(-Math.pow((hz - 42) / 1.2, 2));
+      const a = 0.2 + resp * Math.exp(-Math.pow((hz - 42) / 1.6, 2));
       pts.push(X(hz).toFixed(1) + ',' + Y(a).toFixed(1));
     }
-    const peakA = Math.min(9, 0.25 + 8.3 * Math.min(1, amp / 8.3));
     const danger = Math.abs(f - 42) < 6;
-    const ok = f >= 70;
-    return '<svg viewBox="0 0 580 180" aria-label="Shaking stand FFT: vibration peak versus frequency">' +
+    const ok = f >= 76;
+    const col = ok ? '#48e09b' : (danger ? '#ff7e75' : '#ffd166');
+    return '<svg viewBox="0 0 580 180" width="580" height="180" aria-label="Shaking stand FFT: how strongly the stand answers the 42 Hz engine rumble, and the stand natural frequency" preserveAspectRatio="xMidYMid meet">' +
       '<rect x="2" y="2" width="576" height="176" rx="12" fill="#050f20" stroke="#2c537a"/>' +
-      '<text x="16" y="20" fill="#8ee8ff" font-size="14" font-weight="900" font-family="monospace">SHAKING STAND · FFT SPECTRUM</text>' +
-      '<rect x="' + X(70) + '" y="26" width="' + (X(120) - X(70)) + '" height="124" fill="rgba(72,224,155,.12)"/>' +
+      '<text x="16" y="20" fill="#8ee8ff" font-size="14" font-weight="900" font-family="monospace">SHAKING STAND · FFT · RESPONSE TO THE 42 Hz ENGINE RUMBLE</text>' +
+      '<rect x="' + X(76) + '" y="26" width="' + (X(120) - X(76)) + '" height="124" fill="rgba(72,224,155,.12)"/>' +
       '<line x1="40" y1="150" x2="562" y2="150" stroke="#8fb8de" stroke-width="2"/>' +
       '<line x1="' + X(42) + '" y1="26" x2="' + X(42) + '" y2="150" stroke="#ff7e75" stroke-width="2" stroke-dasharray="5 4"/>' +
       '<text x="' + X(42) + '" y="168" text-anchor="middle" fill="#ff9e98" font-size="12" font-weight="900" font-family="monospace">ENGINE 42 Hz</text>' +
-      '<text x="' + X(95) + '" y="168" text-anchor="middle" fill="#7bffbe" font-size="12" font-weight="900" font-family="monospace">GREEN ZONE 70 Hz+</text>' +
-      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + (ok ? '#48e09b' : (danger ? '#ff7e75' : '#ffd166')) + '" stroke-width="3"/>' +
-      '<circle cx="' + X(f) + '" cy="' + Y(peakA) + '" r="6" fill="' + (ok ? '#48e09b' : (danger ? '#ff7e75' : '#ffd166')) + '"/>' +
-      '<text x="' + Math.min(500, X(f) + 10) + '" y="' + (Y(peakA) - 6) + '" fill="#fff" font-size="13" font-weight="900" font-family="monospace">PEAK ' + f + ' Hz</text>' +
+      '<text x="' + X(98) + '" y="168" text-anchor="middle" fill="#7bffbe" font-size="12" font-weight="900" font-family="monospace">GREEN ZONE 76 Hz+</text>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="3"/>' +
+      '<circle cx="' + X(42) + '" cy="' + Y(0.2 + resp) + '" r="6" fill="' + col + '"/>' +
+      '<text x="' + (X(42) + 12) + '" y="' + (Y(0.2 + resp) + 4) + '" fill="#fff" font-size="13" font-weight="900" font-family="monospace">SHAKING ×' + amp.toFixed(1) + '</text>' +
+      '<line x1="' + X(f) + '" y1="30" x2="' + X(f) + '" y2="150" stroke="#9ed8ff" stroke-width="2.5"/>' +
+      '<text x="' + Math.min(505, Math.max(60, X(f))) + '" y="42" text-anchor="middle" fill="#cfeaff" font-size="13" font-weight="900" font-family="monospace">STAND f₀ ' + f + ' Hz</text>' +
       '</svg>';
   }
 
@@ -368,12 +391,13 @@
             '<div class="b10-ctl"><label class="b10-sl"><span>NOZZLE THROAT DIAMETER</span><b id="b10thv">' + st.throat + ' mm</b></label>' +
             '<input type="range" id="b10th" min="50" max="120" step="1" value="' + st.throat + '" aria-label="Nozzle throat diameter 50 to 120 mm"></div>' +
             '<div class="b10-ctl"><label class="b10-sl"><span>BELL EXPANSION RATIO (EXIT ÷ THROAT AREA)</span><b id="b10epv">' + st.eps + '</b></label>' +
-            '<input type="range" id="b10ep" min="2" max="60" step="1" value="' + st.eps + '" aria-label="Bell expansion ratio 2 to 60"></div>' +
+            '<input type="range" id="b10ep" min="0" max="1000" step="1" value="' + sliderFromEps(st.eps) + '" aria-label="Bell expansion ratio 10 to 800"></div>' +
             '<div class="b10-stats">' +
             '<div class="b10-stat"><small>EXIT MACH</small><b id="b10me">' + m.Me.toFixed(2) + '</b></div>' +
             '<div class="b10-stat"><small>MASS FLOW ṁ</small><b id="b10md">' + m.mdot.toFixed(2) + ' kg/s</b></div>' +
             '<div class="b10-stat"><small>EXHAUST v_e</small><b id="b10ve">' + m.ve.toFixed(0) + ' m/s</b></div>' +
-            '<div class="b10-stat ' + (m.locked ? 'ok' : '') + '"><small>THRUST F = ṁ·v_e</small><b id="b10f">' + (m.F / 1000).toFixed(1) + ' kN</b></div></div>' +
+            '<div class="b10-stat ' + (m.tuned ? 'ok' : '') + '"><small>THRUST F = ṁ·v_e</small><b id="b10f">' + (m.F / 1000).toFixed(1) + ' kN</b></div></div>' +
+            '<div class="b10-tried" id="b10triedl">Controls tried: ' + ALL4.map(k => '<span class="' + (st.touched[k] ? 'ok' : '') + '">' + (st.touched[k] ? '✓ ' : '○ ') + ({ of: 'O/F', pc: 'chamber pressure', throat: 'throat', eps: 'bell' }[k]) + '</span>').join(' · ') + '</div>' +
             '<div class="b10-lock ' + (st.locked ? 'ok' : '') + '" id="b10lock">' + (st.locked ? '✓ SHOCK DIAMONDS LOCKED GREEN · EXHAUST VELOCITY IN THE GREEN' : 'Tune the throat and bell until the shock diamonds lock green for Mars’s thin air. Keep O/F near 3.0 to 3.8 for a hot, fast exhaust.') + '</div>';
         }
         function draw() {
@@ -389,16 +413,22 @@
           const w = $('#b10noz'); if (w) w.innerHTML = nozzleSvg(st);
           const c = $('#b10ctl'); if (c) c.innerHTML = controls();
           const m = engine(st);
-          if (m.locked && !st.locked) { st.locked = true; saveSt(st); sfx('ok'); draw(); return; }
+          const all = triedAll(st);
+          if (m.tuned && all && !st.locked) { st.locked = true; saveSt(st); sfx('ok'); draw(); return; }
+          if (m.tuned && !all && !st.triedLock) { st.triedLock = true; saveSt(st); draw(); return; }
+          if ((!m.tuned || all) && st.triedLock && !st.locked) { st.triedLock = false; saveSt(st); }
           check();
         }
-        function check() { setNext(st.locked, st.locked ? 'Nozzle tuned — Yo has something to show you on the test stand.' : 'Move all four Engine Bench sliders and lock the shock diamonds green.'); }
+        function check() {
+          const all = triedAll(st);
+          setNext(st.locked && all, st.locked && all ? 'Nozzle tuned — Yo has something to show you on the test stand.' : (!all && engine(st).tuned ? 'Shock diamonds are green — now try every slider: move all four Engine Bench controls.' : 'Move all four Engine Bench sliders and lock the shock diamonds green.'));
+        }
         function wire() {
-          const bind = (sel, key, fmt) => { const el = $(sel); if (!el) return; el.oninput = () => { st[key] = +el.value; st.touched[key] = true; saveSt(st); refresh(); bind2(); }; };
+          const bind = (sel, key, fmt) => { const el = $(sel); if (!el) return; el.oninput = () => { st[key] = key === 'eps' ? epsFromSlider(el.value) : +el.value; st.touched[key] = true; saveSt(st); refresh(); bind2(); }; };
           bind('#b10of', 'of'); bind('#b10pc', 'pc'); bind('#b10th', 'throat'); bind('#b10ep', 'eps');
         }
         function bind2() { wire(); }
-        hook.A.plug = () => { st.of = 3.4; st.pc = 60; st.throat = 80; st.eps = 30; st.touched = { of: 1, pc: 1, throat: 1, eps: 1 }; saveSt(st); draw(); refresh(); };
+        hook.A.plug = () => { st.of = 3.4; st.pc = 60; st.throat = 80; st.eps = 340; st.touched = { of: 1, pc: 1, throat: 1, eps: 1 }; saveSt(st); draw(); refresh(); };
         draw();
         return;
       }
@@ -409,7 +439,7 @@
         let shaking = false, shakeT = null;
         const triOk = () => st.braces.length === 2;
         const beamsOk = () => ['flat', 'tube', 'ibeam'].every(k => st.beamSeen[k]);
-        function greenNow() { return triOk() && st.beam === 'ibeam' && resonance(st) >= 70 && st.shook; }
+        function greenNow() { return triOk() && beamsOk() && st.beam === 'ibeam' && resonance(st) >= 78 && st.stiffMoved && st.shook; }
         function draw() {
           if (greenNow() && !st.resGreen) { st.resGreen = true; saveSt(st); }
           const f = resonance(st);
@@ -444,7 +474,7 @@
           };
           $$('[data-brace]').forEach(b => { b.onclick = () => { const k = b.dataset.brace; if (!st.braces.includes(k)) st.braces.push(k); else st.braces = st.braces.filter(x => x !== k); saveSt(st); sfx('clang', { vol: 0.5 }); draw(); }; });
           $$('[data-beam]').forEach(b => { b.onclick = () => { st.beam = b.dataset.beam; st.beamSeen[st.beam] = true; saveSt(st); sfx('tap'); draw(); }; });
-          const sl = $('#b10stiff'); if (sl) sl.oninput = () => { st.stiff = +sl.value; st.shook = false; saveSt(st); $('#b10fft').innerHTML = fftSvg(st); $('#b10fn').textContent = 'NATURAL FREQUENCY ' + resonance(st) + ' Hz'; $('#b10stv').textContent = st.stiff + '%'; check(); };
+          const sl = $('#b10stiff'); if (sl) sl.oninput = () => { st.stiff = +sl.value; st.stiffMoved = true; st.shook = false; saveSt(st); $('#b10fft').innerHTML = fftSvg(st); $('#b10fn').textContent = 'NATURAL FREQUENCY ' + resonance(st) + ' Hz'; $('#b10stv').textContent = st.stiff + '%'; check(); };
           const sh = $('#b10shake'); if (sh) sh.onclick = () => {
             st.shook = true; saveSt(st); shaking = true;
             const f2 = resonance(st); sfx(Math.abs(f2 - 42) < 6 ? 'bong' : 'hum', { vol: 0.7 });
