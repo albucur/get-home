@@ -45,4 +45,6 @@ window.GH_NOTES=[
  {id:'b11_gotit',leg:'ascent',kind:'take',at:{build:11},text:'Keep inlet pressure above vapor pressure with wide low-friction pipes and positive tank head so pumps never cavitate.'},
  {id:'b12_dad_adapt',leg:'launch',kind:'dad',at:{manual:true},text:'Adapt and overcome.'},
  {id:'b12_gotit',leg:'launch',kind:'take',at:{build:12},text:'Probe unknown hardware like a black box, stage rockets to beat the exponential rocket equation, and widen thin columns against buckling.'},
+ {id:'b13_dad_crawl',leg:'launch',kind:'dad',at:{manual:true},text:'Crawl, walk, run.'},
+ {id:'b13_gotit',leg:'launch',kind:'take',at:{build:13},text:'Proportional pushes back, Derivative damps wobble, Integral trims steady drift, and 2-of-3 voting defeats a single lying sensor.'},
 ];

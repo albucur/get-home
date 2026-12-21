@@ -20,7 +20,7 @@
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
- GH.buildDone=n=>n===12?!!LS('gh.b12',{}).done:(n===11?!!LS('gh.b11',{}).done:(n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))))))); /* played through, not the vault's demo defaults */
+ GH.buildDone=n=>n===13?!!LS('gh.b13',{}).done:(n===12?!!LS('gh.b12',{}).done:(n===11?!!LS('gh.b11',{}).done:(n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)))))))))); /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='ascent')return GH.buildDone(9)&&GH.buildDone(10)&&GH.buildDone(11)&&!!LS('gh.legs',{}).ascent; /* v16.1: Leg 4 closes with its recap (Build 11 completes Leg 4) */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
@@ -164,16 +164,17 @@
    if(c.id==='launch'){ /* Build 12: Leg 5 Build 12 unlocks after the Leg 4 Recap (jumpable in Demo Mode); Builds 13 to 15 stay locked until built */
     const l4=GH.legDone('ascent');
     const b12=GH.buildDone(12),b12Open=l4||demo,isN12=b12Open&&!b12;
+    const b13=GH.buildDone(13),b13Open=b12||demo,isN13=b13Open&&!b13&&!isN12; /* Build 13 unlocks after Build 12 (jumpable in Demo Mode) */
     const item5=(it,id,href,done,open,isN)=>{
      if(open){const badge=done?'<span class="si-done">DONE</span>':(isN?'<span class="si-next">NEXT</span>':'');
       return '<a class="sitem'+(done?' done':'')+(isN?' next':'')+'" href="'+href+'" data-item="'+id+'" data-build="'+id.slice(1)+'"><span class="si-chk" aria-hidden="true">'+(done?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k)+'</span>'+badge+'</span><span class="si-t">'+E(it.t)+'</span></span></a>';}
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     };
-    const l5Items=(c.items||[]).map(it=>it.k==='BUILD 12'?item5(it,'b12','#/b12/1',b12,b12Open,isN12):'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('');
-    const isN5=isN12;
+    const l5Items=(c.items||[]).map(it=>it.k==='BUILD 12'?item5(it,'b12','#/b12/1',b12,b12Open,isN12):it.k==='BUILD 13'?item5(it,'b13','#/b13/1',b13,b13Open,isN13):'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('');
+    const isN5=isN12||isN13;
     return '<section class="silo'+(b12Open?'':' soon')+(isN5?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b>'+(isN5?'<span class="nextchip">NEXT</span>':'')+'</header>'+
      '<div class="silo-items chplay">'+l5Items+'</div>'+
-     '<div class="silo-foot"><span class="silo-recap wait">'+(b12?'BUILD 12 COMPLETE \u00b7 BUILD 13 NEXT':(b12Open?'BUILD 12 READY \u00b7 EVERY GRAM COUNTS':'NOT BUILT YET'))+'</span></div></section>';
+     '<div class="silo-foot"><span class="silo-recap wait">'+(b13?'BUILD 13 COMPLETE \u00b7 BUILD 14 NEXT':(b12?'BUILD 12 COMPLETE \u00b7 BUILD 13 NEXT':(b12Open?'BUILD 12 READY \u00b7 EVERY GRAM COUNTS':'NOT BUILT YET')))+'</span></div></section>';
    }
    return '';}).join('');
   return '<div class="silos" id="silos">'+leg1+others+'</div>';
