@@ -72,3 +72,11 @@ The list as of Thu Dec 17 2026 (ET). Nothing is built. Show a proposal or sample
 - Later decision (Gerry, 10:11 PM ET): possibly add an interlude in each of Leg 3 and Leg 4, since those Legs seem thinner and are dense in physics and engineering. Not decided, not built.
 
 - Leg 5 art direction (Gerry, Sun Dec 20, 2026, 11:58 PM ET): art thinned out in the later builds compared with early Build 1. Fixing that in earlier builds may wait for a later revision, but when building Leg 5, give art generous, prominent space, especially the launch, the two rendezvous, the spin and the Earth arrival. New art not already made should give ships and vehicles a more modern look. For the Earth rendezvous, do not use an old NASA Space Shuttle: the script's "shuttle" means a vehicle that shuttles between Earth and low Earth orbit, so draw a lookalike of a crewed SpaceX Starship.
+
+## v16.1 status (staging, not published, Dec 21, 2026)
+- Viewport rule for this milestone: clipping, font and screenshot checks run at 1180×820, 1180×682 (iPad Safari full screen) and 1611×962 (desktop).
+- Item 17 (font floor): built as item 2 (f1f90f2, fixes e46a518, f4d8a7f). Text left under 16px is listed for Gerry in assembly/patch-v16.1/README.md.
+- Item 18 and 19 (sound descriptions, bracketed SFX labels): built as item 3 (0523a36).
+- Item 20 (script direction vs literal text): applied in item 3 and in fc989a6.
+- Item 6 Main Deck and drawers built (752ee39). Item 21 built as item 4 (92e2d20). Item 22 Leg 4 Recap built as item 5 (cb62f32). KAY feed-system line built as item 1 (508c0f8).
+- Open for Gerry: Lost Memories drawer count "0 of 19 recovered" cut by 2px at 1180×820 (drawer padding not changed); top-left kicker cut off on some Build 1 and Build 2 steps at 1180×820.

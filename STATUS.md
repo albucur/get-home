@@ -1,5 +1,13 @@
 # STATUS · GET HOME app
 
+## Staging v16.1 (not published) · patch milestone: Leg 4 Recap and patch items, Mon Dec 21 2026 (ET)
+- Staging: f4d8a7f plus the docs commit that carries this note. Live stays v16.0 (BUILD 0.16.0 · v16.0) on main. Nothing published.
+- Items on staging: 1 KAY feed-system line on Build 11 step 8 (508c0f8); 5 Leg 4 Recap `#/recap/ascent` (cb62f32); 4 cut-off boxes scroll with ▼ MORE (92e2d20); 6 Main Deck and drawers (752ee39, tests 304d514); 3 bracketed sound cues (0523a36); Hermes step 1 SCENE line and Yo's Interlude step 1 caption removed (fc989a6); 2 font floor 16px (f1f90f2, fixes e46a518, f4d8a7f).
+- Tests: suites m1 to m29 at 1180×820: 1,888 PASS, 6 FAIL, all predating item 2 (m13, m15 Lost Memories count; m26 ×3 Build 9 step 3 Tank Lab; m28 Build 11 step 10 cavitation line).
+- Waits on Gerry: the text left under 16px (SVG labels in drawings, Build 3 step 3 instruction at 1180×682, THE CODE list-card formulas, KaTeX subscripts and superscripts), the top-left kicker cut off at 1180×820, and the Lost Memories drawer count. Details in assembly/patch-v16.1/README.md.
+- Next: overnight Leg 5 builds (not started here).
+
+
 ## Published v16.0 (BUILD 0.16.0 · v16.0) · Build 11 Feed the Beast, Sun Dec 20 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.16.0 · v16.0.
 - **What's live now (v16.0): everything in v15.0 plus Build 11.**
