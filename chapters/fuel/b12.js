@@ -166,7 +166,7 @@
     [1, 2, 3, 4, 5, 6, 7, 8].forEach(r => { s += '<text x="' + px(r) + '" y="' + (Y0 + 22) + '" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + r + '</text>'; });
     s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + 46) + '" text-anchor="middle" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">MASS RATIO m_wet ÷ m_dry</text>';
     [0, 1, 2].forEach(v => { s += '<text x="' + (X0 - 8) + '" y="' + (py(v) + 5) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + v + '</text>'; });
-    s += '<text x="' + (X0 + 6) + '" y="' + (Y0 - H - 10) + '" text-anchor="start" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">Δv ÷ v_e</text>';
+    s += '<text x="' + (X0 + 6) + '" y="' + (Y0 - H - 10) + '" text-anchor="start" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">Δv / v_e</text>';
     const yn = py(NEED / VE);
     s += '<line x1="' + X0 + '" y1="' + yn + '" x2="' + (X0 + W) + '" y2="' + yn + '" stroke="#7bffbe" stroke-width="2" stroke-dasharray="6 5"/>';
     s += '<text x="' + (X0 + W - 4) + '" y="' + (yn - 8) + '" text-anchor="end" fill="#7bffbe" font-size="17" font-weight="900" font-family="monospace">NEEDED ' + NEED + ' KM/S</text>';
