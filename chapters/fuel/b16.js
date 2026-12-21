@@ -210,9 +210,14 @@
     const [ux, uy] = px(s0.rr, s0.th);
     const [tx, ty] = px(s0.r0, s0.thT);
     s += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="11" fill="#7bffbe" stroke="#fff" stroke-width="2"/>';
-    s += T(clamp(tx, 50, 360), ty + 30, P.target, { a: 'middle', s: 17, w: 900, c: '#7bffbe' });
-    s += '<circle cx="' + ux.toFixed(1) + '" cy="' + uy.toFixed(1) + '" r="10" fill="#ffd166" stroke="#fff" stroke-width="2"/>';
-    s += T(clamp(ux, 40, 370), uy - 18, P.us, { a: 'middle', s: 17, w: 900, c: '#ffd166' });
+    const out = (x, y) => { const dx = x - cx, dy = y - cy, L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+    const [ox, oy] = out(ux, uy), [qx, qy] = out(tx, ty);
+    const anch = v => v > 0.35 ? 'start' : v < -0.35 ? 'end' : 'middle';
+    const lx = ux + ox * 26, ly = uy + oy * 26 + 6;
+    s += T(clamp(lx + (anch(ox) === 'middle' ? 0 : (anch(ox) === 'start' ? 2 : -2)), 30, 380), ly, P.us, { a: anch(ox), s: 17, w: 900, c: '#ffd166' });
+    let mx = tx - qx * 28, my = ty - qy * 28 + 6;
+    if (Math.hypot(mx - lx, my - ly) < 46) { mx = tx + qx * 28 + (tx >= ux ? 30 : -30); my = ty + qy * 28 + 30; }
+    s += T(clamp(mx, 30, 380), my, P.target, { a: anch(-qx), s: 17, w: 900, c: '#7bffbe' });
     const X = 414;
     const ro = (y, lab, val, col) => T(X, y, lab, { s: 17, c: '#cfe6ff' }) + T(626, y + 25, val, { a: 'end', s: 19, w: 900, c: col || '#ffe09c' });
     s += '<rect x="404" y="54" width="230" height="420" rx="12" fill="#061224" stroke="#2c537a" stroke-width="2"/>';
@@ -359,11 +364,11 @@
 
   /* ===== replay + score data ===== */
   const CHOICES = [
-    { b: 1, key: 'gh.hab', label: 'Build 1 · Seal the seam', get: () => { const h = lsGet('gh.hab') || {}; const d = h.b1 || {}; return d.design || d.pick || null; } },
+    { b: 1, key: 'gh.hab', label: 'Build 1 · Seal the seam', field: 'design', opts: { A: 'Doubler at full cabin pressure', B: 'Spherical liner', C: 'Exploration atmosphere' } },
     { b: 5, key: 'gh.b5', label: 'Build 5 · Dish trade-off', opts: { A: 'Narrow-beam high-gain lock', B: 'Medium-gain compromise dish', C: 'Dual-dish backup + ground relay mast' } },
-    { b: 6, key: 'gh.b6', label: 'Build 6 · Trade-off' },
-    { b: 7, key: 'gh.b7', label: 'Build 7 · Trade-off' },
-    { b: 8, key: 'gh.b8', label: 'Build 8 · Trade-off' },
+    { b: 6, key: 'gh.b6', label: 'Build 6 · Find water', opts: { A: 'Crater winch haul', B: 'Near-hab regolith', C: 'Kestrel split tanks' } },
+    { b: 7, key: 'gh.b7', label: 'Build 7 · Fuel factory', opts: { A: 'Extra crater-ice electrolysis', B: 'MOXIE solid-oxide CO₂ splitter', C: 'Kestrel dedicated oxidizer share' } },
+    { b: 8, key: 'gh.b8', label: 'Build 8 · Radio protocol', opts: { A: 'Enable Mod-10 checksum + resend', B: 'Skip checksum to rush the run' } },
     { b: 9, key: 'gh.b9', label: 'Build 9 · Cold storage', opts: { A: 'Passive thick MLI foil + sunshade', B: 'Active zero-boil-off cryocooler', C: 'Sub-cooled stainless shared-bulkhead tank + modest cooler' } },
     { b: 10, key: 'gh.b10', label: 'Build 10 · Engine', opts: { A: 'Higher chamber pressure & aggressive bell', B: 'Conservative medium-pressure chamber', C: 'Film-cooled injector ring' } },
     { b: 11, key: 'gh.b11', label: 'Build 11 · Feed system', opts: { A: 'Gas-generator turbopump', B: 'Simpler electric-battery pump', C: 'High-pressure blowdown tank' } },
@@ -375,9 +380,9 @@
   function replayRows() {
     return CHOICES.map(c => {
       const s = lsGet(c.key) || {};
-      let k = c.field ? s[c.field] : (c.b === 14 ? (localStorage.getItem('gh.b14.ascent') || s.plan) : (s.plan || s.picked || null));
+      let k = c.field ? s[c.field] : (c.b === 14 ? (localStorage.getItem('gh.b14.ascent') || s.plan) : (s.plan || s.tradePick || (typeof s.picked === 'string' ? s.picked : null)));
       if (c.b === 1 && !k) { const d = lsGet('gh.design'); k = typeof d === 'string' ? d : null; }
-      let txt = k == null ? 'No choice saved' : (c.opts && c.opts[k] ? 'Option ' + k + ' · ' + c.opts[k] : String(k));
+      let txt = k == null ? 'No choice saved' : (c.opts && c.opts[k] ? (/^[ABC]$/.test(k) ? 'Option ' + k + ' · ' : '') + c.opts[k] : String(k));
       return { label: c.label, txt };
     });
   }
@@ -647,9 +652,13 @@
       /* ===== STEP 9: WELCOME + PODS ===== */
       if (n === 9) {
         const S = D.stage9;
-        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('dockStar', S.badgeTop, S.badgeSub) + '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') + '</div></div></div>';
-        setNext(true, 'Welcome home — the replay and final score.');
+        const woke = !!st.woke;
+        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub)) + '<div class="b8-sfx">' + E(woke ? S.wakeSfx : S.sfxCue) + '</div></div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') +
+          (woke ? S.wake.map(lineHTML).join('') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
+        if (!woke) $('#b16wake').onclick = () => { st.woke = true; saveSt(st); sfx('hiss', { vol: 0.4 }); window.dispatchEvent(new HashChangeEvent('hashchange')); };
+        hook.A.plug = () => { st.woke = true; saveSt(st); window.dispatchEvent(new HashChangeEvent('hashchange')); };
+        setNext(woke, woke ? 'Welcome home — the replay and final score.' : 'Press CONTINUE to see the transfer pods.');
         bindScroll($('#b16s9r')); wireSpeech(F.body); leftScroll(F.body);
         sfx('chime', { vol: 0.4 });
         return;

@@ -14,7 +14,7 @@ window.GH_B16 = {
     aero: { img: 'assets/art/launch/b16_earth_aero.jpg', alt: 'The Argo skimming the top of Earth\u2019s atmosphere, glowing orange from aerobraking, above the blue curve of Earth, a small United States flag on its hull.' },
     starship: { img: 'assets/art/launch/b16_starship_leo.jpg', alt: 'A tall silver crewed ferry that looks like a SpaceX Starship waiting in low Earth orbit above the blue Earth, a small United States flag on its hull.' },
     dockStar: { img: 'assets/art/launch/b16_dock_starship.jpg', alt: 'The Argo docked nose to nose with the silver Starship-like ferry in low Earth orbit above the blue Earth, small United States flags on both hulls.' },
-    pods: { img: 'assets/art/launch/b15_cabin_pods.jpg', alt: 'Inside the crew cabin: Mom, Dad and the Surgeon in three transfer pods, and Yo in his flight seat by the window.' },
+    pods: { img: 'assets/art/launch/b16_pods_waking.jpg', alt: 'Inside the crew cabin in Earth orbit: three sleepers waking in their transfer pods as the lids open, the blue Earth in the window, a small United States flag on the wall.' },
     blue: { img: 'assets/art/launch/b16_bluemarble.jpg', alt: 'Earth seen from space, the blue marble: blue oceans, white clouds and continents against black space.' }
   },
 
@@ -124,7 +124,13 @@ window.GH_B16 = {
       { who: 'AVI', cls: '', voice: 'b16_s9_avi2.mp3', text: 'You earned a whole rack, buddy.' },
       { who: 'AVI', cls: '', voice: 'b16_s9_avi3.mp3', text: 'Good job, KAY. Good job, Ada.' }
     ],
-    wake: 'The transfer pods open. Proposal only: the draft leaves open who was awake.',
+    /* NEW LINES (beat 19, approved): neutral; they do not say or imply who was awake at landing (Q25 open). */
+    wakeSfx: '[pods open]',
+    wake: [
+      { who: 'KAY', cls: 'kay', voice: 'b16_s9_kay2.mp3', text: 'The transfer pods open. The sleepers are waking up.' },
+      { who: 'KAY', cls: 'kay', voice: 'b16_s9_kay3.mp3', text: 'Look out the window. That is Earth.' }
+    ],
+    wakeBadgeTop: 'WAKING THE FAMILY', wakeBadgeSub: 'EARTH ORBIT',
     badgeTop: 'DOCKED WITH THE FERRY', badgeSub: 'LOW EARTH ORBIT'
   },
 
