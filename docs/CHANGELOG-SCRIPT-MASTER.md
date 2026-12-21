@@ -1,3 +1,8 @@
+## v16.0 · Build 11: Feed the Beast — pre-publish fixes (Dec 20, 2026, 9:30 PM ET)
+- **Code Law #21 holo:** the Pressure Head & Cavitation holo used a vapor pressure of 45 kPa; it now uses 20 kPa, the same as the Build 11 pump toy, so the two agree.
+- **Got It notes:** the Build 11 Got It screen said "Got It filed" but filed nothing. The Right Principle is now filed to Avi's notes as `b11_gotit` ("Keep inlet pressure above vapor pressure with wide low-friction pipes and positive tank head so pumps never cavitate."), the same way Builds 9 and 10 file theirs.
+- Tests after the fixes: suites m1 to m28 at 1180×820, 1,850 PASS, 0 FAIL.
+
 ## v16.0 · Build 11: Feed the Beast (Leg 4) — Block 6: deck unlock, Demo Mode, version, nominal −4 parts (Dec 20, 2026, staging only, not published)
 - **Main Deck**: Build 11 · Feed the Beast in the Leg 4 silo unlocks after Build 10 is done and links to `#/b11/1`; it shows NEXT when it is the next build and DONE once finished. The Leg 4 footer reads BUILD 10 COMPLETE · BUILD 11 NEXT, then BUILD 11 COMPLETE · BUILD 12 NEXT. `GH.buildDone(11)` reads `gh.b11.done`, which the wrap (`#/b11/10`) sets.
 - **Demo Mode**: Build 11 is jumpable from the deck in Demo Mode, and Build 11 screens get the DEMO strip. SHOW ANSWER highlights the Right Principle in the quizzes and the three right picker parts. PLUG THEM IN runs each step's plug (jack, picker + pump, series chain, trade-off commit, Got It).

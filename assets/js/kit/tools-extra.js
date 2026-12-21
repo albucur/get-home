@@ -692,7 +692,7 @@
     function draw(){
      /* Simplified toy model: inlet = ullage + head − friction drop − impeller suction; friction grows with speed² and shrinks fast with pipe diameter. */
      const r=rpm/100, head=hd*1140*3.71/1000, fric=30*r*r*Math.pow(4/dp,4.8), suck=25*r*r;
-     const pin=pu+head-fric-suck, vap=45, cav=pin<vap;
+     const pin=pu+head-fric-suck, vap=20, cav=pin<vap; /* same 20 kPa vapor pressure as the Build 11 pump toy */
      const Y=v=>100-Math.max(0,Math.min(120,v))/120*84;
      s.querySelector('.bnb').setAttribute('y',Y(pin)); s.querySelector('.bnb').setAttribute('height',Math.max(1,100-Y(pin)));
      s.querySelector('.bnb').setAttribute('fill',cav?'#ff7e75':'#48e09b');
