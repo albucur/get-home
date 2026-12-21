@@ -1,4 +1,4 @@
-/* M26 · Build 9: Cold Storage (BUILD 0.15.0 · v15.0)
+/* M26 · Build 9: Cold Storage (BUILD 0.16.0 · v16.0)
    Covers: Main Deck Leg 4 Build 9 unlock, #/b9/1..8, Yo gasket beat, Tank Lab all 8 controls + live feedback,
    R-01 branches (mitigated by Shared Bulkhead / unmitigated pay parts / unmitigated pay sols with digging panel / Build 1 not A),
    R-04 board-only (OPEN -> WORSE, REDUCED stays), alarm + Sensor A/B cross-check, Dad memory (no Message lamp), white Message lamp,
@@ -75,7 +75,7 @@ ok("Deck: Build 9 open after Leg 3 recap done", !!(await p.$('a[data-item="b9"]'
 await fresh({ demo: true });
 const mat0 = ((await ls("gh.budget")) || { mat: 20 }).mat;
 await go("#/b9/1");
-ok("version is BUILD 0.15.0 · v15.0", await p.evaluate(() => GH.VERSION === "BUILD 0.15.0 · v15.0"));
+ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
 let t = await txt();
 ok("Stage 1 opening: cryo yard scene + Yo gasket line with *TINK!*", /Cryogenic tank yard/.test(t) && /\*TINK!\*/.test(t) && /potato chip/.test(t));
 ok("Stage 1 nominal −3 parts", ((await ls("gh.budget")) || {}).mat === mat0 - 3, [mat0, (await ls("gh.budget"))]);

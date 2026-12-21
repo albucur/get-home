@@ -1,4 +1,4 @@
-/* M24 · Build 8: Code the Rover Brain (BUILD 0.15.0 · v15.0)
+/* M24 · Build 8: Code the Rover Brain (BUILD 0.16.0 · v16.0)
    Covers: Main Deck Leg 3 Build 8 unlock, #/b8/1..7, Ada indigo styling & origin,
    Dad Memory, Disco/Track 4, scrambled M11 picker, Toy 8A 16x12 search (DFS/BFS/Dijkstra/A* >=70% cut),
    Yo QA beat (marker + bad heuristic sand trap + restore), Toy 8B visual 4-crate TSP (4% RED X -> 28% GREEN),
@@ -61,7 +61,7 @@ ok("All 22 Build 8 voice MP3s exist and are non-empty", voiceFiles.every(f => {
 
 await p.goto(URL0, { waitUntil: "domcontentloaded" });
 await wait(400);
-ok("version is BUILD 0.15.0 · v15.0", await p.evaluate(() => GH.VERSION === "BUILD 0.15.0 · v15.0"));
+ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
 
 // 1. Main Deck: Build 8 locked before Build 7 done, unlocked & NEXT once Build 7 done
 await p.evaluate(() => {

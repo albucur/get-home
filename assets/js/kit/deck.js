@@ -20,7 +20,7 @@
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
- GH.buildDone=n=>n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))))); /* played through, not the vault's demo defaults */
+ GH.buildDone=n=>n===11?!!LS('gh.b11',{}).done:(n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)))))))); /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
@@ -137,9 +137,10 @@
      '<div class="silo-items chplay">'+fItems+'</div>'+
      '<div class="silo-foot"><span class="silo-recap wait">'+(b8?'LEG 3 BUILDS COMPLETE · LEG 4 NEXT':(b7?'BUILD 8 READY · CODE THE ROVER BRAIN':(b6?'BUILD 7 READY · FUEL FACTORY':'LEG 3 · IN PROGRESS')))+'</span></div></section>';
    }
-   if(c.id==='ascent'){ /* v15.0: Leg 4 Build 9 unlocks after the Leg 3 Recap; Build 10 unlocks after Build 9 (both jumpable in Demo Mode) */
+   if(c.id==='ascent'){ /* v15.0: Leg 4 Build 9 unlocks after the Leg 3 Recap; Build 10 unlocks after Build 9 (both jumpable in Demo Mode). v16.0: Build 11 unlocks after Build 10 */
     const b9=GH.buildDone(9),b9Open=GH.legDone('fuel')||demo,isN9=b9Open&&!b9;
     const b10=GH.buildDone(10),b10Open=b9||demo,isN10=b10Open&&!b10&&!isN9;
+    const b11=GH.buildDone(11),b11Open=b10||demo,isN11=b11Open&&!b11&&!isN9&&!isN10; /* v16.0: Build 11 unlocks after Build 10 (jumpable in Demo Mode) */
     const item=(it,id,href,done,open,isN)=>{
      if(open){const badge=done?'<span class="si-done">DONE</span>':(isN?'<span class="si-next">NEXT</span>':'');
       return '<a class="sitem'+(done?' done':'')+(isN?' next':'')+'" href="'+href+'" data-item="'+id+'" data-build="'+id.slice(1)+'"><span class="si-chk" aria-hidden="true">'+(done?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k)+'</span>'+badge+'</span><span class="si-t">'+E(it.t)+'</span></span></a>';}
@@ -148,12 +149,13 @@
     const aItems=(c.items||[]).map(it=>{
      if(it.k==='BUILD 9')return item(it,'b9','#/b9/1',b9,b9Open,isN9);
      if(it.k==='BUILD 10')return item(it,'b10','#/b10/1',b10,b10Open,isN10);
+     if(it.k==='BUILD 11')return item(it,'b11','#/b11/1',b11,b11Open,isN11);
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
-    const legN=isN9||isN10;
+    const legN=isN9||isN10||isN11;
     return '<section class="silo'+(b9Open?'':' soon')+(legN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(legN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
      '<div class="silo-items chplay">'+aItems+'</div>'+
-     '<div class="silo-foot"><span class="silo-recap wait">'+(b10?'BUILD 10 COMPLETE \u00b7 BUILD 11 NEXT':(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET')))+'</span></div></section>';
+     '<div class="silo-foot"><span class="silo-recap wait">'+(b11?'BUILD 11 COMPLETE \u00b7 BUILD 12 NEXT':(b10?'BUILD 10 COMPLETE \u00b7 BUILD 11 NEXT':(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET'))))+'</span></div></section>';
    }
    const isN=false;
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+

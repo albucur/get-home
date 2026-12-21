@@ -31,7 +31,7 @@
     rel: { valve: 0.95, filter: 0.95, inducer: 0.95, pump: 0.95, seal: 0.95, injector: 0.95, bypass: 0.95, regulator: 0.95 },
     bypassDeleted: false, cTried: false,
     picked: [], pickFb: null, fixReady: false, pump110: false, cavAlarmed: false, fixCav: false,
-    plan: null, committed: false, gotIt: null, mn: {}, done: false
+    plan: null, committed: false, gotIt: null, mn: {}, done: false, partsPaid: false
   });
   const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); const d = DEF(); s.jackTried = s.jackTried || {}; s.bTried = s.bTried || {}; s.picked = s.picked || []; s.comps = Object.assign({}, d.comps, s.comps || {}); s.mn = s.mn || {}; s.rel = Object.assign({}, d.rel, s.rel || {}); return s; } catch (e) { return DEF(); } };
   const saveSt = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -280,6 +280,9 @@
       const hook = GH.hook('b11', { stage: n, st, A: {} });
       const $ = s => F.body.querySelector(s);
       const $$ = s => [...F.body.querySelectorAll(s)];
+
+      /* nominal −4 parts (turbopump impeller, check valves, hydraulic jack seals), once per playthrough, as Build 10 */
+      if (!st.partsPaid) { const b = GH.state(); GH.saveState({ time: b.time, mat: Math.max(0, b.mat - 4) }); st.partsPaid = true; saveSt(st); }
 
       /* ===== STEP 1: ART + OPENING (minimal shell) ===== */
       if (n === 1) {

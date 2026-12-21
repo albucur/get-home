@@ -1,5 +1,22 @@
 # STATUS · GET HOME app
 
+## Staging v16.0 (BUILD 0.16.0 · v16.0) · Build 11 Feed the Beast — ready for publish check, NOT published (Sun Dec 20 2026, ET)
+- Live is still v15.0. Staging has Build 11 (`#/b11/1..10`): feed bench opening, Toy 11A Pascal jack, Yo's 110% cavitation beat, M11 picker + Toy 11B pump loop, cavitation cleared + bypass valve beat + Musk Step 4, series chain, Sol 170 blackout with Risk Log, trade-off A/B/C, Got It + 2 More notes, wrap with Code Laws #20–#22 holos. 23 voices, new SFX (crackle, fade, conjalarm). Build 11 unlocks on the Main Deck after Build 10; Demo Mode; nominal −4 parts once.
+- Code Law unlock fix (Gerry approved 7:58 PM ET): a completed build unlocks all its Code Laws, so #17 and #19 now unlock after Builds 9 and 10. Build 11 laws use key `B11`, so the old rocket equation card (ch 11) stays locked.
+- Test results: suites m1 to m28 at 1180×820: 1,850 PASS, 0 FAIL (m28 Build 11: 85 PASS).
+- Assembly workspace: `assembly/b11/` (blocks 1 to 6 + block log).
+
+### Please test v16.0 on the iPad (landscape)
+1. Main Deck: Build 11 locked before Build 10 is done, open after; in Demo Mode jumpable.
+2. Build 11 steps 1 to 10: LISTEN buttons, SFX (crackle-ping, alarms, static fading), ▼ MORE where panels scroll.
+3. Step 9: pick the Right Principle first and check all four explanations show; open MORE FOR MY NOTES.
+4. Step 10: Code Law holos open; THE CODE shows #20–#22 unlocked, rocket equation still locked.
+5. THE CODE after Builds 9 and 10: #16, #17, #18, #19 all unlocked.
+
+### Waits on Gerry (v16.0)
+- Publish decision after the check.
+- Departures listed in the Block 3 to 6 reports (picker decoys, bypass beat placement, Option B "Feed risk" label, RISK LOG panel, Got It not filed to notes).
+
 ## Published v15.0 (BUILD 0.15.0 · v15.0), Sun Dec 20 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.15.0 · v15.0.
 - **What's live now (v15.0): everything in v13.5 (Legs 1, 2 and 3) plus the first two Leg 4 builds.**

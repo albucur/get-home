@@ -1,4 +1,4 @@
-/* M23 test: Get Home Build 7 — Fuel Factory (BUILD 0.15.0 · v15.0)
+/* M23 test: Get Home Build 7 — Fuel Factory (BUILD 0.16.0 · v16.0)
    Covers #/b7/1..6, Main Deck Leg 3 Build 7 unlock & checkmark, M11 picker (scrambled), Atom Kitchen
    (CO2/H2/heater sliders, water-recycle toggle, O2 top-up selector, Build 3 kW & Build 6 ice links,
    limiting-reagent warning, green O2-margin bar, sols-to-fill forecast), Yo's 1.23 V brownout QA beat,
@@ -69,7 +69,7 @@ ok("Build 7 player-facing data uses Yo (zero Yohan)", !/\bYohan\b/i.test(b7DataO
 
 await p.goto(URL0, { waitUntil: "domcontentloaded" });
 await wait(400);
-ok("version is BUILD 0.15.0 · v15.0", await p.evaluate(() => GH.VERSION === "BUILD 0.15.0 · v15.0"));
+ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
 
 // 1. Main Deck: Build 7 locked before Build 6 done, unlocked once Build 6 done
 await p.evaluate(() => {

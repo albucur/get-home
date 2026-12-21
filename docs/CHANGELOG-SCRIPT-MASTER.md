@@ -1,3 +1,10 @@
+## v16.0 · Build 11: Feed the Beast (Leg 4) — Block 6: deck unlock, Demo Mode, version, nominal −4 parts (Dec 20, 2026, staging only, not published)
+- **Main Deck**: Build 11 · Feed the Beast in the Leg 4 silo unlocks after Build 10 is done and links to `#/b11/1`; it shows NEXT when it is the next build and DONE once finished. The Leg 4 footer reads BUILD 10 COMPLETE · BUILD 11 NEXT, then BUILD 11 COMPLETE · BUILD 12 NEXT. `GH.buildDone(11)` reads `gh.b11.done`, which the wrap (`#/b11/10`) sets.
+- **Demo Mode**: Build 11 is jumpable from the deck in Demo Mode, and Build 11 screens get the DEMO strip. SHOW ANSWER highlights the Right Principle in the quizzes and the three right picker parts. PLUG THEM IN runs each step's plug (jack, picker + pump, series chain, trade-off commit, Got It).
+- **Version**: BUILD 0.16.0 · v16.0. The version checks in the older suites were updated to match.
+- **Nominal −4 parts** (turbopump impeller, check valves, hydraulic jack seals), taken once per playthrough on entering Build 11, as Build 10 does.
+- **Tests**: m28 Build 11 suite extended to 85 PASS, 0 FAIL (deck locked/open/DONE, Demo Mode, version, parts once, demo helpers). All suites m1 to m28 at 1180×820: 1,850 PASS, 0 FAIL.
+
 ## v16.0 WIP · Build 11: Feed the Beast (Leg 4) — Block 5: quizzes, Code Laws #20–#22, voices, SFX (Dec 20, 2026, staging only)
 - **Route extended to `#/b11/1..10`** (still not on the Main Deck; Block 6 adds the deck unlock).
 - **Step 9, Got It + More for my notes (`#/b11/9`)**: KAY "So, what goes in your Got It notes?" with the four scripted choices and explanations, exact script text. All four explanations show even when the Right Principle is picked first. Optional MORE FOR MY NOTES (2 CONCEPTS) opens Concept · Cavitation Physics and Concept · Pipe Friction & Suction Head on the right. Right answers are scrambled to positions 3, 4 and 2. NEXT unlocks once the Right Principle is picked.

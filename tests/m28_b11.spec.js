@@ -1,4 +1,4 @@
-/* M28 · Build 11: Feed the Beast, Block 5 (quizzes, Code Laws #20-#22, voices, SFX, Code Law unlock fix)
+/* M28 · Build 11: Feed the Beast (BUILD 0.16.0 · v16.0), Blocks 5 and 6 (quizzes, Code Laws #20-#22, voices, SFX, Code Law unlock fix; deck unlock, Demo Mode, version, nominal −4 parts)
    Covers: #/b11/1..10, Got It + 2 More notes (exact prompt, all four explanations, scrambled), wrap DECRYPTED IN THE CODE,
    holo sims pascal/bernoulli/series, voices wired with LISTEN buttons, SFX files, Code Law unlock:
    #16-#19 unlocked after Builds 9/10 done (incl. saved progress with only subs:{1:true}), locked before;
@@ -170,6 +170,45 @@ ok("Build 1 keeps its existing behavior (Build 1 cards unlock)", u.includes("pre
 await setStore({ 11: { built: true, subs: { 1: true } } });
 u = await unlockedIds();
 ok("Old ch 11 key still unlocks the rocket card only when ch 11 itself is done", u.includes("rocket") && !u.includes("c20_pascal"), u);
+
+// 5. Block 6: deck unlock, Demo Mode, version, nominal −4 parts
+await fresh();
+ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
+const roadmap11 = async () => { await p.evaluate(() => { localStorage.setItem("gh.legs", JSON.stringify({ hab: 1, power: 1, fuel: 1 })); localStorage.setItem("gh.introDone","1"); localStorage.setItem("gh.hab", JSON.stringify({ b1: { decrypted: 1 }, b2: { decrypted: 1 } })); localStorage.setItem("gh.rmyi", JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); localStorage.setItem("gh.yi", JSON.stringify({ done: 1 })); ["gh.b3","gh.b4","gh.med","gh.b5","gh.hm"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: 1 }))); ["gh.b6","gh.b7","gh.b8"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: true }))); localStorage.setItem("gh.b9", JSON.stringify({ done: true })); }); await p.reload(); await wait(400); };
+const deckFresh = async (demo, b10done, b11done) => { await p.goto(URL0); await wait(300); await p.evaluate(o => { localStorage.clear(); if (o.demo) localStorage.setItem("gh.demo", "1"); }, { demo }); await p.reload(); await roadmap11(); await p.evaluate(o => { if (!o.demo) localStorage.removeItem("gh.demo"); localStorage.setItem("gh.b10", JSON.stringify({ done: o.b10 })); if (o.b11) localStorage.setItem("gh.b11", JSON.stringify({ done: true })); }, { demo, b10: b10done, b11: b11done }); await p.reload(); await go("#/deck"); };
+await deckFresh(false, false, false);
+ok("Deck: Build 11 locked before Build 10 is done", !(await p.$('a[data-item="b11"]')));
+await deckFresh(false, true, false);
+ok("Deck: Build 11 open after Build 10 done", !!(await p.$('a[data-item="b11"]')));
+ok("Deck: Build 11 links to #/b11/1", (await p.$eval('a[data-item="b11"]', a => a.getAttribute("href")).catch(() => "")) === "#/b11/1");
+ok("Deck: Leg 4 foot reads BUILD 10 COMPLETE · BUILD 11 NEXT", /BUILD 10 COMPLETE · BUILD 11 NEXT/.test(await txt()));
+await p.screenshot({ path: "/workspace/b11-shots/block6_deck_b11_open.png" });
+await deckFresh(false, true, true);
+ok("Deck: Build 11 shows DONE after it is finished", await p.$eval('a[data-item="b11"]', a => a.classList.contains("done")).catch(() => false));
+await deckFresh(true, false, false);
+ok("Deck: Build 11 jumpable in Demo Mode", !!(await p.$('a[data-item="b11"]')));
+await p.screenshot({ path: "/workspace/b11-shots/block6_deck_demo.png" });
+
+await fresh();
+const mat0 = ((await ls("gh.budget")) || { mat: 20 }).mat;
+await go("#/b11/1");
+ok("Step 1 nominal −4 parts", ((await ls("gh.budget")) || {}).mat === mat0 - 4, [mat0, await ls("gh.budget")]);
+await go("#/b11/2"); await go("#/b11/1"); await p.reload(); await wait(400);
+ok("Nominal −4 parts taken once per playthrough", ((await ls("gh.budget")) || {}).mat === mat0 - 4, [mat0, await ls("gh.budget")]);
+ok("Demo strip on Build 11", !!(await p.$(".demostrip")));
+for (const n of [2, 4, 6, 8, 9]) {
+  await go("#/b11/" + n);
+  await click('[data-demo="plug"]'); await wait(300);
+  const dis = await p.$eval("#next", b => b.disabled);
+  ok("Demo PLUG THEM IN unlocks NEXT on step " + n, !dis);
+}
+await go("#/b11/9");
+await click('[data-demo="ans"]'); await wait(200);
+ok("Demo SHOW ANSWER highlights the Right Principle", (await p.$$(".demo-ans")).length >= 1);
+await p.screenshot({ path: "/workspace/b11-shots/block6_demo_step9.png" });
+await go("#/b11/4");
+await click('[data-demo="ans"]'); await wait(200);
+await fit("step 4 demo");
 
 ok("No banned words or Yohan on screen", !/\b(lesson|lecture|module|homework|Yohan)\b/i.test(await txt()));
 ok("Zero uncaught page errors across Build 11 Block 5", errs.length === 0, errs);
