@@ -302,7 +302,7 @@
     '<div class="yi-cast"><div class="cast-card yohan"><img id="yimg" src="'+yImg+'" alt="Yo"><div class="cm"><b>YO \u00b7 AGE 9</b><small>Chief Break-It Officer \u00b7 +30 kg ascent mass logged</small></div></div></div>',
     '<div class="eyebrow" style="margin-top:6px">WHAT DO YOU SAY?</div><div class="row" id="ych" style="margin-top:6px"></div>');
    addLines([
-    {t:'c',x:'The rover bay hatch slides open. A gleaming foil-blanket fort fills the corner beside the rover wheel. A nine-year-old in an oversized navy-and-rust hoodie peeks out, holding a half-eaten ration bar.'},
+    /* v16.1: caption removed, it only described the art (Gerry, Dec 20, 2026, 11:55 PM ET) */
     {t:'y',x:'Took you long enough! My pod slid down the rover chute during landing. I\u2019ve been living in here for twenty-six hours.'},
     {t:'a',x:'Yo?! Wait — how did you stay hidden from KAY\u2019s headcount?'},
     {t:'y',x:'The rover bay sensor was unplugged until I tripped over it. Also, I\u2019m Chief Break-It Officer now. If it survives me, it survives Mars.'},

@@ -22,7 +22,7 @@ window.GH_HM = {
     lander: { img: 'assets/art/hab/hm_resupply_landing.jpg', alt: 'A cargo lander settling onto the Martian plain on blue engine flames, cargo crates strapped on top, the habitat domes behind.', top: 'HERMES · CATCHING THE TAIL', sub: 'OF A FAST TRANSFER WINDOW' }
   },
   scene: [
-    { who: 'SCENE', cls: 'scene', text: 'Hab workbench. Houston’s manifest tablet glows with the mission patch: HERMES CARGO LANDER · 500 KG PAYLOAD CAP.' },
+    /* v16.1: SCENE line removed, it only described the art (Gerry, Dec 20, 2026, 11:55 PM ET) */
     { who: 'KAY', cls: 'kay', vid: 'hm_s1_kay1', text: 'Good news from Houston: they’ve cleared one cargo lander—Hermes—catching the very tail of a fast transfer window. Honestly, it’s a high-energy sprint that burns extra propellant on Earth’s side, so every single gram of that five hundred kilograms counts.' },
     { who: 'YO', cls: 'yo', vid: 'hm_s1_yo1', text: 'Five hundred kilos?! {P}, put baby back ribs on the list! And maple syrup! And a spare string for my mini guitar!' },
     { who: 'AVI', cls: '', vid: 'hm_s1_avi1', text: 'Yo, do you have any idea what a single gram costs to launch from Earth to Mars?! …Wait. Let me actually check. I was going to ask for a new hoodie because mine has epoxy all over the sleeve...' },
