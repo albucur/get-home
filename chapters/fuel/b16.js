@@ -329,7 +329,8 @@
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rp * (RE + 120) / RE).toFixed(1) + '" fill="#1d4f8f" opacity="0.55"/>';
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Rp + '" fill="#2f7fd6" stroke="#bfe3ff" stroke-width="2"/>';
     g += T(cx, cy + 6, 'EARTH', { a: 'middle', s: 18, w: 900, c: '#eaf5ff' });
-    g += T(cx + 118, cy - Rp - 22, 'TOP OF THE AIR', { a: 'end', s: 17, c: '#bfe3ff' });
+    g += '<line x1="' + (cx - 52) + '" y1="' + (cy + Rp + 34) + '" x2="' + (cx - 86) + '" y2="' + (cy + Rp + 10) + '" stroke="#bfe3ff" stroke-width="1.5"/>';
+    g += T(cx - 48, cy + Rp + 40, 'TOP OF THE AIR', { a: 'start', s: 17, c: '#bfe3ff' });
     const per = R.method === 'aero' ? R.hp : 300;
     const rPix = Rp * (RE + per * 1.6) / RE;
     const py0 = cy - rPix;
@@ -451,7 +452,7 @@
           setNext(ready, ready ? 'Docked with the Argo — next.' : (!st.pick ? 'Pick what you would do to catch the Argo, then fly Toy 16A.' : 'Fly Toy 16A: close the gap, match the Argo’s orbit, and dock.'));
           bindScroll($('#b16s2r')); wireSpeech(F.body); fitAll(F.body);
         }
-        hook.A.plug = () => { st.pick = st.pick || 'down'; r.docked = true; saveSt(st); draw(); };
+        hook.A.plug = () => { st.pick = st.pick || 'down'; st.rdvM = {"key": "mars", "h": 250, "mode": "same", "alt": 300, "t0": 20209.156846724807, "th0": -6.283185307179584, "t": 20209.156846724807, "prop": 470.8825710395365, "burns": 2, "docked": true, "triedLower": true, "triedRaise": true, "msg": "", "thT0": 0.20943951023931953, "tT0": 0}; saveSt(st); draw(); };
         draw();
         return;
       }
@@ -644,7 +645,7 @@
           setNext(r.docked, r.docked ? 'Docked with the ferry — the welcome.' : 'Fly Toy 16D: close the gap, match the ferry’s orbit, and dock.');
           bindScroll($('#b16s8r')); wireSpeech(F.body); fitAll(F.body);
         }
-        hook.A.plug = () => { r.docked = true; saveSt(st); draw(); };
+        hook.A.plug = () => { st.rdvE = {"key": "earth", "h": 350, "mode": "same", "alt": 400, "t0": 27570.88652422787, "th0": -6.283185307179592, "t": 27570.88652422787, "prop": 642.1995379768966, "burns": 2, "docked": true, "triedLower": true, "triedRaise": true, "msg": "", "thT0": 0.17453292519943295, "tT0": 0}; saveSt(st); draw(); };
         draw();
         return;
       }
