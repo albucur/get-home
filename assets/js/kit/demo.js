@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7','b8','b9','b10','b11'];
+ const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7','b8','b9','b10','b11','b12'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -58,6 +58,10 @@
   if(f==='b11'){
    document.querySelectorAll('[data-oid="right"],[data-pick="seals"],[data-pick="wide"],[data-pick="inducer"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
+  if(f==='b12'){
+   document.querySelectorAll('[data-oid="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
+   const h12=H().b12;if(h12&&h12.stage===4){const u=(h12.st&&h12.st.sel)||'u1';const D=(window.GH_B12.stage4.units.find(x=>x.id===u)||{}).answer;document.querySelectorAll('[data-guess="'+D+'"]').forEach(b=>{b.classList.add('demo-ans');n++})}
+   return n}
   if(f==='recap'){
    const qq=(document.querySelector('.rcq .rcqq')||{}).textContent||'';
    const q=recapChecks().find(x=>x.q===qq);if(!q)return 0;
@@ -85,6 +89,7 @@
  if(f==='b7'&&h.b7){const A=h.b7.A||{};if(A.plug)A.plug();return}
  if(f==='b9'&&h.b9){const A=h.b9.A||{};if(A.plug)A.plug();return}
  if(f==='b10'&&h.b10){const A=h.b10.A||{};if(A.plug)A.plug();return}
+ if(f==='b12'&&h.b12){const A=h.b12.A||{};if(A.plug)A.plug();return}
  if(f==='b11'&&h.b11){const A=h.b11.A||{};if(A.plug)A.plug();return}
  if(f==='b8'&&h.b8){const A=h.b8.A||{};if(A.plug)A.plug();return}
   if(f==='hm'&&h.hm){const A=h.hm.A||{},S=h.hm.stage;

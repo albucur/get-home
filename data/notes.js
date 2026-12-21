@@ -43,4 +43,6 @@ window.GH_NOTES=[
  {id:'b10_dad_brief',leg:'ascent',kind:'dad',at:{manual:true},text:'Brief it before you fly it, {P}. Say the plan out loud. A hole in the plan is easier to hear than to discover later.'},
  {id:'b10_gotit',leg:'ascent',kind:'take',at:{build:10},text:'Nozzles accelerate exhaust past Mach 1 for maximum thrust, stiffening shifts resonance out of danger, and a state machine guards every ignition step.'},
  {id:'b11_gotit',leg:'ascent',kind:'take',at:{build:11},text:'Keep inlet pressure above vapor pressure with wide low-friction pipes and positive tank head so pumps never cavitate.'},
+ {id:'b12_dad_adapt',leg:'launch',kind:'dad',at:{manual:true},text:'Adapt and overcome.'},
+ {id:'b12_gotit',leg:'launch',kind:'take',at:{build:12},text:'Probe unknown hardware like a black box, stage rockets to beat the exponential rocket equation, and widen thin columns against buckling.'},
 ];
