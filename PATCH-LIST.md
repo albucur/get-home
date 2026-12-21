@@ -58,3 +58,8 @@ The list as of Thu Dec 17 2026 (ET). Nothing is built. Show a proposal or sample
 18. **Drop written-out sound descriptions.** Lines such as "Frost plumes hissing off twin storage vessels · night wind across the tank yard" describe what the player can see or hear and are not needed. Remove descriptive scene-sound captions.
 19. **Audible SFX labels:** where a sound cue stays on screen, never write "SFX CUE (MUTED PLAY)" or "Sound:". Show only a short bracketed label, e.g. `[Master Warning Alarm]`, `[Master Caution]`, `[tank exploding sound]`. Affects Builds 4 to 11 cue lines (`SFX CUE (MUTED PLAY):` in Builds 8 to 11, `SFX:` in Build 7, `Sound:` in Build 5 and Medical).
 20. **Script reading rule:** when reading the Full Game Script, separate direction instructions (scene, SFX and stage directions, design notes) from literal on-screen text, and do not print directions as player text.
+
+## Build 11 review decisions (Gerry, Sun Dec 20 2026, 10:02 PM ET)
+- Approved as built: three decoy parts in the M11 picker; bypass valve beat on step 5; Option B card label "Feed risk"; RISK LOG panel on the blackout screen.
+- Trade-off step 8: the script says "KAY lays out the feed-system choice", but gives KAY no words. Gerry: the feed-system choice should be presented by KAY. Proposed KAY line awaiting approval (not built): "Here's the feed-system choice. Option A is the gas-generator turbopump: high performance, but a complex series chain. Option B is the simpler electric-battery pump: fewer moving parts, but heavier battery launch mass. Option C is the high-pressure blowdown tank: the simplest chain, but with thick, heavy tanks." Needs a new KAY voice clip.
+- Standing: hunt for script holes like this and raise them.
