@@ -1,5 +1,12 @@
 # STATUS · GET HOME app
 
+## Staging · Build 15 Go / No-Go (Leg 5) added · Mon Dec 21 2026 (ET), not published
+- Staging: Build 15 on top of Build 14 (7c9eb17). Live stays v16.0 on main. Version string unchanged (changes only at publish).
+- Build 15 #/b15/1..9, ends at the launch: launch morning with the crew in the transfer pods and Yo in his flight seat, Flight Readiness Board (six budgets) and Risk Review #3 (R-13 OPEN if Build 14 chose A), fault tree 0.05 × 0.05 = 0.0025, Avi's five Musk steps unprompted, T-8:00 sensor #3 at −42 °C and the frost plug on Valve #3, HOLD & PURGE with the 12 minute purge, KAY "Do not write 'noted'" and Dad on the intercom, Got It (split; energy part left for Build 16) + 1 More note, launch with Code Law #29. No parts charged. Leg 5 deck unlock after Build 14; Demo Mode.
+- Build 14 steps 5 and 6: SVG labels raised from 16 to 17 so they render at least 16px at 1180×682 (b6954f2).
+- Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B15-RESULT.md.
+- Next: Build 16 All the Way Home (not started).
+
 ## Staging · Build 14 Climb to Orbit (Leg 5) added · Mon Dec 21 2026 (ET), not published
 - Staging: Build 14 on top of Build 13 (02e4e3c). Live stays v16.0 on main. Version string unchanged (changes only at publish).
 - Build 14 #/b14/1..9: Earth relay and orbit slipped, Newton's cannonball + J-O4, gravity turn, Dad memory "Finish strong." + Yo's footrace, first typed-code step (closed-loop guidance, apoapsis 300.2 km, periapsis 86.1 km, phase error 0.30 km, shown as an ellipse), Kepler phasing, ascent trade-off A/B/C (R-13 OPEN, R-14 REDUCED), Got It + More notes, wrap with Code Laws #27 and #28. Parts −2. Leg 5 deck unlock after Build 13; Demo Mode.

@@ -1,3 +1,20 @@
+## Build 15 · Go / No-Go (Leg 5) (Dec 21, 2026, staging only, not published)
+- **New build (1908570, 84967ce):** #/b15/1..9, built on the Build 14 pattern from the Full Game Script Rev 2 digest "BUILD 15 · Go / No-Go & LEO Arrival closing beat", pre-launch part only. Gerry split the old Build 15: Build 15 now ends at the launch; everything after launch (climb, rendezvous with Argo, spin, transit, LEO insertion, Earth rendezvous, welcome, replay, final score) is Build 16. No Leg 5 fifth row or Leg 5 Recap yet.
+  - Step 1: launch morning, Sol 198. Mom, Dad and the Surgeon in the transfer pods; Yo in his flight seat. Cue [cabin hum]. New art b15_cabin_pods.jpg. No parts charged.
+  - Step 2: Flight Readiness Board with six budgets (Sols, Parts, Mass, Power, Fuel, Risk Log), each tapped to read, and Risk Review #3 listing the Risk cards. If Build 14 chose A, R-13 "Tight ascent pitch margin" shows OPEN, reviewed at Go/No-Go. NEXT needs all six budgets and the review.
+  - Step 3: fault tree. Sliders for SENSOR A FAILS and SENSOR B FAILS (1 to 20 in 100), ONE SENSOR ONLY / ADD BACKUP SENSOR B. Backup: 0.05 × 0.05 = 0.0025. NEXT needs both modes.
+  - Step 4: Avi runs all five Musk steps unprompted: ownerless pre-chill hold, leftover ground-calibration heater plug, purge sequence, test timing, closed-loop guidance. NEXT needs all five read.
+  - Step 5: anomaly at T-8:00, cue [Master Caution]; sensor #3 reads −42 °C. CHECK SENSOR #1 / #2 (−18 °C, −19 °C), then the frost camera shows a real frost plug on Valve #3.
+  - Step 6: the call, HOLD & PURGE / LAUNCH / SCRUB. LAUNCH and SCRUB explain why they are wrong. HOLD & PURGE runs the 12 minute warm-gas purge on a temperature chart; the seal warms from −42 °C to −19.7 °C.
+  - Step 7: KAY "…The Flight Director wrote 'Noted'… Do not write 'noted', Avi." Dad on the intercom "Are those… methane turbopumps I hear…?", Avi "Don't worry, Dad. We worked the problem.", Dad "That's my kid. Go fly it home.", Yo "HOO-YAH!". Cue [intercom click]. Dad is awake on the intercom, not a memory beat; the white Message lamp stays dark.
+  - Step 8: Got It, split from the old Build 15 Got It: "Verify every anomaly with independent data, and multiply independent backups in a fault tree." The energy part ("manage energy cleanly all the way into orbit") belongs to Build 16. One More note: fault trees. Right answers at positions 3 and 2.
+  - Step 9: launch, cues [engine roar] [liftoff]; Code Law #29 Fault Trees; bridge "Next: Build 16, All the Way Home. The climb to orbit begins." New art b15_liftoff.jpg.
+- **Build 14 font fix (b6954f2):** SVG labels on Build 14 steps 5 and 6 were 16px and rendered at 15.88px at 1180×682; raised to 17.
+- **Main Deck:** BUILD 15 Go / No-Go unlocks after Build 14 (jumpable in Demo Mode); footer BUILD 14 COMPLETE · BUILD 15 NEXT, then BUILD 15 COMPLETE · BUILD 16 NEXT. GH.buildDone(15) reads gh.b15.
+- **Demo Mode:** b15 added; SHOW ANSWER and PLUG THEM IN work on Build 15 steps.
+- **Tests:** new suite m33 (Build 15, 184 checks, three viewports, 16px floor, hand play-through without Demo).
+- **Voice:** no Build 15 voice clips yet (voice generation not run overnight); LISTEN buttons are wired and missing clips are silent.
+
 ## Build 14 · Climb to Orbit (Leg 5) (Dec 21, 2026, staging only, not published)
 - **New build (f7657e6, 2013700, fixes 357de33):** #/b14/1..9, built on the Build 13 pattern from the Full Game Script Rev 2 digest "BUILD 14 · Climb to Orbit".
   - Step 1: Earth relay "Nostos Base, this is Earth. We read you."; cue [radio carrier tone]; the ride home's orbit slipped. New art b14_orbit_argo.jpg. Parts budget −2 once.
