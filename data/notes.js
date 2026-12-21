@@ -49,4 +49,5 @@ window.GH_NOTES=[
  {id:'b13_gotit',leg:'launch',kind:'take',at:{build:13},text:'Proportional pushes back, Derivative damps wobble, Integral trims steady drift, and 2-of-3 voting defeats a single lying sensor.'},
  {id:'b14_dad_finish',leg:'launch',kind:'dad',at:{manual:true},text:'Finish strong.'},
  {id:'b14_gotit',leg:'launch',kind:'take',at:{build:14},text:'Orbit is falling sideways fast enough to miss the planet, and closed-loop guidance adapts to real conditions instead of flying blind.'},
+ {id:'b15_gotit',leg:'launch',kind:'take',at:{build:15},text:'Verify every anomaly with independent data, and multiply independent backups in a fault tree.'},
 ];
