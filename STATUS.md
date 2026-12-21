@@ -1,5 +1,12 @@
 # STATUS · GET HOME app
 
+## Staging · Build 14 Climb to Orbit (Leg 5) added · Mon Dec 21 2026 (ET), not published
+- Staging: Build 14 on top of Build 13 (02e4e3c). Live stays v16.0 on main. Version string unchanged (changes only at publish).
+- Build 14 #/b14/1..9: Earth relay and orbit slipped, Newton's cannonball + J-O4, gravity turn, Dad memory "Finish strong." + Yo's footrace, first typed-code step (closed-loop guidance, apoapsis 300.2 km, periapsis 86.1 km, phase error 0.30 km, shown as an ellipse), Kepler phasing, ascent trade-off A/B/C (R-13 OPEN, R-14 REDUCED), Got It + More notes, wrap with Code Laws #27 and #28. Parts −2. Leg 5 deck unlock after Build 13; Demo Mode.
+- Build 13 step 3: Toy 13A instruction line moved above the controls (bff9281).
+- Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B14-RESULT.md.
+- Next: Build 15 Go / No-Go (not started).
+
 ## Staging · Build 13 Keep It Upright (Leg 5) added · Mon Dec 21 2026 (ET), not published
 - Staging: Build 13 on top of Build 12 (7444342). Live stays v16.0 on main. Version string unchanged (changes only at publish).
 - Build 13 #/b13/1..9: 20 m tethered test hop, Dad memory "Crawl, walk, run" + Toy 13A P and PD, Toy 13A I and windup, Toy 13B 2-of-3 voting, Toy 13C sample rate and aliasing, J-MOM3 reminder and scheduler flush, gyro trade-off (R-12), Got It + More notes, wrap with Code Laws #25 and #26. Parts −3. Leg 5 deck unlock after Build 12; Demo Mode.

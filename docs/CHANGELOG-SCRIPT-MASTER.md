@@ -1,3 +1,20 @@
+## Build 14 · Climb to Orbit (Leg 5) (Dec 21, 2026, staging only, not published)
+- **New build (f7657e6, 2013700, fixes 357de33):** #/b14/1..9, built on the Build 13 pattern from the Full Game Script Rev 2 digest "BUILD 14 · Climb to Orbit".
+  - Step 1: Earth relay "Nostos Base, this is Earth. We read you."; cue [radio carrier tone]; the ride home's orbit slipped. New art b14_orbit_argo.jpg. Parts budget −2 once.
+  - Step 2: Newton's cannonball, Toy 14A: sideways launch speed 0 to 5.5 km/s, FIRE THE CANNON; falls to the ground, circles Mars at circular speed, or escapes. The cannon is 100 km up, so circular speed there is 3.50 km/s. J-O4 twelve axe heads (Yo and KAY).
+  - Step 3: gravity turn, Toy 14B: tip-over height 2 to 40 km, tip angle 0° to 85°, FLY THE CLIMB; straight up builds no sideways speed, a gravity turn builds it, tipping too far low crashes. First-flight crash fixed (357de33).
+  - Step 4: [DAD MEMORY] "Finish strong." (never lights the white Message lamp); saying saved to Avi's notes (b14_dad_finish). Yo's footrace: lane for each runner, RUN ONE LAP; inside lane finishes sooner; low orbit 300 km vs high orbit 1,000 km laps. Footrace controls moved to the top of the right panel so they are reachable without scrolling (357de33).
+  - Step 5: first typed-code step. Editor with starter blanks, RUN GUIDANCE, RESET CODE, LOAD OPEN-LOOP PLAN, flight days (calm, thin air, thick air, weak engine, strong engine). Readouts: apoapsis, periapsis, phase error at apoapsis, max-Q and max G, verdict. Reference closed loop on a calm day: apoapsis 300.2 km, periapsis 86.1 km, phase error 0.30 km. Shown as an ellipse, never called circular; no circularizing burn added (neither draft nor Rev 2 asks for one). Verdict text shortened to fit its box (357de33).
+  - Step 6: Toy 14D phasing: speed up toward it, or drop to a lower orbit (150 to 280 km); lower orbit, shorter lap, catches up. Gemini 4 and 480 sols lines.
+  - Step 7: trade-off A/B/C: A aggressive low-drag gravity turn (saves ~45 m/s, R-13 "Tight ascent pitch margin" OPEN, reviewed at Go/No-Go); B lofted high-clearance ascent (no tracked card); C two-burn Hohmann phasing ascent (R-14 "Orbit insertion and phasing risk" REDUCED). After commit the screen shows the Rev 2 design note "The ascent choice sets the Argo propellant lever for LEO" with the chosen option's effect; the choice is saved as gh.b14.ascent. New art b14_ascent_liftoff.jpg.
+  - Step 8: Got It (Rev 2 Right Principle) and 2 optional More notes (gravity turn, closed vs open loop); answers scrambled, right answers at positions 2, 3, 4.
+  - Step 9: wrap with Code Laws #27 Orbit & the Gravity Turn and #28 Kepler Phasing & Closed-Loop Guidance; bridge "Next: Build 15, Go / No-Go. Launch morning is close."
+- **Build 13 fix (bff9281):** step 3 Toy 13A instruction line moved above the controls so it is not cut off at 1180×820.
+- **Main Deck:** BUILD 14 Climb to Orbit unlocks after Build 13 (jumpable in Demo Mode); footer BUILD 13 COMPLETE · BUILD 14 NEXT, then BUILD 14 COMPLETE · BUILD 15 NEXT. Build 15 stays locked. GH.buildDone(14) reads gh.b14.
+- **Demo Mode:** b14 added; SHOW ANSWER and PLUG THEM IN work on Build 14 steps.
+- **Tests:** new suite m32 (Build 14, 157 checks, three viewports, hand play-through without Demo). m13 note-length check exempts b14_gotit, the Rev 2 Right Principle (cfdd3be), as done for b10 and b12.
+- **Voice:** no Build 14 voice clips yet (voice generation not run overnight); LISTEN buttons are wired and missing clips are silent.
+
 ## Build 13 · Keep It Upright (Leg 5) (Dec 21, 2026, staging only, not published)
 - **New build (0c6e8eb, fixes 9cd1cea, 008b841):** #/b13/1..9, built on the Build 12 pattern from the Full Game Script Rev 2 digest "BUILD 13 · Keep It Upright".
   - Step 1: 20 m tethered test hop (new art b13_test_hop.jpg: modern white test vehicle on its tether, base and US flags). Cues [engine roar] [alarm chirp]. Parts budget −3 once.
