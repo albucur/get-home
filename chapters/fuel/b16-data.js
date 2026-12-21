@@ -59,7 +59,7 @@ window.GH_B16 = {
     badgeTop2: 'A THRUSTER STICKS OPEN', badgeSub2: 'THE DOCKED PAIR SPINS'
   },
 
-  /* STEP 4 · Toy 16B stop the spin + lesson (draft beats 6 and 7) */
+  /* STEP 4 · Toy 16B stop the spin + explanation (draft beats 6 and 7) */
   stage4: {
     lines: [
       { who: 'KAY', cls: 'kay', voice: 'b16_s4_kay1.mp3', text: 'In 1966, a thruster stuck open while Gemini 8 was docked to an Agena. Undocking made the spin worse. Armstrong stopped it with the reentry thrusters.' }
