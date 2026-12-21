@@ -50,4 +50,6 @@ window.GH_NOTES=[
  {id:'b14_dad_finish',leg:'launch',kind:'dad',at:{manual:true},text:'Finish strong.'},
  {id:'b14_gotit',leg:'launch',kind:'take',at:{build:14},text:'Orbit is falling sideways fast enough to miss the planet, and closed-loop guidance adapts to real conditions instead of flying blind.'},
  {id:'b15_gotit',leg:'launch',kind:'take',at:{build:15},text:'Verify every anomaly with independent data, and multiply independent backups in a fault tree.'},
+ {id:'b16_dad_calm',leg:'launch',kind:'dad',at:{manual:true},text:'Stay calm. Break it into steps. Do the next one.'},
+ {id:'b16_gotit',leg:'launch',kind:'take',at:{build:16},text:'In orbit, to catch something ahead, drop lower to go faster; arriving fast, slow down with the engine or with the air.'},
 ];

@@ -163,3 +163,6 @@
 .b16-riskd{font-size:16px;font-weight:600;color:#e6f2ff;line-height:1.35}
 .b16-bud{cursor:pointer}
 .b16-musk{cursor:pointer}
+
+/* Build 16: the fifth Leg 5 row keeps "BUILD 16" on one line beside the NEXT badge (1180x820). */
+.silo[data-leg="launch"] .si-k{white-space:nowrap}

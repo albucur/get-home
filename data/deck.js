@@ -38,8 +38,8 @@ window.GH_DECK={
      'Leg 4 is done. Next we count every gram.'],
     checks:[{q:'Why do we test a tank material at the cold temperature it will really see?',o:['A warm test already shows how the material behaves when cold','Cold can turn a material that normally bends brittle','Cold makes every metal stronger','Temperature only matters for rubber seals'],a:1,hint:'Not that one. Check the Build 9 note on testing materials at their real temperature.',why:'Cold can turn a material that normally bends brittle, so we test it at the temperature it will really see.'},
      {q:'When does a pump start to cavitate?',o:['When the pressure at its outlet gets too high','When the pipe from the tank is wide and smooth',"When the pressure at its inlet drops to the liquid's vapor pressure",'When the tank sits below the pump'],a:2,hint:'Not that one. Check the Build 11 note on inlet pressure and cavitation.',why:"When the pressure at its inlet drops to the liquid's vapor pressure. So we keep the inlet pressure above it."}]}},
-  {id:'launch',soon:true,kicker:'LEG 5 \u00b7 LAUNCH',title:'Climb to Orbit',sub:'Builds 12\u201315',builds:[12,13,14,15],
-   items:[{k:'BUILD 12',t:'Every Gram Counts',label:'BUILD 12 \u00b7 Every Gram Counts'},{k:'BUILD 13',t:'Keep It Upright',label:'BUILD 13 \u00b7 Keep It Upright'},{k:'BUILD 14',t:'Climb to Orbit',label:'BUILD 14 \u00b7 Climb to Orbit'},{k:'BUILD 15',t:'Go / No-Go',label:'BUILD 15 \u00b7 Go / No-Go'}]}
+  {id:'launch',soon:true,kicker:'LEG 5 \u00b7 LAUNCH',title:'Climb to Orbit',sub:'Builds 12\u201316',builds:[12,13,14,15,16],
+   items:[{k:'BUILD 12',t:'Every Gram Counts',label:'BUILD 12 \u00b7 Every Gram Counts'},{k:'BUILD 13',t:'Keep It Upright',label:'BUILD 13 \u00b7 Keep It Upright'},{k:'BUILD 14',t:'Climb to Orbit',label:'BUILD 14 \u00b7 Climb to Orbit'},{k:'BUILD 15',t:'Go / No-Go',label:'BUILD 15 \u00b7 Go / No-Go'},{k:'BUILD 16',t:'All the Way Home',label:'BUILD 16 \u00b7 All the Way Home'}]}
  ],
  intro:{
   blueprints:'Live drawings of the laws: drag a part and watch the numbers move. Each one decrypts with its build.',

@@ -5,7 +5,7 @@
 (function(){
  const on=()=>{try{return localStorage.getItem('gh.demo')==='1'}catch(e){return false}};
  const fam=()=>((location.hash||'').replace(/^#\/?/,'')).split('/')[0];
- const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7','b8','b9','b10','b11','b12','b13','b14','b15'];
+ const ACTIVE=['hab','rm','yi','recap','b3','b4','b5','hm','b6','b7','b8','b9','b10','b11','b12','b13','b14','b15','b16'];
  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const H=()=>window.GH_HOOKS||{};
@@ -64,7 +64,7 @@
   if(f==='b13'){
    document.querySelectorAll('[data-oid="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
-  if(f==='b15'){
+  if(f==='b15'||f==='b16'){
    document.querySelectorAll('[data-oid="right"]').forEach(b=>{b.classList.add('demo-ans');n++});
    return n}
   if(f==='b12'){
@@ -100,6 +100,7 @@
  if(f==='b10'&&h.b10){const A=h.b10.A||{};if(A.plug)A.plug();return}
  if(f==='b14'&&h.b14){const A=h.b14.A||{};if(A.plug)A.plug();return}
  if(f==='b15'&&h.b15){const A=h.b15.A||{};if(A.plug)A.plug();return}
+ if(f==='b16'&&h.b16){const A=h.b16.A||{};if(A.plug)A.plug();return}
  if(f==='b13'&&h.b13){const A=h.b13.A||{};if(A.plug)A.plug();return}
  if(f==='b12'&&h.b12){const A=h.b12.A||{};if(A.plug)A.plug();return}
  if(f==='b11'&&h.b11){const A=h.b11.A||{};if(A.plug)A.plug();return}
