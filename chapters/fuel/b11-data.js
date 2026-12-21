@@ -106,6 +106,8 @@ window.GH_B11 = {
   /* STEP 8 · trade-off (script p. 61). Option order A, B, C as the script lists them. */
   stage8: {
     badgeTop: 'PROPELLANT FEED SYSTEM', badgeSub: 'CHOOSE THE FEED TRADE-OFF',
+    /* v16.1: KAY presents the feed-system choice (approved by Gerry, Dec 20, 2026) */
+    kay: { who: 'KAY', cls: 'kay', voice: 'b11_s8_kay1.mp3', text: 'Here’s the feed-system choice. Option A is the gas-generator turbopump: high performance, but a complex series chain. Option B is the simpler electric-battery pump: fewer moving parts, but heavier battery launch mass. Option C is the high-pressure blowdown tank: the simplest chain, but with thick, heavy tanks.' },
     avi: { who: 'AVI', cls: '', voice: 'b11_s8_avi1.mp3', text: 'The gas-generator turbopump is powerful, but every extra link in its series chain steals reliability. The simpler electric-battery pump has fewer moving parts, though its batteries add launch mass. Let’s count the links before we lock it.' },
     options: [
       { k: 'A', name: 'Option A · Gas-generator turbopump', cost: 'High performance · complex series chain',

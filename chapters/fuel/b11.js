@@ -530,6 +530,7 @@
           const cur = S.options.find(o => o.k === st.plan);
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) + lineHTML(S.avi) + '</div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b11s8r"><div class="b8-hd"><span>TRADE-OFF · FEED SYSTEM</span><span>RISK CARDS</span></div>' +
+            (S.kay ? lineHTML(S.kay) : '') + /* v16.1: KAY presents the feed-system choice */
             '<div class="b8-trade">' + S.options.map(o => '<button type="button" class="b8-opt' + (st.plan === o.k ? ' sel' : '') + '" data-plan="' + o.k + '"' + (st.committed ? ' disabled' : '') + '><div class="ohd b11-ohd"><span class="b11-oname">' + E(String(o.name).split(' · ')[0]) + '</span><span class="otag b11-otag">' + String(o.cost).split(' · ').map(E).join('<br>') + '</span><span class="b11-osub">' + E(String(o.name).split(' · ').slice(1).join(' · ')) + '</span></div><div class="osum">' + E(o.desc) + '</div></button>').join('') + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn pri" id="b11commit"' + (st.committed ? ' disabled' : '') + '>' + (st.committed ? 'BUILD COMMITTED ✓' : 'COMMIT BUILD') + '</button>' +
             (st.committed && st.plan !== 'C' ? '<button type="button" class="b8-btn" id="b11vrisk">VIEW RISK CARD</button>' : '') + '</div>' +
