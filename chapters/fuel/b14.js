@@ -561,7 +561,7 @@ function parse(src) {
             '<div class="b14-tried" id="b14gstat">' + (st.gtTried.up ? '✓ ' : '○ ') + 'straight-up climb tried · ' + (st.gtTried.turn ? '✓ ' : '○ ') + 'gravity turn tried · ' + (st.gtTried.fall ? '✓ ' : '○ ') + 'tipped too far seen</div>' +
             '</div><p class="b8-sub">' + E(S.toyPlay) + '</p></div></div></div>';
           [['#b14tiph', 'tipH'], ['#b14tipd', 'tipDeg']].forEach(([s, k]) => { const el = $(s); el.oninput = () => { st[k] = +el.value; saveSt(st); el.parentElement.querySelector('b').textContent = f0(st[k]) + (k === 'tipH' ? ' km' : '°'); }; });
-          $('#b14fly').onclick = () => { st.gtFlown = true; st.gtLast = [st.tipH, st.tipDeg]; if (st.tipDeg === 0) st.gtTried.up = true; if (!res.crashed && res.vt > 1.5) st.gtTried.turn = true; if (res.crashed) st.gtTried.fall = true; saveSt(st); sfx(res.crashed ? 'alarm' : 'roar', { vol: 0.4 }); draw(); };
+          $('#b14fly').onclick = () => { st.gtFlown = true; st.gtLast = [st.tipH, st.tipDeg]; const res = gravityTurn(st.tipH, st.tipDeg); if (st.tipDeg === 0) st.gtTried.up = true; if (!res.crashed && res.vt > 1.5) st.gtTried.turn = true; if (res.crashed) st.gtTried.fall = true; saveSt(st); sfx(res.crashed ? 'alarm' : 'roar', { vol: 0.4 }); draw(); };
           check(); bindScroll($('#b14sr')); wireSpeech(F.body); fitAll(F.body);
         }
         function check() { const t = st.gtTried; const ok = !!(t.up && t.turn); setNext(ok, ok ? 'Gravity turn flown — Yo has a race to show you.' : 'Fly once straight up (tip angle 0°), then fly a gravity turn that builds sideways speed.'); }
@@ -576,13 +576,13 @@ function parse(src) {
         if (!st.dadSeen) { st.dadSeen = true; saveSt(st); if (GH.fileNotes) GH.fileNotes(['b14_dad_finish'], true); }
         function draw() {
           F.body.innerHTML = '<div class="b8-grid wide b14-toy"><div class="b8-col"><div class="b14-svgwrap" id="b14race">' + raceSvg(st) + '</div></div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b14sr">' + lineHTML(S.dad) + '<div class="b14-dadcard">★ ' + E(S.card) + '</div>' +
-            lineHTML(S.yo) + S.lines.map(lineHTML).join('') +
-            '<div class="b8-box"><div class="b8-hd"><span>YO’S FOOTRACE</span><span>INSIDE VS OUTSIDE LANE</span></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b14sr">' + '<div class="b8-box"><div class="b8-hd"><span>YO’S FOOTRACE</span><span>INSIDE VS OUTSIDE LANE</span></div>' +
             '<div class="b14-seg"><span class="b14-sl">RUNNER 1 LANE</span><div class="b8-row">' + ['in', 'out'].map(k => '<button type="button" class="b8-btn' + (st.lane1 === k ? ' on' : '') + '" data-l1="' + k + '">' + (k === 'in' ? 'INSIDE LANE' : 'OUTSIDE LANE') + '</button>').join('') + '</div></div>' +
             '<div class="b14-seg"><span class="b14-sl">RUNNER 2 LANE</span><div class="b8-row">' + ['in', 'out'].map(k => '<button type="button" class="b8-btn' + (st.lane2 === k ? ' on' : '') + '" data-l2="' + k + '">' + (k === 'in' ? 'INSIDE LANE' : 'OUTSIDE LANE') + '</button>').join('') + '</div></div>' +
             '<div class="b8-row"><button type="button" class="b8-btn pri" id="b14racebtn">▶ RUN ONE LAP</button></div></div>' +
-            '<p class="b8-sub">' + E(S.toyPlay) + '</p></div></div></div>';
+            '<p class="b8-sub">' + E(S.toyPlay) + '</p>' + lineHTML(S.dad) + '<div class="b14-dadcard">★ ' + E(S.card) + '</div>' +
+            lineHTML(S.yo) + S.lines.map(lineHTML).join('') +
+            '</div></div></div>';
           $$('[data-l1]').forEach(b => { b.onclick = () => { st.lane1 = b.dataset.l1; st.laneTried = true; saveSt(st); sfx('tap', { vol: 0.5 }); draw(); }; });
           $$('[data-l2]').forEach(b => { b.onclick = () => { st.lane2 = b.dataset.l2; st.laneTried = true; saveSt(st); sfx('tap', { vol: 0.5 }); draw(); }; });
           $('#b14racebtn').onclick = () => { st.raced = true; saveSt(st); sfx('ok', { vol: 0.4 }); draw(); };
@@ -638,7 +638,7 @@ function parse(src) {
             row(424, 'PERIAPSIS (LOW POINT)', isFinite(L.peri) ? f1(L.peri) + ' KM' + (L.peri <= 0 ? ' · INSIDE MARS' : L.peri < 120 ? ' · SKIMS THE UPPER AIR' : '') : '—');
             row(452, 'PHASE ERROR AT APOAPSIS', L.phase == null ? '— · NOT IN ORBIT' : f2(L.phase) + ' KM' + (L.phase < 0.8 ? ' · UNDER 0.8 KM' : ' · OVER 0.8 KM'));
             row(480, 'MAX-Q · MAX G', f2(L.maxQ) + ' KPA · ' + f2(L.maxG) + ' G' + (L.maxG < 4 ? '' : ' · OVER 4 G'));
-            const verdict = L.ok ? '✓ ELLIPSE · APOAPSIS NEAR 300 KM · PHASE ERROR UNDER 0.8 KM' : !L.orbit ? '✗ NOT IN ORBIT · THE PATH FALLS BACK TO MARS' : '✗ MISSES THE TARGET · CHECK THE GUIDANCE';
+            const verdict = L.ok ? '✓ ELLIPSE · APOAPSIS NEAR 300 KM · PHASE UNDER 0.8 KM' : !L.orbit ? '✗ NOT IN ORBIT · THE PATH FALLS BACK TO MARS' : '✗ MISSES THE TARGET · CHECK THE GUIDANCE';
             s += '<text x="320" y="514" text-anchor="middle" fill="' + (L.ok ? '#7bffbe' : '#ffb0aa') + '" font-size="17" font-weight="900" font-family="monospace">' + verdict + '</text>';
           }
           s += '</svg>';
