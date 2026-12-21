@@ -1,21 +1,29 @@
 # STATUS · GET HOME app
 
-## Staging v16.0 (BUILD 0.16.0 · v16.0) · Build 11 Feed the Beast — ready for publish check, NOT published (Sun Dec 20 2026, ET)
-- Live is still v15.0. Staging has Build 11 (`#/b11/1..10`): feed bench opening, Toy 11A Pascal jack, Yo's 110% cavitation beat, M11 picker + Toy 11B pump loop, cavitation cleared + bypass valve beat + Musk Step 4, series chain, Sol 170 blackout with Risk Log, trade-off A/B/C, Got It + 2 More notes, wrap with Code Laws #20–#22 holos. 23 voices, new SFX (crackle, fade, conjalarm). Build 11 unlocks on the Main Deck after Build 10; Demo Mode; nominal −4 parts once.
-- Code Law unlock fix (Gerry approved 7:58 PM ET): a completed build unlocks all its Code Laws, so #17 and #19 now unlock after Builds 9 and 10. Build 11 laws use key `B11`, so the old rocket equation card (ch 11) stays locked.
-- Test results: suites m1 to m28 at 1180×820: 1,850 PASS, 0 FAIL (m28 Build 11: 85 PASS).
-- Assembly workspace: `assembly/b11/` (blocks 1 to 6 + block log).
+## Published v16.0 (BUILD 0.16.0 · v16.0) · Build 11 Feed the Beast, Sun Dec 20 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.16.0 · v16.0.
+- **What's live now (v16.0): everything in v15.0 plus Build 11.**
+  - **Build 11 · Feed the Beast** (`#/b11/1..10`): feed bench opening; Toy 11A Pascal jack; Yo's 110% cavitation beat; M11 picker and Toy 11B pump loop; cavitation cleared, bypass valve beat and Musk Step 4; series chain; Sol 170 blackout with Risk Log; trade-off A/B/C; Got It and 2 More notes; wrap with Code Laws #20 to #22 holos. 23 voice clips and new SFX (crackle, fade, conjalarm). Build 11 unlocks on the Main Deck after Build 10; Demo Mode; nominal −4 parts once.
+  - Pascal dialogue fix (approved 7:30 PM ET): Avi says "big piston A₂ with ten times the area".
+  - Code Law unlock fix (approved 7:58 PM ET): a completed build unlocks all its Code Laws, so #17 and #19 now unlock after Builds 9 and 10. Build 11 laws use key `B11`, so the old rocket equation card (ch 11) stays locked.
+  - Pre-publish fixes: Bernoulli holo vapor pressure 20 kPa, matching the pump toy; Build 11 Got It Right Principle filed to Avi's notes as `b11_gotit`.
+  - Assembly workspace: `assembly/b11/` (blocks 1 to 6, pre-publish fixes, block log).
+- **Test results:** fresh clean clone; all 28 Playwright suites (m1 to m28) run one at a time at 1180×820: 1,850 PASS, 0 FAIL (m28 Build 11: 85 PASS).
+- Archive: site-v16.0.tar.gz (+ .sha256, verified) in release-archives and in the bot store. site-v13.5 dropped, so v15.0 and v16.0 remain. Backup of the previous live version (v15.0) kept on a backup/main branch; only the 2 newest backups kept.
 
 ### Please test v16.0 on the iPad (landscape)
 1. Main Deck: Build 11 locked before Build 10 is done, open after; in Demo Mode jumpable.
 2. Build 11 steps 1 to 10: LISTEN buttons, SFX (crackle-ping, alarms, static fading), ▼ MORE where panels scroll.
-3. Step 9: pick the Right Principle first and check all four explanations show; open MORE FOR MY NOTES.
-4. Step 10: Code Law holos open; THE CODE shows #20–#22 unlocked, rocket equation still locked.
-5. THE CODE after Builds 9 and 10: #16, #17, #18, #19 all unlocked.
+3. Build 11 step 2: Pascal jack, and Avi's "ten times the area" line.
+4. Step 9: pick the Right Principle first and check all four explanations show and the note lands in Avi's notes; open MORE FOR MY NOTES.
+5. Step 10: Code Law holos open (Bernoulli holo shows vapor pressure 20 kPa); THE CODE shows #20 to #22 unlocked, rocket equation still locked.
+6. THE CODE after Builds 9 and 10: #16, #17, #18 and #19 all unlocked.
 
 ### Waits on Gerry (v16.0)
-- Publish decision after the check.
-- Departures listed in the Block 3 to 6 reports (picker decoys, bypass beat placement, Option B "Feed risk" label, RISK LOG panel, Got It not filed to notes).
+- iPad playtest of v16.0 (please-test list above).
+- Departures to review: three decoy parts in the M11 picker, bypass valve beat moved onto step 5, Option B card labelled "Feed risk", RISK LOG panel added to the blackout screen.
+- Trade-off screen: the script says "KAY lays out the feed-system choice", but KAY has no spoken words there; step 8 shows the cards and Avi's line.
+- Next patch round is queued in PATCH-LIST.md (items 17 to 20: font-size floor, drop sound descriptions, bracketed SFX labels, script direction vs literal text). Not built; proposal first.
 
 ## Published v15.0 (BUILD 0.15.0 · v15.0), Sun Dec 20 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.15.0 · v15.0.
