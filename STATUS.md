@@ -1,5 +1,22 @@
 # STATUS · GET HOME app
 
+## Published v17.0 (BUILD 0.17.0 · v17.0) · v16.1 patches, Builds 12 to 16 and the Leg 5 Recap, Mon Dec 21 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.17.0 · v17.0.
+- Version label: v16.1 was a patch milestone on staging and was never published, so the next published release after v16.0 is numbered v17.0 (assumption; the pattern was not fixed).
+- **What's live now (v17.0): everything in v16.0 plus the v16.1 patch milestone, Builds 12 to 15, Build 16 and the Leg 5 Recap.**
+  - v16.1 patches: Leg 4 Recap and the approved patch items.
+  - **Build 12 · Every Gram Counts**, **Build 13 · Keep It Upright**, **Build 14 · Climb to Orbit**, **Build 15 · Go / No-Go** (ends at the launch).
+  - **Build 16 · All the Way Home** (`#/b16/1..12`): climb, Toy 16A rendezvous with the Argo, docking and the stuck thruster, Toy 16B stop the spin, Dad memory beat, departure and transit, Toy 16C Earth arrival, Toy 16D LEO rendezvous with the Starship-like ferry, welcome and waking the family, launch replay and final score, Got It + 2 More notes, Code Law #30, closing "Home.", Nostos bonus.
+  - **Leg 5 Recap** (`#/recap/launch`) after Build 16, Leg 4 Recap pattern. Recap text is new and awaits review.
+  - Build 15 Flight Readiness Board SOLS tile reads "N SOL USED" / "N SOLS USED".
+- **Test results:** clean clone of staging before publishing, suites m1 to m35 at 1180×820: 2,735 PASS, 6 FAIL, all known pre-existing (m13 and m15 drawer subtitles, m26 Build 9 step 3 Tank Lab ×3, m28 Build 11 step 10). Published copy (identical to live, checked by file hash): m1 to m35: 2,735 PASS, 6 FAIL, the same known failures.
+- Live checks: version string BUILD 0.17.0 · v17.0; `#/b16/1`, `#/b16/12` and `#/recap/launch` open with no page errors.
+- Archive: site-v17.0.tar.gz (+ .sha256, verified) in release-archives. Backup of the previous live version (v16.0) kept as backup/main-f529b85; backup/main-d9dade9 (v13.5) removed, so the 2 newest backups remain: backup/main-550a327 (v15.0) and backup/main-f529b85 (v16.0).
+
+### Waits on review (v17.0)
+- New Leg 5 Recap text; Toy 16B tension with "a faster spin is harder to stop"; SOLS tile counts sols spent on choices, not the story calendar; new lines in Build 16; open questions Q5, Q24, Q25. Details in /workspace/get-home/overnight-dec21/B16-RESULT.md.
+- No Build 16 voice clips yet.
+
 ## Staging · Build 16 All the Way Home (Leg 5) and Leg 5 Recap added · Mon Dec 21 2026 (ET), not published
 - Staging: Build 16 and the Leg 5 Recap on top of Build 15 (86125af). Live stays v16.0 on main. Version string unchanged (changes only at publish).
 - Build 16 #/b16/1..12: climb, Toy 16A rendezvous with the Argo, docking and the stuck thruster, Toy 16B stop the spin, Dad memory beat, departure and transit, Toy 16C Earth arrival (engine braking or aerobraking), Toy 16D LEO rendezvous with the Starship-like ferry, welcome and waking the family, launch replay and final score, Got It + 2 More notes, Code Law #30, closing "Home.", Nostos bonus.
