@@ -106,7 +106,8 @@
     const steady = fell ? null : tail.reduce((a, b) => a + b, 0) / tail.length;
     const tl = pts.filter(p => p[0] >= T_END - 2).map(p => p[1]);
     const swing = fell ? 0 : (Math.max(...tl) - Math.min(...tl)) / 2;
-    return { pts, fell, steady, maxAfter, peakI, swing };
+    const end = pts[pts.length - 1][1];
+    return { pts, fell, steady, maxAfter, peakI, swing, end };
   }
   function pidSvg(st, sim, title) {
     const last = sim ? sim.pts[sim.pts.length - 1][1] : 10;
@@ -141,8 +142,8 @@
     } else {
       s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 - 20) + '" text-anchor="middle" fill="#8fb0d6" font-size="18" font-weight="800" font-family="monospace">PRESS RUN THE HOP</text>';
     }
-    const msg = !sim ? '' : sim.fell ? '✗ FELL OVER (PAST 45°)' : (sim.swing > 1 ? 'STILL WOBBLING ±' + f1(sim.swing) + '°' : 'SETTLED TILT ' + f1(sim.steady) + '°') + ' · LARGEST TILT ' + f1(sim.maxAfter) + '°';
-    s += '<text x="320" y="530" text-anchor="middle" fill="' + (sim && (sim.fell || sim.steady > 1 || sim.swing > 1) ? '#ffb0aa' : '#7bffbe') + '" font-size="18" font-weight="900" font-family="monospace">' + msg + '</text>';
+    const msg = !sim ? '' : sim.fell ? '✗ FELL OVER (PAST 45°)' : (sim.swing > 3 ? 'STILL WOBBLING ±' + f1(sim.swing) + '° · ' : '') + 'END TILT ' + f1(sim.end) + '°' + ' · LARGEST TILT ' + f1(sim.maxAfter) + '°';
+    s += '<text x="320" y="530" text-anchor="middle" fill="' + (sim && (sim.fell || Math.abs(sim.end) > 1 || sim.swing > 3) ? '#ffb0aa' : '#7bffbe') + '" font-size="18" font-weight="900" font-family="monospace">' + msg + '</text>';
     s += '</svg>';
     return s;
   }
