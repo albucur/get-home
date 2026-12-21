@@ -1,4 +1,4 @@
-/* M28 · Build 11: Feed the Beast (BUILD 0.16.0 · v16.0), Blocks 5 and 6 (quizzes, Code Laws #20-#22, voices, SFX, Code Law unlock fix; deck unlock, Demo Mode, version, nominal −4 parts)
+/* M28 · Build 11: Feed the Beast (BUILD 0.17.0 · v17.0), Blocks 5 and 6 (quizzes, Code Laws #20-#22, voices, SFX, Code Law unlock fix; deck unlock, Demo Mode, version, nominal −4 parts)
    Covers: #/b11/1..10, Got It + 2 More notes (exact prompt, all four explanations, scrambled), wrap DECRYPTED IN THE CODE,
    holo sims pascal/bernoulli/series, voices wired with LISTEN buttons, SFX files, Code Law unlock:
    #16-#19 unlocked after Builds 9/10 done (incl. saved progress with only subs:{1:true}), locked before;
@@ -173,7 +173,7 @@ ok("Old ch 11 key still unlocks the rocket card only when ch 11 itself is done",
 
 // 5. Block 6: deck unlock, Demo Mode, version, nominal −4 parts
 await fresh();
-ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
+ok("version is BUILD 0.17.0 · v17.0", await p.evaluate(() => GH.VERSION === "BUILD 0.17.0 · v17.0"));
 const roadmap11 = async () => { await p.evaluate(() => { localStorage.setItem("gh.legs", JSON.stringify({ hab: 1, power: 1, fuel: 1 })); localStorage.setItem("gh.introDone","1"); localStorage.setItem("gh.hab", JSON.stringify({ b1: { decrypted: 1 }, b2: { decrypted: 1 } })); localStorage.setItem("gh.rmyi", JSON.stringify({ rm: { done: 1 }, yi: { done: 1 } })); localStorage.setItem("gh.yi", JSON.stringify({ done: 1 })); ["gh.b3","gh.b4","gh.med","gh.b5","gh.hm"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: 1 }))); ["gh.b6","gh.b7","gh.b8"].forEach(k => localStorage.setItem(k, JSON.stringify({ done: true }))); localStorage.setItem("gh.b9", JSON.stringify({ done: true })); }); await p.reload(); await wait(400); };
 const deckFresh = async (demo, b10done, b11done) => { await p.goto(URL0); await wait(300); await p.evaluate(o => { localStorage.clear(); if (o.demo) localStorage.setItem("gh.demo", "1"); }, { demo }); await p.reload(); await roadmap11(); await p.evaluate(o => { if (!o.demo) localStorage.removeItem("gh.demo"); localStorage.setItem("gh.b10", JSON.stringify({ done: o.b10 })); if (o.b11) localStorage.setItem("gh.b11", JSON.stringify({ done: true })); }, { demo, b10: b10done, b11: b11done }); await p.reload(); await go("#/deck"); };
 await deckFresh(false, false, false);

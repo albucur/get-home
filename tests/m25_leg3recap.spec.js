@@ -1,4 +1,4 @@
-/* M25 test: Get Home Leg 3 Recap + Risk Card pop-up normalization (BUILD 0.16.0 · v16.0)
+/* M25 test: Get Home Leg 3 Recap + Risk Card pop-up normalization (BUILD 0.17.0 · v17.0)
    Covers #/recap/fuel (pinned Leg 3 notes, Avi's recap, two scrambled quick checks), Demo Mode SHOW ANSWER,
    the Main Deck Leg 3 RECAP button, Leg 3 COMPLETED and the Leg 4 NEXT hand-off, and the Build 6/7/8 Risk Card
    pop-ups (RISK CARD header, badge, risk ID, full explanation, zero COMES DUE IN spoilers).
@@ -51,7 +51,7 @@ const popup = () => p.evaluate(() => {
 const closeDlg = async () => { await p.evaluate(() => { if (GH.closeDialog) GH.closeDialog(); }); await wait(150); };
 
 await p.goto(URL0 + "#/deck"); await wait(900);
-ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
+ok("version is BUILD 0.17.0 · v17.0", await p.evaluate(() => GH.VERSION === "BUILD 0.17.0 · v17.0"));
 
 /* ---------- Risk Card pop-ups on Builds 6, 7, 8 ---------- */
 await p.evaluate(() => { localStorage.clear(); });

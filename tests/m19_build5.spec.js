@@ -66,7 +66,7 @@ ok("uses Yo (never Yohan) in player-facing MED & B5 data", !/\bYohan\b/.test(pla
 await p.goto(URL0, { waitUntil: "load" });
 await wait(450);
 const ver = await p.evaluate(() => (window.GH && GH.VERSION) || "");
-ok("version is BUILD 0.16.0 · v16.0", ver === "BUILD 0.16.0 · v16.0", ver);
+ok("version is BUILD 0.17.0 · v17.0", ver === "BUILD 0.17.0 · v17.0", ver);
 
 /* Enable Demo Mode and unlock up through Build 4 to test Main Deck Leg 2 progression */
 await p.evaluate(() => {

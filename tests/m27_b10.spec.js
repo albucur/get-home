@@ -1,4 +1,4 @@
-/* M27 · Build 10: Light the Fire (BUILD 0.16.0 · v16.0)
+/* M27 · Build 10: Light the Fire (BUILD 0.17.0 · v17.0)
    Covers: Main Deck Build 10 unlock after Build 9 (jumpable in Demo Mode), #/b10/1..8, M11 picker, Toy 10A Engine Bench
    (4 sliders, single plume label, ratio line on one line), Yo wrench tap + Toy 10B (all 4 controls visible, beam drawing fits),
    Build 3 state-machine callback, step 5 static fire + ABORT + sensor-spike auto-abort, R-01C payoff per Gerry
@@ -87,7 +87,7 @@ ok("Deck: Build 10 jumpable in Demo Mode", !!(await p.$('a[data-item="b10"]')));
 await fresh({ demo: true });
 const mat0 = ((await ls("gh.budget")) || { mat: 20 }).mat;
 await go("#/b10/1");
-ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
+ok("version is BUILD 0.17.0 · v17.0", await p.evaluate(() => GH.VERSION === "BUILD 0.17.0 · v17.0"));
 let t = await txt();
 ok("Step 1: test stand scene, Eureka #4, SFX cue", /Outdoor static-fire test stand/.test(t) && /EUREKA #4/.test(t) && /\[wind\] \[fuel lines ticking\]/.test(t)); /* v16.1 item 3: cues are short bracketed labels */
 ok("Step 1 nominal −4 parts", ((await ls("gh.budget")) || {}).mat === mat0 - 4, [mat0, (await ls("gh.budget"))]);
