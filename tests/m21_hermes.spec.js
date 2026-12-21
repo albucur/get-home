@@ -93,7 +93,7 @@ await layout('deck, hermes open'); await shot('00-deck.png');
 /* ---------- Stage 1 ---------- */
 await p.click('.silo[data-leg=power] a[href="#/hm/1"]'); await wait(900);
 ok("#/hm/1 opens the Hermes scene", (await p.evaluate(() => location.hash)) === '#/hm/1' && (await p.evaluate(() => GH_HOOKS.hm.stage)) === 'scene');
-ok("Stage 1 shows all 7 scene lines at 22px", await p.evaluate(() => { const l = [...document.querySelectorAll('.hm-dlg .hm-line')]; return l.length === 7 && l.every(e => parseFloat(getComputedStyle(e).fontSize) === 22); }));
+ok("Stage 1 shows all 6 scene lines at 22px (SCENE line removed in v16.1)", await p.evaluate(() => { const l = [...document.querySelectorAll('.hm-dlg .hm-line')]; return l.length === 6 && l.every(e => parseFloat(getComputedStyle(e).fontSize) === 22); }));
 ok("Stage 1 kicker is split into two lines (LEG 2 / POWER & COMMS)", await p.evaluate(() => { const k = document.querySelector('.top .kick'); return !!k && (k.querySelectorAll('.dot-title,.dot-sub').length === 2 || k.getBoundingClientRect().height > 0); }));
 ok("Stage 1 cost check shows both formulas on their own lines", await p.evaluate(() => { const e = [...document.querySelectorAll('.hm-cost .hm-eq')].map(x => x.textContent.trim()); return e.length === 2 && /500 g = 0.5 kg/.test(e[0]) && /\$21,000/.test(e[1]); }));
 ok("Stage 1: overflowing dialogue column has a visible scroll control (▼ MORE)", await p.evaluate(() => { const c = document.querySelector('.hm-col.R'); const w = c.closest('.scwrap'); if (c.scrollHeight - c.clientHeight <= 2) return true; const b = w && w.querySelector('.scdn'); return !!b && getComputedStyle(b).visibility === 'visible'; }));

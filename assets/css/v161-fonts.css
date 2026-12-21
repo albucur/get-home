@@ -6,3 +6,9 @@
 .gh-stencil.kick{font-size:16px!important;letter-spacing:.04em!important}
 /* THE CODE filter bar: at 16 px the buttons overflowed the 1180 px row; tighter letter spacing and padding keep the 16 px labels on screen. */
 .scr[data-screen=code] .sc-filters button{letter-spacing:.04em!important;padding:0 6px!important}
+/* Locked THE CODE cards: at 16 px the two-line "FINISH BUILD ... TO DECRYPT" label overflowed the 148 px card by 4 px; line-height 1.1 keeps it inside. */
+.sc-card.locked small{line-height:1.1!important;letter-spacing:0!important}
+/* Log pop-ups (ln, log): raised 13 px labels made the KEY PROPERTIES box 3 px taller, so the pop-up scrolled by 3 px; its bottom margin gives those 3 px back. */
+#sc-tool .box.two .props{margin-bottom:2px!important}
+/* Hermes step 2 risk-spare crates: at 16 px the three lines overflowed the 63 px crate by 4 px; line-height 1.1 on the two lower lines keeps them inside. */
+.hm-crate span,.hm-crate small{line-height:1.1!important}

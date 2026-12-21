@@ -82,7 +82,7 @@ ok("Stage 1 nominal −3 parts", ((await ls("gh.budget")) || {}).mat === mat0 - 
 ok("Stage 1 NEXT locked before gasket", await p.$eval("#next", b => b.disabled));
 await click("#b9gasket");
 ok("Stage 1 gasket tapped unlocks NEXT", !(await p.$eval("#next", b => b.disabled)));
-ok("Stage 1 SFX cue visible", /SFX CUE/.test(t));
+ok("Stage 1 SFX cue visible", /\[frost plume hiss\] \[night wind\]/.test(t)); /* v16.1 item 3: cues are short bracketed labels */
 await fit("stage 1");
 ok("Demo strip on Build 9", !!(await p.$(".demostrip")));
 

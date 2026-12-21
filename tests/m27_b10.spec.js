@@ -89,7 +89,7 @@ const mat0 = ((await ls("gh.budget")) || { mat: 20 }).mat;
 await go("#/b10/1");
 ok("version is BUILD 0.16.0 · v16.0", await p.evaluate(() => GH.VERSION === "BUILD 0.16.0 · v16.0"));
 let t = await txt();
-ok("Step 1: test stand scene, Eureka #4, SFX cue", /Outdoor static-fire test stand/.test(t) && /EUREKA #4/.test(t) && /SFX CUE/.test(t));
+ok("Step 1: test stand scene, Eureka #4, SFX cue", /Outdoor static-fire test stand/.test(t) && /EUREKA #4/.test(t) && /\[wind\] \[fuel lines ticking\]/.test(t)); /* v16.1 item 3: cues are short bracketed labels */
 ok("Step 1 nominal −4 parts", ((await ls("gh.budget")) || {}).mat === mat0 - 4, [mat0, (await ls("gh.budget"))]);
 ok("Demo strip on Build 10", !!(await p.$(".demostrip")));
 await fit("step 1");
