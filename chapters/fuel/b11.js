@@ -1,5 +1,5 @@
 /* GET HOME · Build 11: Feed the Beast (Leg 4). Block 2 = the toys; Block 3 = story screens and dialogue.
-   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/7 (shell, not on the deck).
+   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/8 (shell, not on the deck).
    Toys are split across steps so every scripted control fits 1180x820 without dropping any:
    step 2 = Toy 11A Pascal Hydraulic Jack; step 3 = Yo's 110% beat + cavitation alarm + KAY's explanation;
    step 4 = M11 picker, then Toy 11B Pipe Drop & Cavitation Pump (picker yields to the toy so all controls fit);
@@ -13,7 +13,7 @@
   const P = s => String(s || '').replace(/\{P\}/g, GH.playerName ? GH.playerName() : 'Avi');
   const U = s => GH.unit ? GH.unit(E(P(s))) : E(P(s));
   const KEY = 'gh.b11';
-  const TOTAL = 7;
+  const TOTAL = 8;
   const ART = D.art.img;
   const fmt = (x, d) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const f1 = x => fmt(x, 1), f2 = x => fmt(x, 2), f0 = x => fmt(Math.round(x), 0);
@@ -217,6 +217,43 @@
     if (id === 'inducer') return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21" y="6" width="6" height="36" rx="2" fill="#c9704a"/><path d="M24 10 C10 16, 10 30, 22 40 C18 28, 20 18, 24 10 Z" fill="#dfe9f5" stroke="#9ed8ff" stroke-width="1.5"/><path d="M24 10 C38 16, 38 30, 26 40 C30 28, 28 18, 24 10 Z" fill="#c9d8ea" stroke="#9ed8ff" stroke-width="1.5"/></svg>';
     if (id === 'bypass') return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34 H44" stroke="#d7e6f5" stroke-width="4"/><path d="M12 34 V16 H36 V34" stroke="#d7e6f5" stroke-width="3" fill="none"/><circle cx="24" cy="16" r="6" fill="#ffb45c" stroke="#ffe0b0" stroke-width="2"/><path d="M24 10 V4" stroke="#ffe0b0" stroke-width="3"/></svg>';
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="28" width="20" height="9" rx="3" fill="#2c537a" transform="rotate(-25 16 32)"/><path d="M24 24 L32 18" stroke="#9ec4e8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 8 Q42 14 34 24 Q30 16 32 8 Z" fill="#ff7b47"/></svg>';
+  }
+
+
+  /* ===== BLOCK 4: BLACKOUT RISK ESCALATION (Gerry, Dec 20, 6:17 PM ET: follow the Risk Card ledger) =====
+     OPEN R-02 (single-string scrubber), R-03 (dust-dependent power), R-06 (hot catalyst wear) become WORSE; REDUCED stay REDUCED.
+     R-08 (daily boil-off drift) unchanged until Build 15.
+     OPEN R-09 (throat thermal margin) becomes REDUCED if the feed ends cavitation-free, else WORSE. */
+  const feedClean = st => !!(st.clearAfterCav && !pump(st).cav);
+  function blackoutEscalate(st) {
+    if (!GH.risks || !GH.addRisk) return [];
+    const list = GH.risks();
+    const stateOf = c => String(c.state || 'OPEN').toUpperCase();
+    const find = (ids, re) => list.find(r => ids.includes(r.id) || ids.includes(r.code) || re.test(r.title || '')) || null;
+    const B = D.blackout;
+    const out = [];
+    const worse = (card, text, label) => {
+      if (!card) return;
+      if (stateOf(card) === 'OPEN') {
+        GH.addRisk(Object.assign({}, card, { state: 'WORSE', detail: text }));
+        out.push({ label, state: 'WORSE' });
+      } else out.push({ label, state: stateOf(card) });
+    };
+    worse(find(['b2_single_string'], /^single-string (air )?scrubber/i), B.worse.r02, 'R-02 · Single-string scrubber');
+    worse(find(['r_b3a', 'r_b3c'], /^dust-dependent power/i), B.worse.r03, 'R-03 · Dust-dependent power');
+    worse(find(['R-06'], /^hot catalyst wear/i), B.worse.r06, 'R-06 · Hot catalyst wear');
+    const r09 = find(['b10_throat'], /^throat thermal margin/i);
+    if (r09) {
+      if (stateOf(r09) === 'OPEN') {
+        const clean = feedClean(st);
+        GH.addRisk(Object.assign({}, r09, { state: clean ? 'REDUCED' : 'WORSE', detail: clean ? B.r09reduced : B.r09worse }));
+        out.push({ label: 'R-09 · Throat thermal margin', state: clean ? 'REDUCED' : 'WORSE' });
+      } else out.push({ label: 'R-09 · Throat thermal margin', state: stateOf(r09) });
+    }
+    const r08 = find(['R-08'], /^daily boil-off drift/i);
+    if (r08) out.push({ label: 'R-08 · Daily boil-off drift', state: stateOf(r08), note: 'unchanged until Build 15' });
+    st.blackoutDone = true; st.blackoutLog = out; saveSt(st);
+    return out;
   }
 
   /* ===== SCREEN ===== */
@@ -457,13 +494,54 @@
       if (n === 7) {
         const S = D.stage7;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
-          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
+          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div><div class="b11-boardslot" id="b11s7l"></div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b11s7r">' + alarmHTML(S.alarm, 'b11blackout') +
           lineHTML({ who: 'KAY', cls: 'kay', text: S.kay }) + lineHTML({ who: 'AVI', cls: '', text: S.avi }) +
           '</div></div></div>';
-        setNext(true, 'Blackout entered — the trade-off comes in the next block.');
+        blackoutEscalate(st);
+        const log = st.blackoutLog || [];
+        if (log.length) {
+          const el = $('#b11s7l');
+          el.insertAdjacentHTML('beforeend', '<div class="b11-board" id="b11board"><div class="b11-boardhd">RISK LOG · SOLAR CONJUNCTION BLACKOUT</div>' +
+            log.map(x => '<div class="b11-boardrow"><span>' + E(x.label) + '</span><b class="st-' + E(x.state.toLowerCase()) + '">' + E(x.state) + (x.note ? ' · ' + E(x.note) : '') + '</b></div>').join('') + '</div>');
+          bindScroll(el);
+        }
+        setNext(true, 'Blackout entered — weigh the feed-system trade-off.');
         bindScroll($('#b11s7r'));
         sfx('alarm', { vol: 0.4 });
+        return;
+      }
+
+      /* ===== STEP 8: TRADE-OFF A/B/C + RISK CARDS ===== */
+      if (n === 8) {
+        const S = D.stage8;
+        function draw(openPopup) {
+          const cur = S.options.find(o => o.k === st.plan);
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) + lineHTML(S.avi) + '</div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b11s8r"><div class="b8-hd"><span>TRADE-OFF · FEED SYSTEM</span><span>RISK CARDS</span></div>' +
+            '<div class="b8-trade">' + S.options.map(o => '<button type="button" class="b8-opt' + (st.plan === o.k ? ' sel' : '') + '" data-plan="' + o.k + '"' + (st.committed ? ' disabled' : '') + '><div class="ohd b11-ohd"><span class="b11-oname">' + E(String(o.name).split(' · ')[0]) + '</span><span class="otag b11-otag">' + String(o.cost).split(' · ').map(E).join('<br>') + '</span><span class="b11-osub">' + E(String(o.name).split(' · ').slice(1).join(' · ')) + '</span></div><div class="osum">' + E(o.desc) + '</div></button>').join('') + '</div>' +
+            '<div class="b8-row"><button type="button" class="b8-btn pri" id="b11commit"' + (st.committed ? ' disabled' : '') + '>' + (st.committed ? 'BUILD COMMITTED ✓' : 'COMMIT BUILD') + '</button>' +
+            (st.committed && st.plan !== 'C' ? '<button type="button" class="b8-btn" id="b11vrisk">VIEW RISK CARD</button>' : '') + '</div>' +
+            (st.committed && cur ? '<div class="' + (cur.k === 'A' ? 'b11-amber' : 'b8-green') + '" id="b11cstat">✓ COMMITTED ' + E(cur.name) + (cur.k === 'A' ? ' · OPEN Risk Card logged: “Complex pump series chain”.' : (cur.k === 'B' ? ' · Feed risk kept REDUCED.' : ' · Discussed static trade-off: simplest chain, thick heavy tanks.')) + '</div>' : '') +
+            '</div></div></div>';
+          $$('[data-plan]').forEach(b => { b.onclick = () => { if (st.committed) return; st.plan = b.dataset.plan; saveSt(st); sfx('tap', { vol: 0.5 }); draw(); }; });
+          $('#b11commit').onclick = () => {
+            if (!st.plan) { sfx('beep'); setNext(false, 'Pick Option A, B, or C first.'); return; }
+            st.committed = true; saveSt(st);
+            const o = S.options.find(x => x.k === st.plan);
+            if (GH.addRisk) {
+              ['b11_pump_chain', 'b11_feed', 'b11_opt_c'].forEach(id => { GH.removeRisk && GH.removeRisk(id); });
+              if (o.k !== 'C') GH.addRisk(o.risk);
+            }
+            sfx('ok'); draw(true);
+          };
+          if ($('#b11vrisk')) $('#b11vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(o.risk); };
+          if (openPopup && cur && cur.k !== 'C' && GH.openRiskPopup) GH.openRiskPopup(cur.risk);
+          setNext(!!st.committed, st.committed ? 'Build committed — the Got It quiz comes in the next block.' : 'Choose a feed-system build and commit it.');
+          bindScroll($('#b11s8r'));
+        }
+        hook.A.plug = () => { if (!st.committed) { st.plan = st.plan || 'B'; saveSt(st); $('#b11commit').click(); } };
+        draw(false);
         return;
       }
     }

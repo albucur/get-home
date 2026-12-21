@@ -98,5 +98,34 @@ window.GH_B11 = {
     /* KAY’s list follows the Risk Card ledger per Gerry (Dec 20, 6:17 PM ET): “throat thermal margin” replaces the script’s “boil-off drift”. */
     kay: 'Two full weeks with zero Earth, Avi—and Hermes is scheduled to touch down right in the middle of it. Also, check the Risk Log: any unmitigated OPEN cards from earlier builds (single-string scrubber, dust-dependent power, hot catalyst wear, throat thermal margin) just escalated to WORSE (Deeper Amber) under blackout stress!',
     avi: 'Two weeks completely on our own. Good thing we built a series-reliability checklist and didn’t leave everything riding on Earth holding our hand.'
+  },
+  /* STEP 8 · trade-off (script p. 61). Option order A, B, C as the script lists them. */
+  stage8: {
+    badgeTop: 'PROPELLANT FEED SYSTEM', badgeSub: 'CHOOSE THE FEED TRADE-OFF',
+    avi: { who: 'AVI', cls: '', text: 'The gas-generator turbopump is powerful, but every extra link in its series chain steals reliability. The simpler electric-battery pump has fewer moving parts, though its batteries add launch mass. Let’s count the links before we lock it.' },
+    options: [
+      { k: 'A', name: 'Option A · Gas-generator turbopump', cost: 'High performance · complex series chain',
+        desc: 'A gas-generator turbopump gives high performance, but its complex series chain adds links that can each fail.',
+        risk: { id: 'b11_pump_chain', code: 'R-10', build: 11, title: 'Complex pump series chain', state: 'OPEN',
+          detail: 'The gas-generator turbopump is high performance, but every extra link in its series chain steals reliability. Deleting unnecessary bypass valves or salvaging Hermes lander spares can reduce it.' } },
+      { k: 'B', name: 'Option B · Simpler electric-battery pump', cost: 'Fewer moving parts · heavier battery launch mass',
+        desc: 'An electric-battery pump has fewer moving parts, though its batteries add launch mass. It keeps the feed risk reduced.',
+        risk: { id: 'b11_feed', code: '', build: 11, title: 'Feed risk', state: 'REDUCED',
+          detail: 'The simpler electric-battery pump has fewer moving parts, though its batteries add launch mass. It keeps the feed risk reduced.' } },
+      { k: 'C', name: 'Option C · High-pressure blowdown tank', cost: 'Simplest chain · thick heavy tanks',
+        desc: 'A high-pressure blowdown tank pushes propellant with tank pressure alone. It is the simplest chain, but needs thick, heavy tanks.',
+        risk: { id: 'b11_opt_c', code: '', build: 11, title: 'High-pressure blowdown tank', state: 'DISCUSSED',
+          detail: 'Discussed static trade-off: simplest chain, thick heavy tanks.' } }
+    ]
+  },
+  /* Blackout escalation (Gerry, Dec 20, 6:17 PM ET: follow the Risk Card ledger). */
+  blackout: {
+    worse: {
+      r02: 'With no backup scrubber and Earth offline for 14 sols, a single scrubber fault during the blackout would stop the air loop with nobody on Earth to help.',
+      r03: 'Dust-dependent solar power has no Earth to call on during the 14-sol blackout, and Hermes lands in the middle of it.',
+      r06: 'The hot MOXIE catalyst keeps wearing, and with Earth offline for 14 sols there is no outside help if its output falls.'
+    },
+    r09reduced: 'Stable feed pressure in Build 11 kept the throat thermal margin from compounding, so the card is reduced.',
+    r09worse: 'The feed did not stay cavitation-free, so unstable feed pressure let the thin throat thermal margin compound under blackout stress.'
   }
 };

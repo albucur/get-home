@@ -86,3 +86,17 @@
 .b11-link{font-family:var(--mono,monospace);font-size:13px;font-weight:900;color:#eaf5ff;background:rgba(16,38,70,.92);border:1px solid rgba(126,200,255,.5);border-radius:8px;padding:5px 8px;cursor:pointer}
 .b11-storyscroll{flex:1;min-height:0;overflow-y:auto}
 .b11-musk b,.b11-musk span{display:block}
+/* Block 4 · blackout board + trade-off */
+.b11-amber{background:rgba(64,44,10,.9);border:1px solid #f0b44a;border-radius:11px;padding:10px 12px;font-size:16px;font-weight:700;color:#ffe2a8;line-height:1.35}
+.b8-opt .otag.b11-otag{display:block;text-align:center;line-height:1.3;white-space:nowrap;flex:none}
+.b8-opt .ohd.b11-ohd{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:2px}
+.b8-opt .ohd .b11-osub{grid-column:1 / -1;line-height:1.3}
+.b11-board{background:#061224;border:1px solid rgba(126,200,255,.35);border-radius:11px;padding:8px 11px;display:flex;flex-direction:column;gap:4px}
+.b11-boardhd{font-family:var(--mono,monospace);font-size:13px;font-weight:900;color:#9ed8ff;letter-spacing:.05em}
+.b11-boardrow{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:#eaf5ff}
+.b11-boardrow b{font-family:var(--mono,monospace);font-size:14px;white-space:nowrap}
+.b11-boardrow .st-worse{color:#ffb45c}
+.b11-boardrow .st-reduced,.b11-boardrow .st-closed{color:#7bffbe}
+.b11-boardrow .st-open{color:#ffd166}
+.b11-boardslot{display:flex;flex-direction:column;min-height:0}
+.b11-boardslot:empty{display:none}

@@ -1,3 +1,8 @@
+## v16.0 WIP · Build 11: Feed the Beast (Leg 4) — Block 4: blackout risk escalation and trade-off (Dec 20, 2026, staging only)
+- **Blackout escalation on `#/b11/7`**, following the Risk Card ledger (Gerry, Dec 20, 6:17 PM ET): OPEN R-02 Single-string scrubber, R-03 Dust-dependent power and R-06 Hot catalyst wear become WORSE; REDUCED ones stay REDUCED. R-08 Daily boil-off drift is unchanged until Build 15. OPEN R-09 Throat thermal margin becomes REDUCED if the feed ends cavitation-free, else WORSE. A RISK LOG panel under the art on the left lists each card's state after the blackout.
+- **Step 8, trade-off (`#/b11/8`)**: Avi's line "The gas-generator turbopump is powerful, but every extra link in its series chain steals reliability…", options in script order. Option A Gas-generator turbopump logs OPEN R-10 "Complex pump series chain" (R-10 per the script's Risk Card ledger). Option B Simpler electric-battery pump logs a REDUCED "Feed risk" card. Option C High-pressure blowdown tank is a discussed static trade-off and logs no card, as in Builds 9 and 10. The Risk Card pop-up opens on commit for A and B.
+- **Tests:** suites m1 to m27: 1,748 PASS, 0 FAIL.
+
 ## v16.0 WIP · Build 11: Feed the Beast (Leg 4) — Block 3: story screens and dialogue (Dec 20, 2026, staging only)
 - **Route extended to `#/b11/1..7`** (still a shell, not on the Main Deck). Script beats from Full Game Script Rev 2 pp. 60–61, in the script's wording:
   - **Step 1, opening:** scene line, Yo's fourth-wall line (J-4W2), KAY, Avi's Pascal line. The formula `P = F/A` is set on its own line inside Avi's line.
