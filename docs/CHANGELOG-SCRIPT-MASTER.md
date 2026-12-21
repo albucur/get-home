@@ -1,3 +1,24 @@
+## Build 16 · All the Way Home (Leg 5) and Leg 5 Recap (Dec 21, 2026, staging only, not published)
+- **New build (2b6cae8, 67de566, a14037c, ff5ccf8, 5ba3b87, c9a7bda, c90135a):** #/b16/1..12, built on the Build 15 pattern from the approved draft overnight-dec21/build16-script.md. Picks up after the Build 15 launch.
+  - Step 1: up first, then sideways. Climb art b16_climb.jpg, cue [engine roar]; shows whether Build 12 staged the stack.
+  - Step 2: the Argo is ahead. Picks SPEED UP TOWARD IT / DROP LOWER, then Toy 16A rendezvous (orbit height, lower/raise burns, time slider, dock when matched). Docks by hand at 328 min.
+  - Step 3: docking with the Argo ([docking clunk]), then the stuck thruster and the spin ([thruster firing] [Master Warning Alarm]).
+  - Step 4: Toy 16B stop the spin (UNDOCK, FIRE OTHER THRUSTERS, RESET); Gemini 8 line after the spin stops.
+  - Step 5: Dad memory "Stay calm. Break it into steps. Do the next one."; white Message lamp stays dark.
+  - Step 6: departure burn ([engine burn]) and the transit slider counting the days.
+  - Step 7: Earth arrival, Toy 16C engine braking or aerobraking, trade-off logged.
+  - Step 8: low Earth orbit, Starship-like ferry, Toy 16D rendezvous. Docks by hand at 453 min.
+  - Step 9: welcome (pizza and airlock lines), then waking the family in the transfer pods (b16_pods_waking.jpg).
+  - Step 10: launch replay of Avi's choices and final score (total sols, parts left, Risk Log summary, Got It notes archive).
+  - Step 11: Got It plus 2 More notes (rendezvous; aerobraking vs engine braking, with the energy part of the old Build 15 Got It).
+  - Step 12: Code Law #30 Kinetic Energy and Heat, closing "Home.", Nostos bonus, bridge to the Leg 5 Recap.
+- **Fixes:** step 7 "TOP OF THE AIR" label moved clear of the arrival path; Demo Mode PLUG THEM IN on steps 2 and 8 now sets a real docked rendezvous state.
+- **Build 15:** Flight Readiness Board SOLS tile now reads "N SOL USED" / "N SOLS USED".
+- **Main Deck:** fifth Leg 5 row BUILD 16 All the Way Home, unlocks after Build 15 (jumpable in Demo Mode). Demo Mode and notes include b16.
+- **Leg 5 Recap (6db270f):** #/recap/launch, Leg 4 Recap pattern. LEG 5 RECAP button in the Leg 5 footer once Builds 12 to 16 are done; LEG 5 COMPLETED after the recap; Notes board link. Recap text is new and awaits Gerry's review.
+- **Tests:** new suites m34 (Build 16, 209 checks) and m35 (Leg 5 Recap, 56 checks); m33 and m34 deck checks updated for the recap.
+- **Voice:** no Build 16 voice clips yet (voice generation not run); LISTEN buttons are wired and missing clips are silent.
+
 ## Build 15 · Go / No-Go (Leg 5) (Dec 21, 2026, staging only, not published)
 - **New build (1908570, 84967ce):** #/b15/1..9, built on the Build 14 pattern from the Full Game Script Rev 2 digest "BUILD 15 · Go / No-Go & LEO Arrival closing beat", pre-launch part only. Gerry split the old Build 15: Build 15 now ends at the launch; everything after launch (climb, rendezvous with Argo, spin, transit, LEO insertion, Earth rendezvous, welcome, replay, final score) is Build 16. No Leg 5 fifth row or Leg 5 Recap yet.
   - Step 1: launch morning, Sol 198. Mom, Dad and the Surgeon in the transfer pods; Yo in his flight seat. Cue [cabin hum]. New art b15_cabin_pods.jpg. No parts charged.

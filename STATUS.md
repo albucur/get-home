@@ -1,5 +1,13 @@
 # STATUS · GET HOME app
 
+## Staging · Build 16 All the Way Home (Leg 5) and Leg 5 Recap added · Mon Dec 21 2026 (ET), not published
+- Staging: Build 16 and the Leg 5 Recap on top of Build 15 (86125af). Live stays v16.0 on main. Version string unchanged (changes only at publish).
+- Build 16 #/b16/1..12: climb, Toy 16A rendezvous with the Argo, docking and the stuck thruster, Toy 16B stop the spin, Dad memory beat, departure and transit, Toy 16C Earth arrival (engine braking or aerobraking), Toy 16D LEO rendezvous with the Starship-like ferry, welcome and waking the family, launch replay and final score, Got It + 2 More notes, Code Law #30, closing "Home.", Nostos bonus.
+- Leg 5 Recap #/recap/launch after Build 16 (Leg 4 Recap pattern). Recap text is new and awaits Gerry's review.
+- Build 15 SOLS tile relabelled "N SOL USED" / "N SOLS USED".
+- Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B16-RESULT.md.
+- Next: publish.
+
 ## Staging · Build 15 Go / No-Go (Leg 5) added · Mon Dec 21 2026 (ET), not published
 - Staging: Build 15 on top of Build 14 (7c9eb17). Live stays v16.0 on main. Version string unchanged (changes only at publish).
 - Build 15 #/b15/1..9, ends at the launch: launch morning with the crew in the transfer pods and Yo in his flight seat, Flight Readiness Board (six budgets) and Risk Review #3 (R-13 OPEN if Build 14 chose A), fault tree 0.05 × 0.05 = 0.0025, Avi's five Musk steps unprompted, T-8:00 sensor #3 at −42 °C and the frost plug on Valve #3, HOLD & PURGE with the 12 minute purge, KAY "Do not write 'noted'" and Dad on the intercom, Got It (split; energy part left for Build 16) + 1 More note, launch with Code Law #29. No parts charged. Leg 5 deck unlock after Build 14; Demo Mode.
