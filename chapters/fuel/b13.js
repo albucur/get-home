@@ -20,7 +20,7 @@
   const DEF = () => ({
     dadSeen: false,
     kp: 1.0, kd: 0, ki: 0, lean: false, clamp: false, anti: false,
-    ranP: false, ranPD: false, ranPID: false, pidTried: {},
+    s3init: false, ranP: false, ranPD: false, ranPID: false, pidTried: {},
     windupSeen: false, antiSeen: false, lastRun: null,
     truth: 0, lie: null, voteMode: 'vote', voted: false, lieSeen: false,
     fs: 20, wob: 2, sampTried: false, aliasSeen: false,
@@ -76,7 +76,7 @@
      Simplified tilt model (assumption, logged): the rocket is an upside-down pendulum that falls faster the farther it leans.
        tilt acceleration = 4 · tilt − control + lean
      control = K_p · error + K_i · (sum of error over time) + K_d · (rate of change of error), error = 0 − tilt.
-     Starts 10° off upright. STEADY LEAN adds a constant push of 6° worth. CLAMP LOCKED holds the engine: no control acts,
+     Starts 10° off upright. STEADY LEAN adds a constant push of 6° worth. CLAMP LOCKED holds the rocket at its 10 deg start and the engine cannot act,
      but the Integral keeps adding up the error; the clamp releases at t = 3 s. ANTI-WINDUP freezes the Integral while clamped.
      Integral is capped at ±60. Control is limited to ±80. Falls over past 45°. Simulated 12 s at 100 steps per second. */
   const T_END = 12, DT = 0.01, CLAMP_T = 3, FALL = 45;
@@ -91,11 +91,11 @@
       if (!(clamped && o.anti)) integ += e * DT;
       integ = Math.max(-60, Math.min(60, integ));
       const de = (e - prev) / DT; prev = e;
-      let u = o.kp * e + o.ki * integ + o.kd * de;
+      let u = -(o.kp * e + o.ki * integ + o.kd * de); /* e = 0 - tilt, so the correction pushes opposite to the error */
       u = Math.max(-80, Math.min(80, u));
       if (clamped) u = 0;
       const acc = 4 * th - u + (o.lean ? 6 : 0);
-      om += acc * DT; th += om * DT;
+      if (clamped) { th = 10; om = 0; } else { om += acc * DT; th += om * DT; } /* clamp holds the rocket at its 10 deg start tilt until t = 3 s */
       if (Math.abs(th) > FALL) { fell = true; th = Math.sign(th) * FALL; om = 0; }
       if (t >= (o.clamp ? CLAMP_T : 0)) maxAfter = Math.max(maxAfter, Math.abs(th));
       peakI = Math.max(peakI, Math.abs(o.ki * integ));
@@ -104,7 +104,9 @@
     }
     const tail = pts.filter(p => p[0] >= T_END - 2).map(p => Math.abs(p[1]));
     const steady = fell ? null : tail.reduce((a, b) => a + b, 0) / tail.length;
-    return { pts, fell, steady, maxAfter, peakI };
+    const tl = pts.filter(p => p[0] >= T_END - 2).map(p => p[1]);
+    const swing = fell ? 0 : (Math.max(...tl) - Math.min(...tl)) / 2;
+    return { pts, fell, steady, maxAfter, peakI, swing };
   }
   function pidSvg(st, sim, title) {
     const last = sim ? sim.pts[sim.pts.length - 1][1] : 10;
@@ -123,7 +125,7 @@
     s += '</g>';
     s += '<rect x="30" y="290" width="160" height="10" fill="#2c537a"/>';
     s += '<text x="' + cx + '" y="326" text-anchor="middle" fill="#ffe09c" font-size="18" font-weight="900" font-family="monospace">TILT ' + f1(last) + '°</text>';
-    if (st.clamp) s += '<text x="' + cx + '" y="350" text-anchor="middle" fill="#ffb45c" font-size="18" font-weight="900" font-family="monospace">CLAMP: ' + (st.lastRun && st.lastRun.clamp ? 'LOCKED 0 TO 3 S' : 'LOCKED') + '</text>';
+    if (st.clamp) s += '<text x="10" y="372" text-anchor="start" fill="#ffb45c" font-size="18" font-weight="900" font-family="monospace">CLAMP: ' + (st.lastRun && st.lastRun.clamp ? 'LOCKED 0 TO 3 S' : 'LOCKED') + '</text>';
     /* trace */
     const X0 = 250, Y0 = 290, W = 360, H = 210, SC = H / 2 / 50;
     s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X0 + W) + '" y2="' + Y0 + '" stroke="#9ed8ff" stroke-width="2"/>';
@@ -139,8 +141,8 @@
     } else {
       s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 - 20) + '" text-anchor="middle" fill="#8fb0d6" font-size="18" font-weight="800" font-family="monospace">PRESS RUN THE HOP</text>';
     }
-    const msg = !sim ? '' : sim.fell ? '✗ FELL OVER (PAST 45°)' : 'SETTLED TILT ' + f1(sim.steady) + '° · LARGEST TILT ' + f1(sim.maxAfter) + '°';
-    s += '<text x="320" y="530" text-anchor="middle" fill="' + (sim && (sim.fell || sim.steady > 1) ? '#ffb0aa' : '#7bffbe') + '" font-size="18" font-weight="900" font-family="monospace">' + msg + '</text>';
+    const msg = !sim ? '' : sim.fell ? '✗ FELL OVER (PAST 45°)' : (sim.swing > 1 ? 'STILL WOBBLING ±' + f1(sim.swing) + '°' : 'SETTLED TILT ' + f1(sim.steady) + '°') + ' · LARGEST TILT ' + f1(sim.maxAfter) + '°';
+    s += '<text x="320" y="530" text-anchor="middle" fill="' + (sim && (sim.fell || sim.steady > 1 || sim.swing > 1) ? '#ffb0aa' : '#7bffbe') + '" font-size="18" font-weight="900" font-family="monospace">' + msg + '</text>';
     s += '</svg>';
     return s;
   }
@@ -265,6 +267,7 @@
       if (n === 2 || n === 3) {
         const S2 = D.stage2, S3 = D.stage3;
         const isWind = n === 3;
+        if (isWind && !st.s3init) { st.s3init = true; if (st.kp < 7) st.kp = 8; if (st.kd < 2) st.kd = 2; saveSt(st); } /* step 3 starts from a tuned P and D so the windup and anti-windup runs can be compared (assumption) */
         let sim = st.lastRun && st.lastRun.step === n ? pidSim(st.lastRun) : null;
         function controls() {
           let h = '';
