@@ -50,3 +50,9 @@ The list as of Thu Dec 17 2026 (ET). Nothing is built. Show a proposal or sample
 14. **Remove the "optional" note** in Origin Stories.
 15. **Finish effect** when a build completes.
 16. **KAY's US flag arm patch**, and edit the boot-sequence poses that show the old patch. All six kt poses and kay_neutral.jpg show a plain crescent-moon chest patch: edit them, don't regenerate.
+
+## Queued for the next patch round (Gerry, Sun Dec 20 2026, 9:32 PM ET; not built, show proposal first)
+17. **Minimum font size audit, whole app.** Still failing in many places. Example: the SFX cue line under the art (`.b8-sfx`, `chapters/fuel/b8.css`) is 13px. Audit every rendered text size on every screen at 1180×820 and raise anything under the floor Gerry set (art badges were earlier flagged at 13px, to go to at least 15 to 16px).
+18. **Drop written-out sound descriptions.** Lines such as "Frost plumes hissing off twin storage vessels · night wind across the tank yard" describe what the player can see or hear and are not needed. Remove descriptive scene-sound captions.
+19. **Audible SFX labels:** where a sound cue stays on screen, never write "SFX CUE (MUTED PLAY)" or "Sound:". Show only a short bracketed label, e.g. `[Master Warning Alarm]`, `[Master Caution]`, `[tank exploding sound]`. Affects Builds 4 to 11 cue lines (`SFX CUE (MUTED PLAY):` in Builds 8 to 11, `SFX:` in Build 7, `Sound:` in Build 5 and Medical).
+20. **Script reading rule:** when reading the Full Game Script, separate direction instructions (scene, SFX and stage directions, design notes) from literal on-screen text, and do not print directions as player text.
