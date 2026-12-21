@@ -1,8 +1,10 @@
-/* GET HOME · Build 11: Feed the Beast (Leg 4). Block 2 = the toys.
-   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/4 (minimal shell).
+/* GET HOME · Build 11: Feed the Beast (Leg 4). Block 2 = the toys; Block 3 = story screens and dialogue.
+   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/7 (shell, not on the deck).
    Toys are split across steps so every scripted control fits 1180x820 without dropping any:
-   step 2 = Toy 11A Pascal Hydraulic Jack; step 3 = Toy 11B Pipe Drop & Cavitation Pump;
-   step 4 = Toy 11B Series Chain builder. */
+   step 2 = Toy 11A Pascal Hydraulic Jack; step 3 = Yo's 110% beat + cavitation alarm + KAY's explanation;
+   step 4 = M11 picker, then Toy 11B Pipe Drop & Cavitation Pump (picker yields to the toy so all controls fit);
+   step 5 = Toy 11B Series Chain builder with the bypass valve beat, Musk Step 4 and series reliability dialogue;
+   step 6 = Solar Conjunction blackout alarm. */
 (function () {
   const D = window.GH_B11;
   if (!D || !window.GH) return;
@@ -11,7 +13,7 @@
   const P = s => String(s || '').replace(/\{P\}/g, GH.playerName ? GH.playerName() : 'Avi');
   const U = s => GH.unit ? GH.unit(E(P(s))) : E(P(s));
   const KEY = 'gh.b11';
-  const TOTAL = 4;
+  const TOTAL = 7;
   const ART = D.art.img;
   const fmt = (x, d) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const f1 = x => fmt(x, 1), f2 = x => fmt(x, 2), f0 = x => fmt(Math.round(x), 0);
@@ -26,9 +28,10 @@
     h: 2, dp: 4, rpm: 60, pin: 60, cavSeen: false, clearAfterCav: false, bTried: {},
     comps: { valve: 1, filter: 1, inducer: 1, pump: 1, seal: 1, injector: 1, bypass: 1 },
     rel: { valve: 0.95, filter: 0.95, inducer: 0.95, pump: 0.95, seal: 0.95, injector: 0.95, bypass: 0.95, regulator: 0.95 },
-    bypassDeleted: false, cTried: false
+    bypassDeleted: false, cTried: false,
+    picked: [], pickFb: null, fixReady: false, pump110: false, cavAlarmed: false, fixCav: false
   });
-  const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); const d = DEF(); s.jackTried = s.jackTried || {}; s.bTried = s.bTried || {}; s.comps = Object.assign({}, d.comps, s.comps || {}); s.rel = Object.assign({}, d.rel, s.rel || {}); return s; } catch (e) { return DEF(); } };
+  const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); const d = DEF(); s.jackTried = s.jackTried || {}; s.bTried = s.bTried || {}; s.picked = s.picked || []; s.comps = Object.assign({}, d.comps, s.comps || {}); s.rel = Object.assign({}, d.rel, s.rel || {}); return s; } catch (e) { return DEF(); } };
   const saveSt = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const sfx = (n, o) => { if (GH.audio && GH.audio.sfx) GH.audio.sfx(n, o); };
 
@@ -52,8 +55,12 @@
     requestAnimationFrame(upd); setTimeout(upd, 150);
   }
   function lineHTML(l) {
-    return '<div class="b8-line b11-line ' + E(l.cls || '') + '"><div class="b11-who"><span>' + E(l.who) + '</span></div><p class="b8-txt">' + U(l.text) + '</p></div>';
+    let body = U(l.text);
+    if (l.formula) body += '<span class="b11-formula" data-formula>' + E(l.formula) + '</span>' + (l.after ? '<span class="b11-after">' + U(l.after) + '</span>' : '');
+    return '<div class="b8-line b11-line ' + E(l.cls || '') + '"><div class="b11-who"><span>' + E(l.who) + '</span></div><p class="b8-txt">' + body + '</p></div>';
   }
+  const alarmHTML = (t, id) => '<div class="b8-line alarm b11-line"' + (id ? ' id="' + id + '"' : '') + '><div class="b11-who"><span>ALARM</span></div><p class="b8-txt">' + E(t) + '</p></div>';
+  const greenHTML = (parts, id) => '<div class="b8-green b11-green"' + (id ? ' id="' + id + '"' : '') + '><b>STATUS GREEN</b>' + parts.map(x => '<span>' + E(x) + '</span>').join('') + '</div>';
   const artHTML = (top, sub) => '<div class="b8-art b10-fit b11-fit"><img src="' + E(ART) + '" alt="' + E(D.art.alt) + '"><div class="tg"><b>' + E(top) + '</b><span>' + E(sub) + '</span></div></div>';
 
   /* ===== TOY 11A MODEL: Pascal Hydraulic Jack =====
@@ -201,6 +208,17 @@
       '<div class="b11-prod" id="b11prod">' + m.on.map(c => st.rel[c.id].toFixed(2)).join(' × ') + ' = ' + m.R.toFixed(4) + '</div></div>';
   }
 
+
+  /* ===== M11 picker icons (drawn hardware) ===== */
+  function pickSvg(id) {
+    if (id === 'seals') return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#2b2f36" stroke-width="7"/><circle cx="24" cy="24" r="16" fill="none" stroke="#9ed8ff" stroke-width="1.5"/><circle cx="24" cy="24" r="9" fill="none" stroke="#9ed8ff" stroke-width="1.5"/><rect x="20" y="4" width="8" height="36" rx="2" fill="#c9704a" opacity=".85"/></svg>';
+    if (id === 'wide') return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3" fill="#1f6f9c" stroke="#d7e6f5" stroke-width="2.5"/><path d="M8 24 H38 M32 19 L38 24 L32 29" stroke="#bfefff" stroke-width="3" fill="none"/></svg>';
+    if (id === 'narrow') return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="19" width="40" height="10" rx="2" fill="#1f6f9c" stroke="#d7e6f5" stroke-width="2.5"/><path d="M8 24 H38" stroke="#bfefff" stroke-width="2"/></svg>';
+    if (id === 'inducer') return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21" y="6" width="6" height="36" rx="2" fill="#c9704a"/><path d="M24 10 C10 16, 10 30, 22 40 C18 28, 20 18, 24 10 Z" fill="#dfe9f5" stroke="#9ed8ff" stroke-width="1.5"/><path d="M24 10 C38 16, 38 30, 26 40 C30 28, 28 18, 24 10 Z" fill="#c9d8ea" stroke="#9ed8ff" stroke-width="1.5"/></svg>';
+    if (id === 'bypass') return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34 H44" stroke="#d7e6f5" stroke-width="4"/><path d="M12 34 V16 H36 V34" stroke="#d7e6f5" stroke-width="3" fill="none"/><circle cx="24" cy="16" r="6" fill="#ffb45c" stroke="#ffe0b0" stroke-width="2"/><path d="M24 10 V4" stroke="#ffe0b0" stroke-width="3"/></svg>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="28" width="20" height="9" rx="3" fill="#2c537a" transform="rotate(-25 16 32)"/><path d="M24 24 L32 18" stroke="#9ec4e8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 8 Q42 14 34 24 Q30 16 32 8 Z" fill="#ff7b47"/></svg>';
+  }
+
   /* ===== SCREEN ===== */
   GH.screen('b11', {
     render(stage, args) {
@@ -227,7 +245,7 @@
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
           '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b11s1r">' + S.lines.map(lineHTML).join('') +
-          '<p class="b8-sub">' + E(S.shell) + '</p></div></div></div>';
+          '</div></div></div>';
         setNext(true, 'Open Toy 11A, the Pascal hydraulic jack.');
         bindScroll($('#b11s1r'));
         return;
@@ -260,7 +278,8 @@
             '<div class="b11-tried" id="b11jtried">Controls tried: ' + JT.map(t => '<span class="' + (st.jackTried[t[0]] ? 'ok' : '') + '">' + (st.jackTried[t[0]] ? '✓ ' : '○ ') + t[1] + '</span>').join(' · ') + '</div>';
         }
         function draw() {
-          F.body.innerHTML = '<div class="b8-grid wide b11-toy"><div class="b8-col"><div class="b11-svgwrap" id="b11jack">' + jackSvg(st) + '</div></div>' +
+          F.body.innerHTML = '<div class="b8-grid wide b11-toy"><div class="b8-col"><div class="b11-svgwrap" id="b11jack">' + jackSvg(st) + '</div>' +
+'</div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b11s2r"><div class="b8-hd"><span>TOY 11A · PASCAL HYDRAULIC JACK</span><span>FORCE MULTIPLIED BY AREA</span></div>' +
             '<div class="b8-box" id="b11jctl">' + controls() + '</div><p class="b8-sub">' + E(S.toyPlay) + '</p></div></div></div>';
           wire();
@@ -275,7 +294,7 @@
         }
         function check() {
           const ok = triedAll() && st.liftedOnce;
-          setNext(ok, ok ? 'Engine lifted — open the Toy 11B pump loop.' : (!st.liftedOnce ? 'Push the small piston and lift the engine block.' : 'Try every Toy 11A control: input force, both piston diameters and the push.'));
+          setNext(ok, ok ? 'Engine mounted — now for the turbopump.' : (!st.liftedOnce ? 'Push the small piston and lift the engine block.' : 'Try every Toy 11A control: input force, both piston diameters and the push.'));
         }
         function wire() {
           [['#b11fin', 'fin'], ['#b11d1', 'd1'], ['#b11d2', 'd2']].forEach(([s, k]) => { const el = $(s); if (el) el.oninput = () => { st[k] = +el.value; st.jackTried[k] = true; if (st.pushed && jack(st).lift && !st.liftedOnce) { st.liftedOnce = true; sfx('ok'); } saveSt(st); refresh(); }; });
@@ -286,9 +305,23 @@
         return;
       }
 
-      /* ===== STEP 3: TOY 11B PIPE DROP & CAVITATION PUMP ===== */
+      /* ===== STEP 3: SPIN IT FASTER · YO'S 110% BEAT · CAVITATION ALARM · KAY ===== */
       if (n === 3) {
         const S = D.stage3;
+        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
+          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div>' +
+          (st.liftedOnce ? greenHTML(D.stage2.statusGreen, 'b11jackgreen') : '') + '</div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s3r">' + S.lines.map(lineHTML).join('') + alarmHTML(S.alarm, 'b11cavalarm') + S.after.map(lineHTML).join('') +
+          '</div></div></div>';
+        setNext(true, 'Pick the feed fix parts, then open the pump toy.');
+        bindScroll($('#b11s3r'));
+        sfx('alarm', { vol: 0.4 });
+        return;
+      }
+
+      /* ===== STEP 4: M11 PICKER, THEN TOY 11B PIPE DROP & CAVITATION PUMP ===== */
+      if (n === 4) {
+        const S = D.stage4;
         const BT = [['h', 'tank height'], ['dp', 'pipe diameter'], ['rpm', 'pump RPM'], ['pin', 'inlet pressure']];
         const triedAll = () => BT.every(t => st.bTried[t[0]]);
         function controls() {
@@ -301,7 +334,7 @@
             '<input type="range" id="b11rpm" min="0" max="110" step="5" value="' + st.rpm + '" aria-label="Pump RPM 0 to 110%"></div>' +
             '<div class="b11-ctl"><label class="b11-sl" for="b11pin"><span>INLET PRESSURE (TANK ULLAGE · 20 TO 160 kPa)</span><b id="b11pinv">' + st.pin + ' kPa</b></label>' +
             '<input type="range" id="b11pin" min="20" max="160" step="5" value="' + st.pin + '" aria-label="Inlet pressure 20 to 160 kPa"></div>' +
-            '<div class="b11-eq"><span class="b11-eql">P_inlet = P_ullage + ρ·g·h − ΔP_friction − ΔP_suction</span>' +
+            '<div class="b11-eq"><span class="b11-eql">P_inlet = P_ullage + ρ·g·h</span><span class="b11-eql b11-eql2">− ΔP_friction − ΔP_suction</span>' +
             '<span class="b11-eqs" id="b11psub">P_inlet = ' + m.ull + ' + ' + f1(m.head) + ' − ' + f1(m.fric) + ' − ' + f1(m.suc) + ' = ' + f1(m.pin) + ' kPa</span>' +
             '<span class="b11-eqs">Cavitation starts below the vapor pressure of ' + P_VAP + ' kPa. Speed up → pressure down.</span></div>' +
             '<div class="b11-read"><span>HEAD ρ·g·h <b id="b11head">' + f1(m.head) + ' kPa</b></span><span>FRICTION DROP <b id="b11fric">' + f1(m.fric) + ' kPa</b></span><span>SUCTION DROP <b id="b11suc">' + f1(m.suc) + ' kPa</b></span></div>' +
@@ -311,14 +344,14 @@
         }
         function draw() {
           F.body.innerHTML = '<div class="b8-grid wide b11-toy"><div class="b8-col"><div class="b11-svgwrap" id="b11pump">' + pumpSvg(st) + '</div></div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b11s3r"><div class="b8-hd b11-hd2"><span>TOY 11B · PIPE DROP &amp; CAVITATION PUMP</span><span>PRESSURE HEAD &amp; BERNOULLI</span></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b11s4r"><div class="b8-hd b11-hd2"><span>TOY 11B · PIPE DROP &amp; CAVITATION PUMP</span><span>PRESSURE HEAD &amp; BERNOULLI</span></div>' +
             '<div class="b8-box" id="b11bctl">' + controls() + '</div><p class="b8-sub">' + E(S.toyPlay) + '</p></div></div></div>';
-          wire(); bindScroll($('#b11s3r')); check();
+          wire(); bindScroll($('#b11s4r')); check();
         }
         function refresh() { $('#b11pump').innerHTML = pumpSvg(st); $('#b11bctl').innerHTML = controls(); wire(); check(); }
         function check() {
           const ok = triedAll() && st.cavSeen && st.clearAfterCav;
-          setNext(ok, ok ? 'Cavitation cleared — now count the series chain.' : 'Try all four pump controls, make cavitation appear, then clear it.');
+          setNext(ok, ok ? 'Cavitation eliminated — read the suction gauge.' : 'Try all four pump controls, make cavitation appear, then clear it.');
         }
         function wire() {
           [['#b11h', 'h'], ['#b11dp', 'dp'], ['#b11rpm', 'rpm'], ['#b11pin', 'pin']].forEach(([s, k]) => { const el = $(s); if (el) el.oninput = () => {
@@ -329,14 +362,51 @@
             saveSt(st); refresh();
           }; });
         }
-        hook.A.plug = () => { st.h = 6; st.dp = 10; st.rpm = 100; st.pin = 100; st.cavSeen = true; st.clearAfterCav = true; st.bTried = { h: 1, dp: 1, rpm: 1, pin: 1 }; saveSt(st); draw(); };
+        hook.A.plug = () => { st.fixReady = true; st.picked = need.slice(); st.h = 6; st.dp = 10; st.rpm = 100; st.pin = 100; st.cavSeen = true; st.clearAfterCav = true; st.bTried = { h: 1, dp: 1, rpm: 1, pin: 1 }; saveSt(st); draw(); };
+
+        /* M11 Visual Part & Tool Picker (drawn parts) before the fix toy opens */
+        const need = S.picker.filter(o => o.right).map(o => o.id);
+        function drawPicker() {
+          const ready = need.every(id => st.picked.includes(id));
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(D.stage3.badgeTop, D.stage3.badgeSub) + '</div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b11s4p">' +
+            '<div class="b8-box"><div class="b8-hd b11-hd2"><span>M11 PART &amp; TOOL PICKER</span><span>FIX THE FEED · PICK 3 PARTS</span></div>' +
+            '<p class="b8-sub">' + E(S.pickerAsk) + '</p>' +
+            '<div class="b11-pickgrid" id="b11pick">' + S.picker.map((o, idx) => '<button type="button" class="b11-pick' + (st.picked.includes(o.id) ? (o.right ? ' ok' : ' bad') : '') + '" data-pick="' + E(o.id) + '" data-idx="' + idx + '">' +
+              pickSvg(o.id) + '<div><b>' + E(o.name) + '</b><span>' + E(o.desc) + '</span></div></button>').join('') + '</div>' +
+            '<div class="b8-pfb' + (ready ? ' ok' : (st.pickFb && !st.pickFb.right ? ' bad' : '')) + '" id="b11pfb">' + (ready ? E(S.pickerDone) : (st.pickFb ? E(st.pickFb.why) : 'Picked ' + st.picked.filter(id => need.includes(id)).length + ' of 3 right parts.')) + '</div>' +
+            '</div>' + (ready ? '<p class="b8-sub b11-toyplay"><b>TOY PLAY:</b> ' + E(S.pickerPlay) + '</p>' : '') +
+            (ready ? '<div class="b8-row"><button type="button" class="b8-btn pri" id="b11openfix">▶ OPEN THE PROPELLANT FEED &amp; CAVITATION FLOW TOY</button></div>' : '') +
+            '</div></div></div>';
+          $$('[data-pick]').forEach(b => { b.onclick = () => {
+            const id = b.dataset.pick, o = S.picker.find(x => x.id === id);
+            if (st.picked.includes(id)) st.picked = st.picked.filter(x => x !== id); else st.picked.push(id);
+            st.pickFb = { right: !!o.right, why: o.right ? o.why : 'KAY: “' + o.why + '”' };
+            saveSt(st); sfx(o.right ? 'tap' : 'beep', { vol: 0.5 }); drawPicker();
+          }; });
+          const ob = $('#b11openfix'); if (ob) ob.onclick = () => { st.fixReady = true; saveSt(st); sfx('tap', { vol: 0.5 }); draw(); };
+          setNext(false, ready ? 'Open the Propellant Feed & Cavitation Flow Toy.' : 'Pick the Pascal jack seals, the wide suction pipe and the slow-entry inducer.');
+          bindScroll($('#b11s4p'));
+        }
+        if (!st.fixReady) { drawPicker(); return; }
         draw();
         return;
       }
 
-      /* ===== STEP 4: TOY 11B SERIES CHAIN BUILDER ===== */
-      if (n === 4) {
-        const S = D.stage4;
+      /* ===== STEP 5: CAVITATION ELIMINATED · AVI’S SUCTION GAUGE LINE · STATUS GREEN ===== */
+      if (n === 5) {
+        const S = D.stage5;
+        F.body.innerHTML = '<div class="b8-grid wide b11-toy"><div class="b8-col"><div class="b11-svgwrap" id="b11pump">' + pumpSvg(st) + '</div></div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s5r">' + lineHTML({ who: 'AVI', cls: '', text: S.gauge }) + greenHTML(S.statusGreen, 'b11cavgreen') + D.stage6.bypass.map(lineHTML).join('') +
+          '</div></div></div>';
+        setNext(true, 'Cavitation eliminated — now check the feed line schematic.');
+        bindScroll($('#b11s5r'));
+        return;
+      }
+
+      /* ===== STEP 6: TOY 11B SERIES CHAIN BUILDER + BYPASS VALVE BEAT, MUSK STEP 4, SERIES RELIABILITY ===== */
+      if (n === 6) {
+        const S = D.stage6;
         const count = () => COMPS.filter(c => st.comps[c.id]).length;
         function list() {
           const c = count();
@@ -356,15 +426,18 @@
             '<div class="b11-eq"><span class="b11-eql">R_total = R₁ × R₂ × ... × Rₙ</span><span class="b11-eql">Fail = 1 − R_total</span>' +
             '<span class="b11-eqs" id="b11csub">R_total = ' + m.R.toFixed(4) + ' · Fail = 1 − ' + m.R.toFixed(4) + ' = ' + m.fail.toFixed(4) + '</span>' +
             '<span class="b11-eqs">Six components at 0.95 each: 0.95⁶ ≈ 73%.</span></div>' +
-            (st.bypassDeleted ? '<div class="b11-lock ok" id="b11deleted">✓ UNNEEDED BYPASS VALVE DELETED · ONE LESS LINK IN THE CHAIN</div>' : '<div class="b11-lock" id="b11deleted">The bypass valve is not needed in the feed line. Delete it and watch the failure chance drop.</div>') + '</div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b11s4r"><div class="b8-hd"><span>TOY 11B · SERIES CHAIN BUILDER</span><span>TOGGLE &amp; SET RELIABILITY</span></div>' +
-            '<div class="b8-box">' + list() + '</div><p class="b8-sub">' + E(S.toyPlay) + '</p></div></div></div>';
-          wire(); bindScroll($('#b11s4r')); check();
+            (st.bypassDeleted ? '<div class="b11-lock ok" id="b11deleted">✓ UNNEEDED BYPASS VALVE DELETED · ONE LESS LINK IN THE CHAIN</div>' : '<div class="b11-lock" id="b11deleted">The bypass valve is not needed in the feed line. Delete it and watch the failure chance drop.</div>') +
+            '<div class="b8-scroll b11-storyscroll" id="b11s6l">' + (st.bypassDeleted ? '<div class="b8-green b11-musk" id="b11musk"><b>' + E(S.muskTop) + '</b><span>' + E(S.muskSub) + '</span></div>' + S.series.map(lineHTML).join('') : '') + '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b11s6r">' +
+            '<div class="b8-hd"><span>TOY 11B · SERIES CHAIN BUILDER</span><span>TOGGLE &amp; SET RELIABILITY</span></div>' +
+            '<div class="b8-box">' + list() + '</div><p class="b8-sub">' + E(S.toyPlay) + '</p>' +
+            '</div></div></div>';
+          wire(); bindScroll($('#b11s6r')); bindScroll($('#b11s6l')); check();
         }
         function refresh() { draw(); }
         function check() {
           const ok = st.bypassDeleted;
-          setNext(ok, ok ? 'Series chain checked — the rest of Build 11 comes in the next blocks.' : 'Delete the unneeded bypass valve.');
+          setNext(ok, ok ? 'Series chain checked — Sol 170 is coming.' : 'Delete the unneeded bypass valve.');
         }
         function wire() {
           $$('[data-tog]').forEach(b => { b.onclick = () => {
@@ -377,6 +450,20 @@
         }
         hook.A.plug = () => { st.comps.bypass = 0; st.bypassDeleted = true; saveSt(st); draw(); };
         draw();
+        return;
+      }
+
+      /* ===== STEP 7: SOLAR CONJUNCTION BLACKOUT (SOL 170) ===== */
+      if (n === 7) {
+        const S = D.stage7;
+        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
+          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s7r">' + alarmHTML(S.alarm, 'b11blackout') +
+          lineHTML({ who: 'KAY', cls: 'kay', text: S.kay }) + lineHTML({ who: 'AVI', cls: '', text: S.avi }) +
+          '</div></div></div>';
+        setNext(true, 'Blackout entered — the trade-off comes in the next block.');
+        bindScroll($('#b11s7r'));
+        sfx('alarm', { vol: 0.4 });
         return;
       }
     }
