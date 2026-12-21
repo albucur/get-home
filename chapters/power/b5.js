@@ -114,7 +114,7 @@
           body.innerHTML =
             '<div class="b5-col L">' +
               artBox(S1.art, 290) +
-              '<div class="b5-cue">Sound: ' + E(S1.sfxCue) + '</div>' +
+              '<div class="b5-cue">' + E(S1.sfxCue) + '</div>' +
               '<div class="b5-gauges">' +
                 '<div class="b5-g ' + (solved ? 'ok' : 'bad') + '"><small>CARRIER METER</small><b>' + (solved ? 'READY' : '0.0 W') + '</b></div>' +
                 '<div class="b5-g"><small>CPU PIN MAX</small><b>15 mA</b></div>' +
@@ -567,7 +567,7 @@
                   '<span style="color:#ff9e9e;font-weight:800;font-size:14px">PAYING IN SOLS (+3)</span>' +
                 '</div>' +
                 '<div class="b5-art" style="height:175px"><img src="' + S5.digging.art + '" alt="Red Martian dust twenty paces from the airlock"><div class="tg"><span class="tg-top">TWENTY PACES FROM AIRLOCK</span><span class="tg-sub">PRE-LANDING SURVEY CRATE (NOT HERMES DROP)</span></div></div>' +
-                '<div class="b5-cue">Sound: ' + E(S5.digging.sfxCue) + '</div>' +
+                '<div class="b5-cue">' + E(S5.digging.sfxCue) + '</div>' +
                 '<div class="b5-dlg">' + S5.digging.lines.map(l => sayLine(l.cls, l.who, l.text, l.voice)).join('') + '</div>' +
                 '<button type="button" class="b pri" id="b5DigDone" style="align-self:flex-end;padding:10px 18px;font-size:16px">GRAB THE 2 DUAL-DISH PARTS (+3 SOLS) ▸</button>' +
               '</div>';

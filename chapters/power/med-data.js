@@ -19,7 +19,7 @@ window.GH_MED = {
       badgeTop: 'SOL 17 · MORNING',
       badgeSub: 'HAB GALLEY · MEDICAL KIT ON BENCH'
     },
-    sfxCue: 'Soft steady medical monitor pulse · quiet hab ventilation hum',
+    sfxCue: '[medical monitor pulse] [ventilation hum]',
     lines: [
       { who: 'YO', cls: 'yo', voice: 'assets/audio/voice/med_s1_yo1.mp3',
         text: 'Avi… my forehead feels like the heater bay, and my tummy is making weird whale noises.' },

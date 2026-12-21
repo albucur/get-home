@@ -24,7 +24,7 @@ window.GH_B5 = {
       badgeTop: 'SOL 20 · AFTERNOON',
       badgeSub: 'COMMS DESK · CARRIER DEAD FLAT'
     },
-    sfxCue: 'Soft radio static hissing from the comms speaker · carrier meter needle pinned at zero',
+    sfxCue: '[radio static]',
     lines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b5_s1_avi1.mp3',
         text: 'Okay, Yo’s back to full pancake-eating strength, the hab is warm and breathable—time to call Earth and tell them we’re alive. Wait—the transmitter carrier meter is dead flat!' },
@@ -120,7 +120,7 @@ window.GH_B5 = {
     ],
     digging: {
       art: 'assets/art/hab/b1_bootprint.jpg',
-      sfxCue: 'CLANG! Metal shovel striking a buried survey crate lid twenty paces from the airlock',
+      sfxCue: '[CLANG!]',
       lines: [
         { who: 'KAY', cls: 'kay', text: 'Rack’s empty, Chief. Either we dig up a nearby survey crate and pay the sols, or we wait for the rover and Hermes.' },
         { who: 'AVI', cls: '', text: 'Ow. Okay, that’s not a rock. That’s… a lid?' },

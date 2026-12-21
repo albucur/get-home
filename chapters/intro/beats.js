@@ -9,7 +9,7 @@ window.GH_INTRO={status:'v07a',
  beats:[
  {n:1,id:'title',name:'Title'},
  {n:2,id:'wake',name:'Wake, alone',art:'pod',widget:'visor',steps:[
-  {t:'c',x:'Sound: a muffled alarm. A thud through the wall.'},
+  {t:'c',x:'[muffled alarm] [thud through the wall]'},
   {act:'visor',p:'CLEAR THE VISOR: wipe the frost away with your finger.'},
   {t:'a',x:'Okay. That\u2019s not the welcome party.'},
   {t:'a',x:'Mom? Dad? ... KAY?'},

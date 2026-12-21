@@ -132,7 +132,7 @@
           '</div>' +
           '<div class="b3-col R">' +
             '<div class="b3-scroll" id="b3log">' +
-              '<div class="b3-cue">' + E(S1.sceneCue) + '</div>' +
+              (S1.sceneCue ? '<div class="b3-cue">' + E(S1.sceneCue) + '</div>' : '') +
               '<div class="b3-alarm">' + E(S1.alarm) + '</div>' +
               S1.lines.map(lineHTML).join('') +
             '</div>' +
@@ -560,7 +560,7 @@
           const canParts = partsLeft >= S4.b1bCallback.braceParts;
           slot.innerHTML = '<div class="b3-b1b">' +
             '<h4>' + E(S4.b1bCallback.title) + '</h4>' +
-            '<div class="b3-cue">' + E(S4.b1bCallback.cue) + '</div>' +
+            (S4.b1bCallback.cue ? '<div class="b3-cue">' + E(S4.b1bCallback.cue) + '</div>' : '') +
             '<p>' + E(S4.b1bCallback.text) + '</p>' +
             '<div class="row" style="gap:8px;flex-wrap:wrap">' +
               (canParts

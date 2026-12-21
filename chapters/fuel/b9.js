@@ -251,7 +251,7 @@
       if (n === 1) {
         const S = D.stage1;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.art) +
-          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
+          '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b9s1r">' + S.lines.map(l => lineHTML(l)).join('') +
           '<div class="b8-box"><div class="b8-hd"><span>YO’S TESTING BEAT</span><span>DUCTILE → BRITTLE</span></div>' +
           '<div class="b8-row"><button type="button" class="b8-btn pri" id="b9gasket">' + E(S.gasketBtn) + '</button></div>' +
@@ -284,10 +284,10 @@
         function leftHTML() {
           if (!isS3) return '<div id="b9svgwrap">' + stressSvg(st, prog) + '</div>' +
             '<div class="b9-read" id="b9ssread"></div>' +
-            '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(D.stage2.sfxCue) + '</div>';
+            '<div class="b8-sfx">' + E(D.stage2.sfxCue) + '</div>';
           if (st.tab === 'bulk') return '<div id="b9svgwrap">' + bulkSvg(st) + '</div><div id="b9bulkstat"></div>';
           return '<div id="b9svgwrap">' + gaugeSvg(st) + '</div><div class="b9-read" id="b9tankread"></div>' +
-            '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(D.stage3.sfxCue) + '</div>';
+            '<div class="b8-sfx">' + E(D.stage3.sfxCue) + '</div>';
         }
 
         function controlsHTML() {
@@ -464,7 +464,7 @@
           }
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div id="b9svgwrap">' + sensorSvg(st) + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn warn" id="b9alarm">' + (st.sA ? 'LOX ALARM SOUNDED ✓' : 'SOUND THE LOX ALARM (SENSOR A)') + '</button></div>' +
-            '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
+            '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b9s4r">' + right + '</div></div></div>';
           $('#b9alarm').onclick = () => { if (st.sA) return; st.sA = true; saveSt(st); sfx('alarm', { vol: 0.7 }); if (GH.fileNotes) GH.fileNotes(['b9_dad_right'], true); if (GH.lamps) GH.lamps.setCaution(true); draw(); };
           if ($('#b9sb')) $('#b9sb').onclick = () => { st.sB = true; saveSt(st); sfx('beep', { vol: 0.5 }); draw(); };
@@ -537,7 +537,7 @@
             const m = document.createElement('div'); m.className = 'b9-modal'; m.id = 'b9DigModal';
             m.innerHTML = '<div class="b9-mbox"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ffd08a;font-size:18px;letter-spacing:.06em">NEARBY-CACHE DIGGING PANEL (+4 SOLS · EXACT 2 TANK PLATES)</b><span style="color:#ff9e9e;font-weight:800;font-size:14px">PAYING IN SOLS (+4)</span></div>' +
               '<div class="b8-art b9-digart"><img src="' + G.art + '" alt="Red Martian dust twenty paces from the airlock"><div class="tg"><b>TWENTY PACES FROM AIRLOCK</b><span>PRE-LANDING SURVEY CRATE (NOT HERMES DROP)</span></div></div>' +
-              '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(G.sfxCue) + '</div>' + G.lines.map(l => lineHTML(l)).join('') +
+              '<div class="b8-sfx">' + E(G.sfxCue) + '</div>' + G.lines.map(l => lineHTML(l)).join('') +
               '<button type="button" class="b pri" id="b9DigDone" style="align-self:flex-end;padding:10px 18px;font-size:16px">GRAB THE 2 TANK PLATES (+4 SOLS) ▸</button></div>';
             document.body.appendChild(m); /* above the fixed MAIN DECK strip */
             m.querySelector('#b9DigDone').onclick = finishDig;

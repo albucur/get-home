@@ -90,7 +90,7 @@
               '<div class="med-v ok"><small>BLOOD O₂</small><b>99% GREEN</b></div>' +
               '<div class="med-v warn"><small>YO TEMP</small><b>38.3 °C</b></div>' +
             '</div>' +
-            '<div class="med-cue">Sound: ' + E(S1.sfxCue) + '</div>' +
+            '<div class="med-cue">' + E(S1.sfxCue) + '</div>' +
             '<div class="med-fb"><b>NO PARTS SPENT:</b> Uses 1 pediatric hydration packet &amp; cool cloth from the hab medical kit. Surgeon stays safely asleep in the med pod.</div>' +
           '</div>' +
           '<div class="med-col R">' +

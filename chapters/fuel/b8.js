@@ -361,7 +361,7 @@
                 '<img src="' + E(S1.art.img) + '" alt="' + E(S1.art.alt) + '">' +
                 '<div class="tg"><b>' + E(S1.art.badgeTop) + '</b><span>' + E(S1.art.badgeSub) + '</span></div>' +
               '</div>' +
-              '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S1.sfxCue) + '</div>' +
+              '<div class="b8-sfx">' + E(S1.sfxCue) + '</div>' +
             '</div>' +
             '<div class="b8-col">' +
               '<div class="b8-scroll" id="b8s1r">' +
@@ -469,7 +469,7 @@
                     '<div class="b8-eq-sub">g(n) = dust(1) + gravel(3) + sand(8) · h(n) = Manhattan distance</div>' +
                   '</div>' +
                 '</div>' +
-                '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S2.sfxCue) + '</div>' +
+                '<div class="b8-sfx">' + E(S2.sfxCue) + '</div>' +
                 S2.lines.map(lineHTML).join('') +
               '</div>' +
             '</div>' +
@@ -581,7 +581,7 @@
                 '<img src="' + E(S3.art.img) + '" alt="' + E(S3.art.alt) + '">' +
                 '<div class="tg"><b>' + E(S3.art.badgeTop) + '</b><span>' + E(S3.art.badgeSub) + '</span></div>' +
               '</div>' +
-              '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S3.sfxCue) + '</div>' +
+              '<div class="b8-sfx">' + E(S3.sfxCue) + '</div>' +
             '</div>' +
             '<div class="b8-col">' +
               '<div class="b8-scroll" id="b8s3r">' +
@@ -698,7 +698,7 @@
                     '<div class="b8-eq-sub">4 stops → 3 unique loops · 10 stops → 181,440 · 20 stops → 6.08 × 10¹⁶</div>' +
                   '</div>' +
                 '</div>' +
-                '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S4.sfxCue) + '</div>' +
+                '<div class="b8-sfx">' + E(S4.sfxCue) + '</div>' +
                 S4.lines.map(lineHTML).join('') +
               '</div>' +
             '</div>' +
@@ -856,7 +856,7 @@
                   '</div>' +
                   '<div id="b8pktfb" class="b8-pfb">Step 1: Inject Ridge Static with checksum OFF to see the cliff bug. Step 2: Turn Checksum ON and inject static again.</div>' +
                 '</div>' +
-                '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S5.sfxCue) + '</div>' +
+                '<div class="b8-sfx">' + E(S5.sfxCue) + '</div>' +
                 S5.lines.map(lineHTML).join('') +
               '</div>' +
             '</div>' +

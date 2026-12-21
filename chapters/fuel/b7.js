@@ -220,7 +220,7 @@
                 '<img src="' + E(S1.art.img) + '" alt="' + E(S1.art.alt) + '">' +
                 '<div class="tg"><span class="tg-top">' + E(S1.art.badgeTop) + '</span><span class="tg-sub">' + E(S1.art.badgeSub) + '</span></div>' +
               '</div>' +
-              '<div class="b7-sfx">SFX: ' + E(S1.sfxCue) + '</div>' +
+              '<div class="b7-sfx">' + E(S1.sfxCue) + '</div>' +
               '<div class="b7-eq">' +
                 '<div class="eq-f">CO₂ + 4H₂ → CH₄ + 2H₂O</div>' +
                 '<div class="eq-p">Sabatier mass balance: 95% Martian CO₂ air + crater-ice hydrogen make rocket methane and byproduct water.</div>' +
@@ -329,7 +329,7 @@
                   '<div class="eq-s" id="b7subeq"></div>' +
                   '<div class="eq-p">Balance 1 CO₂ to 4 H₂ for zero waste, switch on water recycle, and add an O₂ top-up to close the rocket’s 3.5:1 burn ratio.</div>' +
                 '</div>' +
-                '<div class="b7-sfx">SFX: ' + E(S2.sfxCue) + '</div>' +
+                '<div class="b7-sfx">' + E(S2.sfxCue) + '</div>' +
                 S2.lines.map(lineHTML).join('') +
               '</div>' +
             '</div>' +
@@ -429,7 +429,7 @@
                 '<img src="' + E(S3.art.img) + '" alt="' + E(S3.art.alt) + '">' +
                 '<div class="tg"><span class="tg-top">' + E(S3.art.badgeTop) + '</span><span class="tg-sub">' + E(S3.art.badgeSub) + '</span></div>' +
               '</div>' +
-              '<div class="b7-sfx">SFX: ' + E(S3.sfxCue) + '</div>' +
+              '<div class="b7-sfx">' + E(S3.sfxCue) + '</div>' +
               '<div class="b7-eq">' +
                 '<div class="eq-f">V_cell ≥ 1.23 V</div>' +
                 '<div class="eq-p">Thermodynamic splitting floor for water electrolysis: below 1.23 V, H₂O refuses to split no matter how high you crank the demand slider.</div>' +
@@ -516,7 +516,7 @@
                     ? 'Build 6 drew from Kestrel’s WATER tank share, leaving Kestrel’s separate OXIDIZER tank share 100% untouched—Option C stays fully available!'
                     : 'Kestrel’s lander tanks are split into separate WATER and OXIDIZER shares—Option C is completely untouched and never greyed out.') + '</p>' +
                 '</div>' +
-                '<div class="b7-sfx">SFX: ' + E(S4.sfxCue) + '</div>' +
+                '<div class="b7-sfx">' + E(S4.sfxCue) + '</div>' +
                 '<div id="b7shortage" style="display:none;flex-direction:column;gap:9px">' +
                   lineHTML(S4.shortageAlarm) +
                   '<div class="b7-shortgrid">' +

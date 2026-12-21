@@ -25,7 +25,7 @@ window.GH_B4 = {
       badgeSub: 'OUTSIDE −90 °C · HEATER BAY 40 °C'
     },
     alarm: 'HEATER DUTY CYCLE 100% · THERMAL OVERRUN IN HEATER BAY · CABIN SENSOR READS 6 °C.',
-    sfxCue: 'Frost crackle on the viewport · heater fan roaring at full tilt',
+    sfxCue: '[frost crackle] [heater fan roaring]',
     lines: [
       { who: 'AVI', voice: 'assets/audio/voice/b4_s1_avi1.mp3',
         text: 'Wait—how is the heater bay baking at 40 °C while the thermostat claims the whole room is 6 °C?' },

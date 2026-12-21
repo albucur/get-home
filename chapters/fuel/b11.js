@@ -288,7 +288,7 @@
       if (n === 1) {
         const S = D.stage1;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
-          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div></div>' +
+          '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b11s1r">' + S.lines.map(lineHTML).join('') +
           '</div></div></div>';
         setNext(true, 'Open Toy 11A, the Pascal hydraulic jack.');
@@ -355,7 +355,7 @@
       if (n === 3) {
         const S = D.stage3;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
-          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div>' +
+          '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' +
           (st.liftedOnce ? greenHTML(D.stage2.statusGreen, 'b11jackgreen', D.stage2.statusGreenVoice) : '') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b11s3r">' + S.lines.map(lineHTML).join('') + alarmHTML(S.alarm, 'b11cavalarm', S.alarmVoice) + S.after.map(lineHTML).join('') +
           '</div></div></div>';
@@ -399,7 +399,7 @@
             '<span class="b11-eqs" id="b11psub">P_inlet = ' + m.ull + ' + ' + f1(m.head) + ' − ' + f1(m.fric) + ' − ' + f1(m.suc) + ' = ' + f1(m.pin) + ' kPa</span>' +
             '<span class="b11-eqs">Cavitation starts below the vapor pressure of ' + P_VAP + ' kPa. Speed up → pressure down.</span></div>' +
             '<div class="b11-read"><span>HEAD ρ·g·h <b id="b11head">' + f1(m.head) + ' kPa</b></span><span>FRICTION DROP <b id="b11fric">' + f1(m.fric) + ' kPa</b></span><span>SUCTION DROP <b id="b11suc">' + f1(m.suc) + ' kPa</b></span></div>' +
-            (st.cavSeen ? '<div class="b8-sfx" id="b11cavsfx">SFX CUE (MUTED PLAY): *CRACKLE-PING-PING!* bubbles bursting on the impeller blades</div>' : '') +
+            (st.cavSeen ? '<div class="b8-sfx" id="b11cavsfx">[CRACKLE-PING-PING!]</div>' : '') +
             '<div class="b11-lock ' + (m.cav ? 'bad' : (st.cavSeen ? 'ok' : '')) + '" id="b11cav">' + (m.cav ? '⚠ CAVITATION DETECTED · INLET PRESSURE ' + f1(m.pin) + ' kPa IS BELOW ' + P_VAP + ' kPa' : (st.clearAfterCav ? '✓ CAVITATION ELIMINATED · SUCTION HEAD GREEN · FLOW ' + f1(m.flow) + ' kg/s' : 'No cavitation. Crank the RPM up or lower the inlet pressure to see the bubbles form.')) + '</div>' +
             '<div class="b11-tried" id="b11btried">Controls tried: ' + BT.map(t => '<span class="' + (st.bTried[t[0]] ? 'ok' : '') + '">' + (st.bTried[t[0]] ? '✓ ' : '○ ') + t[1] + '</span>').join(' · ') + '</div>';
         }
@@ -519,7 +519,7 @@
       if (n === 7) {
         const S = D.stage7;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
-          '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div><div class="b11-boardslot" id="b11s7l"></div></div>' +
+          '<div class="b8-sfx">' + E(S.sfxCue) + '</div><div class="b11-boardslot" id="b11s7l"></div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b11s7r">' + alarmHTML(S.alarm, 'b11blackout', S.alarmVoice) +
           lineHTML({ who: 'KAY', cls: 'kay', voice: S.kayVoice, text: S.kay }) + lineHTML({ who: 'AVI', cls: '', voice: S.aviVoice, text: S.avi }) +
           '</div></div></div>';

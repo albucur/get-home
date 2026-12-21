@@ -39,7 +39,7 @@ window.GH_B3 = {
     id: 'storm',
     title: 'Dust Storm & Bus Overload',
     art: { src: 'assets/art/power/b3_dust_storm.jpg', tagTop: 'SOL 5 · DUSK', tagSub: 'REGIONAL DUST STORM' },
-    sceneCue: '[Hab viewport glows burnt orange as red dust howls across the solar wings. Overhead lamps dim, then flicker.]',
+    sceneCue: '',
     alarm: 'SOLAR ARRAY OUTPUT DROPPING: 8.4 kW → 2.1 kW. BUS OVERLOAD IMMINENT.',
     lines: [
       { who: 'AVI', cls: 'a', vid: 'b3_s1_avi1', text: 'Odysseus got angry sea gods. We get angry static electricity and red dust.' },
@@ -117,7 +117,7 @@ window.GH_B3 = {
     art: { src: 'assets/art/power/b3_yo_breaker.jpg', tagTop: 'WORKSHOP BRANCH', tagSub: '15 A BREAKER TRIPPED' },
     b1bCallback: {
       title: 'BUILD 1 RISK CARD DUE · WEAKER STORM SHELTER',
-      cue: '[Gusts slam the unbraced refuge-liner hab wall as the Sol 10 storm peaks.]',
+      cue: '',
       text: 'Because Build 1 used the spare refuge liner (Option B), the dust storm pounds the unbraced hab wall. Brace it now with 2 spare struts to reduce the hit.',
       braceParts: 2,
       digSols: 2,

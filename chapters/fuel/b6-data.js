@@ -24,7 +24,7 @@ window.GH_B6 = {
       badgeTop: 'SOL 40 · MORNING',
       badgeSub: 'CRATER RIM · ICE DRILL STALLED'
     },
-    sfxCue: 'Automated ice-drill whine echoing thirty meters below · sharp electrical pop and stall',
+    sfxCue: '[ice-drill whine] [electrical pop] [drill stall]',
     lines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b6_s1_avi1.mp3',
         text: 'Honestly, I’m kind of surprised we didn’t get hit by a giant dust tornado or have the airlock blow off.' },
@@ -75,7 +75,7 @@ window.GH_B6 = {
       badgeTop: 'YO · QA TEST',
       badgeSub: 'ROVER JUMPER CABLES · REVERSE POLARITY'
     },
-    sfxCue: '*SNAP-SPARK!* Sharp crackle at the winch battery terminal · 20 A glass fuse pops',
+    sfxCue: '[SNAP-SPARK!] [fuse pops]',
     lines: [
       { who: 'YO', cls: 'yo', voice: 'assets/audio/voice/b6_s3_yo1.mp3',
         text: 'Hey {P}, I hooked up the rover jumper cables to power the winch—and the red clip was closer to my left hand, so I put red on minus! *SNAP-SPARK!* Oops, the little glass fuse popped!' },

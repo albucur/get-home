@@ -373,7 +373,7 @@
         function draw() {
           const ready = need.every(id => st.picked.includes(id));
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
-            '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div>' +
+            '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' +
             '<div class="b10-eureka"><span class="b10-eu-top">★ ' + E(S.eurekaTop) + '</span><span class="b10-eu-sub">' + E(S.eurekaSub) + '</span>' +
             '<span class="b10-formula" data-formula>F = ṁ · v_e</span></div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b10s1r">' + S.lines.map(lineHTML).join('') + S.eureka.map(lineHTML).join('') +
@@ -480,7 +480,7 @@
             (st.alarmed ? '<div class="b10-storyhd">STORY · YO’S WRENCH TAP & THE 42 Hz ALARM</div>' : '') +
             lineHTML(S.yo) +
             '<div class="b8-row"><button type="button" class="b8-btn' + (st.yoTap ? '' : ' pri') + '" id="b10tap">' + (st.yoTap ? 'TAP THE STRUT AGAIN' : 'YO TAPS THE STRUT WITH A WRENCH') + '</button></div>' +
-            (st.yoTap ? '<div class="b8-sfx">SFX CUE (MUTED PLAY): *BONG-G-G!* — the strut rings like a bell</div>' : '') +
+            (st.yoTap ? '<div class="b8-sfx">[BONG-G-G!]</div>' : '') +
             (st.alarmed ? '<div class="b8-line alarm b10-line"><div class="b10-who"><span>ALARM</span></div><p class="b8-txt">' + E(S.alarm) + '</p></div>' + S.lines.map(lineHTML).join('') : '') +
             (st.resGreen ? '<div class="b8-green" id="b10resgreen">STATUS GREEN · ' + E(S.statusGreen) + '</div>' : '') +
             '</div></div></div>';
@@ -590,7 +590,7 @@
           if (st.r01c) return '<div class="b10-r01 green" id="b10r01done">RISK CARD · R-01C · FIRE RISK UNTIL LAUNCH · CLOSED (GREEN) · ' + (st.r01c === 'purge' ? 'INERT PURGE &amp; WIRING CHECK RUN · +1 SOL' : 'PURGE &amp; WIRING CHECK SKIPPED · +4 SOLS') + '</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn" id="b10vr01c">VIEW RISK CARD</button></div>';
           return '<div class="b8-line alarm b10-line" id="b10spark"><div class="b10-who"><span>ALARM</span></div><p class="b8-txt">' + E(S.sparkAlarm) + '</p></div>' +
-            '<div class="b8-sfx">SFX CUE (MUTED PLAY): crackle of a static spark · wiring alarm buzzer</div>' +
+            '<div class="b8-sfx">[static spark] [wiring alarm buzzer]</div>' +
             '<div class="b10-r01" id="b10r01open">RISK CARD · R-01C · FIRE RISK UNTIL LAUNCH · OPEN (AMBER). Build 1 Option C comes due here, during ignition telemetry prep.</div>' +
             '<div class="b8-row"><button type="button" class="b8-btn pri" id="b10purge">RUN INERT PURGE &amp; WIRING CHECK (+1 SOL)</button>' +
             '<button type="button" class="b8-btn" id="b10skip">SKIP IT (+4 SOLS)</button></div>';
@@ -606,7 +606,7 @@
             '<div class="b8-row"><button type="button" class="b8-btn' + (r01cSettled() && !st.fireDone ? ' pri' : '') + '" id="b10firebtn"' + (r01cSettled() ? '' : ' disabled') + '>' + (st.fireDone ? 'FIRE AGAIN · REPLAY' : 'READY… 3, 2, 1— FIRE!') + '</button>' +
             '<button type="button" class="b8-btn warn b10-abortbtn" id="b10abortbtn"' + (r01cSettled() ? '' : ' disabled') + '>ABORT</button>' +
             '<button type="button" class="b8-btn" id="b10spikebtn"' + (r01cSettled() ? '' : ' disabled') + '>SIMULATE SENSOR SPIKE → AUTO-ABORT</button></div>' +
-            (st.aborted ? '<div class="b8-sfx" id="b10abortcue">SFX CUE (MUTED PLAY): abort alarm · valves slam shut · nitrogen purge hiss</div>' : '') +
+            (st.aborted ? '<div class="b8-sfx" id="b10abortcue">[abort alarm] [valves slam shut] [nitrogen purge hiss]</div>' : '') +
             '<div class="b10-fsmfb" id="b10firestat">' + (st.aborted && !st.fireDone ? 'ABORT from ' + E(st.abortFrom || 'the sequence') + ' → SAFE. The engine is safe and unpowered. Press FIRE to run the sequence again.' : (st.fireDone ? 'Clean shutdown. Thrust 100% nominal.' : (r01cSettled() ? 'Press FIRE to run the wired ignition sequence. ABORT or a sensor spike drops any active state straight to ABORT, then SAFE.' : 'Settle the Build 1 C fire risk before lighting the engine.'))) + '</div></div>' +
             (st.fireDone ? S.after.map(lineHTML).join('') +
               '<div class="b8-row"><button type="button" class="b8-btn' + (st.momSeen ? '' : ' pri') + '" id="b10mom">' + (st.momSeen ? '▶ REPLAY MOM’S MESSAGE' : '✉ WHITE MESSAGE LAMP BLINKS · PLAY MESSAGE') + '</button></div>' +

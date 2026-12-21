@@ -11,7 +11,7 @@ window.GH_B9 = {
     art: { img: 'assets/art/ascent/b9_cryo_yard.jpg',
       alt: 'Cryogenic tank yard at night on Mars: twin frosted storage vessels, one liquid methane and one liquid oxygen, venting white frost plumes under floodlights, with the hab and a small US flag behind.',
       badgeTop: 'CRYOGENIC TANK YARD · SOL 110', badgeSub: 'OUTSIDE −65 °C · LOX TANK −183 °C' },
-    sfxCue: 'Frost plumes hissing off twin storage vessels · night wind across the tank yard',
+    sfxCue: '[frost plume hiss] [night wind]',
     lines: [
       { who: 'SCENE', cls: 'scene', text: 'Cryogenic tank yard. Frost plumes hiss off twin storage vessels. Outside thermometer: −65 °C; inside the LOX tank: −183 °C.' },
       { who: 'AVI', cls: '', voice: 'b9_s1_avi1.mp3', text: 'Okay, fuel factory is humming! Now we have to store tonnes of liquid oxygen at minus one-eighty-three Celsius. Can’t we just use the leftover carbon-steel drums?' },
@@ -24,7 +24,7 @@ window.GH_B9 = {
   },
 
   stage2: {
-    sfxCue: 'Tensile tester motor whine · specimen snap (brittle) or long stretch creak (tough)',
+    sfxCue: '[tester motor whine] [specimen snap] [stretch creak]',
     toyPlay: 'Avi opens Tank Lab (upgraded Build 1 Pressure Toy + Cryo Stress–Strain Tester). He chills Carbon Steel and 304L Stainless down to −183 °C and pulls both.',
     lines: [
       { who: 'AVI', cls: '', voice: 'b9_s2_avi1.mp3', text: 'Look at the stress–strain curve! At room temp, carbon steel stretches smoothly before breaking—ductile. At −183 °C, its stretch disappears and it snaps brittle! Meanwhile 304L stainless stays tough all the way down!' },
@@ -39,7 +39,7 @@ window.GH_B9 = {
   },
 
   stage3: {
-    sfxCue: 'Boil-off hiss rising as sunlight warms the closed LOX tank · relief-valve warning tone',
+    sfxCue: '[boil-off hiss] [relief-valve warning tone]',
     lines: [
       { who: 'AVI', cls: '', voice: 'b9_s3_avi1.mp3', text: 'The liquid absorbs latent heat and boils into gas—whoa, look at the pressure gauge shooting straight toward the red relief valve! Why so fast?!' },
       { who: 'KAY', cls: 'kay', voice: 'b9_s3_kay1.mp3', text: 'Ideal Gas Law:' },
@@ -53,7 +53,7 @@ window.GH_B9 = {
   },
 
   stage4: {
-    sfxCue: 'LOX pressure-drop alarm · frost jet hissing from Valve 3 · seal ratchet clicks',
+    sfxCue: '[pressure-drop alarm] [frost jet hiss] [ratchet clicks]',
     alarm: 'LOX TANK PRESSURE DROP DETECTED ON SENSOR A! POSSIBLE LEAK!',
     dad: { who: 'DAD MEMORY', cls: 'dad', voice: 'b9_s4_dad1.mp3', text: 'Dad scanning the cockpit panel: “If it doesn’t look right, it isn’t right, {P}. A strange reading deserves a check, not a shrug.”' },
     aviCheck: { who: 'AVI', cls: '', voice: 'b9_s4_avi1.mp3', text: 'Hold on—don’t dump the tank on one alarm! Let’s check Sensor B and the frost-plume camera! …Yep, Sensor B agrees—pressure really is falling, and there’s a frost jet on Valve 3! Tightening the cryo seal now… holding steady green!' },
@@ -77,7 +77,7 @@ window.GH_B9 = {
 
   digging: {
     art: 'assets/art/hab/b1_bootprint.jpg',
-    sfxCue: 'CLANG! Metal shovel striking a buried survey crate lid twenty paces from the airlock',
+    sfxCue: '[CLANG!]',
     lines: [
       { who: 'KAY', cls: 'kay', voice: 'b5_dig_kay1.mp3', text: 'Rack’s empty, Chief. Either we dig up a nearby survey crate and pay the sols, or we wait for the rover and Hermes.' },
       { who: 'SCENE', cls: 'scene', text: 'Outside the hab, at the nearby storage patch marked on the old landing survey—twenty paces from the airlock, not the Hermes drop 18 km away. Avi plants a shovel in the red dust. CLANG!' },

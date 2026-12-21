@@ -12,7 +12,7 @@ window.GH_B11 = {
   stage1: {
     badgeTop: 'PROPELLANT FEED BENCH · SOL 168',
     badgeSub: 'DUSK · TURBOPUMP TEST LOOP',
-    sfxCue: 'Chilled test fluid gurgling through the transparent loop · turbopump whirring up',
+    sfxCue: '[fluid gurgling] [turbopump whirring up]',
     lines: [
       { who: 'SCENE', cls: 'scene', voice: 'b11_s1_scene.mp3', text: 'Propellant feed bench. Transparent test loop circulates chilled test fluid through a spinning turbopump impeller. Pressure gauges line the suction and discharge pipes.' },
       { who: 'YO', cls: 'yo', voice: 'b11_s1_yo1.mp3', text: 'Hey KAY—why do all our problems show up one neat build at a time?' },
@@ -34,7 +34,7 @@ window.GH_B11 = {
   stage3: {
     badgeTop: 'PROPELLANT FEED BENCH · SOL 168',
     badgeSub: 'TURBOPUMP · SUCTION & DISCHARGE GAUGES',
-    sfxCue: '*CRACKLE-PING-PING!* bubbles bursting on the spinning impeller blades · cavitation alarm beeping',
+    sfxCue: '[CRACKLE-PING-PING!] [cavitation alarm]',
     lines: [
       { who: 'AVI', cls: '', voice: 'b11_s3_avi1.mp3', text: 'Now for the turbopump—just spin it faster! Let me crank RPM up to 100%...' },
       { who: 'YO', cls: 'yo', voice: 'b11_s3_yo1.mp3', text: 'Ooh! Crank it to 110%!! Look at all those cool sparkling bubbles forming on the spinning blades!! *CRACKLE-PING-PING!*' }
@@ -96,7 +96,7 @@ window.GH_B11 = {
   stage7: {
     badgeTop: 'PROPELLANT FEED BENCH · SOL 170',
     badgeSub: 'SOLAR CONJUNCTION · EARTH COMMS OFFLINE',
-    sfxCue: 'Radio static hiss fading to silence · conjunction alarm tone',
+    sfxCue: '[radio static fading] [conjunction alarm tone]',
     alarmVoice: 'b11_s7_alarm.mp3', kayVoice: 'b11_s7_kay1.mp3', aviVoice: 'b11_s7_avi1.mp3',
     alarm: 'SOLAR CONJUNCTION ENTERED (SOL 170) · SUN-MARS-EARTH ALIGNMENT COMPLETE · EARTH COMMUNICATIONS OFFLINE FOR 14 SOLS!',
     /* KAY’s list follows the Risk Card ledger per Gerry (Dec 20, 6:17 PM ET): “throat thermal margin” replaces the script’s “boil-off drift”. */

@@ -14,7 +14,7 @@ window.GH_B8 = {
       badgeSub: 'ADA-01 CORE · 4 HERMES-DROP CRATES'
     },
     adaAvatar: 'assets/art/ada/ada_neutral.jpg',
-    sfxCue: 'Rover docking bay servo hum · Ada’s indigo core chime · console grid boot pulse',
+    sfxCue: '[servo hum] [Ada’s core chime]',
     lines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b8_s1_avi1.mp3',
         text: 'Okay, Ada—we need four parts sitting in four different crates 18 km out, and the ridge blocks live joystick driving. We have to code your autonomous brain to run the loop itself.' },
@@ -45,7 +45,7 @@ window.GH_B8 = {
   },
 
   stage2: {
-    sfxCue: 'Frontier step ticks · LIFO canyon backtrack beep · A* target lock chime',
+    sfxCue: '[step ticks] [backtrack beep] [target lock chime]',
     /* 16 cols x 12 rows: .=dust(1), g=gravel(3), s=sand(8), #=boulder(wall), S=start, G=goal */
     grid: [
       '................',
@@ -80,7 +80,7 @@ window.GH_B8 = {
       badgeTop: 'YO’S QA STRESS TEST',
       badgeSub: 'DRY-ERASE SHORTCUT · BAD HEURISTIC'
     },
-    sfxCue: 'Dry-erase squeak on glass · boulder collision thud · sand-trap traction alarm',
+    sfxCue: '[marker squeak] [collision thud] [traction alarm]',
     lines: [
       { who: 'YO', cls: 'yo', voice: 'assets/audio/voice/b8_s3_yo1.mp3',
         text: 'Wait—I drew a shortcut on your tablet by erasing this boulder with a dry-erase marker! Why won’t A* drive straight through the rock?!' },
@@ -90,7 +90,7 @@ window.GH_B8 = {
   },
 
   stage4: {
-    sfxCue: 'Route plot clicks · crossing-loop battery warning · 2-opt green lock chime',
+    sfxCue: '[plot clicks] [battery warning] [lock chime]',
     /* Map coords (in 520x250 SVG space): Hab + 4 Hermes-drop crates A, B, C, D.
        Order A -> C -> B -> D crosses in a clear X; swapping B & C gives A -> B -> C -> D with 0 crossings. */
     hab: { id: 'HAB', label: 'HAB BAY', x: 70, y: 128 },
@@ -120,7 +120,7 @@ window.GH_B8 = {
   },
 
   stage5: {
-    sfxCue: 'Ridge radio static crackle · waypoint cliff alarm · checksum verified green chime',
+    sfxCue: '[radio static crackle] [cliff alarm] [green chime]',
     lines: [
       { who: 'HAB ALARM', cls: 'alarm', voice: 'assets/audio/voice/b8_s5_hab1.mp3',
         text: 'RIDGE RADIO STATIC BURST · PACKET CORRUPTED: WAYPOINT X = 48 RECEIVED AS X = 98 (CRATER CLIFF!).' },

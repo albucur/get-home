@@ -23,7 +23,7 @@ window.GH_B7 = {
       badgeTop: 'SOL 65 · MIDDAY',
       badgeSub: 'PROPELLANT SHED · O₂ DEFICIT'
     },
-    sfxCue: 'Sabatier reactor low hum · melted crater water trickling into the electrolyzer · red O₂ DEFICIT bar pulsing beside the methane tank',
+    sfxCue: '[reactor hum] [water trickling]',
     lines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b7_s1_avi1.mp3',
         text: 'Okay, we’ve got crater ice, Mars air is ninety-five percent CO₂, and rockets burn methane plus liquid oxygen. Let’s cook rocket fuel!' },
@@ -45,7 +45,7 @@ window.GH_B7 = {
   },
 
   stage2: {
-    sfxCue: 'CO₂ intake compressor hum · exhaust vent hiss when excess reagent blows off · water-recycle pump bubbling',
+    sfxCue: '[compressor hum] [vent hiss] [pump bubbling]',
     lines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b7_s2_avi1.mp3',
         text: 'Whoa—look at the vent stack! All my extra CO₂ is just blowing straight out the exhaust unused because I ran out of hydrogen! Hydrogen is the limiting reagent!' },
@@ -67,7 +67,7 @@ window.GH_B7 = {
       badgeTop: 'YO’S QA STRESS TEST',
       badgeSub: 'ELECTROLYZER · 1.23 V FLOOR'
     },
-    sfxCue: 'Power rail voltage sag whine · sharp brownout klaxon · electrolysis gas bubbles stalling out',
+    sfxCue: '[voltage sag whine] [brownout klaxon]',
     lines: [
       { who: 'YO', cls: 'yo', voice: 'assets/audio/voice/b7_s3_yo1.mp3',
         text: 'Hey {P}, what happens if I crank the water-electrolysis slider to MAX and leave the power slider on tiny?' },
@@ -79,7 +79,7 @@ window.GH_B7 = {
   },
 
   stage4: {
-    sfxCue: 'O₂ selector relay click · reactor parts-audit klaxon pulsing four missing spares',
+    sfxCue: '[relay click] [parts-audit klaxon]',
     introLines: [
       { who: 'AVI', cls: '', voice: 'assets/audio/voice/b7_s4_avi1.mp3',
         text: 'Extra electrolysis is gentle on hardware but eats two extra sols and power; MOXIE pulls oxygen straight out of Mars air at 800 °C but chews up ceramic cells unless Hermes brings spares.' },

@@ -11,7 +11,7 @@ window.GH_B10 = {
 
   stage1: {
     badgeTop: 'STATIC-FIRE TEST STAND · SOL 140', badgeSub: '200 M FROM THE HAB · AFTERNOON',
-    sfxCue: 'Afternoon wind across the test stand · fuel lines ticking as the tanks chill',
+    sfxCue: '[wind] [fuel lines ticking]',
     lines: [
       { who: 'SCENE', cls: 'scene', text: 'Outdoor static-fire test stand, 200 meters from the hab. The methane/LOX bell nozzle gleams against red rock. Avi and KAY monitor from the hab console while Yo peers over the desk.' },
       { who: 'AVI', cls: '', voice: 'b10_s1_avi1.mp3', text: 'Fuel tanks are chilled, test stand is bolted down—time to light a real rocket engine! Wait: why does a rocket nozzle pinch narrow in the middle and flare wide at the bottom instead of just being a straight pipe?' }
