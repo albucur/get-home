@@ -1,0 +1,395 @@
+/* GET HOME · THE CODE: additions on top of assets/js/core/sourcecode-data.js (the law cards carried over from the vault).
+   1) Every card gets at least one math pop-up (tools:[...]); the engine also attaches sin/cos/tan/ln/vector/rocket automatically from the equation.
+   2) DRAWING CARDS (kind:'draw'): a law plus a live diagram. Field draw = the drawing screen id (#/draw/<id>), see data/drawings.js. */
+(function(){
+ const by=id=>PW_SC.find(c=>c.id===id);
+ const add=(id,t)=>{const c=by(id);if(c)c.tools=(c.tools||[]).concat(t)};
+ add('hoop',['hoop']);add('kt',['kt']);add('dalton',['dalton']);add('lioh',['bal_lioh']);add('photo',['bal_photo']);add('sabatier',['bal_sab','o2margin']);
+ PW_SC_TOPICS.push('Circuits','Logic');
+ PW_SC_BUILDS[9]='BUILD 9 · STRUCTURES';
+ PW_SC_ORDER.splice(PW_SC_ORDER.indexOf(11),0,9);
+ PW_SC_KAY['9.1']='A floor is a beam with opinions. Load it in the middle and it tells you exactly where it will bend.';
+ const ins=(afterId,card)=>{const i=PW_SC.findIndex(c=>c.id===afterId);PW_SC.splice(i+1,0,card)};
+ ins('kt',{id:'d_hydraulic',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Structures',kind:'draw',draw:'hydraulic',title:'Pascal: push a little, lift a lot',
+  plain:'Squeeze a trapped liquid and the pressure rises the same amount everywhere in it. A small piston can make the pressure; a big piston turns that same pressure into a big force.',
+  eq:'\\S{p}{p}=\\dfrac{\\S{F1}{F_1}}{\\S{A1}{A_1}}\\qquad \\S{F2}{F_2}=\\S{p}{p}\\,\\S{A2}{A_2}',eqFull:null,
+  sym:[['p','p','pressure in the line, the same at both ends','pascal (Pa)'],['F1','F_1','force on the small piston','newton (N)'],['A1','A_1','area of the small piston','square metre (m\u00b2)'],['F2','F_2','force on the big piston','newton (N)'],['A2','A_2','area of the big piston','square metre (m\u00b2)']],
+  ex:'A 2 cm\u00b2 pump piston pushed with 200 N makes 1 MPa in the line. On a 50 cm\u00b2 jack piston that is 5,000 N, enough to lift half a tonne on Earth. The catch: the small piston has to travel 25 times as far.',
+  who:'Blaise Pascal (the principle); Joseph Bramah (the hydraulic press, patented 1795)',when:'1650s; 1795',
+  limits:'Ignores friction and the weight of the liquid itself. A tall column adds its own pressure at the bottom. Any air bubble in the line squashes, so the lift goes soft.',bonus:''});
+ ins('d_hydraulic',{id:'d_circuit',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Circuits',kind:'draw',draw:'circuit',title:'Ohm: the resistor decides the current',
+  plain:'Current only flows round a closed loop. The voltage pushes, the resistor holds back, and the current is the push divided by the hold-back. An LED takes a fixed bite of the voltage first.',
+  eq:'\\S{I}{I}=\\dfrac{\\S{V}{V}_{\\text{bat}}-\\S{V}{V}_{\\text{LED}}}{\\S{R}{R}}',eqFull:null,
+  sym:[['I','I','current round the loop','ampere (A)'],['V','V','voltage: the push from the battery, minus the bite the LED takes','volt (V)'],['R','R','resistance','ohm (\u03a9)']],
+  ex:'9 V battery, LED takes about 2 V, 470 \u03a9 resistor: $I = 7 / 470 \\approx 0.015$ A, about 15 mA. A small LED is happy near 20 mA, so it lives.',
+  who:'Georg Ohm',when:'1827',
+  limits:'True for resistors, not for the LED itself, which is why we treat its 2 V as a fixed bite. Real batteries sag a little as current rises.',bonus:''});
+ ins('d_circuit',{id:'d_gate',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Logic',kind:'draw',draw:'gate',title:'AND: the airlock interlock',
+  plain:'An AND gate says yes only when every input says yes. The outer airlock door may open only if the inner door is shut AND the pressures match. Flip one output and you get NAND, the gate every chip can be built from.',
+  eq:'\\S{Y}{Y}=\\S{A}{A}\\cdot \\S{B}{B}\\qquad \\text{NAND: }\\S{Y}{Y}=\\overline{\\S{A}{A}\\cdot \\S{B}{B}}',eqFull:null,
+  sym:[['A','A','input A: inner door shut (1) or open (0)','1 or 0'],['B','B','input B: pressures equal (1) or not (0)','1 or 0'],['Y','Y','output: outer door allowed to open','1 or 0']],
+  ex:'Inner door shut (1), pressure still high (0): $1 \\cdot 0 = 0$, the outer door stays locked. Both 1: it may open. Four input pairs, one yes.',
+  who:'George Boole (the algebra); Henry Sheffer showed NAND alone is enough',when:'1854; 1913',
+  limits:'A gate trusts its inputs. A stuck sensor that always reads "shut" defeats the interlock, which is why the stress test checks a stuck input too.',bonus:''});
+ PW_SC.push({id:'d_beam',ch:9,sub:1,b:'BUILD 9 · STRUCTURES',topic:'Structures',kind:'draw',draw:'beam',title:'A beam under a spread load',
+  plain:'A beam resting on two supports carries a load spread along it. Each support takes half. The beam bends most in the middle, where the bending moment peaks.',
+  eq:'\\S{R}{R}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}}{2}\\qquad \\S{M}{M}_{\\max}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}^{2}}{8}',eqFull:null,
+  sym:[['R','R','force each support pushes up with','newton (N)'],['w','w','load per metre of beam','newton per metre (N/m)'],['L','L','span between the supports','metre (m)'],['M','M','bending moment: how hard the load tries to bend the beam','newton metre (N\u00b7m)']],
+  ex:'A 10 m floor beam with 4 kN per metre: each support takes 20 kN, and the middle sees $4 \\times 100 / 8 = 50$ kN\u00b7m of bending.',
+  who:'Galileo (first beam strength study); Euler and Bernoulli (the beam theory used today)',when:'1638; about 1750',
+  limits:'Assumes a straight beam that bends only a little and stays elastic. Point loads, overhangs or fixed ends change the numbers.',bonus:''});
+  /* v12.0 · BUILD 7: FUEL FACTORY — Code Law #14 Sabatier Mass Balance + Limiting Reagent & O2 Margin holo */
+  PW_SC_BUILDS[7] = 'BUILD 7 · FUEL FACTORY';
+})();
+/* Build 2 drawing card: hysteresis (the IF/ELSE rule with two thresholds), decrypted with build 2's laws */
+(function(){const i=PW_SC.findIndex(c=>c.id==='photo');PW_SC.splice(i+1,0,{id:'d_hyst',ch:2,sub:1,b:'BUILD 2 · AIR',topic:'Logic',kind:'draw',draw:'hyst',title:'Hysteresis: two numbers stop the chatter',
+ plain:'A rule that switches at one number flips back and forth when a wobbly reading sits near it. Give it two numbers, one to switch on and a lower one to switch off, and let it remember what it was doing in between.',
+ eq:'\\text{ON if } \\S{c}{c}>\\S{con}{c_{\\text{on}}},\\quad \\text{OFF if } \\S{c}{c}<\\S{coff}{c_{\\text{off}}}',eqFull:null,
+ sym:[['c','c','the CO\u2082 reading','parts per million (ppm)'],['con','c_{\\text{on}}','the number that switches the fan on','ppm'],['coff','c_{\\text{off}}','the lower number that switches it off','ppm']],
+ ex:'The sensor wobbles about 300 ppm top to bottom. ON at 4,600 and OFF at 4,000 leaves a 600 ppm gap: the fan switches a handful of times in 20 minutes instead of hundreds.',
+ who:'The on-off controller with a dead band, as in a home thermostat',when:'everyday control',
+ limits:'The gap must be wider than the sensor noise, but every extra ppm of gap lets the CO\u2082 swing further. A sensor stuck at one value fools any rule; that needs a second sensor.',bonus:''})})();
+
+/* Build 3 laws: Code Law #5 (Ohm's Law & Wire Heat I²R) and Code Law #6 (Finite State Machine) */
+(function(){
+  const idx = PW_SC.findIndex(c => c.id === 'sunangle');
+  const pos = idx >= 0 ? idx : PW_SC.length;
+  PW_SC.splice(pos, 0,
+    {
+      id: 'ohm_loss', ch: 3, sub: 1, b: 'BUILD 3 · POWER', topic: 'Power', kind: 'law',
+      title: 'Ohm’s Law & Wire Heat (I²R)', tools: ['ohm'],
+      plain: 'Current times resistance gives voltage drop, and wire heat grows with the square of current. Raising voltage lets you deliver the same watts at lower current — slashing cable heat loss.',
+      eq: 'V = \\S{I}{I}\\cdot\\S{R}{R},\\qquad P_{\\text{loss}} = \\S{I}{I}^2\\cdot\\S{R}{R}',
+      eqFull: null,
+      sym: [['V','V','voltage push across the bus','volt (V)'],['I','I','current flowing in the cable','amp (A)'],['R','R','cable resistance','ohm (Ω)'],['P','P_{\\text{loss}}','power wasted as wire heat','watt (W)']],
+      ex: 'Push 1,200 W down a 0.66 Ω cable: at 24 V you need 50 A (1,650 W burned as heat!). At 144 V you need only 8.3 A — just 46 W lost.',
+      who: 'Georg Ohm (1827); James Prescott Joule (1841)', when: '1827; 1841',
+      limits: 'Applies to ohmic conductors at steady DC; real cables also warm up and slightly increase resistance as they heat.', bonus: ''
+    },
+    {
+      id: 'fsm_power', ch: 3, sub: 1, b: 'BUILD 3 · POWER', topic: 'Logic', kind: 'law',
+      title: 'Finite State Machine (Storm Power Control)', tools: ['fsm'],
+      plain: 'A state machine defines a small set of explicit modes (DAY, NIGHT, STORM), which loads are allowed in each mode, and clean trigger rules that switch between them — so critical life support can never land in a half-broken state.',
+      eq: '\\text{State} + \\text{Trigger} \\longrightarrow \\text{Next State} + \\text{Active Load Mask}',
+      eqFull: null,
+      sym: [['S','\\text{State}','current operating mode (DAY, NIGHT, STORM)','mode'],['T','\\text{Trigger}','sensor rule (e.g., Dust > 70%)','boolean'],['M','\\text{Load Mask}','exact relays kept ON in that mode','bitmask']],
+      ex: 'When dust exceeds 70%, the controller jumps cleanly from DAY to STORM, shedding the workshop welder and grow lights while keeping the med pods and CO₂ scrubber locked ON.',
+      who: 'Edward F. Moore & George H. Mealy (1955–1956); real flight-software discipline', when: '1955',
+      limits: 'Triggers need hysteresis or confirmation timers so noisy sensors cannot thrash back and forth between states.', bonus: ''
+    }
+  );
+})();
+
+/* Build 4 law: Code Law #7 (Three Heat Paths & Sensor Placement / Redundancy) */
+(function(){
+  const idx = PW_SC.findIndex(c => c.id === 'fsm_power');
+  const pos = idx >= 0 ? idx + 1 : PW_SC.length;
+  PW_SC.splice(pos, 0, {
+    id: 'heat_paths', ch: 4, sub: 1, b: 'BUILD 4 · THERMAL', topic: 'Thermal', kind: 'law',
+    title: 'Three Heat Paths & Sensor Redundancy', tools: ['heat3'],
+    plain: 'Heat escapes a habitat by three independent paths: conduction through solid ribs, convection in moving air, and infrared radiation to the cold sky. Insulation never creates heat—it slows the leak and buys time. A healthy thermometer bolted to a cold rib still lies, so pair honest placement with a second independent probe.',
+    eq: 'Q_{\text{cond}} \propto \dfrac{\Delta \S{T}{T}}{\S{d}{d}},\qquad Q_{\text{rad}} \propto \S{e}{\varepsilon}\cdot \S{A}{A}\cdot \S{T}{T}^4',
+    eqFull: null,
+    sym: [
+      ['T','T','temperature (Kelvin for radiation T⁴)','K or °C'],
+      ['d','d','insulation thickness slowing conduction','cm or m'],
+      ['e','\varepsilon','surface emissivity (0.08 shiny Mylar to 0.92 matte black)','0 to 1'],
+      ['A','A','exposed radiating area (set by exterior flap)','m²']
+    ],
+    ex: 'At −90 °C outside (ΔT = 111 K), 14 cm of insulation + shiny Mylar (ε = 0.08) + closed radiator flap slashes total night heat loss from ~1,800 W down to ~540 W (~38% heater duty).',
+    who: 'Joseph Fourier (conduction, 1822); Josef Stefan & Ludwig Boltzmann (radiation, 1879)', when: '1822; 1879',
+    limits: 'Radiation scales with absolute temperature in Kelvin (T⁴). Dual-probe sanity checks catch single-sensor faults only when the two probes are independent and not sharing the same cold bridge.', bonus: ''
+  });
+
+  /* BUILD 5 · PHONE HOME (Code Law #8 Inverse-Square Signal Drop & Code Law #9 Loop with Condition) */
+  PW_SC_BUILDS[5] = 'BUILD 5 · PHONE HOME';
+  if (PW_SC_ORDER.indexOf(5) < 0) {
+    const i4 = PW_SC_ORDER.indexOf(4);
+    PW_SC_ORDER.splice(i4 >= 0 ? i4 + 1 : PW_SC_ORDER.length, 0, 5);
+  }
+  PW_SC_KAY['5.1'] = 'Space does not muffle radio waves—it just spreads them over a bigger sphere. Aim narrow and let a loop do the sweeping.';
+  PW_SC.push({
+    id: 'b5_invsq', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Comms', tools: ['invsq'],
+    title: 'Inverse-Square Signal Drop & Light Delay',
+    plain: 'Radio energy spreads out over the surface of a growing sphere, so signal strength drops with the square of distance (1 / d²). Narrowing the dish beam focuses gain G to beat the distance loss, while light speed c sets an unavoidable round-trip delay.',
+    eq: 'S \\propto \\dfrac{\\S{G}{G}}{\\S{d}{d}^2}\\qquad t_{\\text{RT}} = \\dfrac{2\\,\\S{d}{d}}{\\S{c}{c}}', eqFull: null,
+    sym: [
+      ['S', 'S', 'received signal strength at the dish', 'relative power / dBm'],
+      ['G', 'G', 'antenna dish gain (higher for a narrower beam)', 'ratio / dB'],
+      ['d', 'd', 'Earth–Mars distance along their orbits', 'AU or km'],
+      ['c', 'c', 'speed of light in vacuum (300,000 km/s)', 'km/s']
+    ],
+    ex: 'Move Earth 3× farther away and the signal falls by 3² = 9× (−9.5 dB). At 1.45 AU (217 million km), one-way light delay is 12 min 05 s — 24 min 10 s round-trip.',
+    who: 'Johannes Kepler (elliptical orbits, 1609); James Clerk Maxwell & Heinrich Hertz (radio waves, 1865–1888)', when: '1609; 1888',
+    limits: 'Assumes line-of-sight through vacuum. When the Sun passes directly between Earth and Mars (solar conjunction), plasma noise blocks the link regardless of dish gain.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'b5_loop', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Logic', tools: ['scanloop'],
+    title: 'Loop with Condition (Sky-Scan Search)',
+    plain: 'A WHILE condition wrapped around nested FOR loops automates a systematic search across azimuth and elevation, recording the strongest peak and stopping as soon as carrier lock exceeds threshold. Step size must be no wider than the dish beam, or the scan can skip right over Earth.',
+    eq: '\\text{WHILE } \\S{S}{S} < \\S{T}{T_{\\text{lock}}}:\\; \\text{step}(\\S{dt}{\\Delta\\theta})', eqFull: null,
+    sym: [
+      ['S', 'S', 'measured carrier signal strength at current pointing', 'dBm'],
+      ['T', 'T_{\\text{lock}}', 'minimum signal threshold required for carrier lock', 'dBm'],
+      ['dt', '\\Delta\\theta', 'angular step size of each dish move (1°, 2°, or 5°)', 'degrees (°)']
+    ],
+    ex: 'With a 2° narrow beam, a 5° scan step jumps straight over Earth at (48°, 22°). A 2° step hits the peak cleanly while using far less battery than a 1° micro-sweep.',
+    who: 'Structured control flow & Deep Space Network conical-scan tracking', when: '1960s',
+    limits: 'Always include a loop bound or timeout so a dead transmitter or blocked sky never drains the battery spinning forever.', bonus: ''
+  });
+})();
+
+/* v10.8 · HERMES RESUPPLY MANIFEST: Code Law #10 (Knapsack Packing & Expected Value) */
+(function(){
+  PW_SC_BUILDS['H'] = 'HERMES MANIFEST';
+  if (PW_SC_ORDER.indexOf('H') < 0) {
+    const i5 = PW_SC_ORDER.indexOf(5);
+    PW_SC_ORDER.splice(i5 >= 0 ? i5 + 1 : PW_SC_ORDER.length, 0, 'H');
+  }
+  PW_SC_KAY['H.1'] = 'Greedy grabs the biggest prize first. The smart packer checks the whole combination, then weighs odds against payoff.';
+  PW_SC.push({
+    id: 'hm_knapsack', ch: 'H', sub: 1, b: 'HERMES MANIFEST', topic: 'Logic', kind: 'law', tools: ['knapsack'],
+    title: 'Knapsack Packing & Expected Value',
+    plain: 'A knapsack problem packs the most value into a limited capacity, here the Hermes bay of 500 kg. A greedy rule takes the highest-value crate first and can strand space that a better combination would have filled, so check the whole combination. Expected value weighs each option by its odds: probability times payoff, not the best case alone.',
+    eq: 'V = \\sum \\S{v}{v_i}\\;\\text{with}\\;\\sum \\S{m}{m_i} \\le \\S{C}{C}\\qquad EV = \\S{p}{p}\\times \\S{V}{V}', eqFull: null,
+    sym: [
+      ['v', 'v_i', 'mission value of crate i', 'points'],
+      ['m', 'm_i', 'mass of crate i', 'kg'],
+      ['C', 'C', 'cargo bay capacity (Hermes: 500 kg)', 'kg'],
+      ['p', 'p', 'probability the option succeeds (arrival chance)', '0 to 1']
+    ],
+    ex: 'Greedy grabs the 210 kg giant spare pump first and packs 435 kg, stranding 65 kg. Swapping the pump for three medium crates (scrubber spares, cryo seals, high-gain feed horn) reaches 495 kg. Shelf-Stock Reliable: 0.92 × 100 = 92 beats Custom Fast: 0.75 × 100 = 75.',
+    who: 'Knapsack optimization; expected value (Blaise Pascal & Pierre de Fermat, 1654)', when: '1654',
+    limits: 'Greedy is fast but not always best. Checking every combination grows quickly with the number of crates, so real planners use smarter search.', bonus: ''
+  });
+})();
+
+/* v11.0 · BUILD 6: FIND WATER — Code Laws #11, #12, #13 (A-Frame Trig, Winch Gears & Work, 2:1 Electrolysis) */
+(function(){
+  PW_SC_BUILDS[6] = 'BUILD 6 · FIND WATER';
+  if (PW_SC_ORDER.indexOf(6) < 0) {
+    const iH = PW_SC_ORDER.indexOf('H');
+    PW_SC_ORDER.splice(iH >= 0 ? iH + 1 : PW_SC_ORDER.length, 0, 6);
+  }
+  PW_SC_KAY['6.1'] = 'Geometry saves steel, gears trade speed for force at the same work, and chemistry counts molecules two to one.';
+  PW_SC.push({
+    id: 'c11_trig', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['aframe'],
+    title: 'Cable Tension vs. Angle (A-Frame Trig)',
+    plain: 'Only the vertical slice of cable pull—sin(θ)—lifts the weight. Make the hoist cable shallow and sin(θ) shrinks toward zero, so cable tension explodes far past the weight of the load. Raising the A-frame legs past 55° drops tension cleanly into the safe zone.',
+    eq: '\S{T}{T} = \dfrac{\S{W}{W}}{2\,\sin(\S{th}{\theta})}', eqFull: null,
+    sym: [
+      ['T', 'T', 'tension pulling along each hoist cable leg', 'N'],
+      ['W', 'W', 'weight of the ice block or stalled drill rig', 'N'],
+      ['th', '\theta', 'cable angle above the horizontal crater rim', 'degrees (°)']
+    ],
+    ex: 'For a 1,200 N ice block: at θ = 12°, sin(12°) = 0.208 and T = 2,886 N (snap!). Raise the A-frame to θ = 65°: sin(65°) = 0.906 and T drops to 662 N.',
+    who: 'Vector statics & trigonometry (Simon Stevin, 1586)', when: '1586',
+    limits: 'Assumes symmetric two-leg cable geometry and negligible cable sag or friction at the pulley.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c12_gear', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['winch'],
+    title: 'Gear Ratio, Torque & Conservation of Work',
+    plain: 'Meshing winch gears multiply output torque by the gear ratio while slowing the drum by the exact same ratio. Work (Force times Distance) stays identical—gears never create free energy, they trade speed for force.',
+    eq: '\S{To}{\tau_{\text{out}}} = \S{Ti}{\tau_{\text{in}}}\times \S{r}{R}\qquad \S{Wk}{W} = \S{F}{F}\times \S{d}{d}', eqFull: null,
+    sym: [
+      ['To', '\tau_{\text{out}}', 'output torque turning the winch drum', 'N·m'],
+      ['Ti', '\tau_{\text{in}}', 'input torque from the rover motor', 'N·m'],
+      ['r', 'R', 'gear ratio (1:1, 3:1, 6:1, or 12:1)', 'ratio'],
+      ['Wk', 'W', 'total mechanical work to lift the load 30 m', 'J'],
+      ['F', 'F', 'lifting force equal to the load weight', 'N'],
+      ['d', 'd', 'vertical lift distance up the crater wall', 'm']
+    ],
+    ex: 'With a 100 N·m motor and 6:1 winch gears, drum torque climbs to 600 N·m while drum speed drops 6×. Lifting 1,200 N up 30 m still takes exactly 36,000 J.',
+    who: 'Archimedes (mechanical advantage) & James Prescott Joule (work conservation)', when: 'c. 250 BCE; 1843',
+    limits: 'Real gearboxes lose a few percent to tooth friction, so slightly more electrical energy enters than mechanical work leaves.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c13_elec', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Chemistry', kind: 'law', tools: ['electrolysis'],
+    title: 'One-Way Diodes & 2:1 Water Electrolysis',
+    plain: 'A one-way diode blocks backwards battery polarity harmlessly without blowing a fuse. Under forward DC current, water electrolysis splits every two H₂O molecules into two H₂ gas molecules and one O₂ gas molecule, filling the hydrogen tube to exactly twice the height of the oxygen tube.',
+    eq: '2\,\S{h2o}{\text{H}_2\text{O}} \longrightarrow 2\,\S{h2}{\text{H}_2} + \S{o2}{\text{O}_2}', eqFull: null,
+    sym: [
+      ['h2o', '\text{H}_2\text{O}', 'liquid melted crater water fed into the cell', 'molecules'],
+      ['h2', '\text{H}_2', 'hydrogen gas collected at the cathode (2 volumes)', 'mL'],
+      ['o2', '\text{O}_2', 'oxygen gas collected at the anode (1 volume)', 'mL']
+    ],
+    ex: 'Run 16 A forward through a diode-protected cell: when the O₂ column reaches 30 mL, the H₂ column stands at exactly 60 mL—a pure 2:1 stoichiometric ratio.',
+    who: 'William Nicholson & Anthony Carlisle (water electrolysis, 1800); Amedeo Avogadro (1811)', when: '1800',
+    limits: 'Requires DC current above ~1.23 V (practically ~1.8 V with overpotential) and a conductive electrolyte.', bonus: ''
+  });
+})();
+
+/* v13.0 · BUILD 8: CODE THE ROVER BRAIN — Code Law #15 (Route Search Function & Checksum Integrity) */
+(function(){
+  PW_SC_BUILDS[8] = 'BUILD 8 · CODE THE ROVER BRAIN';
+  if (PW_SC_ORDER.indexOf(8) < 0) {
+    const i7 = PW_SC_ORDER.indexOf(7);
+    PW_SC_ORDER.splice(i7 >= 0 ? i7 + 1 : PW_SC_ORDER.length, 0, 8);
+  }
+  PW_SC_KAY['8.1'] = 'Good search heuristics save steps, untangling multi-stop loops saves energy, and checksums catch corrupted data before hardware obeys a lie.';
+  PW_SC.push({
+    id: 'c15_route', ch: 8, sub: 1, b: 'BUILD 8 · CODE THE ROVER BRAIN', topic: 'Logic', kind: 'law', tools: ['route', 'checksum'],
+    title: 'Route Search Function & Checksum Integrity',
+    plain: 'A modular find_path(start, goal) function swaps only its frontier rule: LIFO Stack (DFS) dives deep, FIFO Queue (BFS) ripples evenly, Dijkstra tracks terrain cost, and A* adds an admissible distance heuristic to cut checked squares by over 70% while skirting soft sand. Uncrossing a multi-stop loop saves battery, and a mod-10 digit-sum checksum rejects corrupted radio waypoints before the rover moves.',
+    eq: '\\S{f}{f(n)} = \\S{g}{g(n)} + \\S{h}{h(n)}\qquad \\S{c}{\text{checksum}} = \left(\\sum d_i\right) \bmod 10', eqFull: null,
+    sym: [
+      ['f', 'f(n)', 'total estimated priority score for candidate square n', 'cost'],
+      ['g', 'g(n)', 'terrain cost paid so far (dust 1, gravel 3, soft sand 8)', 'cost'],
+      ['h', 'h(n)', 'heuristic distance remaining to goal square', 'squares'],
+      ['c', 'checksum', 'last digit (mod 10) of waypoint digit sum for radio integrity', '0 to 9']
+    ],
+    ex: 'On Ada’s 16×12 Mars grid, BFS checks 118 squares and crosses soft sand; A* (w = 1.0) checks 28 squares (−76%) with zero sand traps. Waypoint 48, 12 sums 4+8+1+2 = 15 → checksum 5; static-flipped 98, 12 sums 20 → 0 ≠ 5 and is rejected.',
+    who: 'Ada Lovelace (1843 algorithm); Edsger Dijkstra (1959); Hart, Nilsson & Raphael (A*, 1968)', when: '1843; 1959; 1968',
+    limits: 'An overestimating heuristic (w > 1) can panic into high-cost terrain; a simple mod-10 checksum detects single-digit errors so you can resend, rather than correcting them automatically.', bonus: ''
+  });
+})();
+
+/* v14.0 · BUILD 9: COLD STORAGE — Code Law #16 (Ideal Gas Law & Latent Heat) and #17 (Stress–Strain & Factor of Safety) */
+(function(){
+  PW_SC_BUILDS[9] = 'BUILD 9 · COLD STORAGE';
+  if (PW_SC_ORDER.indexOf(9) < 0) {
+    const i8 = PW_SC_ORDER.indexOf(8);
+    PW_SC_ORDER.splice(i8 >= 0 ? i8 + 1 : PW_SC_ORDER.length, 0, 9);
+  }
+  PW_SC_KAY['9.1'] = 'Latent heat boils the liquid, and the ideal gas law turns trapped boil-off into pressure. Keep heat out, or vent before the tank pops.';
+  PW_SC_KAY['9.2'] = 'Test materials at the temperature they will live in: cold can turn a tough metal brittle. Leave a factor of safety between design stress and ultimate strength.';
+  PW_SC.push({
+    id: 'c16_idealgas', ch: 9, sub: 1, b: 'BUILD 9 · COLD STORAGE', topic: 'Thermodynamics', kind: 'law', tools: ['idealgas'],
+    title: 'Ideal Gas Law & Latent Heat of Vaporization',
+    plain: 'Heat leaking into a cryogenic tank is absorbed as latent heat, boiling liquid into gas without warming it much. Inside a closed tank of fixed volume, every bit of boiled-off liquid adds gas molecules, so n climbs and the ideal gas law drives the pressure straight up toward the relief valve. Multi-layer insulation and a cryocooler cut the heat leak and the boil-off.',
+    eq: '\\S{P}{P}\\cdot \\S{V}{V} = \\S{n}{n}\\cdot \\S{R}{R}\\cdot \\S{T}{T}\\qquad \\S{Q}{Q} = \\S{m}{m}\\cdot \\S{L}{L}', eqFull: null,
+    sym: [
+      ['P', 'P', 'pressure of the gas above the liquid', 'kPa'],
+      ['V', 'V', 'gas volume inside the closed tank', 'm³'],
+      ['n', 'n', 'amount of gas (molecules) in the tank', 'mol'],
+      ['R', 'R', 'ideal gas constant, 8.314', 'J/(mol·K)'],
+      ['T', 'T', 'absolute temperature of the gas', 'K'],
+      ['Q', 'Q', 'heat absorbed to boil the liquid', 'kJ'],
+      ['m', 'm', 'mass of liquid boiled off', 'kg'],
+      ['L', 'L', 'latent heat of vaporization (about 213 kJ/kg for oxygen)', 'kJ/kg']
+    ],
+    ex: 'Boiling 1 kg of liquid oxygen makes about 31 mol of gas. At the same pressure that liquid took about 0.9 L; as gas at room conditions it would fill about 700 L, hundreds of times more.',
+    who: 'Benoît Paul Émile Clapeyron (ideal gas law, 1834); Joseph Black (latent heat, 1761)', when: '1761; 1834',
+    limits: 'The ideal gas law is a good approximation for the cold, low-pressure gas above the liquid; real gases deviate near liquefaction.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c17_stress', ch: 9, sub: 2, b: 'BUILD 9 · COLD STORAGE', topic: 'Materials', kind: 'law', tools: ['stressstrain'],
+    title: 'Stress–Strain & Factor of Safety',
+    plain: 'A stress–strain curve shows how a material stretches as it is pulled. A ductile metal stretches a lot and bends before it breaks; a brittle one snaps after almost no stretch. Carbon steel turns brittle at liquid-oxygen temperature (−183 °C), while 304L stainless stays tough. The factor of safety keeps the design stress well below the ultimate strength, and a proof test at 1.5× working pressure checks the real tank.',
+    eq: '\\S{sd}{\\sigma_{\\text{design}}} = \\dfrac{\\S{su}{\\sigma_{\\text{ultimate}}}}{\\S{fos}{\\text{FoS}}}', eqFull: null,
+    sym: [
+      ['sd', '\\sigma_{\\text{design}}', 'highest stress the design is allowed to carry', 'MPa'],
+      ['su', '\\sigma_{\\text{ultimate}}', 'ultimate strength: stress where the material breaks', 'MPa'],
+      ['fos', '\\text{FoS}', 'factor of safety', 'ratio']
+    ],
+    ex: '304L stainless with ultimate strength about 650 MPa and FoS 1.5: design stress about 433 MPa. A 4 mm wall on a 1.5 m radius tank at the 300 kPa proof pressure carries about 113 MPa, well below it.',
+    who: 'Stress–strain testing (MIT 2.001; OpenStax University Physics 1 §12.3)', when: 'modern',
+    limits: 'Strength and toughness depend on temperature, so the curve must be measured at the real operating temperature.', bonus: ''
+  });
+})();
+
+
+/* v15.0 · BUILD 10: LIGHT THE FIRE — Code Law #18 (Continuity in a Nozzle · Structural Truss & Beam Section) and #19 (Resonance + reused Build 3 Finite State Machine) */
+(function(){
+  PW_SC_BUILDS[10] = 'BUILD 10 · LIGHT THE FIRE';
+  if (PW_SC_ORDER.indexOf(10) < 0) {
+    const i9 = PW_SC_ORDER.indexOf(9);
+    PW_SC_ORDER.splice(i9 >= 0 ? i9 + 1 : PW_SC_ORDER.length, 0, 10);
+  }
+  PW_SC_KAY['10.1'] = 'The same mass flows through every slice of the nozzle each second, so a narrow throat speeds the gas up to Mach 1 and the widening bell speeds it up further. Triangles make a frame rigid, and steel placed far from the center makes a beam stiff.';
+  PW_SC_KAY['10.2'] = 'A structure shakes hardest when a push repeats at its own natural frequency. Stiffen it to move that frequency away. A state machine keeps every ignition step in order, with an ABORT exit from every active state.';
+  PW_SC.push({
+    id: 'c18_nozzle', ch: 10, sub: 1, b: 'BUILD 10 · LIGHT THE FIRE', topic: 'Propulsion & Structures', kind: 'law', tools: ['nozzle', 'trussbeam'],
+    title: 'Continuity in a Nozzle · Structural Truss & Beam Section',
+    plain: 'Continuity says the same mass of gas passes every slice of the nozzle each second. Where the area A shrinks, the speed v must rise, so the throat squeezes the hot gas up to Mach 1; past the throat, supersonic gas speeds up further as the bell widens, and thrust is mass flow times exhaust speed. A square frame can fold sideways, but triangles cannot, so diagonal braces turn the test-stand frame into a rigid truss. For the same mass of steel, an I-beam puts most of its steel far from the center and bends far less than a flat plate.',
+    eq: '\\dot{\\S{m}{m}} = \\S{r}{\\rho}\\cdot \\S{A}{A}\\cdot \\S{v}{v}\\qquad F = \\dot{\\S{m}{m}}\\cdot \\S{ve}{v_e}', eqFull: null,
+    sym: [
+      ['m', '\\dot{m}', 'mass flow rate: mass of gas passing a slice each second', 'kg/s'],
+      ['r', '\\rho', 'density of the gas', 'kg/m³'],
+      ['A', 'A', 'cross-sectional area of the nozzle at that slice', 'm²'],
+      ['v', 'v', 'speed of the gas at that slice', 'm/s'],
+      ['ve', 'v_e', 'exhaust speed at the bell exit', 'm/s'],
+      ['F', 'F', 'rocket thrust', 'N']
+    ],
+    ex: 'On the Engine Bench at the start: mass flow 143.97 kg/s times exhaust speed 4222 m/s gives about 607.9 kN of thrust. A flat bar of the same mass bends like a ruler, while the I-beam barely twitches.',
+    who: 'Carl Gustaf Patrik de Laval (converging-diverging nozzle, 1888); structural truss analysis (MIT 2.001)', when: '1888',
+    limits: 'Continuity assumes steady flow; a bell matched to one ambient pressure is under-expanded or over-expanded at other pressures.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c19_resonance', ch: 10, sub: 2, b: 'BUILD 10 · LIGHT THE FIRE', topic: 'Vibration & Logic', kind: 'law', tools: ['resonance', 'fsm'],
+    title: 'Resonance + Reused Build 3 Finite State Machine',
+    plain: 'Every structure rings at its own natural frequency f₀, set by its stiffness k and its mass m. When the engine rumble matches that frequency, each push lands in rhythm and the shaking grows, like pushing a swing at the right beat. Stiffening the stand raises f₀ away from the 42 Hz rumble. The ignition sequence reuses the Build 3 finite state machine: the next state depends only on the current state and the trigger, and every active state has an ABORT exit to SAFE.',
+    eq: '\\S{f0}{f_0} = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{\\S{k}{k}}{\\S{m}{m}}}\\qquad \\text{State} + \\text{Trigger} \\rightarrow \\text{Next State}', eqFull: null,
+    sym: [
+      ['f0', 'f_0', 'natural frequency of the stand', 'Hz'],
+      ['k', 'k', 'stiffness of the stand', 'N/m'],
+      ['m', 'm', 'mass of the stand and engine', 'kg']
+    ],
+    ex: 'The bare square frame rings at 42 Hz, right on the engine rumble. Two diagonal braces, the I-beam section and full stand stiffness shift it to 78 Hz, into the green zone (76 Hz and up).',
+    who: 'Resonance (MIT 6.002 L15; NCEES FE §9); finite state machines', when: 'modern',
+    limits: 'The simple formula describes one main mode; a real stand has several natural frequencies, and damping limits how far the shaking grows.', bonus: ''
+  });
+})();
+
+/* v16.0 · BUILD 11: FEED THE BEAST — Code Law #20 (Pascal's Law), #21 (Pressure Head & Bernoulli) and #22 (Series Reliability).
+   They use their own chapter key 'B11', not 11: the old vault card 'rocket' ("The rocket equation", BUILD 11 · MASS) sits at ch 11 sub 1,
+   so Build 11 marks PW_STORE ch.B11 done instead of done(11), and the rocket equation does not unlock from Build 11. */
+(function(){
+  PW_SC_BUILDS['B11'] = 'BUILD 11 · FEED THE BEAST';
+  if (PW_SC_ORDER.indexOf('B11') < 0) {
+    const i10 = PW_SC_ORDER.indexOf(10);
+    PW_SC_ORDER.splice(i10 >= 0 ? i10 + 1 : PW_SC_ORDER.length, 0, 'B11');
+  }
+  PW_SC_KAY['B11.1'] = 'Trapped fluid passes pressure on equally, speed costs pressure, and every link in a series chain steals reliability.';
+  PW_SC.push({
+    id: 'c20_pascal', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['pascal'],
+    title: 'Pascal\'s Law',
+    plain: 'Pressure pushed into a sealed liquid spreads equally to every part of it. The same pressure acts on both pistons of a hydraulic jack, so the force on each piston grows with its area. A big piston with ten times the area of the small one lifts ten times the force, but it moves one tenth as far.',
+    eq: '\S{P}{P} = \dfrac{\S{F1}{F_1}}{\S{A1}{A_1}} = \dfrac{\S{F2}{F_2}}{\S{A2}{A_2}}\qquad \S{Fout}{F_{\text{out}}} = \S{Fin}{F_{\text{in}}}\times\left(\dfrac{\S{D2}{D_2}}{\S{D1}{D_1}}\right)^2', eqFull: null,
+    sym: [
+      ['P', 'P', 'pressure in the sealed fluid, the same everywhere', 'Pa'],
+      ['F1', 'F_1', 'force on the small piston (input)', 'N'],
+      ['A1', 'A_1', 'area of the small piston', 'm²'],
+      ['F2', 'F_2', 'force on the big piston (output)', 'N'],
+      ['A2', 'A_2', 'area of the big piston', 'm²'],
+      ['D1', 'D_1', 'diameter of the small piston', 'cm'],
+      ['D2', 'D_2', 'diameter of the big piston', 'cm']
+    ],
+    ex: 'Small piston 2 cm, big piston 6 cm: the area ratio is (6 / 2)² = 9. A 100 N push lifts 900 N, and the big piston rises one ninth as far as the small one travels.',
+    who: 'Blaise Pascal', when: '1653',
+    limits: 'Ignores friction in the seals and the weight of the fluid. Air bubbles in the line squash, so the lift goes soft.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c21_bernoulli', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['bernoulli'],
+    title: 'Pressure Head & Bernoulli',
+    plain: 'Along a streamline, faster flow means lower pressure. Liquid falling from a tank gains speed and loses pressure head; friction in a narrow suction pipe costs more pressure; and a fast impeller speeds the liquid up again. If the pressure at the pump inlet falls below the liquid\'s vapor pressure, the liquid boils into vapor bubbles even when it is freezing cold. The bubbles collapse as the pressure rises again and hammer tiny pits into the blades. A tall tank, gentle tank pressurization, a wide low-friction suction pipe and an inducer keep the inlet pressure above vapor pressure.',
+    eq: '\S{p}{p} + \tfrac{1}{2}\S{r}{\rho}\S{v}{v}^2 + \S{r}{\rho}\S{g}{g}\S{h}{h} = \text{constant}\qquad \S{pin}{p_{\text{inlet}}} < \S{pv}{p_{\text{vapor}}} \Rightarrow \text{cavitation}', eqFull: null,
+    sym: [
+      ['p', 'p', 'static pressure of the liquid', 'Pa'],
+      ['r', '\\rho', 'density of the liquid', 'kg/m³'],
+      ['v', 'v', 'speed of the liquid', 'm/s'],
+      ['g', 'g', 'gravity (Mars: 3.71)', 'm/s²'],
+      ['h', 'h', 'height of the liquid above the pump (head)', 'm'],
+      ['pin', 'p_{\\text{inlet}}', 'pressure at the pump inlet', 'kPa'],
+      ['pv', 'p_{\\text{vapor}}', 'vapor pressure of the liquid at its temperature', 'kPa']
+    ],
+    ex: 'A 2 m column of liquid oxygen on Mars adds about 8 kPa of head. A skinny suction pipe can lose several kPa to friction, and a fast impeller can pull the inlet below vapor pressure.',
+    who: 'Daniel Bernoulli (Bernoulli\'s principle, 1738); net positive suction head (NPSH) in pump engineering', when: '1738',
+    limits: 'Bernoulli\'s equation assumes steady flow along a streamline and ignores friction; real pipes lose pressure to friction, more in narrow pipes and at high speed.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c22_series', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Reliability', kind: 'law', tools: ['series'],
+    title: 'Series Reliability',
+    plain: 'Parts in series all have to work: if any one fails, the whole chain fails. So the chain\'s reliability is the product of every part\'s reliability, and every extra link steals some. The failure chance is one minus the chain reliability. Deleting an unneeded part, or adding a spare in parallel, cuts the failure chance.',
+    eq: '\S{Rt}{R_{\text{total}}} = \S{R1}{R_1}\times \S{R2}{R_2}\times \ldots \times \S{Rn}{R_n}\qquad \S{Fl}{\text{Fail}} = 1 - \S{Rt}{R_{\text{total}}}', eqFull: null,
+    sym: [
+      ['Rt', 'R_{\\text{total}}', 'reliability of the whole series chain', '0 to 1'],
+      ['R1', 'R_1', 'reliability of the first part', '0 to 1'],
+      ['Rn', 'R_n', 'reliability of the last part', '0 to 1'],
+      ['Fl', '\\text{Fail}', 'chance the chain fails', '0 to 1']
+    ],
+    ex: 'Six feed-line parts at 0.95 each: 0.95⁶ ≈ 0.735, about 73%, so about a 27% chance the whole feed dies. Deleting the unneeded bypass valve leaves five parts: 0.95⁵ ≈ 0.774.',
+    who: 'Reliability engineering (product rule for independent series components)', when: 'modern',
+    limits: 'Assumes each part fails independently. Parts that share a cause, like one power fault, can fail together.', bonus: ''
+  });
+})();
