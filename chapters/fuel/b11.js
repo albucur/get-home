@@ -361,6 +361,20 @@
           '</div></div></div>';
         setNext(true, 'Pick the feed fix parts, then open the pump toy.');
         bindScroll($('#b11s3r')); wireSpeech(F.body);
+        /* v16.1 item 4: on wide viewports (iPad full-screen Safari 1180x682, desktop 1611x962) the stage is wider than 1180 logical px,
+           the art grows taller and the STATUS GREEN box is pushed past the bottom of the left column. Let that column scroll with a visible ▼ MORE. */
+        const b11L = F.body.querySelector('.b8-grid > .b8-col');
+        const b11Lchk = () => { if (!b11L || !b11L.isConnected || b11L.classList.contains('b11-lscroll')) return;
+        if (b11L.scrollHeight > b11L.clientHeight + 2) {
+          b11L.classList.add('b11-lscroll');
+          const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'b11-more b11-lmore'; mb.textContent = '\u25bc MORE';
+          mb.onclick = () => b11L.scrollBy({ top: 180, behavior: 'smooth' });
+          b11L.appendChild(mb);
+          const upd = () => mb.classList.toggle('hide', b11L.scrollTop + b11L.clientHeight >= b11L.scrollHeight - 10);
+          b11L.addEventListener('scroll', upd, { passive: true }); requestAnimationFrame(upd); setTimeout(upd, 200);
+        } };
+        b11Lchk(); requestAnimationFrame(b11Lchk); [120, 400, 1000].forEach(t => setTimeout(b11Lchk, t));
+        if (b11L) b11L.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', b11Lchk); });
         if (st.liftedOnce) sfx('ok', { vol: 0.5 });
         sfx('crackle', { vol: 0.8 }); setTimeout(() => sfx('alarm', { vol: 0.4 }), 900); /* *CRACKLE-PING-PING!* then the cavitation alarm */
         return;

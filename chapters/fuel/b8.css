@@ -126,3 +126,7 @@
 /* Scroll cue */
 .b8-more{position:sticky;bottom:0;align-self:flex-end;background:#ff8426;color:#081222;font-family:var(--mono,monospace);font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px;border:none;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .b8-more.hide{display:none}
+
+/* v16.1 item 4: Build 8 step 2 left column scrolls (with ▼ MORE) when the grid pushes the readouts past its bottom on wide viewports */
+.b8-col.b8-lscroll{overflow-y:auto;overflow-x:hidden}
+.b8-col.b8-lscroll > .ada-box{flex:none!important}

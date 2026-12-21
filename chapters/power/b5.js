@@ -607,6 +607,9 @@
             $('#b5ViewRisk').onclick = () => openRisk(curOpt);
           }
 
+          /* v16.1 item 4: after the dish plan is locked the left column can run past its bottom; let it scroll with a visible ▼ MORE */
+          const b5L = body.querySelector('.b5-col.L');
+          if (b5L && b5L.scrollHeight > b5L.clientHeight + 2 && GH.scroller) GH.scroller(b5L).update();
           setNext(committed, 'GOT IT · COMMS NOTES ▸');
           hk({ committed, pick: curPick });
         }

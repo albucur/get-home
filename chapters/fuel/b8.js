@@ -556,6 +556,14 @@
         renderToy(false);
         wireSpeech(F.body);
         bindScroll(F.body.querySelector('#b8s2r'));
+        /* v16.1 item 4: on wide viewports (iPad full-screen Safari 1180x682, desktop 1611x962) the wider stage makes the Mars grid
+           taller and pushes the CHECKED / TERRAIN COST / SAND PITS / VS BFS readouts past the bottom of the left column.
+           Keep the grid prominent and let the column scroll, with the sticky ▼ MORE of bindScroll. */
+        const b8L = F.body.querySelector('.b8-grid > .b8-col');
+        const b8Lchk = () => { if (!b8L || !b8L.isConnected) return;
+          if (!b8L.classList.contains('b8-lscroll') && b8L.scrollHeight > b8L.clientHeight + 2) { b8L.classList.add('b8-lscroll'); bindScroll(b8L); } };
+        b8Lchk(); requestAnimationFrame(b8Lchk); [150, 500, 1200].forEach(t => setTimeout(b8Lchk, t));
+        if (b8L && window.ResizeObserver) { const ro = new ResizeObserver(() => b8Lchk()); [...b8L.children].forEach(c => ro.observe(c)); b8L.querySelectorAll('svg').forEach(c => ro.observe(c)); }
         return;
       }
 

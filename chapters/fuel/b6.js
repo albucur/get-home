@@ -641,6 +641,9 @@
               '</div>' +
             '</div>';
           GH.scroller(F.body.querySelector('#b6s6'));
+          /* v16.1 item 4: after the quiz is answered the left column clips the last option; let it scroll with a visible ▼ MORE */
+          const b6L = F.body.querySelector('.b6-grid>.b6-col');
+          if (b6L && b6L.scrollHeight > b6L.clientHeight + 2 && GH.scroller) GH.scroller(b6L).update();
           wireVoiceButtons(F.body);
           F.body.querySelectorAll('[data-q]').forEach(b => {
             b.onclick = () => A.answer(b.dataset.q);

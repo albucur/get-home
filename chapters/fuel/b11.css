@@ -110,3 +110,8 @@
 [data-screen="b11-10"] .b8-law .b8-row{justify-content:flex-start}
 [data-screen="b11-10"] .b8-law .b11-leql{font-size:14px}
 [data-screen="b11-10"] .b8-grid:has(> .b8-col > .b10-fit){grid-template-columns:1fr 1.1fr}
+
+/* v16.1 item 4: Build 11 left story column scrolls (with ▼ MORE) when the art pushes content past its bottom on wide viewports */
+.b8-col.b11-lscroll{overflow-y:auto;overflow-x:hidden;padding-right:4px}
+.b8-col.b11-lscroll > .b11-lmore{position:sticky;bottom:4px;align-self:flex-end;flex:0 0 auto;margin-top:-34px;z-index:3}
+.b8-col.b11-lscroll > .b11-lmore.hide{display:none}

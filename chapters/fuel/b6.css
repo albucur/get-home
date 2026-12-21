@@ -81,3 +81,7 @@
 .b6-law .lnum{font-family:var(--mono,monospace);font-size:12px;font-weight:800;color:#7ee8ff;letter-spacing:.06em}
 .b6-law .lname{font-size:18px;font-weight:800;color:#f3f9ff}
 .b6-law .leq{font-family:var(--mono,monospace);font-size:15px;color:#ffe09c}
+
+/* v16.1 item 4: left column scrolls (with ▼ MORE) when its content is taller than the column */
+.b6-grid>.scwrap{min-height:0;min-width:0}
+.b6-grid>.scwrap>.b6-col{padding-right:6px}

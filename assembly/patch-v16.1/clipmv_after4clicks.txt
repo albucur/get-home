@@ -1,0 +1,998 @@
+== 1180x820 lifted #/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x820 click0 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x820 click1 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x820 click2 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x820 click0 #/hab/1/1 @#/hab/1/1
+   viewport | "Before you touch anything: tell me what happened to the wall"
+== 1180x820 click1 #/hab/1/1 @#/hab/1/1
+   viewport | "Before you touch anything: tell me what happened to the wall"
+== 1180x820 click2 #/hab/1/1 @#/hab/1/1
+   viewport | "Before you touch anything: tell me what happened to the wall"
+== 1180x820 click0 #/hab/1/4 @#/hab/1/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/hab/1/4 @#/hab/1/4
+   viewport | "You pumped with the inner door open. That pumps the whole ha"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/hab/1/4 @#/hab/1/4
+   viewport | "You pumped with the inner door open. That pumps the whole ha"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/hab/1/6 @#/hab/1/6
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/hab/1/6 @#/hab/1/6
+   viewport | "Drop to 56.5 kPa with 34% oxygen, NASA’s recommended explora"
+== 1180x820 click2 #/hab/1/6 @#/hab/1/6
+   viewport | "Drop to 56.5 kPa with 34% oxygen, NASA’s recommended explora"
+== 1180x820 click0 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/hab/1/7 @#/hab/1/7
+   viewport | "Round the corners and go again. Physics hates a sharp corner"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/hab/1/11 @#/rm/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/hab/2/1 @#/hab/2/1
+   viewport | "KAY"
+   viewport | "Listen to it. It spins up fine every time. Something keeps t"
+== 1180x820 click1 #/hab/2/1 @#/hab/2/1
+   viewport | "KAY"
+   viewport | "Listen to it. It spins up fine every time. Something keeps t"
+== 1180x820 click2 #/hab/2/1 @#/hab/2/1
+   viewport | "KAY"
+   viewport | "Listen to it. It spins up fine every time. Something keeps t"
+== 1180x820 click0 #/hab/2/6 @#/hab/2/6
+   viewport | "CHECK: Living loop; slow to ramp up · Needs steady grow-ligh"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/hab/2/6 @#/hab/2/6
+   viewport | "CHECK: Living loop; slow to ramp up · Needs steady grow-ligh"
+== 1180x820 click2 #/hab/2/6 @#/hab/2/6
+   viewport | "CHECK: Living loop; slow to ramp up · Needs steady grow-ligh"
+== 1180x820 click0 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x820 click1 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x820 click2 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x820 click0 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/rm/4 @#/yi/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click1 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b3/5 @#/b3/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b4/2 @#/b4/2
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b4/2 @#/b4/2
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b4/2 @#/b4/2
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b4/3 @#/b4/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b4/4 @#/b4/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x820 click2 #/med/3 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/4 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click1 #/med/4 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/5 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/6 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/7 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/8 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/9 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/10 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/11 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/med/12 @#/b5/1
+   viewport | "−2 transistor driver chips, −1 gimbal stepper (−3 parts)"
+== 1180x820 click0 #/b5/5 @#/b5/5
+   viewport | "Seventeen minutes backwards in time. Either Mars broke causa"
+== 1180x820 click0 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b7/2 @#/b7/2
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b7/2 @#/b7/2
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b7/2 @#/b7/2
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b7/3 @#/b7/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x820 click1 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x820 click2 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x820 click0 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b9/1 @#/b9/1
+   viewport | "Whoa—rubber turned into glass! Wait, does steel do that too?"
+== 1180x820 click1 #/b9/1 @#/b9/1
+   viewport | "Whoa—rubber turned into glass! Wait, does steel do that too?"
+== 1180x820 click2 #/b9/1 @#/b9/1
+   viewport | "Whoa—rubber turned into glass! Wait, does steel do that too?"
+== 1180x820 click0 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b9/3 @#/b9/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b9/4 @#/b9/4
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b9/4 @#/b9/4
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b9/4 @#/b9/4
+   .sr 770-771 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b10/1 @#/b10/1
+   viewport | "Wait—subsonic gas speeds up when you squeeze it, like a gard"
+== 1180x820 click1 #/b10/1 @#/b10/1
+   viewport | "Wait—subsonic gas speeds up when you squeeze it, like a gard"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/1 @#/b10/1
+   viewport | "Wait—subsonic gas speeds up when you squeeze it, like a gard"
+== 1180x820 click0 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b11/1 @#/b11/1
+   viewport | "pushes equally everywhere in the sealed fluid so my hand pum"
+== 1180x820 click1 #/b11/1 @#/b11/1
+   viewport | "pushes equally everywhere in the sealed fluid so my hand pum"
+== 1180x820 click2 #/b11/1 @#/b11/1
+   viewport | "pushes equally everywhere in the sealed fluid so my hand pum"
+== 1180x820 click0 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x820 click1 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x820 click2 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x820 click0 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click0 #/b11/6 @#/b11/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b11/6 @#/b11/6
+   viewport | "AVI"
+   viewport | "▶ LISTEN"
+== 1180x820 click2 #/b11/6 @#/b11/6
+   viewport | "Now count the parts in your propellant feed line: valve, fil"
+== 1180x820 click0 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click1 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x820 click2 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 lifted #/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x682 click0 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x682 click1 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x682 click2 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/1/4 @#/hab/1/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/hab/1/4 @#/hab/1/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/hab/1/4 @#/hab/1/4
+   viewport | "You pumped with the inner door open. That pumps the whole ha"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/1/6 @#/hab/1/6
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/1/11 @#/rm/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/2/6 @#/hab/2/6
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x682 click1 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x682 click2 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1180x682 click0 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/rm/4 @#/yi/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b3/3 @#/b3/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b3/3 @#/b3/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b3/3 @#/b3/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b3/5 @#/b3/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b4/3 @#/b4/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b4/4 @#/b4/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1180x682 click1 #/med/4 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/5 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/6 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/7 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/8 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/9 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/10 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/11 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/med/12 @#/b5/1
+   viewport | "Shiny dish, still zero radio signal until we replace the blo"
+== 1180x682 click0 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1180x682 click1 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1180x682 click2 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1180x682 click0 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b7/3 @#/b7/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1180x682 click1 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1180x682 click2 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1180x682 click0 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1180x682 click1 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1180x682 click2 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1180x682 click0 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x682 click1 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x682 click2 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1180x682 click0 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1180x682 click1 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1180x682 click2 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1180x682 click0 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b9/3 @#/b9/3
+   viewport | "The liquid absorbs latent heat and boils into gas—whoa, look"
+== 1180x682 click1 #/b9/3 @#/b9/3
+   viewport | "Ideal Gas Law:"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b9/3 @#/b9/3
+   viewport | "The liquid absorbs latent heat and boils into gas—whoa, look"
+== 1180x682 click0 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+== 1180x682 click1 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+== 1180x682 click0 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x682 click1 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x682 click2 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1180x682 click0 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/b11/6 @#/b11/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b11/6 @#/b11/6
+   viewport | "AVI"
+   viewport | "▶ LISTEN"
+== 1180x682 click2 #/b11/6 @#/b11/6
+   viewport | "AVI"
+   viewport | "▶ LISTEN"
+== 1180x682 click0 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1180x682 click1 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1180x682 click2 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1180x682 click0 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click1 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click2 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1180x682 click0 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
+== 1180x682 click1 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
+== 1180x682 click2 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
+== 1611x962 lifted #/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1611x962 click0 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1611x962 click1 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1611x962 click2 #/intro/7 @#/intro/7
+   .sr 776-777 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/1/4 @#/hab/1/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/hab/1/4 @#/hab/1/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/hab/1/4 @#/hab/1/4
+   viewport | "You pumped with the inner door open. That pumps the whole ha"
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/1/6 @#/hab/1/6
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/hab/1/7 @#/hab/1/7
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/hab/1/8 @#/hab/1/8
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/1/11 @#/rm/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/2/6 @#/hab/2/6
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1611x962 click1 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1611x962 click2 #/hab/2/9 @#/hab/2/9
+   .katex-mathml 259-260 | "fan"
+   .katex-mathml 259-260 | "ON"
+   .katex-mathml 259-260 | "on"
+   .katex-mathml 259-260 | "OFF"
+   .katex-mathml 259-260 | "off"
+   .katex-mathml 259-260 | "unchanged"
+   .katex-mathml 259-260 | "otherwise"
+== 1611x962 click0 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/rm/2 @#/rm/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/rm/4 @#/yi/1
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/yi/2 @#/yi/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/yi/3 @#/yi/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/yi/4 @#/yi/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/yi/5 @#/yi/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b3/3 @#/b3/3
+   .sr 771-772 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b3/5 @#/b3/5
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b4/2 @#/b4/2
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b4/3 @#/b4/3
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b4/4 @#/b4/4
+   .sr 779-780 | "ACTION REQUIRED:"
+== 1611x962 click2 #/med/3 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/4 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click1 #/med/4 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/5 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/6 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/7 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/8 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/9 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/10 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/11 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/med/12 @#/b5/1
+   viewport | "Reflective Dish Paint"
+== 1611x962 click0 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b6/1 @#/b6/1
+   viewport | "Whoa—raise the A-frame legs to make the cable angle steeper,"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b6/2 @#/b6/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b6/3 @#/b6/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b6/4 @#/b6/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1611x962 click1 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1611x962 click2 #/b6/5 @#/b6/5
+   viewport | "Safer low-stress operation right outside the hab (2,400"
+== 1611x962 click0 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b7/1 @#/b7/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b7/2 @#/b7/2
+   viewport | "Right on the nose. One CO₂ needs four H₂ molecules to make o"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b7/3 @#/b7/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b7/5 @#/b7/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b8/1 @#/b8/1
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1611x962 click1 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1611x962 click2 #/b8/2 @#/b8/2
+   .b8-col 88-736 | "28 sq"
+   .b8-col 88-736 | "17"
+   .b8-col 88-736 | "−76%"
+   viewport | "Now switch to FIFO Queue—first in, first out. Notice how a q"
+== 1611x962 click0 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1611x962 click1 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1611x962 click2 #/b8/4 @#/b8/4
+   viewport | "You just solved a qualitative Traveling Salesman problem. Ch"
+== 1611x962 click0 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1611x962 click1 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1611x962 click2 #/b8/5 @#/b8/5
+   viewport | "Attach a checksum—a tiny math fingerprint at the end of ever"
+== 1611x962 click0 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b8/6 @#/b8/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1611x962 click1 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1611x962 click2 #/b9/1 @#/b9/1
+   viewport | "YO’S TESTING BEAT"
+   viewport | "DUCTILE → BRITTLE"
+== 1611x962 click0 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b9/2 @#/b9/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b9/3 @#/b9/3
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b9/4 @#/b9/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b9/7 @#/b9/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+== 1611x962 click1 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/1 @#/b10/1
+   viewport | "KAY"
+   viewport | "▶ LISTEN"
+== 1611x962 click0 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/2 @#/b10/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/3 @#/b10/3
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/4 @#/b10/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/5 @#/b10/5
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b10/7 @#/b10/7
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b11/2 @#/b11/2
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1611x962 click1 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1611x962 click2 #/b11/3 @#/b11/3
+   viewport | "Because boiling depends on pressure, not just temperature! W"
+== 1611x962 click0 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b11/4 @#/b11/4
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/b11/6 @#/b11/6
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b11/6 @#/b11/6
+   viewport | "AVI"
+   viewport | "▶ LISTEN"
+== 1611x962 click2 #/b11/6 @#/b11/6
+   viewport | "Now count the parts in your propellant feed line: valve, fil"
+== 1611x962 click0 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1611x962 click1 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1611x962 click2 #/b11/8 @#/b11/8
+   viewport | "✓ COMMITTED Option C · High-pressure blowdown tank · Discuss"
+== 1611x962 click0 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click1 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click2 #/b11/9 @#/b11/9
+   .sr 778-779 | "ACTION REQUIRED:"
+== 1611x962 click0 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
+== 1611x962 click1 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
+== 1611x962 click2 #/recap/hab @#/recap/hab
+   viewport | "GOT IT"
