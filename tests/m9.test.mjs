@@ -28,7 +28,7 @@ await p.evaluate(()=>PW_SCX.mathTool('hoop'));await wait(400);ok('math pop-up CL
 await p.evaluate(()=>{PW_STORE.done(1)});await go('#/code',700);await p.evaluate(()=>GH.openCard(PW_SC.find(c=>c.ch===1&&c.kind!=='draw').id));await wait(600);ok('law card CLOSE is orange',ORANGE.test(await bg('#sc-x')));await p.evaluate(()=>GH.closeCard());
 /* 8. THE CODE: no test buttons; CLOSE goes back to where you came from */
 await go('#/deck',300);await go('#/hab/1/2',600);await go('#/code',700);const bar=await p.$eval('#stage .bar',e=>e.innerText);ok('THE CODE bar: no FINISH NEXT BUILD, no RESET',!/FINISH NEXT|RESET/.test(bar),bar);
-ok('THE CODE bar: orange CLOSE',ORANGE.test(await bg('#cclose')));await shot('02-code-close.png');await p.click('#cclose');await wait(600);{const hh=await p.evaluate(()=>location.hash);ok('THE CODE CLOSE returns to the build',hh==='#/hab/1/2',hh)}
+ok('THE CODE bar: orange LEGS button replaces CLOSE (v16.1 item 6)',ORANGE.test(await bg('#cclose'))&&(await p.$eval('#cclose',e=>e.textContent.trim()))==='◂ LEGS'&&(await p.evaluate(()=>{const r=document.querySelector('#cclose').getBoundingClientRect();return r.left<innerWidth/2})));await shot('02-code-close.png');await p.click('#cclose');await wait(600);{const hh=await p.evaluate(()=>location.hash);ok('THE CODE LEGS goes to the Main Deck',hh==='#/deck',hh)}
 /* 9. ADD TO THE CODE */
 await p.evaluate(()=>{PW_STORE.reset();localStorage.removeItem('gh.hab')});await go('#/hab/1/9',800);await p.evaluate(()=>GH_HOOKS.hab.do.decrypt());await wait(500);
 ok('decrypted card: button reads ADD TO THE CODE',(await p.$eval('#sc-file',e=>e.textContent))==='ADD TO THE CODE');ok('no FILE IT anywhere',!fs.readFileSync(ROOT+'/assets/js/core/sourcecode.js','utf8').includes('FILE IT'));

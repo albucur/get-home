@@ -22,8 +22,8 @@ async function spill(tag){const s=await p.evaluate(()=>{const out=[];document.qu
 await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();sessionStorage.clear();localStorage.setItem('gh.mute','1')});await p.goto(URL0+'#/title');await p.evaluate(()=>document.fonts.ready);await wait(500);
 
 /* 1 Main Deck */
-await go('#/deck');let d=await p.evaluate(()=>GH_HOOKS.deck);ok('deck: six tabs',d&&d.tabs===6&&(await p.$$('.dtab')).length===6);
-const tabs=await p.$$eval('.dtab',a=>a.map(x=>x.textContent));ok('deck: tab names',JSON.stringify(tabs)===JSON.stringify(['LEGS','THE CODE','BLUEPRINTS','ORIGIN STORIES','LOST MEMORIES','RISK CARDS']),tabs);
+await go('#/deck');let d=await p.evaluate(()=>GH_HOOKS.deck);ok('deck: top menu removed (v16.1 item 6)',(await p.$$('.dtabs')).length===0&&(await p.$$('.dtab')).length===0);
+ok('deck: no tab names, no MISSION NOSTOS menu patch',await p.evaluate(()=>!document.querySelector('.dmission')));
 ok('deck: no Demo anywhere',!/demo/i.test(await p.evaluate(()=>document.body.innerText)));await deckOnTop('deck');await spill('deck');
 await go('#/deck/hab');d=await p.evaluate(()=>GH_HOOKS.deck);
 const hab=await p.evaluate(()=>({silos:document.querySelectorAll('.silo').length,items:document.querySelectorAll('.silo[data-leg=hab] .sitem').length,lib:document.querySelectorAll('.libbar .drawer').length,stories:document.querySelectorAll('.chpage .stile2').length}));
