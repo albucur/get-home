@@ -4,3 +4,5 @@
 .b8-sfx,.b9-sfx,.b10-sfx,.b4-sfx,.b5-cue,.med-cue{color:#e6f2ff}
 .ver{font-size:16px!important}
 .gh-stencil.kick{font-size:16px!important;letter-spacing:.04em!important}
+/* THE CODE filter bar: at 16 px the buttons overflowed the 1180 px row; tighter letter spacing and padding keep the 16 px labels on screen. */
+.scr[data-screen=code] .sc-filters button{letter-spacing:.04em!important;padding:0 6px!important}
