@@ -21,7 +21,7 @@
  GH.medDone=()=>!!LS('gh.med',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
  GH.buildDone=n=>n===11?!!LS('gh.b11',{}).done:(n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted)))))))); /* played through, not the vault's demo defaults */
- GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
+ GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='ascent')return GH.buildDone(9)&&GH.buildDone(10)&&GH.buildDone(11)&&!!LS('gh.legs',{}).ascent; /* v16.1: Leg 4 closes with its recap (Build 11 completes Leg 4) */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
   return c.builds.every(GH.buildDone)&&(!c.recap||!!LS('gh.legs',{})[c.id])};
  GH.setLegDone=id=>{const L=LS('gh.legs',{});L[id]=1;try{localStorage.setItem('gh.legs',JSON.stringify(L))}catch(e){}};
  GH.nextLeg=()=>GH_DECK.chapters.find(c=>!GH.legDone(c));
@@ -152,12 +152,16 @@
      if(it.k==='BUILD 11')return item(it,'b11','#/b11/1',b11,b11Open,isN11);
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
-    const legN=isN9||isN10||isN11;
-    return '<section class="silo'+(b9Open?'':' soon')+(legN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(legN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+    /* v16.1: Leg 4 Recap (#/recap/ascent) closes Leg 4 once Builds 9, 10 and 11 are done (Demo Mode shows it any time) */
+    const l4ready=b9&&b10&&b11,l4done=GH.legDone('ascent'),l4show=l4ready||demo,l4recapNext=l4ready&&!l4done;
+    const l4foot=l4show?'<a class="b silo-recap'+(l4done?' donebtn':l4recapNext?' pri':'')+'" href="#/recap/ascent" data-recap="ascent">'+(l4done?'\u2713 ':'')+'LEG 4 RECAP'+(l4done?' \u00b7 COMPLETED':' \u25b8')+'</a>'
+     :'<span class="silo-recap wait">'+(b10?'BUILD 10 COMPLETE \u00b7 BUILD 11 NEXT':(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET')))+'</span>';
+    const legN=isN9||isN10||isN11||l4recapNext;
+    return '<section class="silo'+(b9Open?'':' soon')+(l4done?' done':'')+(legN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l4done?'<span class="bdone" data-legdone="ascent"><span class="bigchk">\u2713</span>LEG 4 COMPLETED</span>':(legN?'<span class="nextchip">NEXT</span>':''))+'</header>'+
      '<div class="silo-items chplay">'+aItems+'</div>'+
-     '<div class="silo-foot"><span class="silo-recap wait">'+(b11?'BUILD 11 COMPLETE \u00b7 BUILD 12 NEXT':(b10?'BUILD 10 COMPLETE \u00b7 BUILD 11 NEXT':(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET'))))+'</span></div></section>';
+     '<div class="silo-foot">'+l4foot+'</div></section>';
    }
-   const isN=false;
+   const isN=c.id==='launch'&&GH.legDone('ascent'); /* v16.1: Leg 5 is NEXT once the Leg 4 Recap is done */
    return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
     '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+
     '<div class="silo-foot"><span class="silo-recap wait">NOT BUILT YET</span></div></section>'}).join('');
