@@ -642,4 +642,88 @@
      d.querySelector('.rsk').value=String(k)}
     d.querySelector('.rsk').addEventListener('input',e=>{k=+e.target.value;draw()});
     d._set=v=>{k=+v||0;draw()};d._get=()=>({k});draw()}};
+
+  /*   /* v16.0 · BUILD 11 KAY HOLO POP-UPS: pascal (#20), bernoulli (#21), series (#22) */
+  TOOLS.pascal={title:'Pascal\'s law: hydraulic jack',label:'PASCAL JACK HOLO',
+   def:'P = \\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}\\qquad F_{\\text{out}} = F_{\\text{in}}\\times\\left(\\dfrac{D_2}{D_1}\\right)^2',
+   cue:'Slide the input force and both piston diameters. The pressure reads the same on both sides; the big piston lifts more force but travels a shorter stroke.',
+   line:'Pressure in a sealed fluid spreads equally everywhere. Force grows with piston area, so a big piston multiplies the push by the square of the diameter ratio, and its stroke shrinks by the same ratio.',
+   build(T,d,h){let F=100,d1=2,d2=6;
+    const svg='<svg class="pcsv" viewBox="0 0 320 118" aria-label="Hydraulic jack with small and big pistons"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<path d="M40 30 V92 H280 V30" fill="#0d2a4a" stroke="#9ed8ff" stroke-width="2"/>'+
+     '<rect class="pcp1" x="30" y="30" width="22" height="8" fill="#ffd166"/><rect class="pcp2" x="250" y="30" width="60" height="8" fill="#48e09b"/>'+
+     '<text class="pcf1" x="41" y="20" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="900" font-family="monospace"></text>'+
+     '<text class="pcf2" x="280" y="20" text-anchor="middle" fill="#7bffbe" font-size="11" font-weight="900" font-family="monospace"></text>'+
+     '<text class="pcpp" x="160" y="70" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">Input force F₁ (N) <input type="range" class="pcF" min="10" max="200" step="5" value="100" aria-label="Input force 10 to 200 N"></label>'+
+     '<label class="sl">Small piston D₁ (cm) <input type="range" class="pcd1" min="1" max="5" step="0.5" value="2" aria-label="Small piston diameter 1 to 5 cm"></label>'+
+     '<label class="sl">Big piston D₂ (cm) <input type="range" class="pcd2" min="5" max="20" step="0.5" value="6" aria-label="Big piston diameter 5 to 20 cm"></label>');
+    const s=d.querySelector('.pcsv');
+    function draw(){
+     const P=F/(Math.PI*(d1/200)*(d1/200))/1e5, ratio=(d2/d1)*(d2/d1), Fo=F*ratio;
+     const w2=Math.max(24,Math.min(110,d2*5)); s.querySelector('.pcp2').setAttribute('width',w2); s.querySelector('.pcp2').setAttribute('x',280-w2/2);
+     s.querySelector('.pcf1').textContent=F+' N'; s.querySelector('.pcf2').textContent=Math.round(Fo)+' N';
+     s.querySelector('.pcpp').textContent='P = '+P.toFixed(1)+' bar · same on both sides';
+     d.querySelector('.val').innerHTML='<b>Force_out = '+F+' N × ('+d2+' / '+d1+')² = '+Math.round(Fo)+' N</b><div class="vtail"><b>Area ratio '+ratio.toFixed(2)+' · big piston stroke = small stroke / '+ratio.toFixed(2)+'</b></div>';
+    }
+    d.querySelector('.pcF').addEventListener('input',e=>{F=+e.target.value;draw()});
+    d.querySelector('.pcd1').addEventListener('input',e=>{d1=+e.target.value;draw()});
+    d.querySelector('.pcd2').addEventListener('input',e=>{d2=+e.target.value;draw()});
+    d._set=()=>{};d._get=()=>({F,d1,d2});draw()}};
+
+  TOOLS.bernoulli={title:'pressure head, pipe friction & cavitation',label:'PRESSURE HEAD & CAVITATION HOLO',
+   def:'p + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{constant}',
+   cue:'Slide the tank head, the suction pipe diameter, the tank ullage pressure and the pump RPM. Watch the inlet pressure against the vapor pressure line.',
+   line:'Faster flow means lower pressure, and friction in a narrow pipe costs more pressure. When the inlet pressure falls below the liquid\'s vapor pressure, the liquid boils into vapor bubbles even when cold: cavitation.',
+   build(T,d,h){let hd=2,dp=4,pu=60,rpm=60;
+    const svg='<svg class="bnsv" viewBox="0 0 320 118" aria-label="Pump inlet pressure against vapor pressure"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/>'+
+     '<rect class="bnb" x="30" y="20" width="60" height="80" rx="4" fill="#48e09b"/>'+
+     '<line class="bnv" x1="20" y1="0" x2="112" y2="0" stroke="#ff7e75" stroke-width="2" stroke-dasharray="5 3"/>'+
+     '<text class="bnvt" x="118" y="0" text-anchor="start" fill="#ff9d97" font-size="10" font-weight="900" font-family="monospace">VAPOR PRESSURE</text>'+
+     '<text class="bnt" x="212" y="22" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-family="monospace"></text>'+
+     '<text class="bns" x="212" y="104" text-anchor="middle" fill="#ffe09c" font-size="11" font-weight="800" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">Tank head (m) <input type="range" class="bnh" min="0" max="6" step="0.5" value="2" aria-label="Tank head 0 to 6 m"></label>'+
+     '<label class="sl">Suction pipe diameter (cm) <input type="range" class="bnd" min="2" max="10" step="0.5" value="4" aria-label="Suction pipe diameter 2 to 10 cm"></label>'+
+     '<label class="sl">Tank ullage pressure (kPa) <input type="range" class="bnp" min="20" max="120" step="5" value="60" aria-label="Tank ullage pressure 20 to 120 kPa"></label>'+
+     '<label class="sl">Pump RPM (%) <input type="range" class="bnr" min="40" max="110" step="5" value="60" aria-label="Pump RPM 40 to 110 percent"></label>');
+    const s=d.querySelector('.bnsv');
+    function draw(){
+     /* Simplified toy model: inlet = ullage + head − friction drop − impeller suction; friction grows with speed² and shrinks fast with pipe diameter. */
+     const r=rpm/100, head=hd*1140*3.71/1000, fric=30*r*r*Math.pow(4/dp,4.8), suck=25*r*r;
+     const pin=pu+head-fric-suck, vap=45, cav=pin<vap;
+     const Y=v=>100-Math.max(0,Math.min(120,v))/120*84;
+     s.querySelector('.bnb').setAttribute('y',Y(pin)); s.querySelector('.bnb').setAttribute('height',Math.max(1,100-Y(pin)));
+     s.querySelector('.bnb').setAttribute('fill',cav?'#ff7e75':'#48e09b');
+     s.querySelector('.bnv').setAttribute('y1',Y(vap)); s.querySelector('.bnv').setAttribute('y2',Y(vap)); s.querySelector('.bnvt').setAttribute('y',Y(vap)-3);
+     s.querySelector('.bnt').textContent='Inlet '+pin.toFixed(1)+' kPa';
+     s.querySelector('.bns').textContent=cav?'CAVITATION: BELOW VAPOR PRESSURE':'ABOVE VAPOR PRESSURE';
+     d.querySelector('.val').innerHTML='<b>Inlet = '+pu+' + '+head.toFixed(1)+' − '+fric.toFixed(1)+' − '+suck.toFixed(1)+' = '+pin.toFixed(1)+' kPa</b><div class="vtail"><b>ullage + head − friction drop − impeller suction · vapor pressure '+vap+' kPa</b></div>';
+    }
+    [['.bnh',v=>hd=v],['.bnd',v=>dp=v],['.bnp',v=>pu=v],['.bnr',v=>rpm=v]].forEach(([q,f])=>d.querySelector(q).addEventListener('input',e=>{f(+e.target.value);draw()}));
+    d._set=()=>{};d._get=()=>({hd,dp,pu,rpm});draw()}};
+
+  TOOLS.series={title:'series reliability chain',label:'SERIES RELIABILITY HOLO',
+   def:'R_{\\text{total}} = R_1\\times R_2\\times \\ldots \\times R_n\\qquad \\text{Fail} = 1 - R_{\\text{total}}',
+   cue:'Slide the number of parts in series and the reliability of each part. Watch the chain reliability fall and the failure chance rise with every extra link.',
+   line:'In series every part must work, so reliabilities multiply and every extra link steals some. Deleting an unneeded part, or adding a spare in parallel, cuts the failure chance.',
+   build(T,d,h){let n=6,r=0.95;
+    const svg='<svg class="srsv" viewBox="0 0 320 118" aria-label="Series reliability chain"><rect x="4" y="4" width="312" height="110" rx="8" fill="#061224" stroke="#2c537a"/><g class="srg"></g>'+
+     '<text class="srt" x="160" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="900" font-family="monospace"></text></svg>';
+    shell(T,d,h,svg,
+     '<label class="sl">Parts in series <input type="range" class="srn" min="3" max="8" step="1" value="6" aria-label="Parts in series 3 to 8"></label>'+
+     '<label class="sl">Reliability of each part <input type="range" class="srr" min="0.90" max="0.99" step="0.01" value="0.95" aria-label="Reliability of each part 0.90 to 0.99"></label>');
+    const s=d.querySelector('.srsv');
+    function draw(){
+     const R=Math.pow(r,n), w=Math.min(34,280/n-4); let g='';
+     for(let i=0;i<n;i++){const x=20+i*(w+4+(280/n-w-4)); g+='<rect x="'+x.toFixed(1)+'" y="26" width="'+w.toFixed(1)+'" height="40" rx="5" fill="#1d3f66" stroke="#9ed8ff" stroke-width="2"/><text x="'+(x+w/2).toFixed(1)+'" y="50" text-anchor="middle" fill="#fff" font-size="10" font-weight="900" font-family="monospace">'+r.toFixed(2)+'</text>';
+       if(i<n-1)g+='<line x1="'+(x+w).toFixed(1)+'" y1="46" x2="'+(x+280/n).toFixed(1)+'" y2="46" stroke="#9ed8ff" stroke-width="2"/>';}
+     s.querySelector('.srg').innerHTML=g;
+     s.querySelector('.srt').textContent='R_total '+(R*100).toFixed(1)+'% · Fail '+((1-R)*100).toFixed(1)+'%';
+     d.querySelector('.val').innerHTML='<b>R_total = '+r.toFixed(2)+'^'+n+' = '+R.toFixed(4)+'</b><div class="vtail"><b>Fail = 1 − '+R.toFixed(4)+' = '+(1-R).toFixed(4)+'</b></div>';
+    }
+    d.querySelector('.srn').addEventListener('input',e=>{n=+e.target.value;draw()});
+    d.querySelector('.srr').addEventListener('input',e=>{r=+e.target.value;draw()});
+    d._set=()=>{};d._get=()=>({n,r});draw()}};
 })();

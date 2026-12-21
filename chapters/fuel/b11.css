@@ -100,3 +100,13 @@
 .b11-boardrow .st-open{color:#ffd166}
 .b11-boardslot{display:flex;flex-direction:column;min-height:0}
 .b11-boardslot:empty{display:none}
+
+/* Block 5 · voices, Got It + More notes, wrap with Code Laws #20-#22 */
+.b11-who{display:flex;align-items:center;gap:8px}
+.b11-green .b11-say,.b11-musk .b11-say{margin-left:8px}
+.b8-law .b11-leql{display:block;white-space:nowrap}
+.b11-green .b11-say,.b11-musk .b11-say{align-self:flex-start;flex:0 0 auto;width:auto}
+[data-screen="b11-10"] .b8-law{flex-direction:column;align-items:stretch}
+[data-screen="b11-10"] .b8-law .b8-row{justify-content:flex-start}
+[data-screen="b11-10"] .b8-law .b11-leql{font-size:14px}
+[data-screen="b11-10"] .b8-grid:has(> .b8-col > .b10-fit){grid-template-columns:1fr 1.1fr}

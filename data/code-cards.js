@@ -330,3 +330,66 @@
     limits: 'The simple formula describes one main mode; a real stand has several natural frequencies, and damping limits how far the shaking grows.', bonus: ''
   });
 })();
+
+/* v16.0 · BUILD 11: FEED THE BEAST — Code Law #20 (Pascal's Law), #21 (Pressure Head & Bernoulli) and #22 (Series Reliability).
+   They use their own chapter key 'B11', not 11: the old vault card 'rocket' ("The rocket equation", BUILD 11 · MASS) sits at ch 11 sub 1,
+   so Build 11 marks PW_STORE ch.B11 done instead of done(11), and the rocket equation does not unlock from Build 11. */
+(function(){
+  PW_SC_BUILDS['B11'] = 'BUILD 11 · FEED THE BEAST';
+  if (PW_SC_ORDER.indexOf('B11') < 0) {
+    const i10 = PW_SC_ORDER.indexOf(10);
+    PW_SC_ORDER.splice(i10 >= 0 ? i10 + 1 : PW_SC_ORDER.length, 0, 'B11');
+  }
+  PW_SC_KAY['B11.1'] = 'Trapped fluid passes pressure on equally, speed costs pressure, and every link in a series chain steals reliability.';
+  PW_SC.push({
+    id: 'c20_pascal', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['pascal'],
+    title: 'Pascal\'s Law',
+    plain: 'Pressure pushed into a sealed liquid spreads equally to every part of it. The same pressure acts on both pistons of a hydraulic jack, so the force on each piston grows with its area. A big piston with ten times the area of the small one lifts ten times the force, but it moves one tenth as far.',
+    eq: '\S{P}{P} = \dfrac{\S{F1}{F_1}}{\S{A1}{A_1}} = \dfrac{\S{F2}{F_2}}{\S{A2}{A_2}}\qquad \S{Fout}{F_{\text{out}}} = \S{Fin}{F_{\text{in}}}\times\left(\dfrac{\S{D2}{D_2}}{\S{D1}{D_1}}\right)^2', eqFull: null,
+    sym: [
+      ['P', 'P', 'pressure in the sealed fluid, the same everywhere', 'Pa'],
+      ['F1', 'F_1', 'force on the small piston (input)', 'N'],
+      ['A1', 'A_1', 'area of the small piston', 'm²'],
+      ['F2', 'F_2', 'force on the big piston (output)', 'N'],
+      ['A2', 'A_2', 'area of the big piston', 'm²'],
+      ['D1', 'D_1', 'diameter of the small piston', 'cm'],
+      ['D2', 'D_2', 'diameter of the big piston', 'cm']
+    ],
+    ex: 'Small piston 2 cm, big piston 6 cm: the area ratio is (6 / 2)² = 9. A 100 N push lifts 900 N, and the big piston rises one ninth as far as the small one travels.',
+    who: 'Blaise Pascal', when: '1653',
+    limits: 'Ignores friction in the seals and the weight of the fluid. Air bubbles in the line squash, so the lift goes soft.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c21_bernoulli', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['bernoulli'],
+    title: 'Pressure Head & Bernoulli',
+    plain: 'Along a streamline, faster flow means lower pressure. Liquid falling from a tank gains speed and loses pressure head; friction in a narrow suction pipe costs more pressure; and a fast impeller speeds the liquid up again. If the pressure at the pump inlet falls below the liquid\'s vapor pressure, the liquid boils into vapor bubbles even when it is freezing cold. The bubbles collapse as the pressure rises again and hammer tiny pits into the blades. A tall tank, gentle tank pressurization, a wide low-friction suction pipe and an inducer keep the inlet pressure above vapor pressure.',
+    eq: '\S{p}{p} + \tfrac{1}{2}\S{r}{\rho}\S{v}{v}^2 + \S{r}{\rho}\S{g}{g}\S{h}{h} = \text{constant}\qquad \S{pin}{p_{\text{inlet}}} < \S{pv}{p_{\text{vapor}}} \Rightarrow \text{cavitation}', eqFull: null,
+    sym: [
+      ['p', 'p', 'static pressure of the liquid', 'Pa'],
+      ['r', '\\rho', 'density of the liquid', 'kg/m³'],
+      ['v', 'v', 'speed of the liquid', 'm/s'],
+      ['g', 'g', 'gravity (Mars: 3.71)', 'm/s²'],
+      ['h', 'h', 'height of the liquid above the pump (head)', 'm'],
+      ['pin', 'p_{\\text{inlet}}', 'pressure at the pump inlet', 'kPa'],
+      ['pv', 'p_{\\text{vapor}}', 'vapor pressure of the liquid at its temperature', 'kPa']
+    ],
+    ex: 'A 2 m column of liquid oxygen on Mars adds about 8 kPa of head. A skinny suction pipe can lose several kPa to friction, and a fast impeller can pull the inlet below vapor pressure.',
+    who: 'Daniel Bernoulli (Bernoulli\'s principle, 1738); net positive suction head (NPSH) in pump engineering', when: '1738',
+    limits: 'Bernoulli\'s equation assumes steady flow along a streamline and ignores friction; real pipes lose pressure to friction, more in narrow pipes and at high speed.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c22_series', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Reliability', kind: 'law', tools: ['series'],
+    title: 'Series Reliability',
+    plain: 'Parts in series all have to work: if any one fails, the whole chain fails. So the chain\'s reliability is the product of every part\'s reliability, and every extra link steals some. The failure chance is one minus the chain reliability. Deleting an unneeded part, or adding a spare in parallel, cuts the failure chance.',
+    eq: '\S{Rt}{R_{\text{total}}} = \S{R1}{R_1}\times \S{R2}{R_2}\times \ldots \times \S{Rn}{R_n}\qquad \S{Fl}{\text{Fail}} = 1 - \S{Rt}{R_{\text{total}}}', eqFull: null,
+    sym: [
+      ['Rt', 'R_{\\text{total}}', 'reliability of the whole series chain', '0 to 1'],
+      ['R1', 'R_1', 'reliability of the first part', '0 to 1'],
+      ['Rn', 'R_n', 'reliability of the last part', '0 to 1'],
+      ['Fl', '\\text{Fail}', 'chance the chain fails', '0 to 1']
+    ],
+    ex: 'Six feed-line parts at 0.95 each: 0.95⁶ ≈ 0.735, about 73%, so about a 27% chance the whole feed dies. Deleting the unneeded bypass valve leaves five parts: 0.95⁵ ≈ 0.774.',
+    who: 'Reliability engineering (product rule for independent series components)', when: 'modern',
+    limits: 'Assumes each part fails independently. Parts that share a cause, like one power fault, can fail together.', bonus: ''
+  });
+})();

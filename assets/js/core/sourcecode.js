@@ -46,7 +46,10 @@
  function texHTML(src,display){const s=document.createElement('span');tex(s,src,display);return s.innerHTML}
  /* inline math in prose: $...$ */
  function prose(t){return esc(t).replace(/\$([^$]+)\$/g,(m,x)=>texHTML(x.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"'),false))}
- function buildDone(p,n,k){const c=((p&&p.ch)||{})[n]||{};return n===1&&k===1?!!c.built:!!(c.subs||{})[k]}
+ /* Block 5 · Build 11 (Gerry approved 7:58 PM ET): a completed build (ch[n].built) unlocks every Code Law of that build, so second laws
+    such as #17 (ch 9 sub 2) and #19 (ch 10 sub 2) no longer stay locked; saved progress with only subs:{1:true} is fixed too.
+    Build 1 keeps its existing rule. */
+ function buildDone(p,n,k){const c=((p&&p.ch)||{})[n]||{};if(n===1)return k===1?!!c.built:!!(c.subs||{})[k];return !!c.built||!!(c.subs||{})[k]}
  function unlocked(c,p){if(window.PW_ADMIN)return true;return buildDone(p||PW_STORE.get(),c.ch,c.sub)}
  const KIND={law:'LAW',prop:'PROPOSITION',dep:'DEPRECATED',draw:'DRAWING CARD'}; /* GH: drawing cards pair a law with a live diagram */
 

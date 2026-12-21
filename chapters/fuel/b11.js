@@ -1,5 +1,5 @@
 /* GET HOME · Build 11: Feed the Beast (Leg 4). Block 2 = the toys; Block 3 = story screens and dialogue.
-   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/8 (shell, not on the deck).
+   Canon: Full Game Script Rev 2 (pp. 60-63). Route: #/b11/1 .. #/b11/10 (shell, not on the deck). Block 5 = voices, SFX, Got It + More notes (#/b11/9), wrap with Code Laws #20-#22 (#/b11/10).
    Toys are split across steps so every scripted control fits 1180x820 without dropping any:
    step 2 = Toy 11A Pascal Hydraulic Jack; step 3 = Yo's 110% beat + cavitation alarm + KAY's explanation;
    step 4 = M11 picker, then Toy 11B Pipe Drop & Cavitation Pump (picker yields to the toy so all controls fit);
@@ -13,7 +13,8 @@
   const P = s => String(s || '').replace(/\{P\}/g, GH.playerName ? GH.playerName() : 'Avi');
   const U = s => GH.unit ? GH.unit(E(P(s))) : E(P(s));
   const KEY = 'gh.b11';
-  const TOTAL = 8;
+  const TOTAL = 10;
+  const V = 'assets/audio/voice/';
   const ART = D.art.img;
   const fmt = (x, d) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const f1 = x => fmt(x, 1), f2 = x => fmt(x, 2), f0 = x => fmt(Math.round(x), 0);
@@ -29,11 +30,15 @@
     comps: { valve: 1, filter: 1, inducer: 1, pump: 1, seal: 1, injector: 1, bypass: 1 },
     rel: { valve: 0.95, filter: 0.95, inducer: 0.95, pump: 0.95, seal: 0.95, injector: 0.95, bypass: 0.95, regulator: 0.95 },
     bypassDeleted: false, cTried: false,
-    picked: [], pickFb: null, fixReady: false, pump110: false, cavAlarmed: false, fixCav: false
+    picked: [], pickFb: null, fixReady: false, pump110: false, cavAlarmed: false, fixCav: false,
+    plan: null, committed: false, gotIt: null, mn: {}, done: false
   });
-  const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); const d = DEF(); s.jackTried = s.jackTried || {}; s.bTried = s.bTried || {}; s.picked = s.picked || []; s.comps = Object.assign({}, d.comps, s.comps || {}); s.rel = Object.assign({}, d.rel, s.rel || {}); return s; } catch (e) { return DEF(); } };
+  const loadSt = () => { try { const s = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); const d = DEF(); s.jackTried = s.jackTried || {}; s.bTried = s.bTried || {}; s.picked = s.picked || []; s.comps = Object.assign({}, d.comps, s.comps || {}); s.mn = s.mn || {}; s.rel = Object.assign({}, d.rel, s.rel || {}); return s; } catch (e) { return DEF(); } };
   const saveSt = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const sfx = (n, o) => { if (GH.audio && GH.audio.sfx) GH.audio.sfx(n, o); };
+  const voice = src => { if (src && GH.audio && GH.audio.voice) GH.audio.voice(V + src); };
+  const sayBtn = v => v ? '<button type="button" class="b8-say b11-say" data-say="' + E(v) + '">▶ LISTEN</button>' : '';
+  function wireSpeech(root) { root.querySelectorAll('[data-say]').forEach(b => { b.onclick = () => voice(b.dataset.say); }); }
 
   function bindScroll(el) {
     if (!el) return;
@@ -57,10 +62,10 @@
   function lineHTML(l) {
     let body = U(l.text);
     if (l.formula) body += '<span class="b11-formula" data-formula>' + E(l.formula) + '</span>' + (l.after ? '<span class="b11-after">' + U(l.after) + '</span>' : '');
-    return '<div class="b8-line b11-line ' + E(l.cls || '') + '"><div class="b11-who"><span>' + E(l.who) + '</span></div><p class="b8-txt">' + body + '</p></div>';
+    return '<div class="b8-line b11-line ' + E(l.cls || '') + '"><div class="b11-who"><span>' + E(l.who) + '</span>' + sayBtn(l.voice) + '</div><p class="b8-txt">' + body + '</p></div>';
   }
-  const alarmHTML = (t, id) => '<div class="b8-line alarm b11-line"' + (id ? ' id="' + id + '"' : '') + '><div class="b11-who"><span>ALARM</span></div><p class="b8-txt">' + E(t) + '</p></div>';
-  const greenHTML = (parts, id) => '<div class="b8-green b11-green"' + (id ? ' id="' + id + '"' : '') + '><b>STATUS GREEN</b>' + parts.map(x => '<span>' + E(x) + '</span>').join('') + '</div>';
+  const alarmHTML = (t, id, v) => '<div class="b8-line alarm b11-line"' + (id ? ' id="' + id + '"' : '') + '><div class="b11-who"><span>ALARM</span>' + sayBtn(v) + '</div><p class="b8-txt">' + E(t) + '</p></div>';
+  const greenHTML = (parts, id, v) => '<div class="b8-green b11-green"' + (id ? ' id="' + id + '"' : '') + '><b>STATUS GREEN</b>' + sayBtn(v) + parts.map(x => '<span>' + E(x) + '</span>').join('') + '</div>';
   const artHTML = (top, sub) => '<div class="b8-art b10-fit b11-fit"><img src="' + E(ART) + '" alt="' + E(D.art.alt) + '"><div class="tg"><b>' + E(top) + '</b><span>' + E(sub) + '</span></div></div>';
 
   /* ===== TOY 11A MODEL: Pascal Hydraulic Jack =====
@@ -284,7 +289,8 @@
           '<div class="b8-col"><div class="b8-scroll" id="b11s1r">' + S.lines.map(lineHTML).join('') +
           '</div></div></div>';
         setNext(true, 'Open Toy 11A, the Pascal hydraulic jack.');
-        bindScroll($('#b11s1r'));
+        bindScroll($('#b11s1r')); wireSpeech(F.body);
+        sfx('hum', { vol: 0.25 });
         return;
       }
 
@@ -347,12 +353,13 @@
         const S = D.stage3;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
           '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div>' +
-          (st.liftedOnce ? greenHTML(D.stage2.statusGreen, 'b11jackgreen') : '') + '</div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b11s3r">' + S.lines.map(lineHTML).join('') + alarmHTML(S.alarm, 'b11cavalarm') + S.after.map(lineHTML).join('') +
+          (st.liftedOnce ? greenHTML(D.stage2.statusGreen, 'b11jackgreen', D.stage2.statusGreenVoice) : '') + '</div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s3r">' + S.lines.map(lineHTML).join('') + alarmHTML(S.alarm, 'b11cavalarm', S.alarmVoice) + S.after.map(lineHTML).join('') +
           '</div></div></div>';
         setNext(true, 'Pick the feed fix parts, then open the pump toy.');
-        bindScroll($('#b11s3r'));
-        sfx('alarm', { vol: 0.4 });
+        bindScroll($('#b11s3r')); wireSpeech(F.body);
+        if (st.liftedOnce) sfx('ok', { vol: 0.5 });
+        sfx('crackle', { vol: 0.8 }); setTimeout(() => sfx('alarm', { vol: 0.4 }), 900); /* *CRACKLE-PING-PING!* then the cavitation alarm */
         return;
       }
 
@@ -394,7 +401,7 @@
           [['#b11h', 'h'], ['#b11dp', 'dp'], ['#b11rpm', 'rpm'], ['#b11pin', 'pin']].forEach(([s, k]) => { const el = $(s); if (el) el.oninput = () => {
             st[k] = +el.value; st.bTried[k] = true;
             const c = pump(st).cav;
-            if (c && !st.cavSeen) { st.cavSeen = true; sfx('beep', { vol: 0.6 }); }
+            if (c && !st.cavSeen) { st.cavSeen = true; sfx('crackle', { vol: 0.8 }); }
             if (!c && st.cavSeen) st.clearAfterCav = true;
             saveSt(st); refresh();
           }; });
@@ -434,10 +441,11 @@
       if (n === 5) {
         const S = D.stage5;
         F.body.innerHTML = '<div class="b8-grid wide b11-toy"><div class="b8-col"><div class="b11-svgwrap" id="b11pump">' + pumpSvg(st) + '</div></div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b11s5r">' + lineHTML({ who: 'AVI', cls: '', text: S.gauge }) + greenHTML(S.statusGreen, 'b11cavgreen') + D.stage6.bypass.map(lineHTML).join('') +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s5r">' + lineHTML({ who: 'AVI', cls: '', voice: S.gaugeVoice, text: S.gauge }) + greenHTML(S.statusGreen, 'b11cavgreen', S.statusGreenVoice) + D.stage6.bypass.map(lineHTML).join('') +
           '</div></div></div>';
         setNext(true, 'Cavitation eliminated — now check the feed line schematic.');
-        bindScroll($('#b11s5r'));
+        bindScroll($('#b11s5r')); wireSpeech(F.body);
+        sfx('ok', { vol: 0.5 }); /* STATUS GREEN: cavitation eliminated */
         return;
       }
 
@@ -464,12 +472,12 @@
             '<span class="b11-eqs" id="b11csub">R_total = ' + m.R.toFixed(4) + ' · Fail = 1 − ' + m.R.toFixed(4) + ' = ' + m.fail.toFixed(4) + '</span>' +
             '<span class="b11-eqs">Six components at 0.95 each: 0.95⁶ ≈ 73%.</span></div>' +
             (st.bypassDeleted ? '<div class="b11-lock ok" id="b11deleted">✓ UNNEEDED BYPASS VALVE DELETED · ONE LESS LINK IN THE CHAIN</div>' : '<div class="b11-lock" id="b11deleted">The bypass valve is not needed in the feed line. Delete it and watch the failure chance drop.</div>') +
-            '<div class="b8-scroll b11-storyscroll" id="b11s6l">' + (st.bypassDeleted ? '<div class="b8-green b11-musk" id="b11musk"><b>' + E(S.muskTop) + '</b><span>' + E(S.muskSub) + '</span></div>' + S.series.map(lineHTML).join('') : '') + '</div></div>' +
+            '<div class="b8-scroll b11-storyscroll" id="b11s6l">' + (st.bypassDeleted ? '<div class="b8-green b11-musk" id="b11musk"><b>' + E(S.muskTop) + '</b>' + sayBtn(S.muskVoice) + '<span>' + E(S.muskSub) + '</span></div>' + S.series.map(lineHTML).join('') : '') + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b11s6r">' +
             '<div class="b8-hd"><span>TOY 11B · SERIES CHAIN BUILDER</span><span>TOGGLE &amp; SET RELIABILITY</span></div>' +
             '<div class="b8-box">' + list() + '</div><p class="b8-sub">' + E(S.toyPlay) + '</p>' +
             '</div></div></div>';
-          wire(); bindScroll($('#b11s6r')); bindScroll($('#b11s6l')); check();
+          wire(); bindScroll($('#b11s6r')); bindScroll($('#b11s6l')); wireSpeech(F.body); check();
         }
         function refresh() { draw(); }
         function check() {
@@ -481,7 +489,7 @@
             const id = b.dataset.tog, c = count();
             if (st.comps[id]) { if (c <= 3) return; st.comps[id] = 0; if (id === 'bypass') st.bypassDeleted = true; }
             else { if (c >= 8) return; st.comps[id] = 1; }
-            st.cTried = true; saveSt(st); sfx('tap', { vol: 0.5 }); refresh();
+            st.cTried = true; saveSt(st); sfx(id === 'bypass' && st.bypassDeleted && !st.comps.bypass ? 'chime' : 'tap', { vol: 0.5 }); refresh(); /* Musk Step 4 unlock chime */
           }; });
           $$('[data-rel]').forEach(el => { el.oninput = () => { st.rel[el.dataset.rel] = +el.value; st.cTried = true; saveSt(st); refresh(); const again = $('[data-rel="' + el.dataset.rel + '"]'); if (again) again.focus(); }; });
         }
@@ -495,8 +503,8 @@
         const S = D.stage7;
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(S.badgeTop, S.badgeSub) +
           '<div class="b8-sfx">SFX CUE (MUTED PLAY): ' + E(S.sfxCue) + '</div><div class="b11-boardslot" id="b11s7l"></div></div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b11s7r">' + alarmHTML(S.alarm, 'b11blackout') +
-          lineHTML({ who: 'KAY', cls: 'kay', text: S.kay }) + lineHTML({ who: 'AVI', cls: '', text: S.avi }) +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s7r">' + alarmHTML(S.alarm, 'b11blackout', S.alarmVoice) +
+          lineHTML({ who: 'KAY', cls: 'kay', voice: S.kayVoice, text: S.kay }) + lineHTML({ who: 'AVI', cls: '', voice: S.aviVoice, text: S.avi }) +
           '</div></div></div>';
         blackoutEscalate(st);
         const log = st.blackoutLog || [];
@@ -507,8 +515,8 @@
           bindScroll(el);
         }
         setNext(true, 'Blackout entered — weigh the feed-system trade-off.');
-        bindScroll($('#b11s7r'));
-        sfx('alarm', { vol: 0.4 });
+        bindScroll($('#b11s7r')); wireSpeech(F.body);
+        sfx('fade', { vol: 0.6 }); setTimeout(() => sfx('conjalarm', { vol: 0.5 }), 600); /* radio static fading to silence, then the conjunction alarm */
         return;
       }
 
@@ -537,12 +545,54 @@
           };
           if ($('#b11vrisk')) $('#b11vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(o.risk); };
           if (openPopup && cur && cur.k !== 'C' && GH.openRiskPopup) GH.openRiskPopup(cur.risk);
-          setNext(!!st.committed, st.committed ? 'Build committed — the Got It quiz comes in the next block.' : 'Choose a feed-system build and commit it.');
-          bindScroll($('#b11s8r'));
+          setNext(!!st.committed, st.committed ? 'Build committed — file your Got It notes.' : 'Choose a feed-system build and commit it.');
+          bindScroll($('#b11s8r')); wireSpeech(F.body);
         }
         hook.A.plug = () => { if (!st.committed) { st.plan = st.plan || 'B'; saveSt(st); $('#b11commit').click(); } };
         draw(false);
         return;
+      }
+      /* ===== STEP 9: GOT IT + MORE FOR MY NOTES ===== */
+      if (n === 9) {
+        const S = D.stage9;
+        let showMore = false;
+        const card = (q, picked, prefix) => '<div class="b8-qlist" data-q="' + E(prefix) + '">' + q.opts.map((o, idx) =>
+          '<button type="button" class="b8-qopt ' + (picked ? 'revealed ' + (o.right ? 'right' : (o.id === picked ? 'wrong' : '')) : '') + '" data-oid="' + E(o.id) + '" data-idx="' + idx + '">' + U(o.text) +
+          (picked ? '<div class="b8-qwhy"><span class="b8-qtag">' + E(o.tag) + '</span>' + U(o.why) + '</div>' : '') + '</button>').join('') + '</div>';
+        function draw() {
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div class="b8-scroll" id="b11s9l">' +
+            '<div class="b8-line kay b11-line"><div class="b11-who"><span>GOT IT · BUILD 11</span>' + sayBtn(S.introVoice) + '</div><p class="b8-txt">' + E(S.gotIt.prompt) + '</p></div>' +
+            card(S.gotIt, st.gotIt, 'gotit') +
+            '<div class="b8-row"><button type="button" class="b8-btn" id="b11mnbtn">' + (showMore ? 'HIDE MORE FOR MY NOTES' : 'MORE FOR MY NOTES (2 CONCEPTS)') + '</button></div></div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b11s9r">' + (showMore ? S.moreNotes.map(mn => '<div class="b8-box"><div class="b8-hd"><span>' + E(mn.concept) + '</span><span>OPTIONAL</span></div><p class="b8-sub" style="font-weight:700;color:#fff">' + U(mn.q) + '</p>' + card(mn, st.mn[mn.id] || null, mn.id) + '</div>').join('')
+              : '<div class="b8-box"><div class="b8-hd"><span>OPTIONAL DEEP-DIVE</span><span>2 EXTRA CONCEPTS</span></div><p class="b8-sub">Click <b>MORE FOR MY NOTES</b> for cavitation physics and pipe friction &amp; suction head. Not required to finish Build 11 — every choice shows its explanation, even on a first-try right answer.</p></div>') + '</div></div></div>';
+          $$('[data-q="gotit"] .b8-qopt').forEach(b => { b.onclick = () => { st.gotIt = b.dataset.oid; saveSt(st); sfx(b.dataset.oid === 'right' ? 'ok' : 'beep'); draw(); }; });
+          S.moreNotes.forEach(mn => { $$('[data-q="' + mn.id + '"] .b8-qopt').forEach(b => { b.onclick = () => { st.mn[mn.id] = b.dataset.oid; saveSt(st); sfx(b.dataset.oid === 'right' ? 'ok' : 'beep'); draw(); }; }); });
+          $('#b11mnbtn').onclick = () => { showMore = !showMore; sfx('tap', { vol: 0.5 }); draw(); };
+          if (st.gotIt === 'right') setNext(true, 'Got It filed — continue to the Build 11 wrap.');
+          else setNext(false, st.gotIt ? 'Read all four explanations, then tap the Right Principle.' : 'Pick the Right Principle for your Got It notes.');
+          wireSpeech(F.body); bindScroll($('#b11s9l')); bindScroll($('#b11s9r'));
+        }
+        hook.A.plug = () => { st.gotIt = 'right'; saveSt(st); draw(); };
+        draw();
+        return;
+      }
+
+      /* ===== STEP 10: WRAP + CODE LAWS #20, #21 & #22 ===== */
+      if (n === 10) {
+        st.done = true; saveSt(st);
+        /* Build 11's laws use their own key 'B11': the old vault card 'rocket' sits at ch 11, so done(11) would unlock it early. */
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done('B11');
+        sfx('ok');
+        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('BUILD 11 COMPLETE', 'FEED THE BEAST · SOL 170 BLACKOUT') + '</div>' +
+          '<div class="b8-col"><div class="b8-scroll" id="b11s10r"><div class="b8-green" id="b11done">✓ PASCAL JACK LOCKED · CAVITATION ELIMINATED · SERIES CHAIN CHECKED · SOLAR CONJUNCTION ENTERED</div>' +
+          '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>INTERACTIVE HOLO SIMS</span></div><div class="b8-laws">' +
+          D.stage10.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b11-leql">' + E(q) + '</span>').join('') + '</div><div class="b8-row">' +
+            L.tools.map(t => '<button type="button" class="b8-btn pri" data-holo="' + t + '">' + E(L.labels[t]) + '</button>').join('') + '</div></div>').join('') +
+          '</div></div></div></div></div>';
+        $$('[data-holo]').forEach(b => { b.onclick = () => { if (window.PW_SCX && PW_SCX.mathTool) PW_SCX.mathTool(b.dataset.holo); }; });
+        setNext(true, 'Build 11 complete! Return to Main Deck.');
+        bindScroll($('#b11s10r'));
       }
     }
   });
