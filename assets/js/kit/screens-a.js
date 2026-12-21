@@ -37,9 +37,9 @@
  GH.screen('code',{render(stage,args){
   const X=PW_SCX;let topic='All',page=0,fresh=null;const PER=1e9;
   const F=GH.frame({id:'code',kicker:'NOSTOS \u00b7 MAIN DECK',title:'THE CODE \u00b7 ENGINEERING FROM FIRST PRINCIPLES',home:false,
-   bar:'<span class="mono" id="pg"></span><div class="grow"></div><button class="xclose" type="button" id="cclose">\u2715 CLOSE</button><span style="width:70px"></span>'});
+   bar:'<a class="b legsbtn" id="cclose" href="#/deck">\u25c2 LEGS</a><span class="mono" id="pg"></span><div class="grow"></div><span style="width:70px"></span>'});
   F.body.style.flexDirection='column';F.body.style.gap='10px';
-  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('code')+'<div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
+  F.body.classList.add('deckbody');F.body.innerHTML='<div class="row ctl" id="ctl"><div class="sc-filters" id="filters" role="group" aria-label="Filter by topic"></div><div class="grow"></div><span class="sc-count mono" id="count"></span></div><div class="codegrid" id="cards"></div>';
   stage.appendChild(F.root);
   const $=s=>F.root.querySelector(s),el=$('#cards'),fl=$('#filters');
   $('#ctl').prepend(X.modeSwitch());
@@ -62,7 +62,7 @@
   function show(c){if(!c)return;GH.openCard(c.id)}
   function hide(){GH.closeCard()}
   
-  $('#cclose').onclick=()=>{if(GH.backInfo())GH.back();else location.hash='#/deck'};
+  /* v16.1 item 6: THE CODE's CLOSE is now the bottom-left LEGS button (link to #/deck), Gerry 11:00 PM ET */
   const onMode=()=>{render();if(dlg.classList.contains('on')&&body._card)X.detail(body._card,body)};window.addEventListener('pw-scmode',onMode);
   render();
   if(args[0]){const c=PW_SC.find(x=>x.id===args[0]);if(c&&X.unlocked(c,PW_STORE.get()))show(c)}

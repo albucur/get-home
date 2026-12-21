@@ -67,7 +67,7 @@
   const recapNext=recapReady&&!legDone&&ni<0;
   const recap=recapShow?'<a class="b silo-recap'+(legDone?' donebtn':recapNext?' pri':'')+'" href="#/recap/hab" data-recap="hab">'+(legDone?'\u2713 ':'')+E(hab.recap.label)+(legDone?' \u00b7 COMPLETED':' \u25b8')+'</a>'
    :(open?'<span class="silo-recap wait">LEG 1 RECAP \u00b7 AFTER BUILD 2</span>':'');
-  const leg1='<section class="silo'+(legDone?' done':'')+(ni>=0||recapNext?' next':'')+'" data-leg="hab"><header class="silo-hd"><span class="eyebrow">'+E(hab.kicker)+'</span><b>'+E(hab.title)+'</b>'+
+  const leg1='<section class="silo'+(legDone?' done':'')+(ni>=0||recapNext?' next':'')+'" data-leg="hab"><header class="silo-hd"><span class="eyebrow">'+E(hab.kicker)+'</span><b>'+E(hab.title).replace(', ',',<br>')+'</b>'+
    (legDone?'<span class="bdone" data-legdone="hab"><span class="bigchk">\u2713</span>LEG 1 COMPLETED</span>':'')+'</header>'+
    '<div class="silo-items chplay">'+items.map(row).join('')+'</div>'+(recap?'<div class="silo-foot">'+recap+'</div>':'')+'</section>';
   if(!open){
@@ -106,7 +106,7 @@
      if(it.k==='HERMES')return mk(hm,hmOpen,isNH,'#/hm/1','hm','','HERMES');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
-    return '<section class="silo'+(b3Open?'':' soon')+(l2done?' done':'')+(isN||l2recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l2done?'<span class="bdone" data-legdone="power"><span class="bigchk">\u2713</span>LEG 2 COMPLETED</span>':(isN||l2recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+
+    return '<section class="silo'+(b3Open?'':' soon')+(l2done?' done':'')+(isN||l2recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b>'+(l2done?'<span class="bdone" data-legdone="power"><span class="bigchk">\u2713</span>LEG 2 COMPLETED</span>':(isN||l2recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+
      '<div class="silo-items chplay">'+pItems+'</div>'+
      '<div class="silo-foot">'+l2foot+'</div></section>';
    }
@@ -131,7 +131,7 @@
     const l3ready=b6&&b7&&b8,l3done=GH.legDone('fuel'),l3show=l3ready||demo,l3recapNext=l3ready&&!l3done;
     const l3foot=l3show?'<a class="b silo-recap'+(l3done?' donebtn':l3recapNext?' pri':'')+'" href="#/recap/fuel" data-recap="fuel">'+(l3done?'\u2713 ':'')+'LEG 3 RECAP'+(l3done?' \u00b7 COMPLETED':' \u25b8')+'</a>'
      :'<span class="silo-recap wait">'+(b7?'LEG 3 RECAP \u00b7 AFTER BUILD 8':(b6?'BUILD 7 READY \u00b7 FUEL FACTORY':'LEG 3 \u00b7 IN PROGRESS'))+'</span>';
-    return '<section class="silo'+(b6Open?'':' soon')+(l3done?' done':'')+(isNF||l3recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l3done?'<span class="bdone" data-legdone="fuel"><span class="bigchk">\u2713</span>LEG 3 COMPLETED</span>':(isNF||l3recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+
+    return '<section class="silo'+(b6Open?'':' soon')+(l3done?' done':'')+(isNF||l3recapNext?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b>'+(l3done?'<span class="bdone" data-legdone="fuel"><span class="bigchk">\u2713</span>LEG 3 COMPLETED</span>':(isNF||l3recapNext?'<span class="nextchip">NEXT</span>':''))+'</header>'+
      '<div class="silo-items chplay">'+fItems+'</div>'+
      '<div class="silo-foot">'+l3foot+'</div></section>';
      '<div class="silo-items chplay">'+fItems+'</div>'+
@@ -157,12 +157,12 @@
     const l4foot=l4show?'<a class="b silo-recap'+(l4done?' donebtn':l4recapNext?' pri':'')+'" href="#/recap/ascent" data-recap="ascent">'+(l4done?'\u2713 ':'')+'LEG 4 RECAP'+(l4done?' \u00b7 COMPLETED':' \u25b8')+'</a>'
      :'<span class="silo-recap wait">'+(b10?'BUILD 10 COMPLETE \u00b7 BUILD 11 NEXT':(b9?'BUILD 9 COMPLETE \u00b7 BUILD 10 NEXT':(b9Open?'BUILD 9 READY \u00b7 COLD STORAGE':'NOT BUILT YET')))+'</span>';
     const legN=isN9||isN10||isN11||l4recapNext;
-    return '<section class="silo'+(b9Open?'':' soon')+(l4done?' done':'')+(legN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(l4done?'<span class="bdone" data-legdone="ascent"><span class="bigchk">\u2713</span>LEG 4 COMPLETED</span>':(legN?'<span class="nextchip">NEXT</span>':''))+'</header>'+
+    return '<section class="silo'+(b9Open?'':' soon')+(l4done?' done':'')+(legN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b>'+(l4done?'<span class="bdone" data-legdone="ascent"><span class="bigchk">\u2713</span>LEG 4 COMPLETED</span>':(legN?'<span class="nextchip">NEXT</span>':''))+'</header>'+
      '<div class="silo-items chplay">'+aItems+'</div>'+
      '<div class="silo-foot">'+l4foot+'</div></section>';
    }
    const isN=c.id==='launch'&&GH.legDone('ascent'); /* v16.1: Leg 5 is NEXT once the Leg 4 Recap is done */
-   return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b><small>'+E(c.sub)+'</small>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
+   return '<section class="silo soon'+(isN?' next':'')+'" data-leg="'+c.id+'"><header class="silo-hd"><span class="eyebrow">'+E(c.kicker)+'</span><b>'+E(c.title)+'</b>'+(isN?'<span class="nextchip">NEXT</span>':'')+'</header>'+
     '<div class="silo-items">'+(c.items||[]).map(it=>'<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>').join('')+'</div>'+
     '<div class="silo-foot"><span class="silo-recap wait">NOT BUILT YET</span></div></section>'}).join('');
   return '<div class="silos" id="silos">'+leg1+others+'</div>';
@@ -176,7 +176,7 @@
   const F=GH.frame({id:'deck',kicker:'NOSTOS \u00b7 HOME',title:'MAIN DECK',home:false,bar:'<a class="b" href="#/title">\u25c2 TITLE</a><span class="mono">'+(cur==='bench'?'TOOL BENCH \u00b7 FOR TESTING':'PICK A BUILD ON THE LEGS ROADMAP')+'</span><div class="grow"></div><a class="b benchlink'+(cur==='bench'?' on':'')+'" href="#/deck/bench" data-bench="1">TOOL BENCH</a><span style="width:76px"></span>'});
   F.body.classList.add('deckbody');
   const page=cur==='bench'?benchHTML():legsHTML();
-  F.body.innerHTML=GH.tabs('deck')+'<div class="deckrow legsrow">'+page+'</div>'+GH.libButtons();
+  F.body.innerHTML='<div class="deckrow legsrow">'+page+'</div>'+GH.libButtons(); /* v16.1 item 6: top menu removed (Gerry, 11:00 PM ET) */
   stage.appendChild(F.root);if(F.root.querySelector('#chpage'))GH.scroller(F.root.querySelector('#chpage'));wire(F.root);
   if(cur==='bench')GH.wireBench(F.root);
   GH.hook('deck',{chapter:cur||'legs',tabs:TABS.length,mapOpen:GH.mapOpen(),demo:GH.demoOn(),silos:F.root.querySelectorAll('.silo').length,tiles:F.root.querySelectorAll('.chpage .mini,.chpage .stile2,.chpage .tile').length});
@@ -184,12 +184,19 @@
 
  /* library screens share the tab strip and scroll inside */
  function lib(id,title,inner,after){GH.screen(id,{render(stage){
-  const F=GH.frame({id:id,kicker:'NOSTOS \u00b7 MAIN DECK',title:title,home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
-  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs(id)+'<div class="libpage" id="lp">'+inner()+'</div>';stage.appendChild(F.root);GH.scroller(F.root.querySelector('#lp'));wire(F.root);if(after)after(F.root)}})}
+  const F=GH.frame({id:id,kicker:'NOSTOS \u00b7 MAIN DECK',title:title,home:false,bar:'<a class="b legsbtn" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
+  F.body.classList.add('deckbody');F.body.innerHTML='<div class="libpage" id="lp">'+inner()+'</div>'; /* v16.1 item 6: top menu removed */stage.appendChild(F.root);GH.scroller(F.root.querySelector('#lp'));wire(F.root);if(after)after(F.root)}})}
  lib('blueprints','BLUEPRINTS VAULT',()=>{const L=PW_SC.filter(c=>c.kind==='draw');return '<p class="lead libintro">'+E(GH_DECK.intro.blueprints)+'</p><div class="minis big">'+L.map(c=>{const u=unlocked(c);return u?'<div class="bp"><b>'+E(c.title)+'</b><small>'+E(c.b)+'</small><div class="row"><a class="b pri" href="#/draw/'+c.draw+'">OPEN THE BLUEPRINT \u25b8</a><button class="b" type="button" data-cardonly="'+c.id+'">THE CARD</button></div></div>':'<div class="bp locked"><span class="kind">ENCRYPTED</span><b>Finish build '+E(c.ch)+' to decrypt</b></div>'}).join('')+'</div>'},
   r=>{r.querySelectorAll('[data-cardonly]').forEach(b=>b.onclick=()=>GH.openCard(b.dataset.cardonly));GH.hook('blueprints',{n:r.querySelectorAll('.bp').length})});
  lib('stories','ORIGIN STORIES',()=>{const by={};Object.keys(GH_STORIES).forEach(k=>{const b=GH_STORIES[k].build;(by[b]=by[b]||[]).push(k)});
   return '<p class="lead libintro">'+E(GH_DECK.intro.stories)+'</p>'+Object.keys(by).map(b=>'<div class="eyebrow sec">'+E(b)+'</div><div class="stiles2">'+by[b].map(storyTile).join('')+'</div>').join('')},r=>GH.hook('stories',{n:r.querySelectorAll('.stile2').length}));
  lib('memories','KAY\u2019S LOST MEMORIES',()=>{const M=GH.memories();return '<p class="lead libintro">'+E(GH_DECK.intro.memories)+'</p><div class="mems">'+M.map(memRow).join('')+'</div>'},
   r=>GH.hook('memories',{n:r.querySelectorAll('.mem').length,rec:r.querySelectorAll('.mem .stamp.rec').length,corrupt:r.querySelectorAll('.mem.corrupt').length}));
+ /* v16.1 item 6: silo headers share one height, so every silo's first build row starts on the same line (logical px, offsetHeight) */
+ (function(){let q=false;function align(){q=false;const silos=document.querySelectorAll('#silos:not(.pre) > .silo');if(silos.length<2)return;
+   const hds=[...silos].map(s=>s.querySelector('.silo-hd')).filter(Boolean);hds.forEach(h=>{h.style.minHeight=''});
+   const m=Math.max(...hds.map(h=>h.offsetHeight));hds.forEach(h=>{h.style.minHeight=m+'px'})}
+  const sched=()=>{if(!q){q=true;requestAnimationFrame(align)}};
+  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('resize',sched);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched)})();
 })();

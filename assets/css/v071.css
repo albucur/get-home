@@ -317,3 +317,19 @@ button.unit:hover,button.unit:focus-visible,#sc-tool .hoop-units button.unit:hov
 
 /* v13.5: Risk Card pop-up ID label */
 .rcard-id{font-weight:800;letter-spacing:.1em;color:#ffd58a;margin-left:4px}
+
+/* v16.1 item 6: Main Deck and drawer pages (approved by Gerry, Dec 20, 2026, 11:00 PM ET) */
+.silos:not(.pre) .silo-hd .eyebrow{font-size:16px}
+.silos:not(.pre) .silo-hd b{font-size:24px}
+.silos:not(.pre) .silo-hd .bdone{font-size:16px}
+.silos:not(.pre) .sitem .si-k{font-size:16px}
+.silos:not(.pre) .sitem .si-t{font-size:18px}
+.silos:not(.pre) .sitem .si-lbl,.silos:not(.pre) .silo[data-leg="hab"] .si-lbl{font-size:18px}
+.silos:not(.pre) .sitem .si-done,.silos:not(.pre) .sitem .si-next,
+.silos:not(.pre) .silo[data-leg="hab"] .si-done,.silos:not(.pre) .silo[data-leg="hab"] .si-next{font-size:16px}
+.silos:not(.pre) .silo-foot .silo-recap{font-size:16px}
+.silos:not(.pre) .sitem{min-height:58px}
+.silos:not(.pre) .silo-items{gap:8px}
+.libbar .drawer b{font-size:20px!important}
+.libbar .drawer small{font-size:16px!important}
+.bar a.legsbtn, .bar a.legsbtn:visited{background:#ff7a1a;border-color:#ff9a52;color:#1a0d05;font-weight:800}

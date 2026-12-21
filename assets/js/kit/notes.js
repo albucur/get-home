@@ -27,11 +27,11 @@
  /* the board (fifth drawer on the Main Deck, v06 tabbed: ALL / GOT IT / DOESN'T ADD UP / RISK LOG) */
  function riskCardHTML(r){return GH.riskCardHTML?GH.riskCardHTML(r):''}
  GH.screen('notes',{render(stage){
-  const F=GH.frame({id:'notes',kicker:'NOSTOS \u00b7 MAIN DECK',title:GH.NAME.toUpperCase()+'\u2019S NOTES',home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
+  const F=GH.frame({id:'notes',kicker:'NOSTOS \u00b7 MAIN DECK',title:GH.NAME.toUpperCase()+'\u2019S NOTES',home:false,bar:'<a class="b legsbtn" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
   const filed=GH.notesFiled(),clues=filed.filter(n=>n.kind==='clue'),takes=filed.filter(n=>n.kind==='take'),dads=filed.filter(n=>n.kind==='dad'),risks=GH.risks?GH.risks():[];
   let tab='all';
   F.body.classList.add('deckbody');
-  F.body.innerHTML=GH.tabs('notes')+'<div class="libpage nlib" id="lp"></div>';
+  F.body.innerHTML='<div class="libpage nlib" id="lp"></div>';
   stage.appendChild(F.root);const lp=F.root.querySelector('#lp');const sc=GH.scroller(lp);
   function draw(){
    const tabs=[['all','ALL',filed.length+risks.length],['take','GOT IT',takes.length+dads.length],['clue','DOESN\u2019T ADD UP',clues.length],['risk','RISK LOG',risks.length]];
@@ -82,8 +82,8 @@
  /* Main Deck RISK CARDS drawer (#/risks) */
  GH.screen('risks',{render(stage){
   const all=GH.risks?GH.risks():[];
-  const F=GH.frame({id:'risks',kicker:'NOSTOS \u00b7 MAIN DECK',title:'RISK CARDS',home:false,bar:'<a class="b" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
-  F.body.classList.add('deckbody');F.body.innerHTML=GH.tabs('risks')+'<div class="libpage nlib" id="lp"></div>';
+  const F=GH.frame({id:'risks',kicker:'NOSTOS \u00b7 MAIN DECK',title:'RISK CARDS',home:false,bar:'<a class="b legsbtn" href="#/deck">\u25c2 LEGS</a><span class="mono" id="cnt"></span><div class="grow"></div>'});
+  F.body.classList.add('deckbody');F.body.innerHTML='<div class="libpage nlib" id="lp"></div>';
   stage.appendChild(F.root);const lp=F.root.querySelector('#lp');const sc=GH.scroller(lp);
   let tab='all';
   const countOf=st=>all.filter(r=>String(r.state||'OPEN').toUpperCase()===st).length;
