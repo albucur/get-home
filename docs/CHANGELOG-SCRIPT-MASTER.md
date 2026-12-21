@@ -1,3 +1,23 @@
+## Build 13 · Keep It Upright (Leg 5) (Dec 21, 2026, staging only, not published)
+- **New build (0c6e8eb, fixes 9cd1cea, 008b841):** #/b13/1..9, built on the Build 12 pattern from the Full Game Script Rev 2 digest "BUILD 13 · Keep It Upright".
+  - Step 1: 20 m tethered test hop (new art b13_test_hop.jpg: modern white test vehicle on its tether, base and US flags). Cues [engine roar] [alarm chirp]. Parts budget −3 once.
+  - Step 2: [DAD MEMORY] "Crawl, walk, run." (never lights the white Message lamp); saying saved to Avi's notes (b13_dad_crawl). Toy 13A PID Balance Lab, P then PD: K_p 0 to 10, K_d 0 to 5, RUN THE HOP, tilt trace and readout.
+  - Step 3: Yo maxes the Integral. Toy 13A continues: K_i 0 to 5 (MAX = 5), STEADY LEAN, CLAMP LOCKED (0 TO 3 S), ANTI-WINDUP. Windup: clamp locked and I at MAX, the rocket is thrown past upright and falls. Anti-windup recovers.
+  - Step 4: Toy 13B 2-of-3 voting: TRUE TILT −10° to 10°, MAKE A GYRO LIE (NONE, #1, #2, #3); gyro #2 reads 45° while #1 and #3 read 0.2°; compare trusting one gyro with the middle-value vote.
+  - Step 5: Toy 13C sample rate and aliasing: wobble frequency 0.5 to 4 Hz, sample rate 1 to 20 Hz, sampled points and ghost trace; ghost frequency = |f_wobble − k · f_sample| on its own line.
+  - Step 6: J-MOM3 reminder (dentist, Yo's haircut), cue [reminder chime]; scheduler queue board: COMM_RELAY_SLOT_09 jammed behind the landing-impact freeze, thawed 17 minutes later at 14:19, dumping the 14:02 clearance and Mom's reminders; FLUSH & RESET QUEUE; mystery resolved mechanically; scheduler patch 0 parts.
+  - Step 7: trade-off, two Rev 2 options: A wire the 3rd gyro (−1 board, R-12 "Single/dual-sensor guidance vulnerability" OPEN → REDUCED); B keep the 2-sensor manual cross-check (R-12 stays OPEN).
+  - Step 8: Got It (Rev 2 Right Principle) and 2 optional More notes (PID roles, voting); answers scrambled, right answers at positions 3, 2, 4.
+  - Step 9: wrap with Code Laws #25 PID Feedback Control and #26 2-of-3 Voting & Sample Rate; bridge line to Build 14.
+- **Toy 13A model (9cd1cea):** the control sign was reversed (every run fell over) and is fixed; the clamp now holds the rocket at its 10° start until 3 s. Step 3 starts from K_p 8, K_d 2 when the step 2 settings are weaker.
+- **Toy 13A readout (008b841):** shows END TILT; "STILL WOBBLING ±x°" only when the swing over the last 2 s is above 3°. The anti-windup run now reads END TILT −1.0°.
+- **Layout (9cd1cea):** step 5 readout box split onto lines so it fits; step 5 legend spaced; step 6 art shrinks in proportion on short or wide viewports so the queue board stays visible; step 9 Code Law lines wrap; SVG labels raised to 18px so they stay at or above 16px at 1180×682; clamp label no longer clipped.
+- **Build 12 fix (c0718bd):** step 6 curve y-axis label "Δv ÷ v_e" now "Δv / v_e" (the division sign looked like a plus).
+- **Main Deck:** BUILD 13 Keep It Upright unlocks after Build 12 (jumpable in Demo Mode); footer BUILD 12 COMPLETE · BUILD 13 NEXT, then BUILD 13 COMPLETE · BUILD 14 NEXT. Builds 14 and 15 stay locked. GH.buildDone(13) reads gh.b13.
+- **Demo Mode:** b13 added; SHOW ANSWER and PLUG THEM IN work on Build 13 steps.
+- **Tests:** new suite m31 (Build 13, 113 checks). m30 unchanged (Build 13 stays locked before Build 12 is done, which m30 checks).
+- **Voice:** no Build 13 voice clips yet (voice generation not run overnight); LISTEN buttons are wired and missing clips are silent.
+
 ## Build 12 · Every Gram Counts (Leg 5) (Dec 21, 2026, staging only, not published)
 - **New build (6321caa):** #/b12/1..10, built on the Build 11 pattern from the Full Game Script Rev 2 digest "BUILD 12 · Every Gram Counts".
   - Step 1: Hermes hard landing, 3 km away, tilted 12° (new art b12_hermes_hard_landing.jpg, with the base and US flags).

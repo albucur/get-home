@@ -1,10 +1,16 @@
 # STATUS · GET HOME app
 
+## Staging · Build 13 Keep It Upright (Leg 5) added · Mon Dec 21 2026 (ET), not published
+- Staging: Build 13 on top of Build 12 (7444342). Live stays v16.0 on main. Version string unchanged (changes only at publish).
+- Build 13 #/b13/1..9: 20 m tethered test hop, Dad memory "Crawl, walk, run" + Toy 13A P and PD, Toy 13A I and windup, Toy 13B 2-of-3 voting, Toy 13C sample rate and aliasing, J-MOM3 reminder and scheduler flush, gyro trade-off (R-12), Got It + More notes, wrap with Code Laws #25 and #26. Parts −3. Leg 5 deck unlock after Build 12; Demo Mode.
+- Build 12 step 6 axis label now "Δv / v_e".
+- Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B13-RESULT.md.
+- Next: Build 14 Climb to Orbit (not started).
+
 ## Staging · Build 12 Every Gram Counts (Leg 5) added · Mon Dec 21 2026 (ET), not published
 - Staging: Build 12 on top of v16.1 (100b447). Live stays v16.0 on main. Version string unchanged (changes only at publish).
 - Build 12 #/b12/1..10: hard landing, cargo (5 spares, guitar-string wire-lock), manga hoodie + Dad memory, Toy 12A black-box probe, parts 39 (+4) + Critical Path re-run, J-M4 + Toy 12B staging and rocket equation, buckling can, trade-off A/B/C, Got It + More notes, wrap with Code Laws #23 and #24. Leg 5 deck unlock after the Leg 4 Recap; Demo Mode.
 - Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B12-RESULT.md.
-- Next: Build 13 Keep It Upright (not started).
 
 
 ## Staging v16.1 (not published) · patch milestone: Leg 4 Recap and patch items, Mon Dec 21 2026 (ET)
