@@ -1,0 +1,6 @@
+/* GET HOME · v16.1 item 2: font floor overrides (16 px minimum). The post-render pass in assets/js/kit/fontfloor.js
+   catches inline styles and SVG text. KaTeX math is not changed. */
+.b8-sfx,.b9-sfx,.b10-sfx,.b6-sfx,.b7-sfx,.b4-sfx,.b5-cue,.med-cue{font-size:16px!important}
+.b8-sfx,.b9-sfx,.b10-sfx,.b4-sfx,.b5-cue,.med-cue{color:#e6f2ff}
+.ver{font-size:16px!important}
+.gh-stencil.kick{font-size:16px!important;letter-spacing:.04em!important}
