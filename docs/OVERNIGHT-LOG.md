@@ -292,8 +292,10 @@ Gerry approved (6:17 PM ET): blackout escalation follows the ledger. Swap "boil-
 
 ### Block checklist
 - [x] Block 1 · Art: `assets/art/ascent/b11_feed_bench.jpg` (1280×720), pushed to staging (`3bbdcae`). Kept as is per Gerry.
-- [ ] Block 2 · Toys: Toy 11A Pascal Hydraulic Jack, Toy 11B Pipe Drop, Cavitation Pump & Series Chain.
+- [x] Block 2 · Toys: pushed to staging (`6d4e741`). Minimal shell `#/b11/1..4`, not on the deck. Step 1 art + opening lines; step 2 Toy 11A Pascal jack (input force 10 to 200 N, D₁ 1 to 5 cm, D₂ 5 to 20 cm, push; outputs output force, stroke ratio, fluid pressure, output stroke; equal gauges; engine lifts when F₂ ≥ 1,113 N). Step 3 Toy 11B pump loop (tank head 0.5 to 8 m, suction pipe 2 to 12 cm, RPM 0 to 110%, inlet/ullage 20 to 160 kPa; cavitation bubbles and flashes). Step 4 series chain (3 to 8 components, 0.90 to 0.99 each; starts at 7 with the bypass valve; deleting it gives six at 0.95 = 73.5%). Toy 11B split across steps 3 and 4 so all controls fit. Tuned: input stroke 30 cm, vapor pressure 20 kPa, friction and suction drop formulas, flow 40 kg/s at 100%. Open points: inlet pressure slider read as ullage; inducer not a control (comes via M11 picker later); step 3 inlet formula wraps onto a second line in its narrow box; Avi's "ten times wider" vs "ten times the force" to settle when dialogue is written. Existing suites m1 to m27: 1,748 PASS, 0 FAIL.
 - [ ] Block 3 · Story screens and dialogue (opening, Yo fourth-wall line, cavitation alarm, Musk Step 4, series reliability, blackout alarm).
 - [ ] Block 4 · Blackout risk escalation per ledger, trade-off A/B/C with risk cards.
 - [ ] Block 5 · Quizzes, Code Laws #20–#22, voices and SFX.
 - [ ] Block 6 · Deck unlock, Demo Mode, version bump, full suites, changelog.
+
+- Paused after Block 2: weekly usage reached 95.7% (Dec 20, 7:01 PM ET).
