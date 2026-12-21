@@ -436,22 +436,22 @@ function parse(src) {
     /* gap chart */
     const X0 = 392, Y0 = 230, W = 222, H = 150;
     s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X0 + W) + '" y2="' + Y0 + '" stroke="#9ed8ff" stroke-width="2"/>';
-    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 - H / 2 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">+180°</text>';
-    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 + H / 2 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">−180°</text>';
-    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">0°</text>';
+    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 - H / 2 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">+180°</text>';
+    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 + H / 2 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">−180°</text>';
+    s += '<text x="' + (X0 - 6) + '" y="' + (Y0 + 6) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">0°</text>';
     s += '<text x="' + (X0 + W / 2) + '" y="70" text-anchor="middle" fill="#9ed8ff" font-size="17" font-weight="900" font-family="monospace">GAP TO RIDE HOME</text>';
     if (st.phRan) {
       let path = '';
       for (let i = 0; i <= 240; i++) { const t = ph.tEnd * i / 240; const d = ph.sep(t) * 180 / Math.PI; path += (i ? 'L' : 'M') + (X0 + W * i / 240).toFixed(1) + ',' + (Y0 - d / 180 * H / 2).toFixed(1); }
       s += '<path d="' + path + '" fill="none" stroke="#ffe09c" stroke-width="3"/>';
-      s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + H / 2 + 24) + '" text-anchor="middle" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">' + f1(ph.tEnd / 60) + ' MIN</text>';
+      s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + H / 2 + 24) + '" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + f1(ph.tEnd / 60) + ' MIN</text>';
     }
     s += '<rect x="30" y="440" width="580" height="88" rx="12" fill="#061224" stroke="#2c537a" stroke-width="3"/>';
     const lapC = ph.Tc / 60, lapT = ph.T0 / 60;
     s += '<text x="320" y="466" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="900" font-family="monospace">CHASER LAP ' + f1(lapC) + ' MIN · RIDE HOME LAP ' + f1(lapT) + ' MIN</text>';
     let m = 'PICK A CHASE, THEN RUN THE ORBITS';
     if (st.phRan) m = ph.mode === 'up' ? '✗ SPEEDING UP LIFTS THE CHASER · LONGER LAP · FALLS FARTHER BEHIND' : '✓ LOWER · SHORTER LAP · CATCHES UP IN ' + f1(ph.tCatch / 60) + ' MIN · THEN RISES';
-    s += '<text x="320" y="506" text-anchor="middle" fill="' + (!st.phRan ? '#ffe09c' : ph.mode === 'up' ? '#ffb0aa' : '#7bffbe') + '" font-size="16" font-weight="900" font-family="monospace">' + m + '</text>';
+    s += '<text x="320" y="506" text-anchor="middle" fill="' + (!st.phRan ? '#ffe09c' : ph.mode === 'up' ? '#ffb0aa' : '#7bffbe') + '" font-size="17" font-weight="900" font-family="monospace">' + m + '</text>';
     s += '</svg>';
     return s;
   }
@@ -607,25 +607,25 @@ function parse(src) {
           const last = st.lastRun; const path = last && last.path || [];
           const maxD = Math.max(300, ...path.map(p => p[0])) * 1.05;
           const px = d => X0 + d / maxD * W, py = h => Y0 - Math.max(0, Math.min(h, 340)) / 340 * H;
-          [0, 100, 200, 300].forEach(hh => { s += '<line x1="' + X0 + '" y1="' + py(hh) + '" x2="' + (X0 + W) + '" y2="' + py(hh) + '" stroke="#1d3f63" stroke-width="1.5"/><text x="' + (X0 - 6) + '" y="' + (py(hh) + 5) + '" text-anchor="end" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">' + hh + '</text>'; });
+          [0, 100, 200, 300].forEach(hh => { s += '<line x1="' + X0 + '" y1="' + py(hh) + '" x2="' + (X0 + W) + '" y2="' + py(hh) + '" stroke="#1d3f63" stroke-width="1.5"/><text x="' + (X0 - 6) + '" y="' + (py(hh) + 5) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + hh + '</text>'; });
           s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X0 + W) + '" y2="' + Y0 + '" stroke="#e08a5a" stroke-width="3"/>';
           s += '<line x1="' + X0 + '" y1="' + py(300) + '" x2="' + (X0 + W) + '" y2="' + py(300) + '" stroke="#7bffbe" stroke-width="2" stroke-dasharray="6 5"/>';
-          s += '<text x="' + (X0 + 4) + '" y="' + (py(300) - 6) + '" fill="#7bffbe" font-size="16" font-weight="900" font-family="monospace">300 KM</text>';
-          s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + 22) + '" text-anchor="middle" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">DOWNRANGE (KM)</text>';
+          s += '<text x="' + (X0 + 4) + '" y="' + (py(300) - 6) + '" fill="#7bffbe" font-size="17" font-weight="900" font-family="monospace">300 KM</text>';
+          s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + 22) + '" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">DOWNRANGE (KM)</text>';
           if (path.length) s += '<path d="' + path.map((p, i) => (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1)).join(' ') + '" fill="none" stroke="#ffe09c" stroke-width="3.5"/>';
           else s += '<text x="' + (X0 + W / 2) + '" y="180" text-anchor="middle" fill="#8fb0d6" font-size="18" font-weight="800" font-family="monospace">PRESS RUN GUIDANCE</text>';
           /* orbit ellipse */
           const cx = 500, cy = 185, S0 = 0.034;
           s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (RM * S0) + '" fill="#b5532f" stroke="#e08a5a" stroke-width="2"/>';
           s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((RM + 300) * S0) + '" fill="none" stroke="#7bffbe" stroke-width="1.5" stroke-dasharray="5 5"/>';
-          s += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#ffe6d6" font-size="16" font-weight="900" font-family="monospace">MARS</text>';
+          s += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#ffe6d6" font-size="17" font-weight="900" font-family="monospace">MARS</text>';
           if (last && last.orbit) {
             const ra = RM + last.apo, rp = RM + last.peri, a = (ra + rp) / 2, e = (ra - rp) / (ra + rp);
             const pts = [];
             for (let i = 0; i <= 180; i++) { const th = i * 2 * Math.PI / 180; const rr = a * (1 - e * e) / (1 - e * Math.cos(th)); pts.push((cx + rr * S0 * Math.sin(th)).toFixed(1) + ',' + (cy + rr * S0 * Math.cos(th)).toFixed(1)); }
             s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + (last.ok ? '#ffe09c' : '#ffb45c') + '" stroke-width="2.5"/>';
-            s += '<text x="' + cx + '" y="' + (cy - ra * S0 - 6) + '" text-anchor="middle" fill="#ffe09c" font-size="16" font-weight="900" font-family="monospace">APOAPSIS</text>';
-            s += '<text x="' + cx + '" y="' + (cy + rp * S0 + 16) + '" text-anchor="middle" fill="#ffe09c" font-size="16" font-weight="900" font-family="monospace">PERIAPSIS</text>';
+            s += '<text x="' + cx + '" y="' + (cy - ra * S0 - 6) + '" text-anchor="middle" fill="#ffe09c" font-size="17" font-weight="900" font-family="monospace">APOAPSIS</text>';
+            s += '<text x="' + cx + '" y="' + (cy + rp * S0 + 16) + '" text-anchor="middle" fill="#ffe09c" font-size="17" font-weight="900" font-family="monospace">PERIAPSIS</text>';
           }
           /* readouts */
           s += '<rect x="20" y="340" width="600" height="190" rx="12" fill="#061224" stroke="' + (last && last.ok ? '#48e09b' : '#2c537a') + '" stroke-width="3"/>';
