@@ -1,5 +1,12 @@
 # STATUS · GET HOME app
 
+## Staging · Build 12 Every Gram Counts (Leg 5) added · Mon Dec 21 2026 (ET), not published
+- Staging: Build 12 on top of v16.1 (100b447). Live stays v16.0 on main. Version string unchanged (changes only at publish).
+- Build 12 #/b12/1..10: hard landing, cargo (5 spares, guitar-string wire-lock), manga hoodie + Dad memory, Toy 12A black-box probe, parts 39 (+4) + Critical Path re-run, J-M4 + Toy 12B staging and rocket equation, buckling can, trade-off A/B/C, Got It + More notes, wrap with Code Laws #23 and #24. Leg 5 deck unlock after the Leg 4 Recap; Demo Mode.
+- Details, decisions and playtest spots: /workspace/get-home/overnight-dec21/B12-RESULT.md.
+- Next: Build 13 Keep It Upright (not started).
+
+
 ## Staging v16.1 (not published) · patch milestone: Leg 4 Recap and patch items, Mon Dec 21 2026 (ET)
 - Staging: f4d8a7f plus the docs commit that carries this note. Live stays v16.0 (BUILD 0.16.0 · v16.0) on main. Nothing published.
 - Items on staging: 1 KAY feed-system line on Build 11 step 8 (508c0f8); 5 Leg 4 Recap `#/recap/ascent` (cb62f32); 4 cut-off boxes scroll with ▼ MORE (92e2d20); 6 Main Deck and drawers (752ee39, tests 304d514); 3 bracketed sound cues (0523a36); Hermes step 1 SCENE line and Yo's Interlude step 1 caption removed (fc989a6); 2 font floor 16px (f1f90f2, fixes e46a518, f4d8a7f).

@@ -1,3 +1,21 @@
+## Build 12 · Every Gram Counts (Leg 5) (Dec 21, 2026, staging only, not published)
+- **New build (6321caa):** #/b12/1..10, built on the Build 11 pattern from the Full Game Script Rev 2 digest "BUILD 12 · Every Gram Counts".
+  - Step 1: Hermes hard landing, 3 km away, tilted 12° (new art b12_hermes_hard_landing.jpg, with the base and US flags).
+  - Step 2: cargo opened; only 5 cargo spares survive; KAY's "fake spreadsheet" line from Build 9; Yo's syrup and guitar string survive; the string wire-locks the bent latch (player button).
+  - Step 3: manga hoodie payoff with the Houston tag (Dad's Christmas reminder); [DAD MEMORY] "Adapt and overcome", which never lights the white Message lamp; the saying is saved to Avi's notes (b12_dad_adapt).
+  - Step 4: Toy 12A black-box probe of 5 unlabeled closed units (called "units" on screen, since "module" is banned): probe power, heat, fluids and signals, name the unit, salvage it; +6 parts.
+  - Step 5: parts tally 5 + 6 = 11, 28 + 11 = 39, +4 margin (parts budget +11 once); Critical Path re-run for the Sol 198 launch (tap the jobs in order).
+  - Step 6: J-M4 convertible homage; Toy 12B staging (1 vs 2 stages) and the rocket equation, with Yo 30 kg and the hockey stick 0.6 kg that stays on Mars.
+  - Step 7: Euler buckling can: column length and tube width, load the can, buckling load and margin; design leg margin 1.8×.
+  - Step 8: trade-off A/B/C as Rev 2: A two-stage with stripped fairing (mass risk REDUCED), B single-stage stretched tank (OPEN R-11 "Razor-thin delta-v margin"), C two-stage with heavy salvaged legs (eats 15 kg of Argo fuel margin, discussed, no tracked card).
+  - Step 9: Got It (Rev 2 Right Principle) and 3 optional More notes (black box, staging, buckling); answers scrambled, right answer never first.
+  - Step 10: wrap with Code Laws #23 Rocket Equation & Staging (rocket equation holo) and #24 Euler Buckling; bridge line to Build 13.
+- **Main Deck:** Leg 5 silo: BUILD 12 Every Gram Counts unlocks after the Leg 4 Recap (jumpable in Demo Mode), shows NEXT, then DONE; footer BUILD 12 READY · EVERY GRAM COUNTS, then BUILD 12 COMPLETE · BUILD 13 NEXT. Builds 13 to 15 stay locked. GH.buildDone(12) reads gh.b12.
+- **Demo Mode:** b12 added; SHOW ANSWER and PLUG THEM IN work on Build 12 steps.
+- **Art:** two new panels, assets/art/launch/b12_hermes_hard_landing.jpg and b12_hoodie_crate.jpg (1280×720).
+- **Tests:** new suite m30 (Build 12). m13 note-length check exempts b12_gotit (Rev 2 Right Principle, 136 characters), as it already exempts b10_gotit.
+- **Voice:** no Build 12 voice clips yet (voice generation not run overnight); LISTEN buttons are wired and missing clips are silent.
+
 ## v16.1 · Patch milestone: Leg 4 Recap and patch items (Dec 20–21, 2026, staging only, not published)
 - **Item 1, KAY feed-system line (508c0f8):** on Build 11 step 8 KAY presents the feed-system choice with the approved line; LISTEN plays the new KAY clip `b11_s8_kay1.mp3`.
 - **Item 5, Leg 4 Recap (cb62f32):** new `#/recap/ascent` on the Leg 3 recap pattern with the approved text. The Leg 4 silo footer shows LEG 4 RECAP ▸ once Build 11 is done (or in Demo Mode), then ✓ LEG 4 RECAP · COMPLETED, and Leg 5 gets NEXT. New suite m29.

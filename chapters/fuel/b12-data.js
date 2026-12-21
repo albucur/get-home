@@ -1,7 +1,7 @@
 /* GET HOME · Build 12 Data: Every Gram Counts (Leg 5 · Sol 176, mid-blackout, Hermes touchdown)
    Canon: Full Game Script Rev 2 (digest "BUILD 12 · Every Gram Counts"). Dialogue reused from the old draft
    docs/scripts/build11-script.md where it fits Rev 2; lines written for gaps are marked NEW LINE (assumption).
-   Player-facing text uses Yo (never Yohan) and zero banned words (the Rev 2 "modules" are called "units"). */
+   Player-facing text uses Yo (never Yohan) and zero banned words (Rev 2 unlabeled hardware is called "units" on screen). */
 window.GH_B12 = {
   kicker: 'LEG 5 · LAUNCH',
   kickerSub: 'BUILD 12 · SOL 176',
@@ -100,7 +100,7 @@ window.GH_B12 = {
       { who: 'KAY', cls: 'kay', voice: 'b12_s5_kay1.mp3', text: 'Twenty-eight plus eleven is thirty-nine, against thirty-five nominal draws. Four parts of margin. The lander was the spare-parts shop all along.' }
     ],
     cpTitle: 'CRITICAL PATH · RE-RUN FOR THE SOL 198 LAUNCH',
-    cpHint: 'Tap the jobs in the order they must happen, then lock the Sol 198 launch.',
+    cpHint: 'Tap the jobs in the order they must happen, ending with the Sol 198 launch.',
     jobs: [
       { id: 'cargo', label: 'COUNT SURVIVING HERMES SPARES', sol: 'SOL 176' },
       { id: 'salvage', label: 'BLACK-BOX SALVAGE OF THE LANDER', sol: 'SOL 176 TO 180' },

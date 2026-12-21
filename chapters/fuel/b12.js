@@ -91,7 +91,7 @@
       s += '<circle cx="' + (x + 14) + '" cy="78" r="4" fill="#9ed8ff"/><circle cx="' + (x + 86) + '" cy="78" r="4" fill="#9ed8ff"/><circle cx="' + (x + 14) + '" cy="170" r="4" fill="#9ed8ff"/><circle cx="' + (x + 86) + '" cy="170" r="4" fill="#9ed8ff"/>';
       const known = st.guess[u.id] === u.answer;
       s += '<text x="' + (x + 50) + '" y="' + (known ? 118 : 132) + '" text-anchor="middle" fill="#fff" font-size="30" font-weight="900" font-family="monospace">' + (known ? '' : '?') + '</text>';
-      if (known) s += '<text x="' + (x + 50) + '" y="130" text-anchor="middle" fill="#7bffbe" font-size="16" font-weight="900" font-family="monospace">' + E(D.stage4.ids.find(k => k.id === u.answer).name.toUpperCase().replace(' POWER BUS', ' BUS')) + '</text>';
+      if (known) s += '<text x="' + (x + 50) + '" y="130" text-anchor="middle" fill="#7bffbe" font-size="17" font-weight="900" font-family="monospace">' + E(D.stage4.ids.find(k => k.id === u.answer).name.toUpperCase().replace(' POWER BUS', ' BUS')) + '</text>';
       s += '<text x="' + (x + 50) + '" y="210" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="900" font-family="monospace">' + u.label + '</text>';
       s += '</g>';
     });
@@ -132,7 +132,7 @@
     const ok = m.dv >= NEED;
     let s = '<svg viewBox="0 0 640 548" class="b12-svg" role="img" aria-label="Ascent vehicle drawn as one stage or two stages, with the rocket equation curve">';
     s += '<rect x="0" y="0" width="640" height="540" fill="#050f20"/>';
-    s += '<text x="150" y="34" text-anchor="middle" fill="#9ed8ff" font-size="19" font-weight="900" font-family="monospace">' + (m.two ? 'TWO STAGES' : 'ONE STAGE') + '</text>';
+    s += '<text x="150" y="34" text-anchor="middle" fill="#9ed8ff" font-size="21" font-weight="900" font-family="monospace">' + (m.two ? 'TWO STAGES' : 'ONE STAGE') + '</text>';
     /* rocket drawing */
     const cx = 150;
     s += '<polygon points="' + cx + ',56 ' + (cx - 34) + ',112 ' + (cx + 34) + ',112" fill="#d7e6f5" stroke="#9ed8ff" stroke-width="2"/>';
@@ -140,36 +140,36 @@
     if (!m.two) {
       s += '<rect x="' + (cx - 40) + '" y="112" width="80" height="330" rx="6" fill="#1d4f7a" stroke="#9ed8ff" stroke-width="3"/>';
       s += '<rect x="' + (cx - 34) + '" y="150" width="68" height="250" fill="#2f7fb8" opacity=".8"/>';
-      s += '<text x="' + cx + '" y="280" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="monospace">PROPELLANT</text>';
-      s += '<text x="' + cx + '" y="425" text-anchor="middle" fill="#cfe6ff" font-size="16" font-weight="900" font-family="monospace">14,000 KG</text>';
+      s += '<text x="' + cx + '" y="280" text-anchor="middle" fill="#fff" font-size="19" font-weight="900" font-family="monospace">PROPELLANT</text>';
+      s += '<text x="' + cx + '" y="425" text-anchor="middle" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">14,000 KG</text>';
     } else {
       s += '<rect x="' + (cx - 58) + '" y="112" width="116" height="140" rx="6" fill="#1d4f7a" stroke="#9ed8ff" stroke-width="3"/>';
-      s += '<text x="' + cx + '" y="180" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="monospace">STAGE 2</text>';
-      s += '<text x="' + cx + '" y="206" text-anchor="middle" fill="#cfe6ff" font-size="16" font-weight="800" font-family="monospace">5,000 KG</text>';
+      s += '<text x="' + cx + '" y="180" text-anchor="middle" fill="#fff" font-size="19" font-weight="900" font-family="monospace">STAGE 2</text>';
+      s += '<text x="' + cx + '" y="206" text-anchor="middle" fill="#cfe6ff" font-size="18" font-weight="800" font-family="monospace">5,000 KG</text>';
       s += '<rect x="' + (cx - 62) + '" y="262" width="124" height="180" rx="6" fill="#173e63" stroke="#ffb45c" stroke-width="3" stroke-dasharray="8 5"/>';
-      s += '<text x="' + cx + '" y="345" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="monospace">STAGE 1</text>';
-      s += '<text x="' + cx + '" y="371" text-anchor="middle" fill="#ffd9a8" font-size="16" font-weight="800" font-family="monospace">9,000 KG</text>';
-      s += '<text x="' + cx + '" y="512" text-anchor="middle" fill="#ffd9a8" font-size="16" font-weight="800" font-family="monospace">STAGE 1 DROPPED WHEN EMPTY</text>';
+      s += '<text x="' + cx + '" y="345" text-anchor="middle" fill="#fff" font-size="19" font-weight="900" font-family="monospace">STAGE 1</text>';
+      s += '<text x="' + cx + '" y="371" text-anchor="middle" fill="#ffd9a8" font-size="18" font-weight="800" font-family="monospace">9,000 KG</text>';
+      s += '<text x="' + cx + '" y="512" text-anchor="middle" fill="#ffd9a8" font-size="18" font-weight="800" font-family="monospace">STAGE 1 DROPPED WHEN EMPTY</text>';
     }
     s += '<polygon points="' + (cx - 40) + ',' + (m.two ? 442 : 442) + ' ' + (cx - 56) + ',486 ' + (cx - 24) + ',486" fill="#8b95ab"/>';
     s += '<polygon points="' + (cx + 40) + ',442 ' + (cx + 56) + ',486 ' + (cx + 24) + ',486" fill="#8b95ab"/>';
-    s += '<text x="' + cx + '" y="' + (m.two ? 536 : 520) + '" text-anchor="middle" fill="#ffe09c" font-size="16" font-weight="900" font-family="monospace">PAYLOAD ' + f1(m.pay) + ' KG</text>';
+    s += '<text x="' + cx + '" y="' + (m.two ? 536 : 520) + '" text-anchor="middle" fill="#ffe09c" font-size="18" font-weight="900" font-family="monospace">PAYLOAD ' + f1(m.pay) + ' KG</text>';
     /* curve: Δv/v_e = ln(ratio) */
     const X0 = 330, Y0 = 440, W = 280, H = 360, RMAX = 8, VMAX = Math.log(RMAX);
     const px = r => X0 + (r - 1) / (RMAX - 1) * W, py = v => Y0 - v / VMAX * H;
-    s += '<text x="' + (X0 + W / 2) + '" y="34" text-anchor="middle" fill="#9ed8ff" font-size="19" font-weight="900" font-family="monospace">ROCKET EQUATION CURVE</text>';
+    s += '<text x="' + (X0 + W / 2) + '" y="34" text-anchor="middle" fill="#9ed8ff" font-size="21" font-weight="900" font-family="monospace">ROCKET EQUATION CURVE</text>';
     s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X0 + W) + '" y2="' + Y0 + '" stroke="#9ed8ff" stroke-width="2"/>';
     s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + (Y0 - H) + '" stroke="#9ed8ff" stroke-width="2"/>';
     let path = '';
     for (let r = 1; r <= RMAX; r += 0.1) path += (path ? 'L' : 'M') + px(r).toFixed(1) + ',' + py(Math.log(r)).toFixed(1) + ' ';
     s += '<path d="' + path + '" fill="none" stroke="#ffe09c" stroke-width="4"/>';
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(r => { s += '<text x="' + px(r) + '" y="' + (Y0 + 22) + '" text-anchor="middle" fill="#cfe6ff" font-size="15" font-weight="800" font-family="monospace">' + r + '</text>'; });
-    s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + 46) + '" text-anchor="middle" fill="#cfe6ff" font-size="16" font-weight="900" font-family="monospace">MASS RATIO m_wet ÷ m_dry</text>';
-    [0, 1, 2].forEach(v => { s += '<text x="' + (X0 - 8) + '" y="' + (py(v) + 5) + '" text-anchor="end" fill="#cfe6ff" font-size="15" font-weight="800" font-family="monospace">' + v + '</text>'; });
-    s += '<text x="' + (X0 - 8) + '" y="' + (Y0 - H - 12) + '" text-anchor="end" fill="#cfe6ff" font-size="15" font-weight="900" font-family="monospace">Δv ÷ v_e</text>';
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(r => { s += '<text x="' + px(r) + '" y="' + (Y0 + 22) + '" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + r + '</text>'; });
+    s += '<text x="' + (X0 + W / 2) + '" y="' + (Y0 + 46) + '" text-anchor="middle" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">MASS RATIO m_wet ÷ m_dry</text>';
+    [0, 1, 2].forEach(v => { s += '<text x="' + (X0 - 8) + '" y="' + (py(v) + 5) + '" text-anchor="end" fill="#cfe6ff" font-size="17" font-weight="800" font-family="monospace">' + v + '</text>'; });
+    s += '<text x="' + (X0 + 6) + '" y="' + (Y0 - H - 10) + '" text-anchor="start" fill="#cfe6ff" font-size="18" font-weight="900" font-family="monospace">Δv ÷ v_e</text>';
     const yn = py(NEED / VE);
     s += '<line x1="' + X0 + '" y1="' + yn + '" x2="' + (X0 + W) + '" y2="' + yn + '" stroke="#7bffbe" stroke-width="2" stroke-dasharray="6 5"/>';
-    s += '<text x="' + (X0 + W - 4) + '" y="' + (yn - 8) + '" text-anchor="end" fill="#7bffbe" font-size="15" font-weight="900" font-family="monospace">NEEDED ' + NEED + ' KM/S</text>';
+    s += '<text x="' + (X0 + W - 4) + '" y="' + (yn - 8) + '" text-anchor="end" fill="#7bffbe" font-size="17" font-weight="900" font-family="monospace">NEEDED ' + NEED + ' KM/S</text>';
     if (!m.two) {
       s += '<circle cx="' + px(m.ratio) + '" cy="' + py(Math.log(m.ratio)) + '" r="10" fill="' + (ok ? '#48e09b' : '#ff7e75') + '" stroke="#fff" stroke-width="2"/>';
     } else {
@@ -177,7 +177,7 @@
       s += '<circle cx="' + px(r1) + '" cy="' + py(Math.log(r1)) + '" r="9" fill="#ffb45c" stroke="#fff" stroke-width="2"/>';
       s += '<circle cx="' + px(r2) + '" cy="' + py(Math.log(r2)) + '" r="9" fill="#ffb45c" stroke="#fff" stroke-width="2"/>';
       s += '<circle cx="' + px(Math.exp(m.dv / VE)) + '" cy="' + py(m.dv / VE) + '" r="11" fill="#48e09b" stroke="#fff" stroke-width="2"/>';
-      s += '<text x="' + (px(Math.exp(m.dv / VE)) + 14) + '" y="' + (py(m.dv / VE) + 6) + '" fill="#7bffbe" font-size="15" font-weight="900" font-family="monospace">BOTH STAGES</text>';
+      s += '<text x="' + (px(Math.exp(m.dv / VE)) + 14) + '" y="' + (py(m.dv / VE) + 6) + '" fill="#7bffbe" font-size="17" font-weight="900" font-family="monospace">BOTH STAGES</text>';
     }
     s += '</svg>';
     return s;
@@ -196,7 +196,7 @@
     const m = buck(st);
     let s = '<svg viewBox="0 0 640 540" class="b12-svg" role="img" aria-label="A thin column test: an empty can or tube under a load, showing whether it holds or crumples">';
     s += '<rect x="0" y="0" width="640" height="540" fill="#050f20"/>';
-    s += '<text x="320" y="36" text-anchor="middle" fill="#9ed8ff" font-size="20" font-weight="900" font-family="monospace">COLUMN BUCKLING TEST · THIN TUBE LEG</text>';
+    s += '<text x="320" y="36" text-anchor="middle" fill="#9ed8ff" font-size="22" font-weight="900" font-family="monospace">COLUMN BUCKLING TEST · THIN TUBE LEG</text>';
     const base = 470, hpx = 120 + (st.len - 0.5) / 1.5 * 220, top = base - hpx, wpx = 26 + (st.dia - 2) / 6 * 60, cx = 200;
     const col = m.crumples ? '#ff7e75' : (st.loaded ? '#48e09b' : '#d7e6f5');
     if (!m.crumples) {
@@ -209,9 +209,9 @@
     /* load block */
     const ly = m.crumples ? top + 40 : top - 46;
     s += '<rect x="' + (cx - 70) + '" y="' + (st.loaded ? ly : ly - 40) + '" width="140" height="40" rx="6" fill="#3a4d66" stroke="#ffe09c" stroke-width="3"/>';
-    s += '<text x="' + cx + '" y="' + ((st.loaded ? ly : ly - 40) + 27) + '" text-anchor="middle" fill="#ffe09c" font-size="18" font-weight="900" font-family="monospace">LOAD ' + f1(DESIGN_LOAD / 1000) + ' KN</text>';
+    s += '<text x="' + cx + '" y="' + ((st.loaded ? ly : ly - 40) + 27) + '" text-anchor="middle" fill="#ffe09c" font-size="20" font-weight="900" font-family="monospace">LOAD ' + f1(DESIGN_LOAD / 1000) + ' KN</text>';
     s += '<rect x="60" y="' + base + '" width="280" height="16" fill="#2c537a"/>';
-    s += '<text x="' + cx + '" y="515" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="900" font-family="monospace">L = ' + f2(st.len) + ' M · TUBE Ø ' + f1(st.dia) + ' CM</text>';
+    s += '<text x="' + cx + '" y="515" text-anchor="middle" fill="#cfe6ff" font-size="19" font-weight="900" font-family="monospace">L = ' + f2(st.len) + ' M · TUBE Ø ' + f1(st.dia) + ' CM</text>';
     /* readouts */
     s += '<rect x="370" y="70" width="250" height="400" rx="12" fill="#061224" stroke="#2c537a" stroke-width="2"/>';
     const rows = [
@@ -221,10 +221,10 @@
     ];
     rows.forEach((r, i) => {
       const y = 110 + i * 90;
-      s += '<text x="495" y="' + y + '" text-anchor="middle" fill="#cfe6ff" font-size="17" font-weight="900" font-family="monospace">' + r[0] + '</text>';
-      s += '<text x="495" y="' + (y + 40) + '" text-anchor="middle" fill="' + r[2] + '" font-size="32" font-weight="900" font-family="monospace">' + r[1] + '</text>';
+      s += '<text x="495" y="' + y + '" text-anchor="middle" fill="#cfe6ff" font-size="19" font-weight="900" font-family="monospace">' + r[0] + '</text>';
+      s += '<text x="495" y="' + (y + 40) + '" text-anchor="middle" fill="' + r[2] + '" font-size="34" font-weight="900" font-family="monospace">' + r[1] + '</text>';
     });
-    s += '<text x="495" y="425" text-anchor="middle" fill="' + (m.crumples ? '#ff7e75' : (st.loaded ? '#7bffbe' : '#cfe6ff')) + '" font-size="18" font-weight="900" font-family="monospace">' + (m.crumples ? '✗ BUCKLED · THE CAN CRUMPLES' : (st.loaded ? '✓ HOLDS · NO BUCKLING' : 'PRESS LOAD THE CAN')) + '</text>';
+    s += '<text x="495" y="425" text-anchor="middle" fill="' + (m.crumples ? '#ff7e75' : (st.loaded ? '#7bffbe' : '#cfe6ff')) + '" font-size="20" font-weight="900" font-family="monospace">' + (m.crumples ? '✗ BUCKLED · THE CAN CRUMPLES' : (st.loaded ? '✓ HOLDS · NO BUCKLING' : 'PRESS LOAD THE CAN')) + '</text>';
     s += '</svg>';
     return s;
   }
@@ -410,7 +410,10 @@
         return;
       }
 
-      /* ===== STEP 7: EULER BUCKLING · THE CAN CRUMPLES · MARGIN 1.8× ===== */
+      /* pop-up label: show the card title, never the internal storage key (as Build 10 popupRisk) */
+  const popCard = c => (c && !c.code) ? Object.assign({}, c, { id: String(c.title || '').toUpperCase(), code: '' }) : c;
+
+  /* ===== STEP 7: EULER BUCKLING · THE CAN CRUMPLES · MARGIN 1.8× ===== */
       if (n === 7) {
         const S = D.stage7;
         const BT = ['len', 'dia', 'load'];
@@ -469,8 +472,8 @@
             }
             sfx('ok'); draw(true);
           };
-          if ($('#b12vrisk')) $('#b12vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(o.card); };
-          if (openPopup && cur && cur.k !== 'C' && GH.openRiskPopup) GH.openRiskPopup(cur.card);
+          if ($('#b12vrisk')) $('#b12vrisk').onclick = () => { const o = S.options.find(x => x.k === st.plan); if (o && GH.openRiskPopup) GH.openRiskPopup(popCard(o.card)); };
+          if (openPopup && cur && cur.k !== 'C' && GH.openRiskPopup) GH.openRiskPopup(popCard(cur.card));
           setNext(!!st.committed, st.committed ? 'Build committed — file your Got It notes.' : 'Choose a mass plan and commit it.');
           bindScroll($('#b12s8r')); wireSpeech(F.body); leftScroll(F.body);
         }
