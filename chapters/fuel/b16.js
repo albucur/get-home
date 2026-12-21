@@ -113,10 +113,11 @@
        From a lower ellipse, a prograde burn at the high point raises the low point back to the target orbit.
      Speed change from orbit energy; propellant from the rocket equation. */
   const RDV = {
-    mars: { R: RM, MU: MU, alt: 300, name: 'MARS', target: 'ARGO', us: 'US', gap0: 30, prop0: 600, col: '#c8552b', hMin: 150, hMax: 450 },
-    earth: { R: RE, MU: MUE, alt: 400, name: 'EARTH', target: 'FERRY', us: 'ARGO', gap0: 20, prop0: 400, col: '#2f7fd6', hMin: 250, hMax: 550 }
+    mars: { R: RM, MU: MU, alt: 300, name: 'MARS', target: 'ARGO', us: 'US', gap0: 12, prop0: 600, col: '#c8552b', hMin: 150, hMax: 450 },
+    earth: { R: RE, MU: MUE, alt: 400, name: 'EARTH', target: 'FERRY', us: 'ARGO', gap0: 10, prop0: 800, col: '#2f7fd6', hMin: 250, hMax: 550 }
   };
-  const VE = 3.6, MD = 20000; /* exhaust speed km/s, ship mass kg (assumptions) */
+  const VE = 3.6, MD = 20000;
+  const DOCK_KM = 150; /* docking allowed once back on the target orbit within 150 km (assumption) */ /* exhaust speed km/s, ship mass kg (assumptions) */
   const burnKg = dv => MD * (1 - Math.exp(-Math.abs(dv) / VE));
   const rdvInit = key => ({ key, h: key === 'mars' ? 250 : 350, mode: 'same', alt: RDV[key].alt, t0: 0, th0: 0, t: 0, prop: RDV[key].prop0, burns: 0, docked: false, triedLower: false, triedRaise: false, msg: '' });
 
@@ -187,7 +188,7 @@
   }
   function rdvCheckDock(r) {
     const s = rdvState(r);
-    if (r.mode === 'same' && r.burns > 0 && s.gapKm <= 15) { r.docked = true; return true; }
+    if (r.mode === 'same' && r.burns > 0 && s.gapKm <= DOCK_KM) { r.docked = true; return true; }
     return false;
   }
   function rdvSvg(r) {
@@ -263,9 +264,9 @@
       g += '<rect x="' + (cx - 75) + '" y="' + (cy - 34) + '" width="150" height="68" rx="30" fill="#e8edf3" stroke="#9fb3c8" stroke-width="2"/>';
       g += T(cx, cy + 7, 'OUR SHIP', { a: 'middle', s: 17, w: 900, c: '#0b1b2e' });
       if (s.stuck) g += '<path d="M' + (cx - 75) + ' ' + (cy - 20) + ' l-46 -22 l10 22 l-10 22 z" fill="#ff9a3c" class="b16-flash"/>';
-      g += '<rect x="' + (cx + 120) + '" y="' + (cy - 150) + '" width="80" height="56" rx="24" fill="#f4f7fa" stroke="#9fb3c8" stroke-width="2" opacity="0.8"/>' + T(cx + 160, cy - 115, 'ARGO', { a: 'middle', s: 17, w: 900, c: '#0b1b2e' });
     }
     g += '</g>';
+    if (!s.docked) g += '<rect x="' + (cx + 120) + '" y="' + (cy - 150) + '" width="80" height="56" rx="24" fill="#f4f7fa" stroke="#9fb3c8" stroke-width="2" opacity="0.8"/>' + T(cx + 160, cy - 115, 'ARGO', { a: 'middle', s: 17, w: 900, c: '#0b1b2e' });
     if (s.counter && !s.stopped) g += T(cx, cy + 150, 'OTHER THRUSTERS FIRING', { a: 'middle', s: 17, w: 900, c: '#7bffbe' });
     const X = 414;
     const ro = (y, lab, val, col) => T(X, y, lab, { s: 17, c: '#cfe6ff' }) + T(626, y + 26, val, { a: 'end', s: 20, w: 900, c: col || '#ffe09c' });
@@ -292,7 +293,7 @@
   const dvAero = hp => DVREF * Math.exp(-(hp - 100) / HS);
   const heatAero = hp => Math.exp(-(hp - 100) / 9);  /* relative peak heating, 1 at 100 km */
   const PROP_RES = { A: 5200, B: 4400, C: 4700 };    /* kg propellant left, by Build 14 climb (assumption) */
-  const SHIP_M = 60000, VE_ARGO = 3.6;
+  const SHIP_M = 20000, VE_ARGO = 3.6;
   function reserveKg() { const k = planKey('b14'); return PROP_RES[k] || 5000; }
   function earthResult(st) {
     const res0 = reserveKg();
@@ -308,7 +309,7 @@
       return { method: 'engine', rp, v1, used, left: res0 - used, kind, ra, hp: null, heat: 0, short: used > res0 };
     }
     const hp = st.dip, rp = RE + hp;
-    const v1 = vArr(rp) - dvAero(hp);
+    const v1 = Math.max(0, vArr(rp) - dvAero(hp));
     const heat = heatAero(hp);
     let kind, ra = Infinity;
     if (heat > 2.2) kind = 'hot';
@@ -340,17 +341,18 @@
     const X = 414;
     const ro = (y, lab, val, c) => T(X, y, lab, { s: 17, c: '#cfe6ff' }) + T(626, y + 24, val, { a: 'end', s: 19, w: 900, c: c || '#ffe09c' });
     g += '<rect x="404" y="54" width="230" height="470" rx="12" fill="#061224" stroke="#2c537a" stroke-width="2"/>';
-    g += ro(80, 'SPEED AFTER SLOWING', f2(R.v1) + ' KM/S');
-    g += ro(134, 'LOWEST HEIGHT', f0(per) + ' KM');
+    g += ro(80, st.flown ? 'SPEED AFTER SLOWING' : 'SPEED AT LOWEST POINT', f2(st.flown ? R.v1 : vArr(R.rp)) + ' KM/S');
+    g += ro(134, 'LOWEST HEIGHT', st.method ? f0(per) + ' KM' : '—');
     let orb = R.kind === 'captured' ? (R.method === 'aero' && !st.raised ? 'ELLIPSE, LOW ' + f0(per) + ' KM' : 'ORBIT') : (R.kind === 'hot' ? 'TOO MUCH HEAT' : 'SWINGS PAST');
     if (R.kind === 'captured' && R.ra < 1e6) orb = f0(per) + ' × ' + f0(R.ra - RE) + ' KM';
     if (!st.flown) orb = '—';
     g += ro(188, 'RESULTING ORBIT', orb, R.kind === 'captured' ? '#7bffbe' : '#ffb0aa');
     g += ro(242, 'PROPELLANT LEFT', f0(Math.max(0, R.left)) + ' KG', R.short ? '#ffb0aa' : '#ffe09c');
-    g += ro(296, 'PEAK HEATING', R.method === 'aero' ? f1(R.heat) + ' × REF' : 'NONE');
+    g += ro(296, 'PEAK HEATING', !st.method ? '—' : R.method === 'aero' ? (st.flown ? f1(R.heat) + ' × REF' : 'AFTER THE DIP') : 'NONE');
+    if (R.method === 'engine') g += ro(340, 'PROPELLANT USED', f0(R.used) + ' KG', R.short ? '#ffb0aa' : '#ffe09c');
     const verdict = !st.flown ? 'SET UP AND FLY IT' : R.kind === 'captured' ? (R.short ? 'NOT ENOUGH PROPELLANT' : '✓ CAPTURED AT EARTH') : R.kind === 'hot' ? '✗ HEAT SHIELD OVERLOADED' : '✗ SWINGS PAST EARTH';
-    g += '<rect x="412" y="356" width="214" height="70" rx="9" fill="#0a1c33" stroke="#2c537a" stroke-width="2"/>';
-    g += T(519, 397, verdict, { a: 'middle', s: 17, w: 900, c: verdict[0] === '✓' ? '#7bffbe' : '#e6f2ff' });
+    g += '<rect x="412" y="' + (R.method === 'engine' ? 380 : 356) + '" width="214" height="' + (R.method === 'engine' ? 62 : 70) + '" rx="9" fill="#0a1c33" stroke="#2c537a" stroke-width="2"/>';
+    g += T(519, R.method === 'engine' ? 419 : 397, verdict, { a: 'middle', s: 17, w: 900, c: verdict[0] === '✓' ? '#7bffbe' : '#e6f2ff' });
     if (st.raised) g += T(519, 452, '✓ LOW POINT RAISED', { a: 'middle', s: 17, w: 900, c: '#7bffbe' });
     return g + '</svg>';
   }
@@ -417,10 +419,11 @@
       if (n === 2) {
         const S = D.stage2;
         if (!st.rdvM) st.rdvM = rdvInit('mars');
-        const r = st.rdvM;
+        let r = st.rdvM;
         function draw() {
+          r = st.rdvM;
           const P = RDV.mars;
-          const tMax = 4 * rdvState(r).T0 / 60;
+          const tMax = 10 * rdvState(r).T0 / 60;
           F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap" id="b16rdv">' + rdvSvg(r) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s2r">' + S.lines.map(lineHTML).join('') +
             '<div class="b8-row b16-row">' + S.picks.map(p => '<button type="button" class="b8-btn' + (st.pick === p.k ? ' sel' : '') + '" data-pick="' + p.k + '">' + E(p.name) + '</button>').join('') + '</div>' +
@@ -438,7 +441,7 @@
           $('#b16lower').onclick = () => { r.msg = rdvBurn(r, 'lower'); saveSt(st); sfx(r.msg ? 'beep' : 'hiss', { vol: 0.4 }); draw(); };
           $('#b16raise').onclick = () => { r.msg = rdvBurn(r, 'raise'); saveSt(st); sfx(r.msg ? 'beep' : 'hiss', { vol: 0.4 }); draw(); };
           $('#b16rreset').onclick = () => { st.rdvM = rdvInit('mars'); saveSt(st); draw(); };
-          $('#b16dock').onclick = () => { const ok = rdvCheckDock(r); if (!ok) { const s = rdvState(r); r.msg = r.mode !== 'same' ? 'Match the Argo’s orbit first: raise back to ' + P.alt + ' km at the high point.' : 'Get within 15 km of the Argo first. Gap now ' + f0(s.gapKm) + ' km.'; sfx('beep'); } else { r.msg = ''; sfx('clang', { vol: 0.5 }); } saveSt(st); draw(); };
+          $('#b16dock').onclick = () => { const ok = rdvCheckDock(r); if (!ok) { const s = rdvState(r); r.msg = r.mode !== 'same' ? 'Match the Argo’s orbit first: raise back to ' + P.alt + ' km at the high point.' : 'Get within ' + DOCK_KM + ' km of the Argo first. Gap now ' + f0(s.gapKm) + ' km.'; sfx('beep'); } else { r.msg = ''; sfx('clang', { vol: 0.5 }); } saveSt(st); draw(); };
           const ready = !!st.pick && r.docked;
           setNext(ready, ready ? 'Docked with the Argo — next.' : (!st.pick ? 'Pick what you would do to catch the Argo, then fly Toy 16A.' : 'Fly Toy 16A: close the gap, match the Argo’s orbit, and dock.'));
           bindScroll($('#b16s2r')); wireSpeech(F.body); fitAll(F.body);
@@ -456,12 +459,11 @@
           '<div class="b8-sfx">' + E(showSpin ? S.sfxCue2 : S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b16s3r">' + lineHTML(S.dock) +
           (showSpin ? S.spin.map(lineHTML).join('') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16spinstart">CONTINUE ▸</button></div>') + '</div></div></div>';
-        if (!showSpin) $('#b16spinstart').onclick = () => { st.spinShown = true; saveSt(st); sfx('alarm', { vol: 0.5 }); GH.screen; location.hash = '#/b16/3'; render3(); };
-        function render3() { location.reload(); }
+        if (!showSpin) $('#b16spinstart').onclick = () => { st.spinShown = true; saveSt(st); sfx('alarm', { vol: 0.5 }); window.dispatchEvent(new HashChangeEvent('hashchange')); };
         setNext(showSpin, showSpin ? 'Stop the spin.' : 'Press CONTINUE to see what happens next.');
         bindScroll($('#b16s3r')); wireSpeech(F.body); leftScroll(F.body);
         sfx(showSpin ? 'alarm' : 'clang', { vol: 0.4 });
-        hook.A.plug = () => { st.spinShown = true; saveSt(st); location.hash = '#/b16/3'; location.reload(); };
+        hook.A.plug = () => { st.spinShown = true; saveSt(st); window.dispatchEvent(new HashChangeEvent('hashchange')); };
         return;
       }
 
@@ -469,9 +471,10 @@
       if (n === 4) {
         const S = D.stage4;
         if (!st.spin) st.spin = spinInit();
-        const s = st.spin;
+        let s = st.spin;
         let timer = null;
         function draw() {
+          s = st.spin;
           F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap" id="b16spin">' + spinSvg(s) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s4r">' +
             '<div class="b8-box"><div class="b8-hd"><span>TOY 16B · STOP THE SPIN</span><span>' + (s.docked ? 'DOCKED PAIR' : 'UNDOCKED') + '</span></div>' +
@@ -611,10 +614,11 @@
       if (n === 8) {
         const S = D.stage8;
         if (!st.rdvE) st.rdvE = rdvInit('earth');
-        const r = st.rdvE;
+        let r = st.rdvE;
         function draw() {
+          r = st.rdvE;
           const P = RDV.earth;
-          const tMax = 4 * rdvState(r).T0 / 60;
+          const tMax = 10 * rdvState(r).T0 / 60;
           F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap" id="b16rdv">' + rdvSvg(r) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s8r">' + S.lines.map(lineHTML).join('') +
             '<div class="b16-artsmall">' + artHTML('starship', S.badgeTop, S.badgeSub) + '</div>' +
@@ -631,7 +635,7 @@
           $('#b16lower').onclick = () => { r.msg = rdvBurn(r, 'lower'); saveSt(st); sfx(r.msg ? 'beep' : 'hiss', { vol: 0.4 }); draw(); };
           $('#b16raise').onclick = () => { r.msg = rdvBurn(r, 'raise'); saveSt(st); sfx(r.msg ? 'beep' : 'hiss', { vol: 0.4 }); draw(); };
           $('#b16rreset').onclick = () => { st.rdvE = rdvInit('earth'); saveSt(st); draw(); };
-          $('#b16dock').onclick = () => { const ok = rdvCheckDock(r); if (!ok) { const s = rdvState(r); r.msg = r.mode !== 'same' ? 'Match the ferry’s orbit first: raise back to ' + P.alt + ' km at the high point.' : 'Get within 15 km of the ferry first. Gap now ' + f0(s.gapKm) + ' km.'; sfx('beep'); } else { r.msg = ''; sfx('clang', { vol: 0.5 }); } saveSt(st); draw(); };
+          $('#b16dock').onclick = () => { const ok = rdvCheckDock(r); if (!ok) { const s = rdvState(r); r.msg = r.mode !== 'same' ? 'Match the ferry’s orbit first: raise back to ' + P.alt + ' km at the high point.' : 'Get within ' + DOCK_KM + ' km of the ferry first. Gap now ' + f0(s.gapKm) + ' km.'; sfx('beep'); } else { r.msg = ''; sfx('clang', { vol: 0.5 }); } saveSt(st); draw(); };
           setNext(r.docked, r.docked ? 'Docked with the ferry — the welcome.' : 'Fly Toy 16D: close the gap, match the ferry’s orbit, and dock.');
           bindScroll($('#b16s8r')); wireSpeech(F.body); fitAll(F.body);
         }

@@ -106,7 +106,7 @@
     const b = GH.state();
     let s = svgOpen('FLIGHT READINESS BOARD · SOL 198');
     const val = {
-      sols: 'SOL ' + f0(b.time),
+      sols: f0(b.time) + (Math.round(b.time) === 1 ? ' SOL USED' : ' SOLS USED'),
       parts: f0(b.mat) + ' PARTS LEFT',
       mass: planOf('b12') ? 'BUILD 12 · ' + planOf('b12').split(' · ')[0] : 'BUILD 12 PLAN',
       power: 'NOMINAL',
