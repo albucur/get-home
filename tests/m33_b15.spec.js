@@ -274,7 +274,7 @@ ok("Deck: Build 15 shows DONE after it is finished", await p.$eval('a[data-item=
 ok("Deck: Leg 5 foot reads BUILD 15 COMPLETE · BUILD 16 NEXT", /BUILD 15 COMPLETE · BUILD 16 NEXT/.test(await txt()));
 await deckFresh(true, false, false);
 ok("Deck: Build 15 jumpable in Demo Mode", !!(await p.$('a[data-item="b15"]')));
-ok("Deck: no Leg 5 Recap yet (Build 16)", !/LEG 5 RECAP/i.test(await txt()));
+ok("Deck: Leg 5 Recap button is jumpable in Demo Mode (Leg 5 Recap added with Build 16; was: no Leg 5 Recap yet)", !!(await p.$('[data-recap="launch"]')));
 
 // banned words
 for (let n = 1; n <= 9; n++) {

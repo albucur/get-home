@@ -325,7 +325,7 @@ ok("Deck: Leg 5 foot reads BUILD 15 COMPLETE · BUILD 16 NEXT", /BUILD 15 COMPLE
 await shot("deck_open");
 await deckFresh(false, true, true);
 ok("Deck: Build 16 shows DONE after it is finished", await p.$eval('a[data-item="b16"]', a => a.classList.contains("done")).catch(() => false));
-ok("Deck: Leg 5 foot reads BUILD 16 COMPLETE · LEG 5 RECAP NEXT", /BUILD 16 COMPLETE · LEG 5 RECAP NEXT/.test(await txt()));
+ok("Deck: after Build 16 the Leg 5 foot shows the LEG 5 RECAP button (Leg 5 Recap added)", /LEG 5 RECAP/.test(await p.$eval('[data-leg="launch"] .silo-foot', e => e.textContent).catch(() => "")));
 await shot("deck_done");
 await deckFresh(true, false, false);
 ok("Deck: Build 16 jumpable in Demo Mode", !!(await p.$('a[data-item="b16"]')));
