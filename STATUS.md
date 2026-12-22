@@ -1,5 +1,15 @@
 # STATUS · GET HOME app
 
+## Published v18.0 (BUILD 0.18.0 · v18.0) · Leg 5 Canonical Art, Toy 16C & Viewport Fixes, Leg 3 & 4 Interludes, Starship KAY Finale · Tue Dec 22 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.0 · v18.0.
+- **What's new in v18.0:**
+  - **Leg 5 Canonical Hero Art & Companion Panels (Builds 13–16):** Integrated all 10 locked hero spacecraft panels (finless two-stage MAV, four-engine ARGO with compact windowed crew cone, gleaming stainless ASTRA X Starship) plus 6 companion/polished panels (`b13_test_hop.jpg`, `b15_cabin_pods.jpg`, `b16_climb.jpg`, `b16_spin.jpg`, `b16_spin_recovery.jpg`, `b16_starship_interior_reentry.jpg`) and Gerry's new Starship Cabin Seat-3 KAY Comedy Finale (`b16_starship_interior_kay.jpg` + 457-day passenger line + meta-joke + unnamed final-boss dig).
+  - **Toy 16C (*Arriving at Earth*) & All-Builds Toy-Controls Viewport Audit:** Renamed `TOP OF THE AIR` → `TOP OF ATMOSPHERE`, added soft radial gradient atmosphere ring with visible dip depth, fixed captured orbit to a real closed ellipse with Earth at focus, fixed `NOT ENOUGH PROPELLANT` to draw a coral flyby/escape trajectory, and fixed all 4 clipped toy-control screens (`b16/6`, `b16/8`, `b13/2`, `b9/3`) across `1180×682`, `1180×820`, and `1611×962` (433/433 checks, 0 failures).
+  - **Leg 3 Interlude — "The Human Factor" (`#/hf/1..7`):** 7 steps between Build 7 and Build 8, 3 generated art panels, Cockpit Crunch tunnel-vision console, interactive 4-slice Swiss Cheese stack, CRM ("Use all available resources"), Human Factors Risk Card (`R-HF`), Builds 3/5/7 journal plants, and 17 incremental TTS clips.
+  - **Leg 4 Interlude — "KAY, Open the Hatch" (`#/kh/1..7`):** 7 steps between Build 10 and Build 11, 4 generated art panels (including Yo's Manga-style analog gauge taped on the bulkhead), synthesized Web Audio "Daisy Bell" homage, Inside KAY's Black Box probe (non-determinism, Manga hallucination, `10.1325000000 kPa` gross error, physical brass cross-check + soft reset), Automation & AI Risks Card (`R-AI`), Build 10 plant, and 17 incremental TTS clips (+ 5 Starship finale TTS clips).
+  - **Consistent Main Deck Interlude Naming (Legs 1–4):** `INTERLUDE · The Stowaway`, `INTERLUDE · The Fever`, `INTERLUDE · The Human Factor`, `INTERLUDE · KAY, Open the Hatch`.
+- Backups kept on origin: exactly the 2 most recent (`backup/main-f529b85` and `backup/main-3c08547`).
+
 ## Published v17.0 (BUILD 0.17.0 · v17.0) · v16.1 patches, Builds 12 to 16 and the Leg 5 Recap, Mon Dec 21 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.17.0 · v17.0.
 - Version label: v16.1 was a patch milestone on staging and was never published, so the next published release after v16.0 is numbered v17.0 (assumption; the pattern was not fixed).
