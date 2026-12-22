@@ -324,24 +324,43 @@
   }
   function earthSvg(st) {
     const R = earthResult(st);
+    const captured = st.flown && R.kind === 'captured' && !R.short;
     let g = svgOpen('TOY 16C · ARRIVING AT EARTH');
-    const cx = 196, cy = 372, Rp = 118;
-    g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rp * (RE + 120) / RE).toFixed(1) + '" fill="#1d4f8f" opacity="0.55"/>';
+    const cx = 196, cy = 278, Rp = 92, rAtmo = 132;
+    /* Soft radial gradient ring for Earth's atmosphere (denser near surface, fading to TOP OF ATMOSPHERE at 120 km) */
+    g += '<defs><radialGradient id="b16Atmo" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="68%" stop-color="#3fa3ff" stop-opacity="0.72"/>' +
+      '<stop offset="84%" stop-color="#3fa3ff" stop-opacity="0.34"/>' +
+      '<stop offset="100%" stop-color="#3fa3ff" stop-opacity="0.02"/>' +
+      '</radialGradient></defs>';
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rAtmo + '" fill="url(#b16Atmo)" stroke="#5eb8ff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 5"/>';
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Rp + '" fill="#2f7fd6" stroke="#bfe3ff" stroke-width="2"/>';
     g += T(cx, cy + 6, 'EARTH', { a: 'middle', s: 18, w: 900, c: '#eaf5ff' });
-    g += '<line x1="' + (cx - 52) + '" y1="' + (cy + Rp + 34) + '" x2="' + (cx - 86) + '" y2="' + (cy + Rp + 10) + '" stroke="#bfe3ff" stroke-width="1.5"/>';
-    g += T(cx - 48, cy + Rp + 40, 'TOP OF THE AIR', { a: 'start', s: 17, c: '#bfe3ff' });
+    g += '<line x1="' + (cx - 88) + '" y1="' + (cy + rAtmo + 26) + '" x2="' + (cx - 104) + '" y2="' + (cy + rAtmo - 44) + '" stroke="#bfe3ff" stroke-width="1.5"/>';
+    g += T(cx - 82, cy + rAtmo + 32, 'TOP OF ATMOSPHERE', { a: 'start', s: 17, c: '#bfe3ff' });
+    /* Map altitude so 75..120 km visibly dips inside the gradient atmosphere ring, while 300 km clears above it */
     const per = R.method === 'aero' ? R.hp : 300;
-    const rPix = Rp * (RE + per * 1.6) / RE;
+    const rPix = per <= 120 ? (Rp + 8 + ((per - 60) / 60) * (rAtmo - Rp - 8)) : (rAtmo + 18);
     const py0 = cy - rPix;
-    const col = !st.flown ? '#ffd166' : (R.kind === 'captured' ? '#7bffbe' : '#ffb0aa');
-    const xin = cx + 175, xout = cx - 175;
-    let d = 'M' + xin + ' 62 C ' + (cx + 150) + ' ' + (py0 - 120).toFixed(0) + ' ' + (cx + 70) + ' ' + py0.toFixed(0) + ' ' + cx + ' ' + py0.toFixed(0);
-    if (st.flown && R.kind === 'captured') {
-      if (st.raised) d += ' A ' + rPix.toFixed(0) + ' ' + rPix.toFixed(0) + ' 0 1 0 ' + (cx + 0.01) + ' ' + py0.toFixed(0);
-      else { const ry = Math.min(215, rPix + 20 + Math.min(R.ra - RE, 50000) / 400); d += ' C ' + (cx - 110) + ' ' + py0.toFixed(0) + ' ' + (cx - 190) + ' ' + (cy - ry * 0.55).toFixed(0) + ' ' + (cx - 60) + ' ' + (cy - ry).toFixed(0) + ' C ' + (cx + 110) + ' ' + (cy - ry - 40).toFixed(0) + ' ' + (cx + 175) + ' ' + (cy - rPix * 0.6).toFixed(0) + ' ' + cx + ' ' + py0.toFixed(0); }
-    } else d += ' C ' + (cx - 70) + ' ' + py0.toFixed(0) + ' ' + (cx - 150) + ' ' + (py0 - 120).toFixed(0) + ' ' + xout + ' 62';
-    g += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+    const col = !st.flown ? '#ffd166' : (captured ? '#7bffbe' : '#ffb0aa');
+    const xin = cx + 178, xout = cx - 178;
+    const approach = 'M' + xin + ' 62 C ' + (cx + 148) + ' ' + Math.max(66, py0 - 70).toFixed(0) + ' ' + (cx + 76) + ' ' + py0.toFixed(0) + ' ' + cx + ' ' + py0.toFixed(0);
+    if (captured) {
+      g += '<path d="' + approach + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>';
+      if (st.raised) {
+        g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rPix.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+      } else {
+        /* Real closed ellipse surrounding Earth with Earth (cx, cy) at the upper focus */
+        const raPx = Math.min(206, rPix + 28 + Math.min(Math.max(0, R.ra - RE), 40000) / 360);
+        const aE = (rPix + raPx) / 2;
+        const cE = (raPx - rPix) / 2;
+        const bE = Math.sqrt(Math.max(100, aE * aE - cE * cE));
+        g += '<ellipse cx="' + cx + '" cy="' + (cy + cE).toFixed(1) + '" rx="' + bE.toFixed(1) + '" ry="' + aE.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+      }
+    } else {
+      const flyby = approach + ' C ' + (cx - 76) + ' ' + py0.toFixed(0) + ' ' + (cx - 148) + ' ' + Math.max(66, py0 - 70).toFixed(0) + ' ' + xout + ' 62';
+      g += '<path d="' + flyby + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+    }
     g += '<circle cx="' + cx + '" cy="' + py0.toFixed(1) + '" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>';
     g += T(cx + 14, py0 - 8, 'US', { s: 17, w: 900, c: '#ffd166' });
     const X = 414;
@@ -349,16 +368,16 @@
     g += '<rect x="404" y="54" width="230" height="470" rx="12" fill="#061224" stroke="#2c537a" stroke-width="2"/>';
     g += ro(80, st.flown ? 'SPEED AFTER SLOWING' : 'SPEED AT LOWEST POINT', f2(st.flown ? R.v1 : vArr(R.rp)) + ' KM/S');
     g += ro(134, 'LOWEST HEIGHT', st.method ? f0(per) + ' KM' : '—');
-    let orb = R.kind === 'captured' ? (R.method === 'aero' && !st.raised ? 'ELLIPSE, LOW ' + f0(per) + ' KM' : 'ORBIT') : (R.kind === 'hot' ? 'TOO MUCH HEAT' : 'SWINGS PAST');
-    if (R.kind === 'captured' && R.ra < 1e6) orb = f0(per) + ' × ' + f0(R.ra - RE) + ' KM';
+    let orb = R.short ? 'SWINGS PAST (SHORT)' : (R.kind === 'captured' ? (R.method === 'aero' && !st.raised ? 'ELLIPSE, LOW ' + f0(per) + ' KM' : 'ORBIT') : (R.kind === 'hot' ? 'TOO MUCH HEAT' : 'SWINGS PAST'));
+    if (captured && R.ra < 1e6) orb = f0(per) + ' × ' + f0(R.ra - RE) + ' KM';
     if (!st.flown) orb = '—';
-    g += ro(188, 'RESULTING ORBIT', orb, R.kind === 'captured' ? '#7bffbe' : '#ffb0aa');
+    g += ro(188, 'RESULTING ORBIT', orb, captured ? '#7bffbe' : '#ffb0aa');
     g += ro(242, 'PROPELLANT LEFT', f0(Math.max(0, R.left)) + ' KG', R.short ? '#ffb0aa' : '#ffe09c');
     g += ro(296, 'PEAK HEATING', !st.method ? '—' : R.method === 'aero' ? (st.flown ? f1(R.heat) + ' × REF' : 'AFTER THE DIP') : 'NONE');
     if (R.method === 'engine') g += ro(340, 'PROPELLANT USED', f0(R.used) + ' KG', R.short ? '#ffb0aa' : '#ffe09c');
-    const verdict = !st.flown ? 'SET UP AND FLY IT' : R.kind === 'captured' ? (R.short ? 'NOT ENOUGH PROPELLANT' : '✓ CAPTURED AT EARTH') : R.kind === 'hot' ? '✗ HEAT SHIELD OVERLOADED' : '✗ SWINGS PAST EARTH';
+    const verdict = !st.flown ? 'SET UP AND FLY IT' : captured ? '✓ CAPTURED AT EARTH' : R.short ? 'NOT ENOUGH PROPELLANT' : R.kind === 'hot' ? '✗ HEAT SHIELD OVERLOADED' : '✗ SWINGS PAST EARTH';
     g += '<rect x="412" y="' + (R.method === 'engine' ? 380 : 356) + '" width="214" height="' + (R.method === 'engine' ? 62 : 70) + '" rx="9" fill="#0a1c33" stroke="#2c537a" stroke-width="2"/>';
-    g += T(519, R.method === 'engine' ? 419 : 397, verdict, { a: 'middle', s: 17, w: 900, c: verdict[0] === '✓' ? '#7bffbe' : '#e6f2ff' });
+    g += T(519, R.method === 'engine' ? 419 : 397, verdict, { a: 'middle', s: 17, w: 900, c: verdict[0] === '✓' ? '#7bffbe' : (R.short ? '#ffb0aa' : '#e6f2ff') });
     if (st.raised) g += T(519, 452, '✓ LOW POINT RAISED', { a: 'middle', s: 17, w: 900, c: '#7bffbe' });
     return g + '</svg>';
   }
@@ -572,11 +591,22 @@
           if (f >= 1) { g += '<rect x="450" y="260" width="180" height="120" rx="12" fill="#0f3b2a" stroke="#48e09b" stroke-width="2"/>' + T(540, 300, 'SOLS TO HOME', { a: 'middle', s: 17, c: '#cfe6ff' }) + T(540, 346, String(DAYS), { a: 'middle', s: 30, w: 900, c: '#7bffbe' }); }
           g += T(250, 524, 'DASHED: TRANSFER PATH', { a: 'middle', s: 17, c: '#cfe6ff' });
           g += '</svg>';
-          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap">' + g + '</div></div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b16s6r">' + artHTML('departure', S.badgeTop, S.badgeSub) + '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' + S.lines.map(lineHTML).join('') +
-            '<div class="b16-ctl"><label class="b16-sl" for="b16tr"><span>TIME: RUN THE MONTHS FORWARD</span><b>DAY ' + days + '</b></label><input type="range" id="b16tr" min="0" max="100" step="1" value="' + st.transit + '" aria-label="Transit time"></div>' +
+          const s6v = st.s6v || 'sim';
+          const s6Left = s6v === 'art'
+            ? artHTML('departure', S.badgeTop, S.badgeSub)
+            : '<div class="b16-svgwrap">' + g + '</div>';
+          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col">' + s6Left +
+            '<div class="b16-arttabs" role="tablist" aria-label="Transit views">' +
+            '<button type="button" class="b16-atab' + (s6v === 'sim' ? ' on' : '') + '" data-s6v="sim">TRANSIT MAP</button>' +
+            '<button type="button" class="b16-atab' + (s6v === 'art' ? ' on' : '') + '" data-s6v="art">MARS DEPARTURE</button>' +
+            '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b16s6r">' +
+            '<div class="b8-box"><div class="b8-hd"><span>MARS TO EARTH TRANSIT</span><span>DAY ' + days + ' OF ' + DAYS + '</span></div>' +
+            '<div class="b16-ctl"><label class="b16-sl" for="b16tr"><span>TIME: RUN THE MONTHS FORWARD</span><b>DAY ' + days + '</b></label><input type="range" id="b16tr" min="0" max="100" step="1" value="' + st.transit + '" aria-label="Transit time"></div></div>' +
+            '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' + S.lines.map(lineHTML).join('') +
             '<p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
-          $('#b16tr').oninput = e => { st.transit = +e.target.value; saveSt(st); draw(); };
+          $$('[data-s6v]').forEach(b => { b.onclick = () => { st.s6v = b.dataset.s6v; saveSt(st); sfx('tap', { vol: 0.4 }); draw(); }; });
+          $('#b16tr').oninput = e => { st.transit = +e.target.value; st.s6v = 'sim'; saveSt(st); draw(); };
           setNext(st.transit >= 100, st.transit >= 100 ? 'Arrived at Earth — slow down.' : 'Run the time slider to the end of the transit.');
           bindScroll($('#b16s6r')); wireSpeech(F.body); fitAll(F.body);
         }
@@ -646,17 +676,27 @@
           r = st.rdvE;
           const P = RDV.earth;
           const tMax = 10 * rdvState(r).T0 / 60;
-          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap" id="b16rdv">' + rdvSvg(r) + '</div></div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b16s8r">' + S.lines.map(lineHTML).join('') +
-            '<div class="b16-artsmall">' + artHTML('starship', S.badgeTop, S.badgeSub) + '</div>' +
+          const s8v = st.s8v || 'sim';
+          const s8Left = s8v === 'starship'
+            ? artHTML('starship', S.badgeTop, S.badgeSub)
+            : (s8v === 'dockStar' && r.docked ? artHTML('dockStar', 'DOCKED WITH THE FERRY', 'LOW EARTH ORBIT') : '<div class="b16-svgwrap" id="b16rdv">' + rdvSvg(r) + '</div>');
+          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col">' + s8Left +
+            '<div class="b16-arttabs" role="tablist" aria-label="LEO rendezvous views">' +
+            '<button type="button" class="b16-atab' + (s8v === 'sim' ? ' on' : '') + '" data-s8v="sim">RENDEZVOUS</button>' +
+            '<button type="button" class="b16-atab' + (s8v === 'starship' ? ' on' : '') + '" data-s8v="starship">ASTRA X FERRY</button>' +
+            (r.docked ? '<button type="button" class="b16-atab' + (s8v === 'dockStar' ? ' on' : '') + '" data-s8v="dockStar">DOCKED</button>' : '') +
+            '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b16s8r">' +
             '<div class="b8-box"><div class="b8-hd"><span>TOY 16D · SECOND RENDEZVOUS</span><span>EARTH ORBIT</span></div>' +
             '<div class="b16-ctl"><label class="b16-sl" for="b16h"><span>ORBIT HEIGHT (' + P.hMin + ' TO ' + P.hMax + ' KM)</span><b>' + r.h + ' km</b></label><input type="range" id="b16h" min="' + P.hMin + '" max="' + P.hMax + '" step="10" value="' + r.h + '" aria-label="Orbit height"></div>' +
             '<div class="b8-row b16-row"><button type="button" class="b8-btn" id="b16lower">BURN: LOWER THE ORBIT</button><button type="button" class="b8-btn" id="b16raise">BURN: RAISE THE ORBIT</button><button type="button" class="b8-btn" id="b16rreset">RESET</button></div>' +
             '<div class="b16-ctl"><label class="b16-sl" for="b16t"><span>TIME (MIN)</span><b>' + f0(r.t / 60) + ' min</b></label><input type="range" id="b16t" min="0" max="' + Math.ceil(tMax) + '" step="1" value="' + f0(r.t / 60) + '" aria-label="Time in minutes"></div>' +
             '<div class="b8-row b16-row"><button type="button" class="b8-btn pri" id="b16dock"' + (r.docked ? ' disabled' : '') + '>DOCK WHEN MATCHED</button></div>' +
             (r.msg ? '<p class="b8-sub" id="b16rmsg">' + E(r.msg) + '</p>' : '') +
-            (r.docked ? '<div class="b8-sfx">' + E(S.sfxCue) + '</div><div class="b16-artsmall">' + artHTML('dockStar', 'DOCKED WITH THE FERRY', 'LOW EARTH ORBIT') + '</div>' : '') +
-            '</div><p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
+            (r.docked ? '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' : '') +
+            '</div>' + S.lines.map(lineHTML).join('') +
+            '<p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
+          $$('[data-s8v]').forEach(b => { b.onclick = () => { st.s8v = b.dataset.s8v; saveSt(st); sfx('tap', { vol: 0.4 }); draw(); }; });
           $('#b16h').oninput = ev => { r.h = +ev.target.value; saveSt(st); draw(); };
           $('#b16t').oninput = ev => { r.t = +ev.target.value * 60; saveSt(st); draw(); };
           $('#b16lower').onclick = () => { r.msg = rdvBurn(r, 'lower'); saveSt(st); sfx(r.msg ? 'beep' : 'hiss', { vol: 0.4 }); draw(); };

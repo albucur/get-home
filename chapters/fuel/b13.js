@@ -290,9 +290,9 @@
           const head = isWind ? S3.yo : null;
           F.body.innerHTML = '<div class="b8-grid wide b13-toy"><div class="b8-col"><div class="b13-svgwrap" id="b13pid">' + pidSvg(st, sim, isWind ? 'TOY 13A · PID BALANCE LAB · INTEGRAL & WINDUP' : 'TOY 13A · PID BALANCE LAB · P → PD') + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b13sr">' +
+            '<div class="b8-box" id="b13pidctl"><div class="b8-hd"><span>TOY 13A · PID BALANCE LAB</span><span>' + (isWind ? 'I &amp; WINDUP' : 'CRAWL, WALK') + '</span></div>' + controls() + '</div>' +
             (isWind ? lineHTML(S3.yo) : lineHTML(S2.dad) + '<div class="b13-dadcard">★ ' + E(S2.card) + '</div>' + S2.lines.map(lineHTML).join('')) +
             '<p class="b8-sub">' + E(isWind ? S3.toyPlay : S2.toyPlay) + '</p>' +
-            '<div class="b8-box" id="b13pidctl"><div class="b8-hd"><span>TOY 13A · PID BALANCE LAB</span><span>' + (isWind ? 'I &amp; WINDUP' : 'CRAWL, WALK') + '</span></div>' + controls() + '</div>' +
             (isWind && st.windupSeen ? lineHTML(S3.windup) : '') + (isWind && st.antiSeen ? lineHTML(S3.avi) : '') +
             '</div></div></div>';
           wire(); check(); bindScroll($('#b13sr')); wireSpeech(F.body);

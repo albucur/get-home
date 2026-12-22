@@ -198,23 +198,7 @@
 .b9-mbox{width:min(1144px,97vw);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
 .b9-mbox .b8-art.b9-digart{grid-column:1 / -1;grid-row:auto;width:480px;max-width:100%;justify-self:center;align-self:start;aspect-ratio:16 / 9;position:relative}
 .b9-mbox .b9-digart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.b9-mbox .b8-sfx{grid-column:1 / -1}
-.b9-mbox > :first-child{grid-row:1}
-.b9-mbox .b8-art.b9-digart{grid-row:2}
-.b9-mbox .b8-sfx{grid-row:3}
-.b9-mbox > .b8-line:nth-child(4){grid-column:1;grid-row:4}
-.b9-mbox > .b8-line:nth-child(5){grid-column:1;grid-row:5}
-.b9-mbox > .b8-line:nth-child(6){grid-column:1;grid-row:6}
-.b9-mbox > .b8-line:nth-child(7){grid-column:2;grid-row:4}
-.b9-mbox > .b8-line:nth-child(8){grid-column:2;grid-row:5}
-.b9-mbox > button{grid-column:2;grid-row:6;align-self:end}
-
-/* step 3 Tank Lab: give the controls column more width and tighten spacing (text sizes unchanged) so every Tank Lab button shows in full */
-.b8-grid.wide:has(#b9labr .b9-tabs [data-tab="bulk"]){grid-template-columns:.92fr 1.18fr}
-#b9labr{gap:6px}
-#b9labr .b9-tab{padding:5px 8px}
-#b9labr .b8-box{padding:7px 10px}
-#b9labr .b9-ctl{gap:4px 12px}
-#b9labr .b9-lab{gap:2px}
-#b9labr .b9-mat{padding:5px 9px}
-#b9labr .b9-tg{padding:5px 10px}
+/* v18.0: keep Tank Lab proof button un-scrolled across 1180x682 / 1180x820 / 1611x962 */
+[data-screen="b9-3"] .b9-ctl{gap:4px 8px}
+[data-screen="b9-3"] .b8-box{padding:8px 10px}
+[data-screen="b9-3"] .b9-tabs{margin-bottom:4px}

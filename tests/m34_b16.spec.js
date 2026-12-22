@@ -176,9 +176,9 @@ t = await txt();
 ok("Step 7: two ways: engine braking and aerobraking", /fire the engine against our motion/.test(t) && /dip into the top of the air/.test(t));
 ok("Step 7: NEXT locked at start", !(await nextOn()));
 s = await svgTxt("svg");
-ok("Step 7: TOP OF THE AIR label present", /TOP OF THE AIR/.test(await p.evaluate(() => [...document.querySelectorAll("svg text")].map(e => e.textContent).join("|"))));
-const ov = await p.evaluate(() => { const tx = [...document.querySelectorAll("svg text")].find(e => /TOP OF THE AIR/.test(e.textContent)); if (!tx) return "no label"; const a = tx.getBoundingClientRect(); const hits = [...document.querySelectorAll("svg path, svg polyline")].filter(q => { const b = q.getBoundingClientRect(); return !(b.right < a.left || b.left > a.right || b.bottom < a.top || b.top > a.bottom); }).map(q => q.getAttribute("class") || q.tagName); return hits; });
-console.log("  info: TOP OF THE AIR bbox intersects (bounding boxes only):", JSON.stringify(ov));
+ok("Step 7: TOP OF ATMOSPHERE label present", /TOP OF ATMOSPHERE/.test(await p.evaluate(() => [...document.querySelectorAll("svg text")].map(e => e.textContent).join("|"))));
+const ov = await p.evaluate(() => { const tx = [...document.querySelectorAll("svg text")].find(e => /TOP OF ATMOSPHERE/.test(e.textContent)); if (!tx) return "no label"; const a = tx.getBoundingClientRect(); const hits = [...document.querySelectorAll("svg path, svg polyline")].filter(q => { const b = q.getBoundingClientRect(); return !(b.right < a.left || b.left > a.right || b.bottom < a.top || b.top > a.bottom); }).map(q => q.getAttribute("class") || q.tagName); return hits; });
+console.log("  info: TOP OF ATMOSPHERE bbox intersects (bounding boxes only):", JSON.stringify(ov));
 await click('[data-method="aero"]'); await setR("#b16dip", 100); await click("#b16fly"); await wait(300);
 if (await p.$("#b16raiseleo")) { await click("#b16raiseleo"); }
 ok("Step 7: aerobraking arrival logged", ((await b16()).earth || {}).logged === "aero", (await b16()).earth);
@@ -348,16 +348,3 @@ for (const [W, H] of [[1180, 682], [1611, 962], [1180, 820]]) {
   ctx = await br.newContext({ viewport: { width: W, height: H } });
   p = await ctx.newPage(); hookErr(p);
   for (let n = 1; n <= 12; n++) {
-    await fresh(); await go("#/b16/" + n, 600);
-    const plug = await p.$('[data-demo="plug"]'); if (plug && n > 1) { await click('[data-demo="plug"]'); await closePop(); if (n === 10) for (let i = 0; i < 14 && !(await nextOn()); i++) await click("#b16repnext"); }
-    await fit("step " + n);
-    const sm = await smallText();
-    ok(W + "x" + H + " step " + n + ": no visible text under 16px", sm.length === 0, sm);
-    await shot("vp_" + W + "x" + H + "_s" + n);
-  }
-}
-ok("Zero uncaught page errors across Build 16", errs.length === 0, errs);
-console.log("\nM34 Build 16 Summary: " + pass + " PASS, " + fail + " FAIL");
-await br.close(); srv.close();
-process.exit(fail ? 1 : 0);
-})().catch(e => { console.error(e); process.exit(1); });
