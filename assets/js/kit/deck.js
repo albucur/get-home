@@ -19,6 +19,8 @@
     and, if the leg has a recap (data/deck.js recap), when its recap checks are answered. Orange marks the next step: the first leg or build not done. */
  const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  GH.medDone=()=>!!LS('gh.med',{}).done;
+ GH.hfDone=()=>!!LS('gh.hf',{}).done;
+ GH.khDone=()=>!!LS('gh.kh',{}).done;
  GH.hmDone=GH.hmDone||(()=>!!LS('gh.hm',{}).done);
  GH.buildDone=n=>n===16?!!LS('gh.b16',{}).done:(n===15?!!LS('gh.b15',{}).done:(n===14?!!LS('gh.b14',{}).done:(n===13?!!LS('gh.b13',{}).done:(n===12?!!LS('gh.b12',{}).done:(n===11?!!LS('gh.b11',{}).done:(n===10?!!LS('gh.b10',{}).done:(n===9?!!LS('gh.b9',{}).done:(n===3?!!LS('gh.b3',{}).done:(n===4?!!LS('gh.b4',{}).done:(n===5?!!LS('gh.b5',{}).done:(n===6?!!LS('gh.b6',{}).done:(n===7?!!LS('gh.b7',{}).done:(n===8?!!LS('gh.b8',{}).done:!!(LS('gh.hab',{})['b'+n]||{}).decrypted))))))))))))); /* played through, not the vault's demo defaults */
  GH.legDone=c=>{if(typeof c==='string')c=GH_DECK.chapters.find(x=>x.id===c);if(!c)return false;if(c.id==='fuel')return GH.buildDone(6)&&GH.buildDone(7)&&GH.buildDone(8)&&!!LS('gh.legs',{}).fuel; /* v13.5: Leg 3 closes with its recap */if(c.id==='ascent')return GH.buildDone(9)&&GH.buildDone(10)&&GH.buildDone(11)&&!!LS('gh.legs',{}).ascent; /* v16.1: Leg 4 closes with its recap (Build 11 completes Leg 4) */if(c.id==='launch')return GH.buildDone(12)&&GH.buildDone(13)&&GH.buildDone(14)&&GH.buildDone(15)&&GH.buildDone(16)&&!!LS('gh.legs',{}).launch; /* Build 16: Leg 5 closes with its recap (Build 16 completes Leg 5) */if(c.id==='power')return GH.buildDone(3)&&GH.buildDone(4)&&GH.medDone()&&GH.buildDone(5)&&GH.hmDone()&&!!LS('gh.legs',{}).power;if(c.soon)return false;if(c.id==='intro')return !!LS('gh.introDone',0);
@@ -55,7 +57,7 @@
    {k:'intro',kick:'PROLOGUE',title:'Wake, Alone',href:'#/intro/2',done:intro,show:true},
    {k:'b1',kick:'BUILD 1',title:'Hull Breach',href:'#/hab/1/1',build:1,done:b1,show:true},
    {k:'rm',kick:'MISSION PLAN',title:'Road Mapping',href:'#/rm/1',done:rm,show:b1||rm||demo},
-   {k:'yi',kick:'INTERLUDE',title:'Yo\u2019s Interlude',href:'#/yi/1',done:yi,show:open},
+   {k:'yi',kick:'INTERLUDE',title:'The Stowaway',href:'#/yi/1',done:yi,show:open},
    {k:'b2',kick:'BUILD 2',title:'Breathe',href:'#/hab/2/1',build:2,done:b2,show:open}
   ].filter(x=>x.show);
   const ni=items.findIndex(x=>!x.done);
@@ -101,7 +103,7 @@
      };
      if(it.k==='BUILD 3')return mk(b3,b3Open,isN3,'#/b3/1','b3','3','BUILD 3');
      if(it.k==='BUILD 4')return mk(b4,b4Open,isN4,'#/b4/1','b4','4','BUILD 4');
-     if(it.k==='MED')return mk(med,medOpen,isNM,'#/med/1','med','','MED');
+     if(it.k==='MED'||it.t==='The Fever')return mk(med,medOpen,isNM,'#/med/1','med','','INTERLUDE');
      if(it.k==='BUILD 5')return mk(b5,b5Open,isN5,'#/b5/1','b5','5','BUILD 5');
      if(it.k==='HERMES')return mk(hm,hmOpen,isNH,'#/hm/1','hm','','HERMES');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
@@ -111,9 +113,9 @@
      '<div class="silo-foot">'+l2foot+'</div></section>';
    }
    if(c.id==='fuel'){
-    const b6=GH.buildDone(6),b7=GH.buildDone(7),b8=GH.buildDone(8);
-    const b6Open=l2done||demo,b7Open=b6||demo,b8Open=b7||demo;
-    const isN6=b6Open&&!b6,isN7=b6&&!b7,isN8=b7&&!b8,isNF=isN6||isN7||isN8;
+    const b6=GH.buildDone(6),b7=GH.buildDone(7),hf=GH.hfDone(),b8=GH.buildDone(8);
+    const b6Open=l2done||demo,b7Open=b6||demo,hfOpen=b7||demo,b8Open=b7||demo;
+    const isN6=b6Open&&!b6,isN7=b6&&!b7,isNHF=b7&&!hf,isN8=b7&&hf&&!b8,isNF=isN6||isN7||isNHF||isN8;
     const fItems=(c.items||[]).map(it=>{
      const mkF=(done,open,nxt,href,item,bld,k)=>{
       if(open){
@@ -124,6 +126,7 @@
      };
      if(it.k==='BUILD 6')return mkF(b6,b6Open,isN6,'#/b6/1','b6','6','BUILD 6');
      if(it.k==='BUILD 7')return mkF(b7,b7Open,isN7,'#/b7/1','b7','7','BUILD 7');
+     if(it.t==='The Human Factor')return mkF(hf,hfOpen,isNHF,'#/hf/1','hf','','INTERLUDE');
      if(it.k==='BUILD 8')return mkF(b8,b8Open,isN8,'#/b8/1','b8','8','BUILD 8');
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');
@@ -140,7 +143,8 @@
    if(c.id==='ascent'){ /* v15.0: Leg 4 Build 9 unlocks after the Leg 3 Recap; Build 10 unlocks after Build 9 (both jumpable in Demo Mode). v16.0: Build 11 unlocks after Build 10 */
     const b9=GH.buildDone(9),b9Open=GH.legDone('fuel')||demo,isN9=b9Open&&!b9;
     const b10=GH.buildDone(10),b10Open=b9||demo,isN10=b10Open&&!b10&&!isN9;
-    const b11=GH.buildDone(11),b11Open=b10||demo,isN11=b11Open&&!b11&&!isN9&&!isN10; /* v16.0: Build 11 unlocks after Build 10 (jumpable in Demo Mode) */
+    const kh=GH.khDone(),khOpen=b10||demo,isNKH=khOpen&&!kh&&!isN9&&!isN10;
+    const b11=GH.buildDone(11),b11Open=b10||demo,isN11=b11Open&&!b11&&!isN9&&!isN10&&!isNKH; /* v16.0: Build 11 unlocks after Build 10 (jumpable in Demo Mode) */
     const item=(it,id,href,done,open,isN)=>{
      if(open){const badge=done?'<span class="si-done">DONE</span>':(isN?'<span class="si-next">NEXT</span>':'');
       return '<a class="sitem'+(done?' done':'')+(isN?' next':'')+'" href="'+href+'" data-item="'+id+'" data-build="'+id.slice(1)+'"><span class="si-chk" aria-hidden="true">'+(done?'\u2713':'')+'</span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k)+'</span>'+badge+'</span><span class="si-t">'+E(it.t)+'</span></span></a>';}
@@ -149,6 +153,7 @@
     const aItems=(c.items||[]).map(it=>{
      if(it.k==='BUILD 9')return item(it,'b9','#/b9/1',b9,b9Open,isN9);
      if(it.k==='BUILD 10')return item(it,'b10','#/b10/1',b10,b10Open,isN10);
+     if(it.t==='KAY, Open the Hatch')return item(it,'kh','#/kh/1',kh,khOpen,isNKH);
      if(it.k==='BUILD 11')return item(it,'b11','#/b11/1',b11,b11Open,isN11);
      return '<div class="sitem locked"><span class="si-chk" aria-hidden="true"></span><span class="si-lbl"><span class="si-top"><span class="si-k">'+E(it.k||'')+'</span></span><span class="si-t">'+E(it.t||it.label)+'</span></span></div>';
     }).join('');

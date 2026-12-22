@@ -767,7 +767,7 @@
         function finishB3(){
           st.done = true; save(st);
           PW_STORE.done(3);
-          if (GH.fileNotes) GH.fileNotes(['t_b3_quiz'], true);
+          if (GH.fileNotes) GH.fileNotes(['t_b3_quiz', 'b3_plant_latch'], true);
         }
 
         A.answer = k => {

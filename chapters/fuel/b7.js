@@ -728,7 +728,7 @@
         st.done = true;
         saveSt(st);
         if (window.PW_STORE && PW_STORE.done) PW_STORE.done(7);
-        if (GH.fileNotes) GH.fileNotes(['b7_gotit'], true);
+        if (GH.fileNotes) GH.fileNotes(['b7_gotit', 'b7_plant_valve3'], true);
         if (GH.finishEffect) GH.finishEffect();
 
         const planObj = D.stage4.options.find(o => o.id === st.plan) || D.stage4.options[0];

@@ -52,4 +52,10 @@ window.GH_NOTES=[
  {id:'b15_gotit',leg:'launch',kind:'take',at:{build:15},text:'Verify every anomaly with independent data, and multiply independent backups in a fault tree.'},
  {id:'b16_dad_calm',leg:'launch',kind:'dad',at:{manual:true},text:'Stay calm. Break it into steps. Do the next one.'},
  {id:'b16_gotit',leg:'launch',kind:'take',at:{build:16},text:'In orbit, to catch something ahead, drop lower to go faster; arriving fast, slow down with the engine or with the air.'},
+ {id:'b3_plant_latch',leg:'power',kind:'clue',at:{manual:true},text:'Late-night note (4h sleep): Panel B latch light flickered yellow after the storm. Tapped the housing and it cleared. Didn\u2019t log it \u2014 just a moody LED.'},
+ {id:'b5_plant_dish',leg:'power',kind:'clue',at:{manual:true},text:'Late-night note: skipped the full check to beat the dish window. Held fine. KAY said my sleep debt is \u201cstatistically interesting.\u201d'},
+ {id:'b7_plant_valve3',leg:'fuel',kind:'clue',at:{manual:true},text:'Late-night note: Valve 3 sticks halfway; ran it past the beep and tapped the housing. Yo asked why the yellow light always blinks and I joked it\u2019s a nightlight.'},
+ {id:'hf_gotit',leg:'fuel',kind:'take',at:{manual:true},text:'Crew Resource Management: use all available resources \u2014 checklists, instruments, and every pair of eyes on deck \u2014 to stop fatigue, tunnel vision, and normalization of deviance.'},
+ {id:'b10_plant_static',leg:'ascent',kind:'clue',at:{manual:true},text:'Post-static-fire note: the burn rattled every rack in the bay. KAY ran a 0.4-second self-check and declared \u201c99.98% nominal.\u201d (Still remember Day 1: she swore 98 kPa when the brass gauge read 88.)'},
+ {id:'kh_gotit',leg:'ascent',kind:'take',at:{manual:true},text:'Automation cuts small errors down but can turn one bad input into a precise gross error; cross-check sensors against physical gauges and never trust a black box blindly.'},
 ];

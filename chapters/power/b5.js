@@ -674,7 +674,7 @@
               st.quizPick = o.id;
               if (o.right) {
                 st.quizDone = true;
-                if (GH.fileNotes) GH.fileNotes(['t_b5_quiz']);
+                if (GH.fileNotes) GH.fileNotes(['t_b5_quiz', 'b5_plant_dish'], true);
                 if (GH.audio) GH.audio.sfx('ok', { vol: 0.65 });
               } else if (GH.audio) GH.audio.sfx('tap', { vol: 0.45 });
               save(st);
