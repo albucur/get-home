@@ -7,36 +7,84 @@
   const loadSt = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
   const saveSt = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const sfx = (n, o) => { if (GH.audio) GH.audio.sfx(n, o || { vol: 0.45 }); };
+  const isDemo = () => !!(GH.demoOn && GH.demoOn());
 
-  /* Synthesized "Daisy Bell (Bicycle Built for Two)" slowing down slightly like a classic 1961 computer homage */
-  function playDaisyBell() {
-    if (GH.muted && GH.muted()) return;
+  /* Synthesized "Daisy Bell (Bicycle Built for Two)" — full chorus on a loop that progressively slows down and drops in pitch like HAL 9000 in 2001: A Space Odyssey */
+  let daisyState = null;
+  function stopDaisyBell() {
+    if (!daisyState) return;
+    daisyState.stopped = true;
+    if (daisyState.timer) clearTimeout(daisyState.timer);
+    try { daisyState.ctx.close(); } catch (e) {}
+    const onStop = daisyState.onStop;
+    daisyState = null;
+    if (onStop) onStop();
+  }
+  addEventListener('hashchange', stopDaisyBell);
+
+  function toggleDaisyBell(onStateChange) {
+    if (daisyState) { stopDaisyBell(); return false; }
+    if (GH.muted && GH.muted()) return false;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+    if (!AC) return false;
     try {
       const ctx = new AC();
-      // Opening phrase: "Dai-sy, Dai-sy, give me your an-swer do..." with gentle HAL-style tempo/pitch sag at the end
-      const notes = [
-        [523.25, 0.55], [440.00, 0.55], [349.23, 0.55], [261.63, 0.55],
-        [293.66, 0.22], [329.63, 0.22], [349.23, 0.22], [293.66, 0.36], [349.23, 0.24], [261.63, 0.85]
+      // Full chorus of "Daisy Bell" in C major (freq Hz, beats)
+      const melody = [
+        [523.25, 1.5], [440.00, 1.5], [349.23, 1.5], [261.63, 1.5], // Dai-sy, Dai-sy
+        [293.66, 0.5], [329.63, 0.5], [349.23, 0.5], [293.66, 1.0], [349.23, 0.5], [261.63, 2.2], // give me your an-swer do
+        [392.00, 1.5], [523.25, 1.5], [440.00, 1.5], [349.23, 1.5], // I'm half cra-zy
+        [293.66, 0.5], [329.63, 0.5], [349.23, 0.5], [392.00, 1.0], [440.00, 0.5], [392.00, 2.2], // all for the love of you
+        [440.00, 0.6], [466.16, 0.5], [440.00, 0.5], [392.00, 0.5], [523.25, 1.0], [440.00, 0.5], [392.00, 0.5], [349.23, 1.8], // It won't be a sty-lish mar-riage
+        [392.00, 0.5], [440.00, 1.0], [349.23, 0.5], [293.66, 1.0], [349.23, 0.5], [293.66, 0.5], [261.63, 1.8], // I can't af-ford a car-riage
+        [261.63, 0.5], [349.23, 1.0], [440.00, 0.5], [392.00, 1.2], [261.63, 0.5], [349.23, 1.0], [440.00, 0.5], [392.00, 0.6], [440.00, 0.5], [466.16, 0.5], // But you'll look sweet up-on the seat of a
+        [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [392.00, 1.0], [261.63, 0.7], [349.23, 2.4] // bi-cy-cle built for two
       ];
-      let t = ctx.currentTime + 0.05;
-      notes.forEach(([freq, dur], idx) => {
-        const sag = 1 - idx * 0.018; // subtle charming slowdown/detune on last notes
+      const state = { ctx, stopped: false, timer: null, step: 0, cycle: 0, onStop: () => onStateChange && onStateChange(false) };
+      daisyState = state;
+      if (onStateChange) onStateChange(true);
+
+      function playNext() {
+        if (state.stopped || !daisyState) return;
+        const [baseFreq, beats] = melody[state.step];
+        const totalIdx = state.cycle * melody.length + state.step;
+        // Progressive HAL-9000 power-down: tempo stretches and pitch sags smoothly across the song & loops
+        const pitchFactor = Math.max(0.42, Math.pow(0.9915, totalIdx));
+        const tempoStretch = Math.min(2.6, Math.pow(1.012, totalIdx));
+        const dur = beats * 0.34 * tempoStretch;
+        const now = ctx.currentTime + 0.02;
+
         const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq * sag, t);
-        if (idx === notes.length - 1) osc.frequency.exponentialRampToValueAtTime(freq * 0.76, t + dur);
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(0.18, t + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(t); osc.stop(t + dur + 0.02);
-        t += dur * (1 + idx * 0.025);
-      });
-      setTimeout(() => { try { ctx.close(); } catch (e) {} }, Math.ceil((t - ctx.currentTime + 0.3) * 1000));
-    } catch (e) {}
+        sub.type = 'sine';
+        const f0 = baseFreq * pitchFactor;
+        const f1 = f0 * (state.step === melody.length - 1 ? 0.88 : 0.988);
+        osc.frequency.setValueAtTime(f0, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(45, f1), now + dur);
+        sub.frequency.setValueAtTime(f0 * 0.5, now);
+        sub.frequency.exponentialRampToValueAtTime(Math.max(25, f1 * 0.5), now + dur);
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.03);
+        g.gain.setValueAtTime(0.14, now + Math.max(0.04, dur * 0.72));
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(g); sub.connect(g); g.connect(ctx.destination);
+        osc.start(now); sub.start(now);
+        osc.stop(now + dur + 0.04); sub.stop(now + dur + 0.04);
+
+        state.step++;
+        if (state.step >= melody.length) {
+          state.step = 0;
+          state.cycle = (state.cycle + 1) % 3; // loops cleanly, resetting after deep HAL slowdown
+        }
+        state.timer = setTimeout(playNext, Math.round(dur * 1000));
+      }
+      playNext();
+      return true;
+    } catch (e) { stopDaisyBell(); return false; }
   }
 
   const sayBtn = id => id ? '<button type="button" class="b8-say" data-voice="assets/audio/voice/' + E(id) + '.mp3">▶ LISTEN</button>' : '';
@@ -65,7 +113,7 @@
       stage.appendChild(F.root);
       const promptEl = F.root.querySelector('#prompt');
       const nextBtn = F.root.querySelector('#next');
-      const setNext = (ready, msg) => { nextBtn.disabled = !ready; nextBtn.classList.toggle('pri', !!ready); GH.instr(promptEl, msg || '', !ready); };
+      const setNext = (ready, msg) => { const allow = !!ready || isDemo(); nextBtn.disabled = !allow; nextBtn.classList.toggle('pri', allow); GH.instr(promptEl, msg || '', !ready); };
       nextBtn.onclick = () => { if (nextBtn.disabled) return; location.hash = n < TOTAL ? '#/kh/' + (n + 1) : '#/deck'; };
       const hook = GH.hook('kh', { stage: n, st, A: {} });
       const $ = s => F.body.querySelector(s);
@@ -86,9 +134,14 @@
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('lockout', S.badgeTop, S.badgeSub) +
           '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="khs2r">' + S.lines.map(lineHTML).join('') +
-          '<div><button type="button" class="kh-daisy" id="khdaisy">♪ PLAY DAISY BELL (HOMAGE)</button></div>' +
+          '<div><button type="button" class="kh-daisy" id="khdaisy">♪ PLAY DAISY BELL</button></div>' +
           '</div></div></div>';
-        $('#khdaisy').onclick = () => { playDaisyBell(); };
+        const dBtn = $('#khdaisy');
+        dBtn.onclick = () => {
+          toggleDaisyBell(playing => {
+            if (dBtn) dBtn.textContent = playing ? '■ STOP DAISY BELL' : '♪ PLAY DAISY BELL';
+          });
+        };
         setNext(true, 'Open KAY’s Black Box decision trace.');
         bindScroll($('#khs2r')); wireSpeech(F.body);
         return;
@@ -199,7 +252,7 @@
             if (GH.fileNotes) GH.fileNotes(['kh_gotit'], true);
           }
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div class="b8-scroll" id="khs7l">' +
-            '<div class="b8-box"><div class="b8-hd"><span>AUTOMATION &amp; AI RISKS CARD</span><span>4 CORE RISKS</span></div>' +
+            '<div class="b8-box"><div class="b8-hd"><span>AUTOMATION &amp; AI · SOURCES OF ERROR &amp; UNCOMMANDED BEHAVIOR</span><span>4 CORE RISKS</span></div>' +
             '<div class="hf-rgrid">' + S.items.map(it => '<div class="hf-ritem"><b>' + it.n + '. ' + E(it.t) + '</b><span>' + E(it.d) + '</span></div>').join('') + '</div>' +
             '<div class="b8-row" style="margin-top:8px"><button type="button" class="b8-btn" id="khopenrisk">OPEN RISK CARD POPUP</button></div>' +
             '</div></div></div>' +

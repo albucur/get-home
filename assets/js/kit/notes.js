@@ -74,7 +74,8 @@
     if(j!==q.a){b.classList.add('no');b.disabled=true;fb.className='rcfb warn';fb.textContent=q.hint||'Not that one. Look at the notes.';return}
     b.classList.add('yes');box.querySelectorAll('.rcopt').forEach(x=>x.disabled=true);fb.className='rcfb good';fb.textContent=q.why;
     step++;setTimeout(()=>{const old=document.createElement('div');old.className='rcpast';old.innerHTML='<p class="rcqq">'+E(q.q)+'</p><p class="rcfb good">\u2713 '+E(q.why)+'</p>';box.before(old);ask()},900)})}
-  P.innerHTML='<div class="eyebrow">'+E(GH.NAME.toUpperCase())+'\u2019S RECAP</div>'+R.avi.map(x=>'<p class="rcavi">'+E(GH.nm(x))+'</p>').join('')+'<div class="rcq"></div><div class="rcend"></div>';
+  const blueHero=id==='launch'?'<div class="rc-blue"><img src="assets/art/launch/b16_bluemarble.jpg" alt="Earth seen from space, the blue marble: blue oceans, white clouds and continents against black space."><div class="tg"><b>HOME \u00b7 PLANET EARTH</b><span>THE BLUE MARBLE</span></div></div>':'';
+  P.innerHTML='<div class="eyebrow">'+E(GH.NAME.toUpperCase())+'\u2019S RECAP</div>'+blueHero+R.avi.map(x=>'<p class="rcavi">'+E(GH.nm(x))+'</p>').join('')+'<div class="rcq"></div><div class="rcend"></div>';
   if(!ready){P.querySelector('.rcq').innerHTML='<p class="rcqq">Finish every build in this Leg first.</p>';GH.instr(pr,'FINISH THE BUILDS FIRST.',false);return}
   if(GH.legDone(c)){step=R.checks.length;P.querySelector('.rcq').remove();done();return}
   ask()}});

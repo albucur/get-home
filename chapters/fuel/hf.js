@@ -7,6 +7,7 @@
   const loadSt = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
   const saveSt = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const sfx = (n, o) => { if (GH.audio) GH.audio.sfx(n, o || { vol: 0.45 }); };
+  const isDemo = () => !!(GH.demoOn && GH.demoOn());
 
   const sayBtn = id => id ? '<button type="button" class="b8-say" data-voice="assets/audio/voice/' + E(id) + '.mp3">▶ LISTEN</button>' : '';
   const lineHTML = l => '<div class="b8-line ' + E(l.k || 'avi') + '"><div class="b8-who"><span>' + E(l.who) + '</span>' + sayBtn(l.voice) + '</div><p class="b8-txt">' + U(l.text) + '</p></div>';
@@ -33,37 +34,69 @@
     const slices = D.s5.slices;
     const allBlocked = slices.every(sl => !!fixes[sl.id]);
     const anyBlocked = slices.some(sl => !!fixes[sl.id]);
-    let g = '<svg class="hf-svg" viewBox="0 0 640 420" role="img" aria-label="Swiss Cheese Model of four aligned risk slices">';
-    g += '<rect width="640" height="420" fill="#050f20"/>';
-    g += '<text x="320" y="30" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#cfe6ff">SWISS CHEESE STACK · ' + (allBlocked ? 'ALL BARRIERS ALIGNED SAFE' : (anyBlocked ? 'CHAIN BROKEN · KEEP SHIFTING' : 'HOLES ALIGNED — HAZARD PASSES')) + '</text>';
     const xs = [130, 250, 370, 490];
     const holeY = 205;
-    // Draw hazard beam from left (x=28) until first blocked slice
-    let stopX = 612;
+    let stopX = 604;
     for (let i = 0; i < slices.length; i++) {
-      if (fixes[slices[i].id]) { stopX = xs[i] - 16; break; }
+      if (fixes[slices[i].id]) { stopX = xs[i] - 24; break; }
     }
-    g += '<text x="32" y="185" font-family="monospace" font-size="16" font-weight="900" fill="#ff7e75">HAZARD</text>';
-    g += '<line x1="30" y1="' + holeY + '" x2="' + stopX + '" y2="' + holeY + '" stroke="#ff5e57" stroke-width="8" stroke-linecap="round"/>';
-    if (stopX >= 610) {
-      g += '<polygon points="614,' + holeY + ' 596,' + (holeY - 12) + ' 596,' + (holeY + 12) + '" fill="#ff5e57"/>';
-      g += '<text x="560" y="185" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#ff7e75">ACCIDENT!</text>';
-    } else {
-      g += '<circle cx="' + stopX + '" cy="' + holeY + '" r="11" fill="#48e09b" stroke="#fff" stroke-width="2"/>';
-      g += '<text x="560" y="185" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#7bffbe">BLOCKED ✓</text>';
-    }
+    const travelDist = Math.max(40, stopX - 30);
+    const dur = (travelDist / 260).toFixed(2) + 's';
+    let g = '<svg class="hf-svg" viewBox="0 0 640 420" role="img" aria-label="Animated Swiss Cheese Model of four aligned risk slices">';
+    g += '<defs>';
+    g += '<filter id="hfGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    g += '<linearGradient id="hfBeam" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff3b30"/><stop offset="70%" stop-color="#ff6b57"/><stop offset="100%" stop-color="#ffd166"/></linearGradient>';
+    g += '</defs>';
+    g += '<rect width="640" height="420" fill="#050f20"/>';
+    g += '<text x="320" y="30" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#cfe6ff">SWISS CHEESE STACK · ' + (allBlocked ? 'ALL BARRIERS ALIGNED SAFE' : (anyBlocked ? 'CHAIN BROKEN · KEEP SHIFTING' : 'HOLES ALIGNED — HAZARD PASSES')) + '</text>';
+
+    // Draw the 4 cheese slices first (so hazard beam passes cleanly through holes)
     slices.forEach((sl, i) => {
       const x = xs[i];
       const shifted = !!fixes[sl.id];
-      const dy = shifted ? (i % 2 === 0 ? -54 : 54) : 0;
-      const fill = shifted ? 'rgba(47,157,106,0.34)' : 'rgba(245,158,11,0.30)';
+      const dy = shifted ? (i % 2 === 0 ? -56 : 56) : 0;
+      const fill = shifted ? 'rgba(47,157,106,0.38)' : 'rgba(245,158,11,0.32)';
       const stroke = shifted ? '#48e09b' : '#fbbf24';
       g += '<g transform="translate(0,' + dy + ')">';
       g += '<rect x="' + (x - 22) + '" y="92" width="44" height="226" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-      g += '<circle cx="' + x + '" cy="' + holeY + '" r="16" fill="#050f20" stroke="' + stroke + '" stroke-width="2"/>';
+      g += '<circle cx="' + x + '" cy="' + holeY + '" r="17" fill="#050f20" stroke="' + stroke + '" stroke-width="2"/>';
       g += '</g>';
-      g += '<text x="' + x + '" y="392" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="' + (shifted ? '#7bffbe' : '#ffe09c') + '">SLICE ' + (i + 1) + '</text>';
+      g += '<text x="' + x + '" y="394" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="' + (shifted ? '#7bffbe' : '#ffe09c') + '">SLICE ' + (i + 1) + '</text>';
     });
+
+    // Animated hazard beam + traveling pulses
+    g += '<text x="30" y="182" font-family="monospace" font-size="16" font-weight="900" fill="#ff7e75">HAZARD</text>';
+    g += '<line x1="30" y1="' + holeY + '" x2="' + stopX + '" y2="' + holeY + '" stroke="url(#hfBeam)" stroke-width="6" stroke-linecap="round" opacity="0.55"/>';
+    g += '<line x1="30" y1="' + holeY + '" x2="' + stopX + '" y2="' + holeY + '" stroke="#ff5e57" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 24" filter="url(#hfGlow)">' +
+      '<animate attributeName="stroke-dashoffset" from="42" to="0" dur="0.55s" repeatCount="indefinite"/></line>';
+
+    // Two bright hazard bolts streaming left-to-right
+    [0, 0.5].forEach(frac => {
+      const begin = (parseFloat(dur) * frac).toFixed(2) + 's';
+      g += '<circle cx="30" cy="' + holeY + '" r="7" fill="#fff1f0" stroke="#ff3b30" stroke-width="3" filter="url(#hfGlow)">' +
+        '<animate attributeName="cx" from="30" to="' + stopX + '" dur="' + dur + '" begin="' + begin + '" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0;1;1;0.9" keyTimes="0;0.1;0.88;1" dur="' + dur + '" begin="' + begin + '" repeatCount="indefinite"/>' +
+        '</circle>';
+    });
+
+    if (stopX >= 600) {
+      g += '<polygon points="616,' + holeY + ' 594,' + (holeY - 13) + ' 594,' + (holeY + 13) + '" fill="#ff5e57" filter="url(#hfGlow)"/>';
+      g += '<circle cx="604" cy="' + holeY + '" r="10" fill="none" stroke="#ff5e57" stroke-width="3">' +
+        '<animate attributeName="r" values="8;24;8" dur="1.1s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0.9;0.15;0.9" dur="1.1s" repeatCount="indefinite"/></circle>';
+      g += '<text x="562" y="176" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#ff7e75">ACCIDENT!</text>';
+    } else {
+      // Blocked spark & bounce ring where the hazard hits the solid barrier slice
+      g += '<circle cx="' + stopX + '" cy="' + holeY + '" r="9" fill="#48e09b" stroke="#ffffff" stroke-width="2.5" filter="url(#hfGlow)"/>';
+      g += '<circle cx="' + stopX + '" cy="' + holeY + '" r="12" fill="none" stroke="#ffd166" stroke-width="3">' +
+        '<animate attributeName="r" values="9;24" dur="0.85s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0.95;0" dur="0.85s" repeatCount="indefinite"/></circle>';
+      g += '<line x1="' + stopX + '" y1="' + holeY + '" x2="' + (stopX - 18) + '" y2="' + (holeY - 18) + '" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round">' +
+        '<animate attributeName="opacity" values="1;0;1" dur="0.85s" repeatCount="indefinite"/></line>';
+      g += '<line x1="' + stopX + '" y1="' + holeY + '" x2="' + (stopX - 18) + '" y2="' + (holeY + 18) + '" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round">' +
+        '<animate attributeName="opacity" values="0.2;1;0.2" dur="0.85s" repeatCount="indefinite"/></line>';
+      g += '<text x="562" y="176" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#7bffbe">BLOCKED ✓</text>';
+    }
     g += '</svg>';
     return g;
   }
@@ -81,7 +114,12 @@
       stage.appendChild(F.root);
       const promptEl = F.root.querySelector('#prompt');
       const nextBtn = F.root.querySelector('#next');
-      const setNext = (ready, msg) => { nextBtn.disabled = !ready; nextBtn.classList.toggle('pri', !!ready); GH.instr(promptEl, msg || '', !ready); };
+      const setNext = (ready, msg) => {
+        const allow = !!ready || isDemo();
+        nextBtn.disabled = !allow;
+        nextBtn.classList.toggle('pri', allow);
+        GH.instr(promptEl, msg || '', !ready);
+      };
       nextBtn.onclick = () => { if (nextBtn.disabled) return; location.hash = n < TOTAL ? '#/hf/' + (n + 1) : '#/deck'; };
       const hook = GH.hook('hf', { stage: n, st, A: {} });
       const $ = s => F.body.querySelector(s);
@@ -164,12 +202,32 @@
 
       if (n === 4) {
         const S = D.s4;
-        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('open', S.badgeTop, S.badgeSub) + '</div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="hfs4r">' + S.lines.map(lineHTML).join('') +
-          '<div class="hf-cards">' + S.cards.map(c => '<div class="hf-card"><small>' + E(c.tag) + '</small><p>' + E(c.text) + '</p></div>').join('') + '</div>' +
-          lineHTML(S.close) + '</div></div></div>';
-        setNext(true, 'Break the Swiss Cheese chain.');
-        bindScroll($('#hfs4r')); wireSpeech(F.body);
+        if (st.logIdx == null) st.logIdx = 0;
+        function draw4() {
+          const idx = Math.max(0, Math.min(S.cards.length - 1, st.logIdx | 0));
+          const card = S.cards[idx];
+          const postit = '<div class="hf-postit-wrap">' +
+            '<div class="hf-postit-stack">' +
+            '<div class="hf-postit-back b1" aria-hidden="true"></div>' +
+            '<div class="hf-postit-back b2" aria-hidden="true"></div>' +
+            '<div class="hf-postit" id="hfpostit">' +
+            '<div class="hf-postit-hd"><small>' + E(card.tag) + '</small><span>NOTE ' + (idx + 1) + ' OF ' + S.cards.length + '</span></div>' +
+            '<p>' + E(card.text) + '</p>' +
+            '</div></div>' +
+            '<div class="hf-postit-nav">' +
+            '<div class="hf-postit-dots">' + S.cards.map((c, i) => '<button type="button" class="hf-pdot' + (i === idx ? ' on' : '') + '" data-pidx="' + i + '">BUILD ' + (i === 0 ? '3' : i === 1 ? '5' : '7') + '</button>').join('') + '</div>' +
+            '<button type="button" class="b8-btn pri" id="hfflip">' + (idx < S.cards.length - 1 ? 'FLIP NEXT NOTE ▸' : 'BACK TO NOTE 1 ↺') + '</button>' +
+            '</div></div>';
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('open', S.badgeTop, S.badgeSub) + '</div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="hfs4r">' + S.lines.map(lineHTML).join('') +
+            postit + lineHTML(S.close) + '</div></div></div>';
+          $('#hfflip').onclick = () => { st.logIdx = (idx + 1) % S.cards.length; saveSt(st); sfx('tap', { vol: 0.4 }); draw4(); };
+          $$('[data-pidx]').forEach(b => { b.onclick = () => { st.logIdx = +b.dataset.pidx; saveSt(st); sfx('tap', { vol: 0.4 }); draw4(); }; });
+          setNext(true, 'Flip through Avi’s Post-it logs, then break the Swiss Cheese chain.');
+          bindScroll($('#hfs4r')); wireSpeech(F.body);
+        }
+        hook.A.plug = () => { st.logIdx = S.cards.length - 1; saveSt(st); draw4(); };
+        draw4();
         return;
       }
 
@@ -230,7 +288,7 @@
             if (GH.fileNotes) GH.fileNotes(['hf_gotit'], true);
           }
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div class="b8-scroll" id="hfs7l">' +
-            '<div class="b8-box"><div class="b8-hd"><span>HUMAN FACTORS RISK CARD</span><span>4 CORE TRAPS</span></div>' +
+            '<div class="b8-box"><div class="b8-hd"><span>HUMAN FACTORS · AFFECTING DECISION-MAKING</span><span>4 CORE TRAPS</span></div>' +
             '<div class="hf-rgrid">' + S.items.map(it => '<div class="hf-ritem"><b>' + it.n + '. ' + E(it.t) + '</b><span>' + E(it.d) + '</span></div>').join('') + '</div>' +
             '<div class="b8-row" style="margin-top:8px"><button type="button" class="b8-btn" id="hfopenrisk">OPEN RISK CARD POPUP</button></div>' +
             '</div></div></div>' +

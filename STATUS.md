@@ -1,5 +1,15 @@
 # STATUS · GET HOME app
 
+## Published v18.1 (BUILD 0.18.1 · v18.1) · Canonical Avi Art Pass & v18.0 Review Polish · Tue Dec 22 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.1 · v18.1.
+- **What's new in v18.1 (all 13 review fixes):**
+  - Replaced Ada with true canonical Avi (14-year-old boy with cobalt-blue hair) across all 7 panels: `hf_opening.jpg` (natural tired Avi rubbing eye, no zombie rings), `hf_nearmiss.jpg`, `hf_checklist.jpg` (blue challenge / green response checklist card + `KAY ALL SYSTEMS NOMINAL`), `kh_lockout.jpg`, `kh_open_reset.jpg` (pressurized interior corridor hatch), `b16_starship_interior_reentry.jpg` (seamless tighter crop matching Seat 3 layout), and `b16_starship_interior_kay.jpg` (Yo left, canonical Avi center, KAY Seat 3 right).
+  - Leg 3 Interlude (`#/hf/1..7`): flipping yellow Post-it notes stack for Avi's Builds 3/5/7 logs (`hf/4`), animated red hazard pulses & blocked sparks on the 4-slice Swiss Cheese stack (`hf/5`), un-scrolled checklist fit across `1180×682` / `1180×820` / `1611×962` (`hf/6`), on-screen analysis panel header renamed to `HUMAN FACTORS · AFFECTING DECISION-MAKING` (`hf/7`).
+  - Leg 4 Interlude (`#/kh/1..7`): `♪ PLAY DAISY BELL` / `■ STOP DAISY BELL` (removed `(homage)`) with full looping *2001* HAL 9000 tempo/pitch slowdown synthesis (`kh/2`); on-screen analysis panel header renamed to `AUTOMATION & AI · SOURCES OF ERROR & UNCOMMANDED BEHAVIOR` (`kh/7`).
+  - Full Demo Mode parity wired into `hf` and `kh` (`demo.js` strip + `SHOW ANSWER` + `PLUG THEM IN` + unlocked `NEXT ▸`).
+  - Build 16: interactive flight-control `COMMAND: STAGE SEPARATION` on Step 1; auto-running `TRANS-EARTH INSERTION BURN` with live manual days override slider on Step 6; 5-beat guided re-entry progression sequence with left-edge badge protection on Step 9; Blue Marble panel restored on Final Score (Step 10) and Leg 5 Recap (`#/recap/launch`); Avi's Seat 3 `b16_fin_4` comedy line updated to *"next level with the pandering to the user"* and re-rendered with canonical Avi voice (`en-US-AndrewMultilingualNeural`).
+- **Verification:** 228/228 Playwright checks passed across `1180×682`, `1180×820`, and `1611×962` (0 page/console errors, 0 broken images/audio, 0 banned words, 0 clipped controls).
+
 ## Published v18.0 (BUILD 0.18.0 · v18.0) · Leg 5 Canonical Art, Toy 16C & Viewport Fixes, Leg 3 & 4 Interludes, Starship KAY Finale · Tue Dec 22 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.0 · v18.0.
 - **What's new in v18.0:**

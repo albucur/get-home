@@ -1,38 +1,66 @@
-/* GET HOME · Leg 3 Interlude: The Human Factor (#/hf/1..7). Zero text <= 13px; toy controls un-scrolled. */
-.hf-crunch{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:#071426;border:1px solid #2c537a;border-radius:14px;padding:12px 14px;overflow:hidden;gap:8px}
-.hf-vig{position:absolute;inset:0;pointer-events:none;transition:background .35s ease;z-index:2}
-.hf-gauges{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
-.hf-g{background:#0b1e38;border:2px solid #2c537a;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
-.hf-g.warn{border-color:#f59e0b;background:#261a08}
-.hf-g.red{border-color:#ff5e57;background:#3a1014;box-shadow:0 0 18px rgba(255,94,87,.35)}
-.hf-g small{font-family:var(--mono,monospace);font-size:16px;font-weight:800;color:#cfe6ff}
-.hf-g b{font-family:var(--mono,monospace);font-size:22px;color:#fff}
-.hf-bar{height:14px;background:#061224;border-radius:99px;overflow:hidden;border:1px solid #2c537a}
-.hf-bar i{display:block;height:100%;transition:width .25s ease,background .25s ease}
-.hf-latch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1607;border:2px solid #f59e0b;border-radius:10px;padding:8px 12px;position:relative;z-index:3}
-.hf-latch b{font-family:var(--mono,monospace);font-size:17px;color:#ffd166}
-@keyframes hfblink{0%,100%{opacity:1}50%{opacity:.35}}
-.hf-lamp{width:18px;height:18px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px #fbbf24;animation:hfblink .8s infinite;flex:none}
-.hf-cards{display:flex;flex-direction:column;gap:8px;margin:6px 0}
-.hf-card{background:#081830;border:1px solid rgba(255,199,125,.45);border-radius:10px;padding:9px 12px}
-.hf-card small{display:block;font-family:var(--mono,monospace);font-size:16px;font-weight:900;color:#ffd166;margin-bottom:3px}
-.hf-card p{margin:0;font-size:18px;color:#eaf5ff;line-height:1.35}
-.hf-svgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#050f20;border:1px solid #2c537a;border-radius:14px;overflow:hidden}
-.hf-svg{width:100%;height:100%;display:block;max-height:100%}
+/* GET HOME · Leg 3 Interlude: The Human Factor (#/hf/1..7) */
+.hf-crunch{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(126,200,255,.32);background:linear-gradient(180deg,#081529,#040c1a);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.hf-vig{position:absolute;inset:0;pointer-events:none;transition:opacity .3s ease,background .3s ease;z-index:2}
+.hf-gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.hf-g{background:rgba(10,24,46,.9);border:1px solid rgba(126,200,255,.28);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.hf-g small{font-family:var(--mono);font-size:15px;letter-spacing:.05em;color:#9fc6e8}
+.hf-g b{font-family:var(--mono);font-size:22px;color:#eaf4ff}
+.hf-g.warn{border-color:rgba(251,191,36,.65);background:rgba(46,34,10,.88)}
+.hf-g.warn b{color:#ffd166}
+.hf-g.red{border-color:rgba(255,94,87,.85);background:rgba(62,14,18,.92);box-shadow:0 0 18px rgba(255,94,87,.35)}
+.hf-g.red b{color:#ff7e75}
+.hf-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.hf-bar i{display:block;height:100%;border-radius:999px;transition:width .25s ease}
+.hf-latch{position:relative;z-index:3;margin-top:auto;background:rgba(44,32,8,.92);border:1.5px solid #fbbf24;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.hf-lamp{width:18px;height:18px;border-radius:50%;background:#fbbf24;box-shadow:0 0 14px #fbbf24;animation:hfblink .85s infinite}
+@keyframes hfblink{0%,100%{opacity:1}50%{opacity:.28}}
+.hf-latch b{font-family:var(--mono);font-size:16px;color:#ffe09c}
+
+/* Flipping Post-it Notes Stack (Step 4: Avi's Own Logs) */
+.hf-postit-wrap{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.hf-postit-stack{position:relative;padding:6px 4px 10px}
+.hf-postit-back{position:absolute;inset:10px 10px 4px 10px;border-radius:4px 4px 14px 4px;background:#e5c65c;box-shadow:0 6px 14px rgba(0,0,0,.35);pointer-events:none}
+.hf-postit-back.b1{transform:rotate(-2.4deg);opacity:.72}
+.hf-postit-back.b2{transform:rotate(1.9deg);background:#f3d673;opacity:.85}
+.hf-postit{position:relative;z-index:2;background:linear-gradient(170deg,#fff6b3 0%,#fde68a 65%,#f7d668 100%);color:#231a05;border-radius:4px 4px 16px 4px;padding:12px 16px 14px;box-shadow:0 10px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.7);border-top:5px solid rgba(180,120,10,.28);transform:rotate(-0.6deg);transition:transform .2s ease}
+.hf-postit::after{content:'';position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,rgba(160,115,18,.28) 0%,rgba(160,115,18,.28) 48%,transparent 50%);border-radius:0 0 14px 0;pointer-events:none}
+.hf-postit-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px dashed rgba(90,62,8,.28);padding-bottom:5px;margin-bottom:7px}
+.hf-postit-hd small{font-family:var(--mono);font-size:15px;font-weight:900;letter-spacing:.05em;color:#7a4b00}
+.hf-postit-hd span{font-family:var(--mono);font-size:14px;font-weight:800;color:#6e4b10;background:rgba(122,75,0,.12);padding:2px 8px;border-radius:999px}
+.hf-postit p{margin:0;font-size:18px;line-height:1.38;font-weight:600;color:#231a05}
+.hf-postit-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hf-postit-dots{display:flex;gap:6px;align-items:center}
+.hf-pdot{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid rgba(253,224,71,.4);background:rgba(12,24,44,.88);color:#ffe89e;font-family:var(--mono);font-size:14px;font-weight:800;cursor:pointer}
+.hf-pdot.on{background:#fde047;color:#231a05;border-color:#fef08a}
+
+/* Swiss Cheese SVG & Animated Hazard */
+.hf-svgwrap{width:100%;aspect-ratio:640 / 420;background:#050f20;border-radius:14px;border:1px solid rgba(126,200,255,.32);overflow:hidden}
+.hf-svg{width:100%;height:100%;display:block}
 .hf-togs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hf-tog{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px;border-radius:10px;border:2px solid rgba(126,200,255,.4);background:rgba(13,30,58,.92);color:#eaf5ff;cursor:pointer}
-.hf-tog.on{border-color:#48e09b;background:rgba(14,58,42,.92)}
-.hf-tog b{font-family:var(--mono,monospace);font-size:16px;color:#ffe09c}
+.hf-tog{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 11px;border-radius:10px;border:1px solid rgba(126,200,255,.32);background:rgba(10,24,48,.88);color:#eaf4ff;cursor:pointer;font-size:16px}
+.hf-tog b{font-family:var(--mono);font-size:15px;color:#ffd166}
+.hf-tog span{font-size:15px;color:#cfe6ff}
+.hf-tog.on{border-color:rgba(72,224,155,.7);background:rgba(16,60,44,.9)}
 .hf-tog.on b{color:#7bffbe}
-.hf-tog span{font-size:16px;color:#cfe6ff;line-height:1.25}
-.hf-chklist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.hf-chkrow{display:flex;justify-content:space-between;gap:10px;background:#07182c;border:1px solid rgba(72,224,155,.4);border-radius:9px;padding:7px 11px;font-size:16px}
-.hf-chkrow b{color:#ffd166;font-family:var(--mono,monospace)}
-.hf-chkrow span{color:#7bffbe;font-weight:700}
+
+/* Step 6 Checklist — compact un-scrolled fit across 1180x682, 1180x820, 1611x962 */
+.hf-chklist{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.hf-chkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 11px;border-radius:9px;background:rgba(10,26,50,.88);border:1px solid rgba(72,224,155,.35);font-size:16px}
+.hf-chkrow b{font-family:var(--mono);font-size:15px;color:#ffd166}
+.hf-chkrow span{font-size:15px;color:#7bffbe;font-weight:700;text-align:right}
+[data-screen="hf-6"] .b8-scroll{gap:6px}
+[data-screen="hf-6"] .b8-line{padding:7px 11px;gap:3px}
+[data-screen="hf-6"] .b8-txt{font-size:18px;line-height:1.32;margin:0}
+[data-screen="hf-4"] .b8-scroll{gap:7px}
+[data-screen="hf-4"] .b8-line{padding:8px 11px}
+[data-screen="hf-4"] .b8-txt{font-size:19px;line-height:1.34;margin:0}
+
+/* Step 7 Analysis Panel & Got It Check */
 .hf-rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hf-ritem{background:#081830;border:1px solid rgba(126,200,255,.4);border-radius:10px;padding:8px 10px}
-.hf-ritem b{display:block;font-family:var(--mono,monospace);font-size:16px;color:#ffe09c;margin-bottom:2px}
-.hf-ritem span{font-size:16px;color:#e6f2ff;line-height:1.3}
-.hf-opt{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:2px solid rgba(126,200,255,.4);background:rgba(13,30,58,.92);color:#f3f8ff;font-size:17px;cursor:pointer;margin-top:6px;line-height:1.3}
-.hf-opt.ok{border-color:#48e09b;background:rgba(12,56,40,.92)}
-.hf-opt.bad{border-color:#ff7e75;background:rgba(58,18,22,.9)}
+.hf-ritem{background:rgba(9,22,42,.88);border:1px solid rgba(126,200,255,.26);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.hf-ritem b{font-family:var(--mono);font-size:15px;color:#ffd166}
+.hf-ritem span{font-size:15px;color:#d6e9ff;line-height:1.35}
+.hf-opt{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:7px;border-radius:10px;border:1px solid rgba(126,200,255,.32);background:rgba(10,24,48,.88);color:#eaf4ff;font-size:16px;line-height:1.35;cursor:pointer}
+.hf-opt:hover{border-color:rgba(126,200,255,.7)}
+.hf-opt.ok{border-color:#48e09b;background:rgba(16,66,46,.92);color:#e6fff3}
+.hf-opt.bad{border-color:#ff7e75;background:rgba(66,18,22,.92);color:#ffe4e2}

@@ -137,7 +137,7 @@ window.GH_B16 = {
       { who: 'AVI', k: 'avi', voice: 'b16_fin_1', text: 'Boy, after 198 sols on Mars and 259 days in transit — 457 days of keeping everyone alive — it sure feels good to just be a passenger.' },
       { who: 'KAY', k: 'kay', voice: 'b16_fin_2', text: 'Heavy is the head that wears the crown, Avi. You carried the mission; I merely kept the air breathable and the math honest.' },
       { who: 'AVI', k: 'avi', voice: 'b16_fin_3', text: 'Wait — why are YOU here?! And why are you strapped into a five-point harness?!' },
-      { who: 'AVI', k: 'avi', voice: 'b16_fin_4', text: 'Oh, don’t tell me — “crew morale.” This simulation is really overdoing the whole pandering-to-the-user thing. I can’t wait to get back to my real video game.' },
+      { who: 'AVI', k: 'avi', voice: 'b16_fin_4', text: 'Oh, don’t tell me — “crew morale.” This simulation is… um, next level with the pandering to the user. I can’t wait to get back to my real video game.' },
       { who: 'KAY', k: 'kay', voice: 'b16_fin_5', text: 'Spoiler alert: that game doesn’t end when you beat the final boss, either.' }
     ],    wake: [
       { who: 'KAY', cls: 'kay', voice: 'b16_s9_kay2.mp3', text: 'The transfer pods open. The sleepers are waking up.' },

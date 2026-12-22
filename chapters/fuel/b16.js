@@ -10,6 +10,10 @@
   const P = s => String(s || '').replace(/\{P\}/g, GH.playerName ? GH.playerName() : 'Avi');
   const U = s => GH.unit ? GH.unit(E(P(s))) : E(P(s));
   const KEY = 'gh.b16';
+  const isDemo = () => !!(GH.demoOn && GH.demoOn());
+  let teiTimer = null;
+  function stopTei() { if (teiTimer) { clearInterval(teiTimer); teiTimer = null; } }
+  addEventListener('hashchange', stopTei);
   const TOTAL = 12;
   const V = 'assets/audio/voice/';
   const fmt = (x, d) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -431,21 +435,38 @@
       if (n === 1) {
         const S = D.stage1;
         const b12 = planKey('b12');
+        const singleStage = b12 === 'B';
         if (!st.s1v) st.s1v = 'climb';
         function drawS1() {
+          const fired = !!st.s1Fired;
           const isStg = st.s1v === 'staging';
+          const cmdLabel = singleStage ? 'COMMAND: ORBITAL INSERTION' : 'COMMAND: STAGE SEPARATION';
+          const cmdBar = !fired
+            ? '<div class="b16-cmdbar"><b>FLIGHT CONTROL · READY FOR STAGING</b><button type="button" class="b8-btn pri" id="b16cmd">' + cmdLabel + '</button></div>'
+            : '<div class="b16-cmdbar fired"><b>' + (singleStage ? '✓ ORBITAL INSERTION BURN CONFIRMED' : '✓ STAGE 1 SEPARATED · UPPER STAGE BURNING') + '</b>' +
+              '<div class="b16-arttabs" style="margin:0"><button type="button" class="b16-atab' + (!isStg ? ' on' : '') + '" data-s1v="climb">CLIMB</button>' +
+              '<button type="button" class="b16-atab' + (isStg ? ' on' : '') + '" data-s1v="staging">STAGE SEPARATION</button></div></div>';
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' +
             (isStg ? artHTML('staging', 'STAGE SEPARATION', 'UPPER STAGE IGNITION') : artHTML('climb', S.badgeTop, S.badgeSub)) +
-            '<div class="b16-arttabs" role="tablist" aria-label="Ascent views">' +
-            '<button type="button" class="b16-atab' + (!isStg ? ' on' : '') + '" data-s1v="climb">CLIMB</button>' +
-            '<button type="button" class="b16-atab' + (isStg ? ' on' : '') + '" data-s1v="staging">STAGE SEPARATION</button>' +
-            '</div><div class="b8-sfx">' + E(isStg ? '[Stage Separation Bolts · Upper Stage Ignition]' : S.sfxCue) + '</div></div>' +
+            cmdBar + '<div class="b8-sfx">' + E(isStg ? '[Stage Separation Bolts · Upper Stage Ignition]' : S.sfxCue) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s1r">' + S.lines.map(lineHTML).join('') +
-            (b12 ? '<div class="b16-fact" id="b16staged">' + E(b12 === 'B' ? S.notStaged : S.staged) + '</div>' : '') + '</div></div></div>';
+            (b12 ? '<div class="b16-fact" id="b16staged">' + E(singleStage ? S.notStaged : S.staged) + '</div>' : '') + '</div></div></div>';
+          const cmdBtn = $('#b16cmd');
+          if (cmdBtn) {
+            cmdBtn.onclick = () => {
+              st.s1Fired = true;
+              st.s1v = 'staging';
+              saveSt(st);
+              sfx('clang', { vol: 0.5 });
+              setTimeout(() => sfx('roar', { vol: 0.4 }), 220);
+              drawS1();
+            };
+          }
           $$('[data-s1v]').forEach(b => { b.onclick = () => { st.s1v = b.dataset.s1v; saveSt(st); sfx(st.s1v === 'staging' ? 'clang' : 'roar', { vol: 0.4 }); drawS1(); }; });
-          setNext(true, 'In orbit — find the Argo.');
+          setNext(fired || isDemo(), fired ? 'In orbit — find the Argo.' : 'Press ' + cmdLabel + ' to execute staging.');
           bindScroll($('#b16s1r')); wireSpeech(F.body); leftScroll(F.body);
         }
+        hook.A.plug = () => { st.s1Fired = true; st.s1v = 'staging'; saveSt(st); drawS1(); };
         drawS1();
         sfx('roar', { vol: 0.4 });
         return;
@@ -556,11 +577,12 @@
 
       /* ===== STEP 6: DEPARTURE + TRANSIT ===== */
       if (n === 6) {
+        stopTei();
         const S = D.stage6;
         if (st.transit == null) st.transit = 0;
         const DAYS = 259; /* Hohmann Mars to Earth transfer, about 259 days (assumption) */
-        function draw() {
-          const f = st.transit / 100;
+        function transitSvg(pct) {
+          const f = pct / 100;
           const days = Math.round(DAYS * f);
           let g = svgOpen('THE LONG TRANSIT · MARS TO EARTH');
           const cx = 250, cy = 290;
@@ -568,49 +590,74 @@
           const rE = 110, rM = 168;
           g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rE + '" fill="none" stroke="#4f9dff" stroke-width="2"/>';
           g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rM + '" fill="none" stroke="#e07a4a" stroke-width="2"/>';
-          /* transfer ellipse: periapsis at Mars departure (angle 180 deg left), apoapsis at Earth arrival (angle 0 right). a = (rM + rE)/2 */
           const a = (rM + rE) / 2, c = (rM - rE) / 2, b = Math.sqrt(a * a - c * c);
           let d = '';
           for (let k = 0; k <= 60; k++) { const th = Math.PI + k / 60 * Math.PI; const x = cx + c + a * Math.cos(th); const y = cy + b * Math.sin(th); d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1) + ' '; }
           g += '<path d="' + d + '" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 5"/>';
-          /* positions: Mars at departure left; Earth at departure placed so it reaches the arrival point after DAYS; simple display */
-          const marsTh = Math.PI + f * 0.9;
           g += '<circle cx="' + (cx + rM * Math.cos(Math.PI)).toFixed(1) + '" cy="' + cy + '" r="12" fill="#d9663a"/>' + T(cx - rM, cy + 32, 'MARS', { a: 'middle', s: 17, w: 900, c: '#ffb08a' });
-          const earthArr = 0;
-          const earthTh = Math.PI * (1 - f) + 0; /* Earth moves toward arrival point on the right */
-          const eth = -4.456 * (1 - f); /* Earth moves about 255° during the 259-day transfer, timed to arrive opposite Mars */
+          const eth = -4.456 * (1 - f);
           g += '<circle cx="' + (cx + rE * Math.cos(eth)).toFixed(1) + '" cy="' + (cy + rE * Math.sin(eth)).toFixed(1) + '" r="13" fill="#3d8be0" stroke="#bfe3ff" stroke-width="2"/>';
           g += T(cx + (rE + 24) * Math.cos(eth), cy + (rE + 24) * Math.sin(eth) + 6, 'EARTH', { a: 'middle', s: 17, w: 900, c: '#bfe3ff' });
           const th = Math.PI + f * Math.PI;
-          const rr = a * (1 - (c / a) * (c / a)) / (1 + (c / a) * Math.cos(th - Math.PI));
           const sx = cx + c + a * Math.cos(th), sy = cy + b * Math.sin(th);
           g += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>' + T(sx, sy + 28, 'ARGO', { a: 'middle', s: 17, w: 900, c: '#ffd166' });
           g += '<rect x="450" y="80" width="180" height="150" rx="12" fill="#061224" stroke="#2c537a" stroke-width="2"/>';
           g += T(540, 116, 'DAYS OF TRANSIT', { a: 'middle', s: 17, c: '#cfe6ff' }) + T(540, 160, days + ' OF ' + DAYS, { a: 'middle', s: 24, w: 900, c: '#ffe09c' });
-          g += T(540, 204, f >= 1 ? '✓ ARRIVED AT EARTH' : 'COASTING', { a: 'middle', s: 17, w: 900, c: f >= 1 ? '#7bffbe' : '#e6f2ff' });
+          g += T(540, 204, f >= 1 ? '✓ ARRIVED AT EARTH' : (teiTimer ? 'BURNING / COASTING' : 'READY FOR TEI'), { a: 'middle', s: 16, w: 900, c: f >= 1 ? '#7bffbe' : '#e6f2ff' });
           if (f >= 1) { g += '<rect x="450" y="260" width="180" height="120" rx="12" fill="#0f3b2a" stroke="#48e09b" stroke-width="2"/>' + T(540, 300, 'SOLS TO HOME', { a: 'middle', s: 17, c: '#cfe6ff' }) + T(540, 346, String(DAYS), { a: 'middle', s: 30, w: 900, c: '#7bffbe' }); }
           g += T(250, 524, 'DASHED: TRANSFER PATH', { a: 'middle', s: 17, c: '#cfe6ff' });
           g += '</svg>';
+          return g;
+        }
+        function startAutoTransit() {
+          stopTei();
+          st.s6v = 'sim';
+          if (st.transit >= 100) st.transit = 0;
+          saveSt(st);
+          sfx('roar', { vol: 0.45 });
+          draw();
+          teiTimer = setInterval(() => {
+            if (!document.querySelector('#b16tr')) { stopTei(); return; }
+            st.transit = Math.min(100, st.transit + 2);
+            saveSt(st);
+            const days = Math.round(DAYS * (st.transit / 100));
+            const wrap = $('.b16-svgwrap');
+            if (wrap) { wrap.innerHTML = transitSvg(st.transit); fitAll(wrap); }
+            const sl = $('#b16tr'); if (sl) sl.value = String(st.transit);
+            const hd = $('#b16s6day'); if (hd) hd.textContent = 'DAY ' + days + ' OF ' + DAYS;
+            const lb = $('#b16s6lbl'); if (lb) lb.textContent = 'DAY ' + days;
+            if (st.transit >= 100) {
+              stopTei();
+              sfx('ok', { vol: 0.45 });
+              draw();
+            }
+          }, 85);
+        }
+        function draw() {
+          const days = Math.round(DAYS * (st.transit / 100));
           const s6v = st.s6v || 'sim';
           const s6Left = s6v === 'art'
             ? artHTML('departure', S.badgeTop, S.badgeSub)
-            : '<div class="b16-svgwrap">' + g + '</div>';
+            : '<div class="b16-svgwrap">' + transitSvg(st.transit) + '</div>';
+          const btnLbl = teiTimer ? '■ PAUSE TRANSIT' : (st.transit >= 100 ? '↺ REPLAY TRANS-EARTH INSERTION BURN' : 'TRANS-EARTH INSERTION BURN');
           F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col">' + s6Left +
             '<div class="b16-arttabs" role="tablist" aria-label="Transit views">' +
             '<button type="button" class="b16-atab' + (s6v === 'sim' ? ' on' : '') + '" data-s6v="sim">TRANSIT MAP</button>' +
             '<button type="button" class="b16-atab' + (s6v === 'art' ? ' on' : '') + '" data-s6v="art">MARS DEPARTURE</button>' +
             '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s6r">' +
-            '<div class="b8-box"><div class="b8-hd"><span>MARS TO EARTH TRANSIT</span><span>DAY ' + days + ' OF ' + DAYS + '</span></div>' +
-            '<div class="b16-ctl"><label class="b16-sl" for="b16tr"><span>TIME: RUN THE MONTHS FORWARD</span><b>DAY ' + days + '</b></label><input type="range" id="b16tr" min="0" max="100" step="1" value="' + st.transit + '" aria-label="Transit time"></div></div>' +
+            '<div class="b8-box"><div class="b8-hd"><span>MARS TO EARTH TRANSIT</span><span id="b16s6day">DAY ' + days + ' OF ' + DAYS + '</span></div>' +
+            '<div class="b8-row" style="margin-bottom:6px"><button type="button" class="b8-btn pri" id="b16tei">' + btnLbl + '</button></div>' +
+            '<div class="b16-ctl"><label class="b16-sl" for="b16tr"><span>DAYS OVERRIDE · MANUAL SCRUB</span><b id="b16s6lbl">DAY ' + days + '</b></label><input type="range" id="b16tr" min="0" max="100" step="1" value="' + st.transit + '" aria-label="Transit time"></div></div>' +
             '<div class="b8-sfx">' + E(S.sfxCue) + '</div>' + S.lines.map(lineHTML).join('') +
-            '<p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
-          $$('[data-s6v]').forEach(b => { b.onclick = () => { st.s6v = b.dataset.s6v; saveSt(st); sfx('tap', { vol: 0.4 }); draw(); }; });
-          $('#b16tr').oninput = e => { st.transit = +e.target.value; st.s6v = 'sim'; saveSt(st); draw(); };
-          setNext(st.transit >= 100, st.transit >= 100 ? 'Arrived at Earth — slow down.' : 'Run the time slider to the end of the transit.');
+            '</div></div></div>';
+          $$('[data-s6v]').forEach(b => { b.onclick = () => { stopTei(); st.s6v = b.dataset.s6v; saveSt(st); sfx('tap', { vol: 0.4 }); draw(); }; });
+          $('#b16tei').onclick = () => { if (teiTimer) { stopTei(); draw(); } else { startAutoTransit(); } };
+          $('#b16tr').oninput = e => { stopTei(); st.transit = +e.target.value; st.s6v = 'sim'; saveSt(st); draw(); };
+          setNext(st.transit >= 100 || isDemo(), st.transit >= 100 ? 'Arrived at Earth — slow down.' : 'Fire TRANS-EARTH INSERTION BURN (or drag the days slider) to complete the transit.');
           bindScroll($('#b16s6r')); wireSpeech(F.body); fitAll(F.body);
         }
-        hook.A.plug = () => { st.transit = 100; saveSt(st); draw(); };
+        hook.A.plug = () => { stopTei(); st.transit = 100; st.s6v = 'sim'; saveSt(st); draw(); };
         draw();
         sfx('roar', { vol: 0.35 });
         return;
@@ -711,37 +758,61 @@
         return;
       }
 
-      /* ===== STEP 9: WELCOME + PODS + RE-ENTRY FINALE ===== */
+      /* ===== STEP 9: WELCOME + PODS + RE-ENTRY FINALE (GUIDED SEQUENCE) ===== */
       if (n === 9) {
         const S = D.stage9;
+        const BEATS = [
+          { key: 'dockStar', top: S.badgeTop, sub: S.badgeSub, sfx: S.sfxCue, nextLbl: 'CONTINUE: WAKE THE PODS ▸', snd: 'hiss' },
+          { key: 'pods', top: S.wakeBadgeTop, sub: S.wakeBadgeSub, sfx: S.wakeSfx, nextLbl: 'NEXT: RE-ENTRY INTERFACE ▸', snd: 'roar' },
+          { key: 'starshipReentry', top: 'ASTRA X · RE-ENTRY INTERFACE', sub: 'PEAK HEATING · BELLY-FIRST', sfx: '[Re-entry Plasma Roar]', nextLbl: 'NEXT: INSIDE THE CABIN ▸', snd: 'roar' },
+          { key: 'starshipInt', top: 'ASTRA X CABIN', sub: 'PEAK HEATING · RE-ENTRY', sfx: '[Cabin Hum · Plasma Glow]', nextLbl: 'NEXT: PAN OUT TO SEAT 3 ▸', snd: 'chime' },
+          { key: 'starshipKay', top: 'ASTRA X CABIN · SEAT 3', sub: 'CREW MORALE', sfx: '[Seatbelt Click · Dry Smirk]', nextLbl: '↺ REPLAY SEQUENCE', snd: 'tap' }
+        ];
+        if (st.s9step == null) st.s9step = st.woke ? 1 : 0;
+        if (st.s9max == null) st.s9max = st.s9step;
         function drawS9() {
-          const woke = !!st.woke;
-          const v = woke ? (st.s9v || 'pods') : 'dockStar';
-          const artBlock = v === 'starshipInt'
-            ? artHTML('starshipInt', 'ASTRA X CABIN', 'PEAK HEATING · RE-ENTRY')
-            : (v === 'starshipKay'
-              ? artHTML('starshipKay', 'ASTRA X CABIN · SEAT 3', 'CREW MORALE')
-              : (v === 'starshipReentry'
-                ? artHTML('starshipReentry', 'ASTRA X · EARTH RE-ENTRY', 'BELLY-FIRST PLASMA')
-                : (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub))));
-          const cue = (v === 'starshipInt' || v === 'starshipKay' || v === 'starshipReentry') ? '[Re-entry Plasma Roar]' : (woke ? S.wakeSfx : S.sfxCue);
-          const tabs = woke
-            ? '<div class="b16-arttabs" role="tablist" aria-label="Homecoming views">' +
-              '<button type="button" class="b16-atab' + (v === 'pods' ? ' on' : '') + '" data-s9v="pods">PODS WAKING</button>' +
-              '<button type="button" class="b16-atab' + (v === 'starshipReentry' ? ' on' : '') + '" data-s9v="starshipReentry">EXTERIOR RE-ENTRY</button>' +
-              '<button type="button" class="b16-atab' + (v === 'starshipInt' ? ' on' : '') + '" data-s9v="starshipInt">CABIN RE-ENTRY</button>' +
-              '<button type="button" class="b16-atab' + (v === 'starshipKay' ? ' on' : '') + '" data-s9v="starshipKay">SEAT 3: KAY?!</button>' +
-              '</div>'
-            : '';
-          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artBlock + tabs + '<div class="b8-sfx">' + E(cue) + '</div></div>' +
-            '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') +
-            (woke ? S.wake.map(lineHTML).join('') + (S.finale ? S.finale.map(lineHTML).join('') : '') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
-          if (!woke) $('#b16wake').onclick = () => { st.woke = true; st.s9v = 'pods'; saveSt(st); sfx('hiss', { vol: 0.4 }); drawS9(); };
-          $$('[data-s9v]').forEach(b => { b.onclick = () => { st.s9v = b.dataset.s9v; saveSt(st); sfx(st.s9v === 'pods' ? 'hiss' : 'roar', { vol: 0.4 }); drawS9(); }; });
-          setNext(woke, woke ? 'Welcome home — the replay and final score.' : 'Press CONTINUE to see the transfer pods.');
+          const idx = Math.max(0, Math.min(BEATS.length - 1, st.s9step | 0));
+          st.s9max = Math.max(st.s9max | 0, idx);
+          const doneSeq = st.s9max >= BEATS.length - 1;
+          if (doneSeq) st.woke = true;
+          const B = BEATS[idx];
+          const fin = S.finale || [];
+          let linesHtml = '';
+          if (idx === 0) linesHtml = S.lines.map(lineHTML).join('');
+          else if (idx === 1) linesHtml = S.wake.map(lineHTML).join('');
+          else if (idx === 2) linesHtml = '<div class="b16-fact">Re-entry interface at 120 km — ASTRA X pitches belly-first into Earth’s upper atmosphere, turning orbital speed into a glowing plasma bow shock.</div>' +
+            '<div class="b8-line kay"><div class="b8-who"><span>KAY</span></div><p class="b8-txt">Entry interface confirmed. Heat shield nominal. Peak heating in thirty seconds — enjoy the view.</p></div>';
+          else if (idx === 3) linesHtml = (fin[0] ? lineHTML(fin[0]) : '');
+          else linesHtml = fin.slice(1).map(lineHTML).join('');
+
+          const dots = BEATS.map((b, i) => '<button type="button" class="b16-dot' + (i === idx ? ' on' : (i <= st.s9max ? ' done' : '')) + '" data-s9i="' + i + '"' + (i > st.s9max && !isDemo() ? ' disabled' : '') + ' title="' + E(b.top) + '">' + (i + 1) + '</button>').join('');
+          const seqBar = '<div class="b16-seqbar"><div class="b16-dots" aria-label="Re-entry sequence progress">' + dots + '</div>' +
+            '<button type="button" class="b8-btn pri" id="b16s9next">' + E(B.nextLbl) + '</button></div>';
+
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML(B.key, B.top, B.sub) + seqBar + '<div class="b8-sfx">' + E(B.sfx) + '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + linesHtml + '</div></div></div>';
+
+          $('#b16s9next').onclick = () => {
+            const nxt = idx < BEATS.length - 1 ? idx + 1 : 0;
+            st.s9step = nxt;
+            st.s9max = Math.max(st.s9max | 0, nxt);
+            if (st.s9max >= BEATS.length - 1) st.woke = true;
+            saveSt(st);
+            sfx(B.snd || 'tap', { vol: 0.42 });
+            drawS9();
+          };
+          $$('[data-s9i]').forEach(b => {
+            b.onclick = () => {
+              st.s9step = +b.dataset.s9i;
+              saveSt(st);
+              sfx('tap', { vol: 0.35 });
+              drawS9();
+            };
+          });
+          setNext(doneSeq || isDemo(), doneSeq ? 'Welcome home — the replay and final score.' : 'Step through the re-entry sequence (' + (idx + 1) + ' of ' + BEATS.length + ').');
           bindScroll($('#b16s9r')); wireSpeech(F.body); leftScroll(F.body);
         }
-        hook.A.plug = () => { st.woke = true; st.s9v = 'pods'; saveSt(st); drawS9(); };
+        hook.A.plug = () => { st.s9step = BEATS.length - 1; st.s9max = BEATS.length - 1; st.woke = true; saveSt(st); drawS9(); };
         drawS9();
         sfx('chime', { vol: 0.4 });
         return;
@@ -766,7 +837,7 @@
             (st.replay >= rows.length ? '<div class="b8-box" id="b16score"><div class="b8-hd"><span>' + E(S.scoreTitle) + '</span><span>NOSTOS</span></div>' +
               '<div class="b16-score"><div><small>TOTAL SOLS</small><b>' + f0(b.time) + '</b></div><div><small>PARTS LEFT</small><b>' + f0(b.mat) + ' of 20</b></div>' +
               '<div><small>RISK LOG SUMMARY</small><b>' + risks.length + ' CARDS · ' + risks.filter(x => /OPEN|WORSE/.test(String(x.state || x.status || '').toUpperCase())).length + ' OPEN</b></div>' +
-              '<div><small>GOT IT NOTES ARCHIVE</small><b>' + gotits + ' FILED</b></div></div></div>'
+              '<div><small>GOT IT NOTES ARCHIVE</small><b>' + gotits + ' FILED</b></div></div></div><div class="b16-blue-card"><img src="' + E(D.art.blue.img) + '" alt="' + E(D.art.blue.alt) + '"><div class="tg"><b>HOME · PLANET EARTH</b><span>THE BLUE MARBLE</span></div></div>'
               : '<div class="b8-box"><div class="b8-hd"><span>' + E(S.scoreTitle) + '</span><span>AFTER THE REPLAY</span></div><p class="b8-sub">The final score appears when the replay is complete.</p></div>') +
             '<p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
           $('#b16repnext').onclick = () => { st.replay = Math.min(rows.length, st.replay + 1); saveSt(st); sfx('tap'); draw(); };
