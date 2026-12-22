@@ -176,3 +176,8 @@
 .b16-score>div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:#061224;border:1px solid #2c537a;border-radius:10px}
 .b16-score small{font-family:var(--mono,monospace);font-size:16px;font-weight:800;color:#cfe6ff;letter-spacing:.04em}
 .b16-score b{font-family:var(--mono,monospace);font-size:24px;color:#ffe09c}
+
+/* Hero art panel switcher tabs (v18.0) */
+.b16-arttabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;flex:none}
+.b16-atab{font-family:var(--mono,monospace);font-size:16px;font-weight:800;padding:5px 11px;border-radius:9px;border:1px solid rgba(126,200,255,.45);background:rgba(13,30,58,.92);color:#dbeafe;cursor:pointer;line-height:1.2}
+.b16-atab.on{background:#1d4e89;border-color:#7ee8ff;color:#fff}

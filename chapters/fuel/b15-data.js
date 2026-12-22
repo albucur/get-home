@@ -8,8 +8,8 @@ window.GH_B15 = {
   kickerSub: 'BUILD 15 · SOL 198',
   title: 'GO / NO-GO',
   art: {
-    cabin: { img: 'assets/art/launch/b15_cabin_pods.jpg', alt: 'Inside the crew cabin of the Mars ascent ship on launch morning: Mom, Dad and the Surgeon asleep in three transfer pods, and Yo awake and smiling in his flight seat by a window that looks out on the habitat domes.' },
-    launch: { img: 'assets/art/launch/b15_liftoff.jpg', alt: 'A sleek modern white crew rocket climbing from its launch pad on Mars on a bright plume, with the habitat domes and a United States flag behind it.' }
+    cabin: { img: 'assets/art/launch/b15_cabin_pods.jpg', alt: 'Inside the Mars Ascent Vehicle crew cabin on launch morning: Mom, Dad and the Surgeon asleep in three transfer pods, Yo smiling in his flight seat beside a compact capsule window framing the Mars base, and a US flag with the NOSTOS mission patch below it on the bulkhead.' },
+    launch: { img: 'assets/art/launch/b15_liftoff.jpg', alt: 'The finless two-stage white Mars Ascent Vehicle lifting off from its Mars launch pad on a bright plume, with the habitat domes and a United States flag in the background.' }
   },
 
   /* STEP 1 · launch morning: the crew in the transfer pods, Yo in his flight seat */

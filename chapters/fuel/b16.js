@@ -408,15 +408,26 @@
       const $ = s => F.body.querySelector(s);
       const $$ = s => [...F.body.querySelectorAll(s)];
 
-      /* ===== STEP 1: CLIMB ===== */
+      /* ===== STEP 1: CLIMB & STAGE SEPARATION ===== */
       if (n === 1) {
         const S = D.stage1;
         const b12 = planKey('b12');
-        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('climb', S.badgeTop, S.badgeSub) + '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b16s1r">' + S.lines.map(lineHTML).join('') +
-          (b12 ? '<div class="b16-fact" id="b16staged">' + E(b12 === 'B' ? S.notStaged : S.staged) + '</div>' : '') + '</div></div></div>';
-        setNext(true, 'In orbit — find the Argo.');
-        bindScroll($('#b16s1r')); wireSpeech(F.body); leftScroll(F.body);
+        if (!st.s1v) st.s1v = 'climb';
+        function drawS1() {
+          const isStg = st.s1v === 'staging';
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' +
+            (isStg ? artHTML('staging', 'STAGE SEPARATION', 'UPPER STAGE IGNITION') : artHTML('climb', S.badgeTop, S.badgeSub)) +
+            '<div class="b16-arttabs" role="tablist" aria-label="Ascent views">' +
+            '<button type="button" class="b16-atab' + (!isStg ? ' on' : '') + '" data-s1v="climb">CLIMB</button>' +
+            '<button type="button" class="b16-atab' + (isStg ? ' on' : '') + '" data-s1v="staging">STAGE SEPARATION</button>' +
+            '</div><div class="b8-sfx">' + E(isStg ? '[Stage Separation Bolts · Upper Stage Ignition]' : S.sfxCue) + '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b16s1r">' + S.lines.map(lineHTML).join('') +
+            (b12 ? '<div class="b16-fact" id="b16staged">' + E(b12 === 'B' ? S.notStaged : S.staged) + '</div>' : '') + '</div></div></div>';
+          $$('[data-s1v]').forEach(b => { b.onclick = () => { st.s1v = b.dataset.s1v; saveSt(st); sfx(st.s1v === 'staging' ? 'clang' : 'roar', { vol: 0.4 }); drawS1(); }; });
+          setNext(true, 'In orbit — find the Argo.');
+          bindScroll($('#b16s1r')); wireSpeech(F.body); leftScroll(F.body);
+        }
+        drawS1();
         sfx('roar', { vol: 0.4 });
         return;
       }
@@ -514,7 +525,7 @@
       /* ===== STEP 5: DAD MEMORY ===== */
       if (n === 5) {
         const S = D.stage5;
-        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('dockArgo', 'DOCKED WITH THE ARGO', 'SPIN STOPPED') + '</div>' +
+        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('spinRecovery', 'COUNTER-THRUSTERS FIRING', 'SPIN STOPPED') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b16s5r">' +
           '<div class="b8-line b16-line dad"><div class="b16-who"><span>' + E(S.tag) + ' · DAD · MEMORY</span>' + sayBtn(S.dad.voice) + '</div><p class="b8-txt">' + U(S.dad.text) + '</p></div>' +
           '<div class="b16-dadcard" id="b16dadcard">' + E(S.card) + '</div>' + lineHTML(S.kay) + '</div></div></div>';
@@ -583,7 +594,16 @@
         function draw() {
           const R = earthResult(e);
           const k14 = planKey('b14');
-          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col"><div class="b16-svgwrap">' + earthSvg(e) + '</div></div>' +
+          const s7v = st.s7v || 'sim';
+          const s7Left = s7v === 'coneSep'
+            ? artHTML('coneSep', 'CREW CONE SEPARATION', 'EARTH APPROACH')
+            : (s7v === 'aero' ? artHTML('aero', 'AEROBRAKING', 'UPPER ATMOSPHERE') : '<div class="b16-svgwrap">' + earthSvg(e) + '</div>');
+          F.body.innerHTML = '<div class="b8-grid wide b16-toy"><div class="b8-col">' + s7Left +
+            '<div class="b16-arttabs" role="tablist" aria-label="Earth arrival views">' +
+            '<button type="button" class="b16-atab' + (s7v === 'sim' ? ' on' : '') + '" data-s7v="sim">TRAJECTORY</button>' +
+            '<button type="button" class="b16-atab' + (s7v === 'coneSep' ? ' on' : '') + '" data-s7v="coneSep">CONE SEPARATION</button>' +
+            '<button type="button" class="b16-atab' + (s7v === 'aero' ? ' on' : '') + '" data-s7v="aero">AEROBRAKING</button>' +
+            '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s7r">' + S.lines.map(lineHTML).join('') +
             '<div class="b16-fact" id="b16reserve">PROPELLANT RESERVE FROM BUILD 14' + (k14 ? ' (CLIMB ' + E(k14) + ')' : '') + ': ' + f0(reserveKg()) + ' KG</div>' +
             '<div class="b8-box"><div class="b8-hd"><span>TOY 16C · ARRIVING AT EARTH</span><span>ARRIVAL METHOD</span></div>' +
@@ -594,7 +614,8 @@
               (e.method === 'aero' && e.flown && R.kind === 'captured' && !e.raised ? '<button type="button" class="b8-btn" id="b16raiseleo">SMALL BURN: RAISE THE LOW POINT</button>' : '') + '</div>' : '') +
             (e.logged ? '<div class="b16-fact" id="b16logged">LOGGED · ' + E(e.logged === 'engine' ? S.logEngine : S.logAero) + '</div>' + (e.logged === 'engine' && earthResult(e).left < 800 ? '<p class="b8-sub">' + E(S.short) + '</p>' : '') : '') +
             '</div><p class="b8-sub b16-toyplay">' + E(S.toyPlay) + '</p></div></div></div>';
-          $$('[data-method]').forEach(b => { b.onclick = () => { e.method = b.dataset.method; e.flown = false; e.raised = false; saveSt(st); sfx('tap'); draw(); }; });
+          $$('[data-s7v]').forEach(b => { b.onclick = () => { st.s7v = b.dataset.s7v; saveSt(st); sfx('tap', { vol: 0.4 }); draw(); }; });
+          $$('[data-method]').forEach(b => { b.onclick = () => { e.method = b.dataset.method; e.flown = false; e.raised = false; st.s7v = 'sim'; saveSt(st); sfx('tap'); draw(); }; });
           if ($('#b16burn')) $('#b16burn').oninput = ev => { e.burn = +ev.target.value; e.flown = false; saveSt(st); draw(); };
           if ($('#b16dip')) $('#b16dip').oninput = ev => { e.dip = +ev.target.value; e.flown = false; e.raised = false; saveSt(st); draw(); };
           if ($('#b16fly')) $('#b16fly').onclick = () => {
@@ -650,17 +671,35 @@
         return;
       }
 
-      /* ===== STEP 9: WELCOME + PODS ===== */
+      /* ===== STEP 9: WELCOME + PODS + RE-ENTRY FINALE ===== */
       if (n === 9) {
         const S = D.stage9;
-        const woke = !!st.woke;
-        F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub)) + '<div class="b8-sfx">' + E(woke ? S.wakeSfx : S.sfxCue) + '</div></div>' +
-          '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') +
-          (woke ? S.wake.map(lineHTML).join('') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
-        if (!woke) $('#b16wake').onclick = () => { st.woke = true; saveSt(st); sfx('hiss', { vol: 0.4 }); window.dispatchEvent(new HashChangeEvent('hashchange')); };
-        hook.A.plug = () => { st.woke = true; saveSt(st); window.dispatchEvent(new HashChangeEvent('hashchange')); };
-        setNext(woke, woke ? 'Welcome home — the replay and final score.' : 'Press CONTINUE to see the transfer pods.');
-        bindScroll($('#b16s9r')); wireSpeech(F.body); leftScroll(F.body);
+        function drawS9() {
+          const woke = !!st.woke;
+          const v = woke ? (st.s9v || 'pods') : 'dockStar';
+          const artBlock = v === 'starshipInt'
+            ? artHTML('starshipInt', 'ASTRA X CABIN', 'PEAK HEATING · RE-ENTRY')
+            : (v === 'starshipReentry'
+              ? artHTML('starshipReentry', 'ASTRA X · EARTH RE-ENTRY', 'BELLY-FIRST PLASMA')
+              : (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub)));
+          const cue = (v === 'starshipInt' || v === 'starshipReentry') ? '[Re-entry Plasma Roar]' : (woke ? S.wakeSfx : S.sfxCue);
+          const tabs = woke
+            ? '<div class="b16-arttabs" role="tablist" aria-label="Homecoming views">' +
+              '<button type="button" class="b16-atab' + (v === 'pods' ? ' on' : '') + '" data-s9v="pods">PODS WAKING</button>' +
+              '<button type="button" class="b16-atab' + (v === 'starshipInt' ? ' on' : '') + '" data-s9v="starshipInt">CABIN RE-ENTRY</button>' +
+              '<button type="button" class="b16-atab' + (v === 'starshipReentry' ? ' on' : '') + '" data-s9v="starshipReentry">EXTERIOR RE-ENTRY</button>' +
+              '</div>'
+            : '';
+          F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artBlock + tabs + '<div class="b8-sfx">' + E(cue) + '</div></div>' +
+            '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') +
+            (woke ? S.wake.map(lineHTML).join('') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
+          if (!woke) $('#b16wake').onclick = () => { st.woke = true; st.s9v = 'pods'; saveSt(st); sfx('hiss', { vol: 0.4 }); drawS9(); };
+          $$('[data-s9v]').forEach(b => { b.onclick = () => { st.s9v = b.dataset.s9v; saveSt(st); sfx(st.s9v === 'pods' ? 'hiss' : 'roar', { vol: 0.4 }); drawS9(); }; });
+          setNext(woke, woke ? 'Welcome home — the replay and final score.' : 'Press CONTINUE to see the transfer pods.');
+          bindScroll($('#b16s9r')); wireSpeech(F.body); leftScroll(F.body);
+        }
+        hook.A.plug = () => { st.woke = true; st.s9v = 'pods'; saveSt(st); drawS9(); };
+        drawS9();
         sfx('chime', { vol: 0.4 });
         return;
       }

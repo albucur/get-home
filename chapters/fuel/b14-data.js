@@ -7,8 +7,8 @@ window.GH_B14 = {
   kickerSub: 'BUILD 14 · SOL 194',
   title: 'CLIMB TO ORBIT',
   art: {
-    launch: { img: 'assets/art/launch/b14_ascent_liftoff.jpg', alt: 'A sleek modern white crew rocket climbing from its launch pad on Mars on a bright blue-white plume, beginning to lean over, with the habitat domes and a United States flag behind it.' },
-    orbit: { img: 'assets/art/launch/b14_orbit_argo.jpg', alt: 'Two modern white spacecraft above the curved horizon of Mars: a crew ship in the foreground and a larger return ship farther along the orbit.' }
+    launch: { img: 'assets/art/launch/b14_ascent_liftoff.jpg', alt: 'The finless two-stage white Mars Ascent Vehicle with a NOSTOS mission patch lifting off from its launch pad on Mars on a bright plume, with the habitat domes and a United States flag in the distance.' },
+    orbit: { img: 'assets/art/launch/b14_orbit_argo.jpg', alt: 'The finless white Mars Ascent Vehicle upper stage with its aft engine bell and crisp RCS puffs chasing the massive four-engine white ARGO cruiser above the amber-lit horizon of Mars.' }
   },
 
   /* STEP 1 · Earth comms restored, the ride home's orbit slipped */

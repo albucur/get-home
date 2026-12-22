@@ -7,7 +7,7 @@ window.GH_B13 = {
   kickerSub: 'BUILD 13 · SOL 186',
   title: 'KEEP IT UPRIGHT',
   art: {
-    hop: { img: 'assets/art/launch/b13_test_hop.jpg', alt: 'A modern white test-hop vehicle hovering above the pad on a thin tether cable anchored to a ground winch, with the Mars habitat domes and a United States flag behind it.' }
+    hop: { img: 'assets/art/launch/b13_test_hop.jpg', alt: 'The finless white Mars Ascent Vehicle upper stage with a circular NOSTOS mission patch hovering above the pad on a thin tether cable anchored to a ground winch, with the Mars habitat domes and a United States flag behind it.' }
   },
 
   /* STEP 1 · the 20 m tethered test hop */
