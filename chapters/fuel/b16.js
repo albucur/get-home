@@ -719,20 +719,23 @@
           const v = woke ? (st.s9v || 'pods') : 'dockStar';
           const artBlock = v === 'starshipInt'
             ? artHTML('starshipInt', 'ASTRA X CABIN', 'PEAK HEATING · RE-ENTRY')
-            : (v === 'starshipReentry'
-              ? artHTML('starshipReentry', 'ASTRA X · EARTH RE-ENTRY', 'BELLY-FIRST PLASMA')
-              : (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub)));
-          const cue = (v === 'starshipInt' || v === 'starshipReentry') ? '[Re-entry Plasma Roar]' : (woke ? S.wakeSfx : S.sfxCue);
+            : (v === 'starshipKay'
+              ? artHTML('starshipKay', 'ASTRA X CABIN · SEAT 3', 'CREW MORALE')
+              : (v === 'starshipReentry'
+                ? artHTML('starshipReentry', 'ASTRA X · EARTH RE-ENTRY', 'BELLY-FIRST PLASMA')
+                : (woke ? artHTML('pods', S.wakeBadgeTop, S.wakeBadgeSub) : artHTML('dockStar', S.badgeTop, S.badgeSub))));
+          const cue = (v === 'starshipInt' || v === 'starshipKay' || v === 'starshipReentry') ? '[Re-entry Plasma Roar]' : (woke ? S.wakeSfx : S.sfxCue);
           const tabs = woke
             ? '<div class="b16-arttabs" role="tablist" aria-label="Homecoming views">' +
               '<button type="button" class="b16-atab' + (v === 'pods' ? ' on' : '') + '" data-s9v="pods">PODS WAKING</button>' +
-              '<button type="button" class="b16-atab' + (v === 'starshipInt' ? ' on' : '') + '" data-s9v="starshipInt">CABIN RE-ENTRY</button>' +
               '<button type="button" class="b16-atab' + (v === 'starshipReentry' ? ' on' : '') + '" data-s9v="starshipReentry">EXTERIOR RE-ENTRY</button>' +
+              '<button type="button" class="b16-atab' + (v === 'starshipInt' ? ' on' : '') + '" data-s9v="starshipInt">CABIN RE-ENTRY</button>' +
+              '<button type="button" class="b16-atab' + (v === 'starshipKay' ? ' on' : '') + '" data-s9v="starshipKay">SEAT 3: KAY?!</button>' +
               '</div>'
             : '';
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artBlock + tabs + '<div class="b8-sfx">' + E(cue) + '</div></div>' +
             '<div class="b8-col"><div class="b8-scroll" id="b16s9r">' + S.lines.map(lineHTML).join('') +
-            (woke ? S.wake.map(lineHTML).join('') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
+            (woke ? S.wake.map(lineHTML).join('') + (S.finale ? S.finale.map(lineHTML).join('') : '') : '<div class="b8-row"><button type="button" class="b8-btn pri" id="b16wake">CONTINUE ▸</button></div>') + '</div></div></div>';
           if (!woke) $('#b16wake').onclick = () => { st.woke = true; st.s9v = 'pods'; saveSt(st); sfx('hiss', { vol: 0.4 }); drawS9(); };
           $$('[data-s9v]').forEach(b => { b.onclick = () => { st.s9v = b.dataset.s9v; saveSt(st); sfx(st.s9v === 'pods' ? 'hiss' : 'roar', { vol: 0.4 }); drawS9(); }; });
           setNext(woke, woke ? 'Welcome home — the replay and final score.' : 'Press CONTINUE to see the transfer pods.');

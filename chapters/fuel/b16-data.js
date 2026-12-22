@@ -19,6 +19,7 @@ window.GH_B16 = {
     dockStar: { img: 'assets/art/launch/b16_dock_starship.jpg', alt: 'The compact windowed ARGO crew cone docked nose to nose with the gleaming stainless-steel ASTRA X Starship ferry in low Earth orbit.' },
     pods: { img: 'assets/art/launch/b16_pods_waking.jpg', alt: 'Inside the crew cabin in Earth orbit: three sleepers waking in their transfer pods as the lids open, the blue Earth in the window, a small United States flag on the wall.' },
     starshipInt: { img: 'assets/art/launch/b16_starship_interior_reentry.jpg', alt: 'Inside the ASTRA X Starship cabin during Earth re-entry: Avi and Yo strapped into their flight seats looking up through the overhead vertical stripe windows at blazing orange-magenta re-entry plasma.' },
+    starshipKay: { img: 'assets/art/launch/b16_starship_interior_kay.jpg', alt: 'Panned-out comedic view inside the ASTRA X Starship cabin during Earth re-entry: Yo gazes up in wonder, Avi stares sideways in shock, and KAY’s glowing cyan holographic avatar sits buckled into a five-point passenger harness in the third seat with a dry smirk.' },
     starshipReentry: { img: 'assets/art/launch/b16_starship_reentry.jpg', alt: 'The ASTRA X Starship ferry flying belly-first through peak Earth re-entry heating above the blue curve of Earth, wrapped in a crisp violet-white and orange plasma bow shock.' },
     blue: { img: 'assets/art/launch/b16_bluemarble.jpg', alt: 'Earth seen from space, the blue marble: blue oceans, white clouds and continents against black space.' }
   },
@@ -131,7 +132,14 @@ window.GH_B16 = {
     ],
     /* NEW LINES (beat 19, approved): neutral; they do not say or imply who was awake at landing (Q25 open). */
     wakeSfx: '[pods open]',
-    wake: [
+
+    finale: [
+      { who: 'AVI', k: 'avi', voice: 'b16_fin_1', text: 'Boy, after 198 sols on Mars and 259 days in transit — 457 days of keeping everyone alive — it sure feels good to just be a passenger.' },
+      { who: 'KAY', k: 'kay', voice: 'b16_fin_2', text: 'Heavy is the head that wears the crown, Avi. You carried the mission; I merely kept the air breathable and the math honest.' },
+      { who: 'AVI', k: 'avi', voice: 'b16_fin_3', text: 'Wait — why are YOU here?! And why are you strapped into a five-point harness?!' },
+      { who: 'AVI', k: 'avi', voice: 'b16_fin_4', text: 'Oh, don’t tell me — “crew morale.” This simulation is really overdoing the whole pandering-to-the-user thing. I can’t wait to get back to my real video game.' },
+      { who: 'KAY', k: 'kay', voice: 'b16_fin_5', text: 'Spoiler alert: that game doesn’t end when you beat the final boss, either.' }
+    ],    wake: [
       { who: 'KAY', cls: 'kay', voice: 'b16_s9_kay2.mp3', text: 'The transfer pods open. The sleepers are waking up.' },
       { who: 'KAY', cls: 'kay', voice: 'b16_s9_kay3.mp3', text: 'Look out the window. That is Earth.' }
     ],

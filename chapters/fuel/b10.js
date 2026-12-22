@@ -721,7 +721,7 @@
           $$('[data-q="gotit"] .b8-qopt').forEach(b => { b.onclick = () => { st.gotIt = b.dataset.oid; saveSt(st); sfx(b.dataset.oid === 'right' ? 'ok' : 'beep'); draw(); }; });
           S.moreNotes.forEach(mn => { $$('[data-q="' + mn.id + '"] .b8-qopt').forEach(b => { b.onclick = () => { st.mn[mn.id] = b.dataset.oid; saveSt(st); sfx(b.dataset.oid === 'right' ? 'ok' : 'beep'); draw(); }; }); });
           $('#b10mnbtn').onclick = () => { showMore = !showMore; draw(); };
-          if (st.gotIt === 'right') { setNext(true, 'Got It filed — continue to the Build 10 wrap.'); if (GH.fileNotes) GH.fileNotes(['b10_gotit'], true); }
+          if (st.gotIt === 'right') { setNext(true, 'Got It filed — continue to the Build 10 wrap.'); if (GH.fileNotes) GH.fileNotes(['b10_gotit', 'b10_plant_static'], true); }
           else setNext(false, st.gotIt ? 'Read all four explanations, then tap the Right Principle.' : 'Pick the Right Principle for your Got It notes.');
           wireSpeech(F.body); bindScroll($('#b10s7l')); bindScroll($('#b10s7r'));
         }
