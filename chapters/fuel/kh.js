@@ -252,7 +252,7 @@
             if (GH.fileNotes) GH.fileNotes(['kh_gotit'], true);
           }
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div class="b8-scroll" id="khs7l">' +
-            '<div class="b8-box"><div class="b8-hd"><span>AUTOMATION &amp; AI · SOURCES OF ERROR &amp; UNCOMMANDED BEHAVIOR</span><span>4 CORE RISKS</span></div>' +
+            '<div class="b8-box"><div class="b8-hd"><div class="kh-hd2"><b>Automation and AI</b><span>Root causes of uncommanded behavior</span></div><span>4 CORE RISKS</span></div>' +
             '<div class="hf-rgrid">' + S.items.map(it => '<div class="hf-ritem"><b>' + it.n + '. ' + E(it.t) + '</b><span>' + E(it.d) + '</span></div>').join('') + '</div>' +
             '<div class="b8-row" style="margin-top:8px"><button type="button" class="b8-btn" id="khopenrisk">OPEN RISK CARD POPUP</button></div>' +
             '</div></div></div>' +

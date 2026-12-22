@@ -399,3 +399,10 @@ This log records every game behavior, story, naming, and interface update made i
 - **Leg 4 Interlude (`kh`):** `♪ PLAY DAISY BELL` / `■ STOP DAISY BELL` full looping *2001* HAL slowdown synthesis (`kh/2`); header renamed to `AUTOMATION & AI · SOURCES OF ERROR & UNCOMMANDED BEHAVIOR` (`kh/7`).
 - **Demo Mode:** Added `hf` and `kh` full Demo Mode parity in `demo.js`, `hf.js`, and `kh.js`.
 - **Build 16 & Leg 5 Recap:** Step 1 `COMMAND: STAGE SEPARATION`; Step 6 auto-running `TRANS-EARTH INSERTION BURN` + live manual days slider; Step 9 guided 5-beat re-entry sequence; Blue Marble panel restored on Step 10 Final Score and `#/recap/launch`; `b16_fin_4` updated to *"next level with the pandering to the user"* and re-rendered with `en-US-AndrewMultilingualNeural`.
+
+## v18.2 · Tue Dec 22, 2026 (ET)
+- **Leg 3 (`hf/5`):** Added varied multi-size Swiss Cheese holes across all 4 slices while preserving solid-cheese hazard blocking.
+- **Leg 4 (`kh/7`):** Updated on-screen AI panel header to two explicit lines: `Automation and AI` / `Root causes of uncommanded behavior`.
+- **Build 16 Step 6 (`b16/6`):** Fixed Mars-to-Earth transit with exact prograde CCW Keplerian Hohmann transfer (Newton-Raphson solver; ARGO departs Mars on Day 0 and intercepts Earth on Day 259).
+- **Build 16 Steps 7–8 (`b16/7`, `b16/8`):** Guided flight-control command sequence for Crew Cone Separation, Aerobraking, LEO Rendezvous, and ASTRA X Docking.
+- **Leg 5 Recap Finale (`#/recap/launch`):** Ordered ending as Got-It Notes & Quick Checks → **Launch Replay** → **Full-Screen Blue Marble Last Shot** with understated **SOLs-only** scoreboard.

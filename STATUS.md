@@ -1,5 +1,15 @@
 # STATUS · GET HOME app
 
+## Published v18.2 (BUILD 0.18.2 · v18.2) · Keplerian Transit Physics, Guided Earth Arrival & Blue Marble Finale · Tue Dec 22 2026 (ET)
+- Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.2 · v18.2.
+- **What's new in v18.2 (all 5 review patch items):**
+  - Leg 3 (`hf/5`): Added varied small/medium/large circular Swiss Cheese holes across all 4 slices while preserving solid-cheese blocking of the animated red hazard beam.
+  - Leg 4 (`kh/7`): Split the on-screen analysis panel header cleanly onto two lines: `Automation and AI` / `Root causes of uncommanded behavior`.
+  - Build 16 Step 6 (`b16/6`): Remodeled Mars-to-Earth transit with exact prograde CCW Keplerian Hohmann mechanics (Newton-Raphson Kepler solver, `rM = 1.524 AU`, `rE = 1.000 AU`, 259-day inward transfer). Verified visually & geometrically at Day 0 (ARGO departs Mars), Day 130 (inward prograde coast), and Day 259 (ARGO intercepts Earth).
+  - Build 16 Steps 7–8 (`b16/7`, `b16/8`): Replaced passive view tabs on Earth arrival with guided flight-control commands (`COMMAND: SEPARATE CREW CONE` → `COMMAND: FLY THE ARRIVAL` → `COMMAND: VIEW AEROBRAKING` → `COMMAND: INITIATE LEO RENDEZVOUS` → `COMMAND: DOCK WITH ASTRA X`) with SFX and Demo Mode parity.
+  - Final Ending Order (`#/recap/launch` & `b16/10`): Removed premature Blue Marble cards; Leg 5 Recap now ends with **Launch Replay first**, followed by the **full-screen Blue Marble last shot** with an understated **SOLs-only** mission scoreboard.
+- **Verification:** 111/111 Playwright checks passed across `1180×682`, `1180×820`, and `1611×962` (0 page/console errors, 0 broken images/audio, 0 banned words, 0 clipped controls).
+
 ## Published v18.1 (BUILD 0.18.1 · v18.1) · Canonical Avi Art Pass & v18.0 Review Polish · Tue Dec 22 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.1 · v18.1.
 - **What's new in v18.1 (all 13 review fixes):**

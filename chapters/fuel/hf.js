@@ -50,7 +50,17 @@
     g += '<rect width="640" height="420" fill="#050f20"/>';
     g += '<text x="320" y="30" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#cfe6ff">SWISS CHEESE STACK · ' + (allBlocked ? 'ALL BARRIERS ALIGNED SAFE' : (anyBlocked ? 'CHAIN BROKEN · KEEP SHIFTING' : 'HOLES ALIGNED — HAZARD PASSES')) + '</text>';
 
-    // Draw the 4 cheese slices first (so hazard beam passes cleanly through holes)
+    // Draw the 4 cheese slices first (with varied Swiss-cheese holes of different sizes; solid cheese always blocks holeY when shifted!)
+    const extraHoles = [
+      // Slice 1 (shifts UP dy=-56 -> y=242..280 must stay solid)
+      [{ dx: -8, y: 112, r: 5 }, { dx: 9, y: 132, r: 9 }, { dx: -7, y: 162, r: 7 }, { dx: 10, y: 180, r: 4 }, { dx: -9, y: 292, r: 8 }, { dx: 8, y: 304, r: 5 }],
+      // Slice 2 (shifts DOWN dy=+56 -> y=130..168 must stay solid)
+      [{ dx: 8, y: 108, r: 7 }, { dx: -9, y: 116, r: 4 }, { dx: -8, y: 242, r: 9 }, { dx: 10, y: 262, r: 5 }, { dx: -6, y: 286, r: 10 }, { dx: 9, y: 304, r: 6 }],
+      // Slice 3 (shifts UP dy=-56 -> y=242..280 must stay solid)
+      [{ dx: 7, y: 110, r: 8 }, { dx: -10, y: 138, r: 5 }, { dx: 8, y: 158, r: 10 }, { dx: -7, y: 178, r: 4 }, { dx: 7, y: 294, r: 7 }, { dx: -9, y: 306, r: 5 }],
+      // Slice 4 (shifts DOWN dy=+56 -> y=130..168 must stay solid)
+      [{ dx: -7, y: 108, r: 6 }, { dx: 9, y: 115, r: 5 }, { dx: 8, y: 244, r: 8 }, { dx: -9, y: 266, r: 6 }, { dx: 6, y: 292, r: 11 }, { dx: -10, y: 305, r: 4 }]
+    ];
     slices.forEach((sl, i) => {
       const x = xs[i];
       const shifted = !!fixes[sl.id];
@@ -58,8 +68,11 @@
       const fill = shifted ? 'rgba(47,157,106,0.38)' : 'rgba(245,158,11,0.32)';
       const stroke = shifted ? '#48e09b' : '#fbbf24';
       g += '<g transform="translate(0,' + dy + ')">';
-      g += '<rect x="' + (x - 22) + '" y="92" width="44" height="226" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-      g += '<circle cx="' + x + '" cy="' + holeY + '" r="17" fill="#050f20" stroke="' + stroke + '" stroke-width="2"/>';
+      g += '<rect x="' + (x - 24) + '" y="92" width="48" height="226" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+      extraHoles[i].forEach(h => {
+        g += '<circle cx="' + (x + h.dx) + '" cy="' + h.y + '" r="' + h.r + '" fill="#050f20" stroke="' + stroke + '" stroke-width="1.4" opacity="0.88"/>';
+      });
+      g += '<circle cx="' + x + '" cy="' + holeY + '" r="17" fill="#050f20" stroke="' + stroke + '" stroke-width="2.2"/>';
       g += '</g>';
       g += '<text x="' + x + '" y="394" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="' + (shifted ? '#7bffbe' : '#ffe09c') + '">SLICE ' + (i + 1) + '</text>';
     });

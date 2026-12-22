@@ -62,10 +62,62 @@
   stage.appendChild(F.root);['#rcb','#rcp'].forEach(q=>GH.scroller(F.root.querySelector(q)));
   const P=F.root.querySelector('#rcp'),pr=F.root.querySelector('#prompt'),go=F.root.querySelector('#rcgo');
   let step=0;
+  function launchReplayRows(){
+   const ls=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+   const choices=[
+    ['Build 1 · Seal the seam','gh.hab',s=>s&&s.b1&&s.b1.design],
+    ['Build 5 · Dish trade-off','gh.b5',s=>s&&s.plan],
+    ['Build 6 · Find water','gh.b6',s=>s&&s.plan],
+    ['Build 7 · Fuel factory','gh.b7',s=>s&&s.plan],
+    ['Build 8 · Radio protocol','gh.b8',s=>s&&s.plan],
+    ['Build 9 · Cold storage','gh.b9',s=>s&&s.plan],
+    ['Build 10 · Engine','gh.b10',s=>s&&s.plan],
+    ['Build 11 · Feed system','gh.b11',s=>s&&s.plan],
+    ['Build 12 · Staging','gh.b12',s=>s&&s.plan],
+    ['Build 13 · Gyros','gh.b13',s=>s&&s.plan],
+    ['Build 14 · Climb to orbit','gh.b14',s=>localStorage.getItem('gh.b14.ascent')||(s&&s.plan)],
+    ['Build 15 · Go / No-Go','gh.b15',s=>s&&s.go?'GO FOR LAUNCH':null]
+   ];
+   return choices.map(([lbl,key,fn])=>{const v=fn(ls(key));return {lbl,txt:v?(/^[ABC]$/.test(v)?'Option '+v:String(v)):'Completed'}});
+  }
+  function showBlueMarbleFinale(){
+   const sols=(GH.state&&GH.state().time)||457;
+   F.body.innerHTML='<div class="rc-marble-full" id="rcmarble">'+
+    '<img src="assets/art/launch/b16_bluemarble.jpg" alt="Earth seen from space, the blue marble: blue oceans, white clouds and continents against black space.">'+
+    '<div class="rc-sols-chip"><small>GET HOME · MISSION COMPLETE</small><b>'+E(String(sols))+' SOLS</b></div>'+
+    '</div>';
+   GH.instr(pr,'ALL THE WAY HOME.',false);
+   go.innerHTML='<button type="button" class="b" id="rcbackrep">◂ LAUNCH REPLAY</button><a class="b pri" href="#/deck">MAIN DECK ▸</a>';
+   const backBtn=F.root.querySelector('#rcbackrep');
+   if(backBtn)backBtn.onclick=()=>showLaunchReplay();
+   GH.hook('recap',{leg:id,step,done:true,phase:'bluemarble',pins:pins.length});
+  }
+  function showLaunchReplay(){
+   const rows=launchReplayRows();
+   F.body.innerHTML='<div class="rc-replay-wrap" id="rcreplay">'+
+    '<div class="rc-replay-card"><div class="b8-hd"><span>LAUNCH REPLAY · AVI’S MISSION CHOICES</span><span>'+rows.length+' BUILDS</span></div>'+
+    '<div class="rc-replay-grid">'+rows.map(r=>'<div class="b16-rrow"><b>'+E(r.lbl)+'</b><span>'+E(r.txt)+'</span></div>').join('')+'</div>'+
+    '</div></div>';
+   GH.instr(pr,'REVIEW YOUR MISSION CHOICES, THEN CONTINUE TO EARTH.',false);
+   go.innerHTML='<button type="button" class="b pri" id="rc2marble">FINAL SHOT: BLUE MARBLE ▸</button>';
+   const mBtn=F.root.querySelector('#rc2marble');
+   if(mBtn)mBtn.onclick=()=>showBlueMarbleFinale();
+   GH.hook('recap',{leg:id,step,done:true,phase:'replay',pins:pins.length});
+  }
   function done(){GH.setLegDone(id);const nx=GH.nextLeg();
-   P.querySelector('.rcend').innerHTML='<div class="bdone rcdone" data-legdone="'+id+'"><span class="bigchk">\u2713</span>'+E(c.kicker)+' COMPLETED</div>';
-   GH.instr(pr,c.kicker.split(' \u00b7 ')[0]+' COMPLETED.',false);
-   const en=P.querySelector('.rcend');if(en&&en.scrollIntoView)en.scrollIntoView({block:'end'});go.innerHTML='<a class="b pri" href="#/deck'+(nx&&!nx.soon?'/'+nx.id:'')+'">MAIN DECK \u25b8</a>';GH.hook('recap',{leg:id,step,done:true,pins:pins.length})}
+   P.querySelector('.rcend').innerHTML='<div class="bdone rcdone" data-legdone="'+id+'"><span class="bigchk">✓</span>'+E(c.kicker)+' COMPLETED</div>'+
+    (id==='launch'?'<div class="b8-row" style="margin-top:10px"><button type="button" class="b8-btn pri" id="rcopenrep">LAUNCH REPLAY ▸</button></div>':'');
+   GH.instr(pr,id==='launch'?'LEG 5 COMPLETE — OPEN LAUNCH REPLAY.':c.kicker.split(' · ')[0]+' COMPLETED.',false);
+   const en=P.querySelector('.rcend');if(en&&en.scrollIntoView)en.scrollIntoView({block:'end'});
+   if(id==='launch'){
+    go.innerHTML='<button type="button" class="b pri" id="rcbarrep">LAUNCH REPLAY ▸</button>';
+    const o1=P.querySelector('#rcopenrep'),o2=F.root.querySelector('#rcbarrep');
+    if(o1)o1.onclick=()=>showLaunchReplay();
+    if(o2)o2.onclick=()=>showLaunchReplay();
+   }else{
+    go.innerHTML='<a class="b pri" href="#/deck'+(nx&&!nx.soon?'/'+nx.id:'')+'">MAIN DECK ▸</a>';
+   }
+   GH.hook('recap',{leg:id,step,done:true,pins:pins.length})}
   function ask(){const q=R.checks[step];const box=P.querySelector('.rcq');
    if(!q){box.remove();done();return}
    box.innerHTML='<div class="eyebrow">QUICK CHECK '+(step+1)+' OF '+R.checks.length+'</div><p class="rcqq">'+E(q.q)+'</p><div class="rcopts">'+q.o.map((o,j)=>'<button class="b rcopt" type="button" data-j="'+j+'">'+E(o)+'</button>').join('')+'</div><p class="rcfb" aria-live="polite"></p>';
@@ -74,8 +126,7 @@
     if(j!==q.a){b.classList.add('no');b.disabled=true;fb.className='rcfb warn';fb.textContent=q.hint||'Not that one. Look at the notes.';return}
     b.classList.add('yes');box.querySelectorAll('.rcopt').forEach(x=>x.disabled=true);fb.className='rcfb good';fb.textContent=q.why;
     step++;setTimeout(()=>{const old=document.createElement('div');old.className='rcpast';old.innerHTML='<p class="rcqq">'+E(q.q)+'</p><p class="rcfb good">\u2713 '+E(q.why)+'</p>';box.before(old);ask()},900)})}
-  const blueHero=id==='launch'?'<div class="rc-blue"><img src="assets/art/launch/b16_bluemarble.jpg" alt="Earth seen from space, the blue marble: blue oceans, white clouds and continents against black space."><div class="tg"><b>HOME \u00b7 PLANET EARTH</b><span>THE BLUE MARBLE</span></div></div>':'';
-  P.innerHTML='<div class="eyebrow">'+E(GH.NAME.toUpperCase())+'\u2019S RECAP</div>'+blueHero+R.avi.map(x=>'<p class="rcavi">'+E(GH.nm(x))+'</p>').join('')+'<div class="rcq"></div><div class="rcend"></div>';
+  P.innerHTML='<div class="eyebrow">'+E(GH.NAME.toUpperCase())+'\u2019S RECAP</div>'+R.avi.map(x=>'<p class="rcavi">'+E(GH.nm(x))+'</p>').join('')+'<div class="rcq"></div><div class="rcend"></div>';
   if(!ready){P.querySelector('.rcq').innerHTML='<p class="rcqq">Finish every build in this Leg first.</p>';GH.instr(pr,'FINISH THE BUILDS FIRST.',false);return}
   if(GH.legDone(c)){step=R.checks.length;P.querySelector('.rcq').remove();done();return}
   ask()}});
