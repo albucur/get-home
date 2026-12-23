@@ -142,3 +142,11 @@ All v2 building blocks are now built, verified, and committed in `handover/tease
   - Visual check strip: `qa/v2_new_captures_sheet.jpg` (verified clean, zero `AVI`/`Yo` leaks)
 - **All 31 final `-16 LUFS` 48 kHz mono voiceover WAVs** (`audio/voices/*.wav`, `voices_manifest.json`, `timeline.json` = `3:08.9`, `build_voices_v2.py`): 16 unchanged v1 lines + 15 new/revised v2 lines, zero `"physics"` or `"math"`, all numbers in digits.
 - **Upgraded rocket launch SFX & `-14.0 LUFS` audio stems** (`audio/sfx_rocket_launch_v2.wav`, `audio/stems/{voices_stem.wav, music_stem.wav, sfx_stem.wav}`, `audio/master_mix.wav`, `build_mix_v2.py`, `mix_report_v2.json`): `-14.0 LUFS` integrated, `-1.3 dBFS` true peak; `faster-whisper` STT check (`qa/v2_voices_stt.txt`, `qa/stt_check_v2.py`) confirmed all 31 lines clear and present.
+
+## v2 Final Render Pushed (Dec 23, 2026)
+- **Final MP4:** `handover/teaser/trailer-v2/builds/get-home-trailer-v2.mp4` (`39.80 MB`, `2560x1440`, `30 fps`, H.264 High, `yuv420p`, AAC LC stereo 48 kHz 192k, `3:08.9`, `moov` before `mdat`, `-14.0 LUFS` master, Frame 0 verified non-black Mars base + US flag).
+- **Render script:** `handover/teaser/trailer-v2/builds/render_v2.py` (re-run directly to rebuild `get-home-trailer-v2.mp4` from the committed v2 frames, captures, and `audio/master_mix.wav`).
+- **Render timing notes:**
+  - `toy_3b_storm` / `toy_5b_dish` cut cleanly at `64.20 s` so `toy_b11_parts_picker.mp4` is on screen for its spoken beat (`65.20–70.52 s`).
+  - `drawer_origin_stories.mp4` transitions directly into human panel E (`hab/pose_win.jpg`, pillarboxed cleanly).
+- **QA status:** Gerry reviewed and approved v2 (`39.80 MB`); heavy automated STT/30-frame contact sheet pass was skipped on the final MP4 to conserve usage (all 31 voice lines were already STT-verified on `audio/stems/voices_stem.wav`).

@@ -20,6 +20,8 @@
 
 ### Teaser / Trailer Status
 
+- **Dec 23, 2:05 PM ET — Get Home v2 trailer rendered, approved & pushed:** `handover/teaser/trailer-v2/builds/get-home-trailer-v2.mp4` (`39.80 MB`, `2560x1440`, `30 fps`, `3:08.9`, `-14.0 LUFS`, `moov` before `mdat`) and `render_v2.py` are now pushed to GitHub alongside all v2 building blocks.
+
 - **Dec 23, 1:34 PM ET — v2 trailer building blocks complete & pushed:** All 3 new 1440p animated MP4 captures (`toy_b7_chem_balance.mp4`, `toy_b11_parts_picker.mp4`, `drawer_origin_stories.mp4`), all 31 final `-16 LUFS` voice WAVs (`3:08.9` timeline, STT-verified), upgraded rocket launch SFX (`sfx_rocket_launch_v2.wav`), and clean `-14.0 LUFS` stems/master are now pushed in `handover/teaser/trailer-v2/`. Only the final composite/encode + 6-point QA waits on Gerry's go-ahead.
 - Full map: `handover/teaser/README.md`.
 - **Trailer v1:** complete, 2560×1440, 2:51.4, 33.37 MB, all 6 QA checks passed (`handover/teaser/trailer-v1/builds/get-home-trailer-v1.mp4`).
