@@ -132,3 +132,13 @@ Only after Gerry says to resume.
 ## Older teaser (Dec 17, 2026, kept for the record)
 
 The earlier short teaser cuts `teaser-v2.mp4`, `teaser-v3.mp4`, `teaser-v4.mp4` (1280×720), scripts `teaser-script-v2.1.docx` to `teaser-script-v5.docx` / `.md`, `timing-plan.json`, and the self-contained re-cut kit `cut-v4/` (edit `cut-v4/render.py`, then `python3 render.py`). Folders `v3/`, `v4/`, `voices/` hold the earlier frames, voices and sound effects. `frames/` also holds the earlier teaser beat frames (`beat00_title.png` etc.) plus the v2 Mars base plates.
+
+## v2 Building Blocks Status (Updated Dec 23, 2026 — Ready for Final Composite & Encode)
+All v2 building blocks are now built, verified, and committed in `handover/teaser/trailer-v2/` (ONLY the final 2560x1440 video composite/encode + 6-point QA remains):
+- **3 new 2560x1440 30 fps MP4 captures** (`captures/` + `manifest.json` + `capture_v2.py` + `finalize_captures_v2.py`):
+  - `toy_b7_chem_balance.mp4` (7.9 s, zoomed 2.4x cleanly onto the Build 7 Sabatier atom-bar balance interface, popup header cropped out)
+  - `toy_b11_parts_picker.mp4` (17.7 s, Build 11 turbopump bench + 6 drawn part cards, selecting 3 of 3)
+  - `drawer_origin_stories.mp4` (17.0 s, Origin Stories 7-thumbnail grid with gentle hover/scroll)
+  - Visual check strip: `qa/v2_new_captures_sheet.jpg` (verified clean, zero `AVI`/`Yo` leaks)
+- **All 31 final `-16 LUFS` 48 kHz mono voiceover WAVs** (`audio/voices/*.wav`, `voices_manifest.json`, `timeline.json` = `3:08.9`, `build_voices_v2.py`): 16 unchanged v1 lines + 15 new/revised v2 lines, zero `"physics"` or `"math"`, all numbers in digits.
+- **Upgraded rocket launch SFX & `-14.0 LUFS` audio stems** (`audio/sfx_rocket_launch_v2.wav`, `audio/stems/{voices_stem.wav, music_stem.wav, sfx_stem.wav}`, `audio/master_mix.wav`, `build_mix_v2.py`, `mix_report_v2.json`): `-14.0 LUFS` integrated, `-1.3 dBFS` true peak; `faster-whisper` STT check (`qa/v2_voices_stt.txt`, `qa/stt_check_v2.py`) confirmed all 31 lines clear and present.

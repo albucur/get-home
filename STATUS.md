@@ -19,6 +19,8 @@
 - **Note 1 · Mars opening card replacement:** replace `assets/art/title/bg_night.jpg` (the title card background, set at `assets/css/kit.css` line 4) with the approved 2560×1440 clean plate `handover/teaser/frames/mars_base_with_flag_clean.png`. It adds the US flag on a mast at Mars Nostos Base, with no flag on the rover. When rolling it into the app, scale/export it cleanly to match `bg_night.jpg` (1280×720 source, shown with `center 62%/cover`). Not built; waits on Gerry's go-ahead.
 
 ### Teaser / Trailer Status
+
+- **Dec 23, 1:34 PM ET — v2 trailer building blocks complete & pushed:** All 3 new 1440p animated MP4 captures (`toy_b7_chem_balance.mp4`, `toy_b11_parts_picker.mp4`, `drawer_origin_stories.mp4`), all 31 final `-16 LUFS` voice WAVs (`3:08.9` timeline, STT-verified), upgraded rocket launch SFX (`sfx_rocket_launch_v2.wav`), and clean `-14.0 LUFS` stems/master are now pushed in `handover/teaser/trailer-v2/`. Only the final composite/encode + 6-point QA waits on Gerry's go-ahead.
 - Full map: `handover/teaser/README.md`.
 - **Trailer v1:** complete, 2560×1440, 2:51.4, 33.37 MB, all 6 QA checks passed (`handover/teaser/trailer-v1/builds/get-home-trailer-v1.mp4`).
 - **Trailer v2:** Gerry's 17 notes plus the parts-picker and human/life beats are in the v2 script; the visual proposals were approved ("Good, go"). The v2 render was paused at 12:51 PM ET on Dec 23 2026 to finish this zero-start handover before usage runs out. Milestone v2-B (captures, final voices, launch SFX, render, QA) has not started; the updated v2 MP4 and QA artifacts will be added under `handover/teaser/trailer-v2/` after the render.

@@ -1,0 +1,138 @@
+Get Home v2 trailer - faster-whisper small.en STT check of audio/stems/voices_stem.wav
+language=en duration=188.90s  segments=36
+
+--- full transcript ---
+[   5.14 ->    8.94] Mars, nastos base, one teenager wakes up alone.
+[   9.58 ->   13.56] I'm Kay, flight engineering, running at about 40%.
+[  13.56 ->   15.68] Okay, that's not the welcome party.
+[  16.20 ->   17.34] The crew is asleep.
+[  17.92 ->   22.08] Earth is 200 million kilometers away and no rescue ship is coming.
+[  22.56 ->   23.76] So we build our way home.
+[  25.52 ->   31.64] Every crisis on Mars has already been solved once by engineers who refuse to guess.
+[  32.50 ->   34.20] Now it's your turn to work out how.
+[  34.78 ->   37.10] But the ship logs hold something strange.
+[  37.70 ->   41.28] Unexplained gaps and anomalies nobody has accounted for.
+[  45.14 ->   46.90] Great, no pressure.
+[  47.48 ->   52.02] Actually about 88 kilopascals and I checked that dial myself.
+[  52.74 ->   56.44] And one more question, could there be a stowaway on this base?
+[  60.96 ->   64.16] Here you don't just read the science, you run it.
+[  65.14 ->   70.40] In every build you pick real parts, weigh the trade offs and make the engineering call.
+[  74.26 ->   75.96] If I change this, what breaks?
+[  76.62 ->   77.66] That's the right question.
+[  77.66 ->   79.48] Try it and watch.
+[  83.62 ->   87.24] You count the atoms and balance the chemistry, bar by bar.
+[  91.50 ->   93.26] Every build is a hands-on toy.
+[  93.90 ->   97.02] Every toy reveals an underlying engineering law.
+[ 101.32 ->  108.10] To get home, you bring chemistry, material science, and human factors to bear and face
+[ 108.10 ->  110.28] an AI that goes off the rails.
+[ 111.78 ->  114.86] And when I sound too sure of myself, be very skeptical.
+[ 117.36 ->  118.86] What if the science is too hard?
+[ 119.56 ->  124.06] Then don't memorize it, drag the hardware and watch the science move.
+[ 124.78 ->  129.96] Live blueprints, 37 code laws, origin stories, and evening streams.
+[ 135.94 ->  137.54] Then comes the long way home.
+[ 138.40 ->  139.10] Go for throttle up.
+[ 143.94 ->  146.38] Master orbital mechanics to rendezvous and dock.
+[ 146.86 ->  147.84] Easy on the thrusters.
+[ 151.26 ->  158.64] Across deep space, then a dive into Earth's atmosphere, riding the air itself to slow down.
+[ 163.60 ->  164.50] Can you bring everyone home?
+[ 165.28 ->  167.48] 16 builds across five mission legs.
+[ 168.72 ->  176.90] 20 live blueprints, 37 code laws, 23 origin stories, 32 evening streams everyone earned.
+[ 178.26 ->  181.76] Mars broke the ship, engineering brings them home.
+
+--- per-line check (31 lines) ---
+OK  A1_N1  NARRATOR    5.30-   9.05  match=0.88
+      script: Mars. Nostos Base. One teenager wakes up alone.
+      heard : Mars, nastos base, one teenager wakes up alone.
+OK  A1_K1  KAY         9.40-  13.60  match=1.00
+      script: I'm Kay, flight engineering. Running at about forty percent.
+      heard : I'm Kay, flight engineering, running at about 40%.
+OK  A1_E1  ENGINEER   13.90-  15.84  match=1.00
+      script: Okay. That's not the welcome party.
+      heard : Okay, that's not the welcome party.
+OK  A1_K2  KAY        16.13-  22.33  match=0.91
+      script: The crew is asleep. Earth is two hundred million kilometers away, and no rescue ship is coming.
+      heard : The crew is asleep. Earth is 200 million kilometers away and no rescue ship is coming.
+OK  A1_E2  ENGINEER   22.63-  23.90  match=1.00
+      script: So we build our way home.
+      heard : So we build our way home.
+OK  A2_N1  NARRATOR   26.00-  31.91  match=0.93
+      script: Every crisis on Mars has already been solved once, by engineers who refused to guess.
+      heard : Every crisis on Mars has already been solved once by engineers who refuse to guess.
+OK  A2_N2  NARRATOR   32.30-  34.37  match=1.00
+      script: Now it's your turn to work out how.
+      heard : Now it's your turn to work out how.
+OK  A2_N3  NARRATOR   34.77-  41.42  match=1.00
+      script: But the ship logs hold something strange: unexplained gaps and anomalies nobody has accounted for.
+      heard : But the ship logs hold something strange. Unexplained gaps and anomalies nobody has accounted for.
+OK  A2_E1  ENGINEER   45.53-  47.17  match=1.00
+      script: Great. No pressure.
+      heard : Great, no pressure.
+CHECK A2_K1  KAY        47.47-  52.33  match=0.67
+      script: Actually, about eighty-eight kilopascals. And I'd check that dial myself.
+      heard : Actually about 88 kilopascals and I checked that dial myself.
+OK  A2_K2  KAY        52.80-  56.75  match=1.00
+      script: And one more question. Could there be a stowaway on this base?
+      heard : And one more question, could there be a stowaway on this base?
+OK  A3_N1  NARRATOR   61.27-  63.99  match=1.00
+      script: Here, you don't just read the science. You run it.
+      heard : Here you don't just read the science, you run it.
+OK  A3_N3  NARRATOR   65.20-  70.52  match=1.00
+      script: In every build, you pick real parts, weigh the trade-offs, and make the engineering call.
+      heard : In every build you pick real parts, weigh the trade offs and make the engineering call.
+OK  A3_E1  ENGINEER   74.73-  76.31  match=1.00
+      script: If I change this, what breaks?
+      heard : If I change this, what breaks?
+OK  A3_K1  KAY        76.60-  79.83  match=1.00
+      script: That's the right question. Try it and watch.
+      heard : That's the right question. Try it and watch.
+OK  A3_N4  NARRATOR   83.63-  87.38  match=1.00
+      script: You count the atoms and balance the chemistry, bar by bar.
+      heard : You count the atoms and balance the chemistry, bar by bar.
+OK  A3_N2  NARRATOR   91.27-  97.11  match=1.00
+      script: Every build is a hands-on toy. Every toy reveals an underlying engineering law.
+      heard : Every build is a hands -on toy. Every toy reveals an underlying engineering law.
+OK  A3_N5  NARRATOR  102.30- 110.44  match=0.98
+      script: To get home, you bring chemistry, material science, and human factors to bear, and face an AI that goes off the rails.
+      heard : get home, you bring chemistry, material science, and human factors to bear and face an AI that goes off the rails.
+OK  A3_K2  KAY       111.70- 115.19  match=1.00
+      script: And when I sound too sure of myself... be very skeptical.
+      heard : And when I sound too sure of myself, be very skeptical.
+OK  A4_E1  ENGINEER  117.40- 119.03  match=1.00
+      script: What if the science is too hard?
+      heard : What if the science is too hard?
+OK  A4_K1  KAY       119.53- 124.27  match=1.00
+      script: Then don't memorize it. Drag the hardware and watch the science move.
+      heard : Then don't memorize it, drag the hardware and watch the science move.
+OK  A4_N1  NARRATOR  124.87- 130.09  match=0.86
+      script: Live blueprints, thirty-seven code laws, origin stories, and evening streams.
+      heard : Live blueprints, 37 code laws, origin stories, and evening streams.
+OK  A5_N1  NARRATOR  135.90- 137.69  match=1.00
+      script: Then comes the long way home.
+      heard : Then comes the long way home.
+OK  A5_E1  ENGINEER  138.30- 139.26  match=1.00
+      script: Go for throttle up.
+      heard : Go for throttle up.
+OK  A5_K1  KAY       143.47- 148.21  match=1.00
+      script: Master orbital mechanics to rendezvous and dock. Easy on the thrusters.
+      heard : Master orbital mechanics to rendezvous and dock. Easy on the thrusters.
+OK  A5_N2  NARRATOR  152.40- 158.46  match=0.97
+      script: Across deep space, then a dive into Earth's atmosphere, riding the air itself to slow down.
+      heard : deep space, then a dive into Earth's atmosphere, riding the air itself to slow down.
+OK  A5_E2  ENGINEER  163.57- 164.68  match=1.00
+      script: Can you bring everyone home?
+      heard : Can you bring everyone home?
+OK  A6_N1  NARRATOR  165.17- 167.72  match=1.00
+      script: Sixteen builds across five mission legs.
+      heard : 16 builds across five mission legs.
+OK  A6_N2  NARRATOR  168.63- 171.94  match=0.77
+      script: Twenty live blueprints. Thirty-seven code laws.
+      heard : 20 live blueprints, 37 code laws,
+CHECK A6_N3  NARRATOR  172.33- 177.07  match=0.53
+      script: Twenty-three origin stories. Thirty-two evening streams, every one earned.
+      heard : 23 origin stories, 32 evening streams everyone earned.
+OK  A6_N4  NARRATOR  178.57- 181.92  match=1.00
+      script: Mars broke the ship. Engineering brings them home.
+      heard : Mars broke the ship, engineering brings them home.
+
+lines OK (>=0.75 word match): 29/31; min match 0.53
+"physics"/"math" heard in transcript: False

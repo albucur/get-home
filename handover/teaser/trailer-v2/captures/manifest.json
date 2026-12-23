@@ -1,0 +1,48 @@
+{
+ "project": "Get Home v2 trailer",
+ "built": "2026-12-23 13:32 EST",
+ "encode": "libx264 -preset slow -crf 14 -pix_fmt yuv420p -r 30 -an +faststart",
+ "scrubber": "v1 capture-only DOM scrubber (handover/teaser/trailer-v1/captures/tools/ghrec.py INIT): demo strip hidden, glowing cursor, AVI->ENGINEER, Yo/Yohan/Stowaway strings scrubbed",
+ "script": "captures/capture_v2.py",
+ "clips": {
+  "toy_b7_chem_balance": {
+   "file": "captures/toy_b7_chem_balance.mp4",
+   "description": "Build 7 step 6 (#/b7/6) BALANCE HOLO, Sabatier CO2 + H2 -> CH4 + H2O counting-atoms bar balance; cursor steps H2 1->4 then H2O 1->2 until bars match and \"Balanced.\" shows. Zoomed crop onto the balance interface (CDP clip scale 2.397, header cropped out, page behind popup hidden).",
+   "codec": "h264",
+   "profile": "High",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "pix_fmt": "yuv420p",
+   "frames": 237,
+   "duration_s": 7.9,
+   "bytes": 808848
+  },
+  "toy_b11_parts_picker": {
+   "file": "captures/toy_b11_parts_picker.mp4",
+   "description": "Build 11 step 4 (#/b11/4) M11 PART & TOOL PICKER: cursor hovers the Narrow Suction Pipe, then picks Pascal Jack Seals, Wide Suction Pipe, Slow-Entry Inducer (3 of 3 right parts) beside the turbopump bench.",
+   "codec": "h264",
+   "profile": "High",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "pix_fmt": "yuv420p",
+   "frames": 532,
+   "duration_s": 17.733,
+   "bytes": 7326602
+  },
+  "drawer_origin_stories": {
+   "file": "captures/drawer_origin_stories.mp4",
+   "description": "Origin Stories drawer (#/stories): fullest thumbnail view (7 illustrated story cards, Builds 1 to 4), gentle hover across cards, small scroll down ~150 px and back to top.",
+   "codec": "h264",
+   "profile": "High",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "pix_fmt": "yuv420p",
+   "frames": 510,
+   "duration_s": 17.0,
+   "bytes": 5703276
+  }
+ }
+}
