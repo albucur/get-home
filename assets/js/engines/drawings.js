@@ -5,9 +5,10 @@
  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
  GH.screen('draw',{render(stage,args){
   const id=args[0]||'beam',D=GH_DRAWINGS[id]||GH_DRAWINGS.beam;
-  const keys=Object.keys(GH_DRAWINGS),kIdx=Math.max(0,keys.indexOf(id));
+  const ordered=(window.PW_SC||[]).filter(c=>c.kind==='draw'&&c.draw&&GH_DRAWINGS[c.draw]).map(c=>c.draw);
+  const keys=ordered.length?ordered:Object.keys(GH_DRAWINGS),kIdx=Math.max(0,keys.indexOf(id));
   const prevId=keys[(kIdx-1+keys.length)%keys.length],nextId=keys[(kIdx+1)%keys.length];
-  const isSplit=/^(wire_loss|heat_paths|invsq|aframe|sabatier|swiss_cheese|bfs_grid)$/.test(id);
+  const isSplit=/^(wire_loss|heat_paths|invsq|aframe|sabatier|swiss_cheese|bfs_grid|cryo_tank|sensor_vote|bernoulli|rocket_eq|pid|orbit_phase|fault_tree|hohmann)$/.test(id);
   const F=GH.frame({id:'draw',kicker:'NOSTOS · BLUEPRINT',title:D.title,
    bar:'<a class="b" href="#/blueprints">ALL BLUEPRINTS</a><button class="b" type="button" onclick="GH.openCard(\''+D.card+'\')">THE CARD</button><a class="b" href="#/draw/'+prevId+'" aria-label="Previous blueprint">\u25c2 PREV</a><span class="mono" style="font-size:15px">'+(kIdx+1)+' / '+keys.length+'</span><a class="b" href="#/draw/'+nextId+'" aria-label="Next blueprint">NEXT \u25b8</a><div class="grow"></div><button class="xclose" type="button" id="dclose">\u2715 CLOSE</button>'});
   F.bar.querySelector('#dclose').onclick=()=>{if(GH.backInfo())GH.back();else location.hash='#/blueprints'};
@@ -25,7 +26,7 @@
  R.beam=function(body,fig,D,hook){
   const L=10,LIM=8,STEEL=css('--gh-text'),NOM=css('--gh-nominal'),AMB=css('--gh-amber'),DIM=css('--gh-dim');
   body.querySelector('#ctl').innerHTML='<div class="eyebrow">LOAD w (kN per metre)</div><input id="w" class="rng" type="range" min="1" max="10" step="0.5" value="4" aria-label="Load per metre">';
-  body.querySelector('#rd').innerHTML='<div class="reads"><span>total load</span><b id="rW"></b><span>each support</span><b id="rR"></b><span>peak moment</span><b id="rM"></b><span>status</span><b id="rD"></b></div>';
+  body.querySelector('#rd').innerHTML='<div class="reads"><span>total load</span><b id="rW"></b><span>each support</span><b id="rR"></b><span>peak moment</span><b id="rM"></b><span>42 Hz margin</span><b id="rRes"></b><span>status</span><b id="rD"></b></div>';
   const b=board(fig,[-1.5,8.5,11.5,-5.5]);let w=4;const col=()=>w>LIM?AMB:STEEL,sag=()=>w/LIM*0.8;
   b.create('curve',[x=>x,x=>-sag()*Math.sin(Math.PI*x/L),0,L],{strokeColor:()=>col(),strokeWidth:7,highlight:false});
   const topY=()=>1.2+w*0.45;
@@ -37,7 +38,7 @@
   b.create('text',[L/2-1,()=>topY()+0.8,'w (kN/m)'],{strokeColor:DIM,fixed:true,highlight:false,fontSize:16});
   const $=s=>body.querySelector(s);
   function upd(){const W=w*L;$('#rW').textContent=W+' kN';$('#rR').textContent=(W/2)+' kN';const m=$('#rM');m.textContent=(w*L*L/8).toFixed(1)+' kN\u00b7m';m.className=w>LIM?'warn':'';
-   $('#rD').textContent=w>LIM?'over rated limit':'within rated limit';$('#rD').className=w>LIM?'warn':'';b.update()}
+   const fn=62*Math.sqrt(4/Math.max(1,w));const res=$('#rRes');res.textContent=fn.toFixed(0)+' Hz ('+(fn>50?'CLEAR OF 42 Hz':'NEAR 42 Hz!')+')';res.className=fn<=50?'warn':'';$('#rD').textContent=w>LIM?'over rated limit':'within rated limit';$('#rD').className=w>LIM?'warn':'';b.update()}
   const sl=$('#w');sl.addEventListener('input',()=>{w=+sl.value;upd()});upd();
   Object.assign(hook,{ready:true,set(v){w=v;sl.value=v;upd()},get(){return {w,M:w*L*L/8,over:w>LIM}}});
  };
@@ -154,12 +155,12 @@
    '</div>';
   return { hw: fig.querySelector('.bp-hwi'), sch: fig.querySelector('.bp-schi') };
  }
- function splitBoard(schEl, bb, idSuffix) {
+ function splitBoard(schEl, bb, idSuffix, keepAspect) {
   const bid = 'jx_' + idSuffix;
   schEl.innerHTML = '<div id="' + bid + '" class="jxgbox" style="width:100%;height:100%;border:0;background:transparent"></div>';
   return JXG.JSXGraph.initBoard(bid, {
    boundingbox: bb, axis: false, showCopyright: false, showNavigation: false,
-   keepaspectratio: false, pan: { enabled: false }, zoom: { enabled: false }
+   keepaspectratio: !!keepAspect, pan: { enabled: false }, zoom: { enabled: false }
   });
  }
 
@@ -1013,6 +1014,1001 @@
      shortest: maxRing
     };
    }
+  });
+ };
+
+
+ /* =========================================================================
+    PHASE 2B BLUEPRINTS (LEGS 4 TO 5 + KAY HATCH)
+    Every Blueprint pairs a concrete physical hardware cutaway (top) with
+    a live interactive engineering schematic / plot (bottom).
+    ========================================================================= */
+
+ /* 8. BUILD 9 · CRYO TANK (PV = nRT) & STRESS-STRAIN CURVE */
+ R.cryo_tank = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  const SY = 275, SU = 310, E_GPA = 70, R_TANK = 0.75; // Al-Li 2195 yield 275 MPa
+  const N_MOL = 220, R_GAS = 8.314, V_TANK = 0.30; // PV = nRT -> 0.55 MPa @ 90K to 1.83 MPa @ 300K
+  let T = 115, wallMm = 5.0;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="slrow"><div class="slhd"><span>TANK TEMPERATURE T (90 to 300 K)</span><b id="t_val">115 K</b></div><input id="sl_t" class="rng" type="range" min="90" max="300" step="5" value="115" aria-label="Tank temperature in kelvin"></div>' +
+    '<div class="slrow"><div class="slhd"><span>WALL THICKNESS t (2.0 to 10.0 mm)</span><b id="w_val">5.0 mm</b></div><input id="sl_w" class="rng" type="range" min="2" max="10" step="0.5" value="5" aria-label="Wall thickness in millimetres"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>TANK PRESSURE P</span><b id="rp"></b></div>' +
+    '<div class="rbox"><span>HOOP STRESS \u03c3</span><b id="rs"></b></div>' +
+    '<div class="rbox"><span>FACTOR OF SAFETY</span><b id="rfs"></b></div>' +
+    '<div class="rbox"><span>TANK STATUS</span><b id="rst"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 CRYO LOX / CH4 TANK, MLI BLANKET & VENT VALVE', 'LIVE PLOT \u00b7 AL-LI WALL STRESS\u2013STRAIN CURVE & OPERATING POINT');
+  const b = splitBoard(Z.sch, [-0.14, 365, 1.12, -55], 'cryo_tank');
+  b.create('segment', [[0, 0], [1.06, 0]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  b.create('segment', [[0, 0], [0, 345]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  [0.2, 0.4, 0.6, 0.8, 1.0].forEach(ex => {
+   b.create('segment', [[ex, 0], [ex, 335]], { strokeColor: '#1e2c44', strokeWidth: 1, dash: 2, fixed: true, highlight: false });
+   b.create('text', [ex, -28, ex.toFixed(1) + '%'], { anchorX: 'middle', fontSize: 13.5, strokeColor: '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  [100, 200, 275].forEach(sy => {
+   b.create('segment', [[0, sy], [1.04, sy]], { strokeColor: sy === SY ? RED : '#1e2c44', strokeWidth: sy === SY ? 1.8 : 1, dash: sy === SY ? 3 : 2, fixed: true, highlight: false });
+   b.create('text', [-0.02, sy, sy + ''], { anchorX: 'right', fontSize: 13.5, strokeColor: sy === SY ? RED : '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  b.create('segment', [[0, SY / 2], [1.04, SY / 2]], { strokeColor: AMB, strokeWidth: 1.5, dash: 3, fixed: true, highlight: false });
+  b.create('text', [1.03, SY + 16, 'YIELD 275 MPa (FS = 1.0)'], { anchorX: 'right', fontSize: 14, strokeColor: RED, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  b.create('text', [1.03, SY / 2 + 14, 'SAFE LIMIT 138 MPa (FS = 2.0)'], { anchorX: 'right', fontSize: 13.5, strokeColor: AMB, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  b.create('text', [0.54, -48, 'STRAIN \u03b5 (%) \u2192'], { anchorX: 'middle', fontSize: 13.5, strokeColor: '#9ab0d0', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  // Material stress-strain curve (elastic up to eps_y = 0.393%, then plastic plateau to 1.0%)
+  const epsY = (SY / (E_GPA * 1000)) * 100; // ~0.393%
+  b.create('curve', [e => e, e => e <= epsY ? (e / epsY) * SY : SY + (SU - SY) * Math.sin(Math.min(1, (e - epsY) / (1.0 - epsY)) * Math.PI * 0.5), 0, 1.0], { strokeColor: CY, strokeWidth: 3.2, highlight: false });
+  function calc() {
+   const P = (N_MOL * R_GAS * T / V_TANK) / 1e6; // MPa
+   const sig = (P * R_TANK) / (wallMm / 1000); // MPa
+   const fs = SY / Math.max(1, sig);
+   const eps = sig <= SY ? (sig / (E_GPA * 1000)) * 100 : Math.min(0.98, epsY + (sig - SY) / 280);
+   const yPlot = sig <= SY ? sig : Math.min(315, SY + (SU - SY) * Math.sin(Math.min(1, (eps - epsY) / (1.0 - epsY)) * Math.PI * 0.5));
+   return { P, sig, fs, eps, yPlot };
+  }
+  b.create('segment', [[() => calc().eps, 0], [() => calc().eps, () => calc().yPlot]], { strokeColor: () => calc().fs < 1.0 ? RED : (calc().fs < 2.0 ? AMB : NOM), strokeWidth: 1.8, dash: 2, fixed: true, highlight: false });
+  b.create('point', [() => calc().eps, () => calc().yPlot], { size: 6.5, fillColor: () => calc().fs < 1.0 ? RED : (calc().fs < 2.0 ? AMB : NOM), strokeColor: '#fff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+
+  function drawHw(m) {
+   const crit = m.fs < 1.0, warn = m.fs < 2.0 && !crit;
+   const col = crit ? '#f0525a' : (warn ? '#f2a93b' : '#4fd8eb');
+   const wallPx = Math.round(4 + wallMm * 1.4);
+   const liqFrac = Math.max(0.12, Math.min(0.76, 1.05 - (T - 90) / 240));
+   const liqH = Math.round(liqFrac * 124), liqY = 178 - liqH;
+   const bubs = T > 130 ? '<circle cx="245" cy="' + (liqY + 18) + '" r="4" fill="#9aefff" opacity="0.8"/><circle cx="290" cy="' + (liqY + 10) + '" r="5" fill="#9aefff" opacity="0.8"/><circle cx="335" cy="' + (liqY + 22) + '" r="3.5" fill="#9aefff" opacity="0.8"/>' : '';
+   const ventPlume = (crit || warn) ? '<path d="M292 42 Q278 22 262 12 M300 42 Q300 20 300 8 M308 42 Q322 22 338 12" stroke="' + col + '" stroke-width="2.5" fill="none" opacity="0.9"/>' : '';
+   const ang = -125 + Math.min(1, m.P / 2.0) * 250;
+   const rad = (ang - 90) * Math.PI / 180;
+   const nx = 492 + 24 * Math.cos(rad), ny = 104 + 24 * Math.sin(rad);
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="Cryogenic propellant tank cutaway with MLI blanket, liquid level, relief vent valve, and pressure gauge">' +
+     /* MLI Foil Jacket */
+     '<rect x="150" y="46" width="300" height="148" rx="48" fill="#3a2f16" stroke="#d8b24c" stroke-width="2.2" stroke-dasharray="6,3"/>' +
+     '<text x="72" y="106" text-anchor="middle" fill="#e8c86a" font-family="var(--gh-mono)" font-size="14" font-weight="600">MLI GOLD</text>' +
+     '<text x="72" y="124" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="13.5">FOIL JACKET</text>' +
+     '<line x1="120" y1="112" x2="150" y2="112" stroke="#d8b24c" stroke-width="1.6"/>' +
+     /* Pressure Vessel Wall (scales with t) */
+     '<rect x="164" y="54" width="272" height="132" rx="40" fill="#0d182b" stroke="' + col + '" stroke-width="' + wallPx + '"/>' +
+     /* Vapor Headspace + Liquid Pool */
+     '<clipPath id="cryoClip"><rect x="172" y="62" width="256" height="116" rx="34"/></clipPath>' +
+     '<g clip-path="url(#cryoClip)">' +
+      '<rect x="172" y="62" width="256" height="116" fill="#13223b"/>' +
+      '<rect x="172" y="' + liqY + '" width="256" height="' + liqH + '" fill="#1f6d9e" opacity="0.72"/>' +
+      '<line x1="172" y1="' + liqY + '" x2="428" y2="' + liqY + '" stroke="#7ae6ff" stroke-width="2"/>' +
+      bubs +
+     '</g>' +
+     '<text x="300" y="96" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">BOIL-OFF VAPOR · ' + T + ' K</text>' +
+     '<text x="300" y="160" text-anchor="middle" fill="#e8f6ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">LIQUID CH4 / LOX</text>' +
+     /* Relief Vent Valve on Top */
+     '<rect x="284" y="38" width="32" height="16" rx="4" fill="#1c2a42" stroke="' + col + '" stroke-width="2"/>' +
+     ventPlume +
+     '<text x="462" y="52" text-anchor="start" fill="' + col + '" font-family="var(--gh-mono)" font-size="13.5" font-weight="600">' + (crit ? 'RELIEF OPEN!' : 'VENT VALVE') + '</text>' +
+     '<line x1="316" y1="46" x2="456" y2="46" stroke="' + col + '" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.7"/>' +
+     /* Tank Wall Label */
+     '<text x="300" y="216" text-anchor="middle" fill="' + col + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">AL-LI WALL t = ' + wallMm.toFixed(1) + ' mm · \u03c3 = ' + Math.round(m.sig) + ' MPa (FS ' + m.fs.toFixed(2) + ')</text>' +
+     /* Analog Pressure Gauge on Right */
+     '<line x1="436" y1="104" x2="458" y2="104" stroke="#8ea6c8" stroke-width="4"/>' +
+     '<circle cx="492" cy="104" r="34" fill="#0d1526" stroke="' + col + '" stroke-width="3"/>' +
+     '<line x1="492" y1="104" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>' +
+     '<circle cx="492" cy="104" r="4" fill="#fff"/>' +
+     '<text x="492" y="156" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">' + m.P.toFixed(2) + ' MPa</text>' +
+     '<text x="492" y="174" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">PRESSURE</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   const m = calc();
+   body.querySelector('#t_val').textContent = T + ' K';
+   body.querySelector('#w_val').textContent = wallMm.toFixed(1) + ' mm';
+   body.querySelector('#rp').textContent = m.P.toFixed(2) + ' MPa';
+   const rs = body.querySelector('#rs');
+   rs.textContent = Math.round(m.sig) + ' MPa';
+   rs.className = m.fs < 1.0 ? 'crit' : (m.fs < 2.0 ? 'warn' : '');
+   const rfs = body.querySelector('#rfs');
+   rfs.textContent = m.fs.toFixed(2);
+   rfs.className = m.fs < 1.0 ? 'crit' : (m.fs < 2.0 ? 'warn' : '');
+   const rst = body.querySelector('#rst');
+   rst.textContent = m.fs < 1.0 ? 'WALL YIELD!' : (m.fs < 2.0 ? 'LOW MARGIN' : 'SAFE (FS \u2265 2)');
+   rst.className = m.fs < 1.0 ? 'crit' : (m.fs < 2.0 ? 'warn' : '');
+   drawHw(m);
+   b.update();
+  }
+  const st = body.querySelector('#sl_t'), sw = body.querySelector('#sl_w');
+  st.addEventListener('input', () => { T = +st.value; upd(); });
+  sw.addEventListener('input', () => { wallMm = +sw.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(tVal, wVal) {
+    if (tVal != null) { T = tVal; st.value = tVal; }
+    if (wVal != null) { wallMm = wVal; sw.value = wVal; }
+    upd();
+   },
+   get() { const m = calc(); return { T, wallMm, P: m.P, sig: m.sig, fs: m.fs, yielded: m.fs < 1.0 }; }
+  });
+ };
+
+ /* 9. KAY HATCH · BLACK-BOX SCALE FAULT VS. PHYSICAL GAUGE */
+ R.sensor_vote = function(body, fig, D, hook) {
+  let fault = true, manual = false;
+  const P_TRUE = 101;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="bp-btnrow">' +
+     '<button id="b_nom" class="b" type="button">1\u00d7 NOMINAL ADC</button>' +
+     '<button id="b_flt" class="b" type="button">10\u00d7 SCALE FAULT (S1+S2)</button>' +
+    '</div>' +
+    '<div class="bp-btnrow">' +
+     '<button id="b_ov" class="b" type="button">MANUAL BRASS GAUGE OVERRIDE: OFF</button>' +
+    '</div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>BRASS GAUGE (TRUE)</span><b id="rbr">101 kPa</b></div>' +
+    '<div class="rbox"><span>KAY VOTER READ</span><b id="rkv"></b></div>' +
+    '<div class="rbox"><span>DISAGREEMENT</span><b id="rdis"></b></div>' +
+    '<div class="rbox"><span>HATCH LATCH</span><b id="rh"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 HATCH BULKHEAD, BRASS BOURDON GAUGE & LATCH', 'LIVE SCHEMATIC \u00b7 DIGITAL 2-OF-3 VOTER VS. PHYSICAL GROUND TRUTH');
+
+  function upd() {
+   const s1 = fault ? P_TRUE * 10 : P_TRUE;
+   const s2 = fault ? P_TRUE * 10 : P_TRUE;
+   const s3 = P_TRUE;
+   const voter = fault ? 1010 : 101;
+   const open = !fault || manual;
+   const vCol = fault ? '#f0525a' : '#3dd68c';
+   const hCol = open ? '#3dd68c' : '#f0525a';
+
+   body.querySelector('#b_nom').className = 'b ' + (!fault ? 'bp-on' : '');
+   body.querySelector('#b_flt').className = 'b ' + (fault ? 'bp-off' : '');
+   const ov = body.querySelector('#b_ov');
+   ov.textContent = 'MANUAL BRASS GAUGE OVERRIDE: ' + (manual ? 'ENGAGED' : 'OFF');
+   ov.className = 'b ' + (manual ? 'bp-on' : '');
+
+   const rkv = body.querySelector('#rkv');
+   rkv.textContent = voter + ' kPa';
+   rkv.className = fault ? 'crit' : '';
+   const rdis = body.querySelector('#rdis');
+   rdis.textContent = fault ? '+909 kPa (10\u00d7)' : '0 kPa (MATCH)';
+   rdis.className = fault ? 'crit' : '';
+   const rh = body.querySelector('#rh');
+   rh.textContent = open ? (manual && fault ? 'UNLATCHED (MANUAL)' : 'UNLATCHED') : 'KAY LOCKOUT';
+   rh.className = open ? '' : 'crit';
+
+   /* Top: Hatch bulkhead + gleaming brass 101 kPa Bourdon gauge + digital box */
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="Corridor hatch bulkhead with brass 101 kPa pressure gauge, KAY sensor box, and manual hatch latch">' +
+     /* Bulkhead wall */
+     '<rect x="14" y="26" width="572" height="190" rx="10" fill="#131e33" stroke="#3c5275" stroke-width="2"/>' +
+     /* Brass Bourdon Gauge (left) */
+     '<circle cx="116" cy="116" r="64" fill="#3a2c12" stroke="#d9aa42" stroke-width="6"/>' +
+     '<circle cx="116" cy="116" r="52" fill="#f2e9d2" stroke="#8a6820" stroke-width="2"/>' +
+     '<path d="M84 146 A44 44 0 1 1 148 146" fill="none" stroke="#6c521e" stroke-width="2"/>' +
+     '<line x1="116" y1="116" x2="116" y2="74" stroke="#c42b2b" stroke-width="3.5" stroke-linecap="round"/>' +
+     '<circle cx="116" cy="116" r="6" fill="#2a2216"/>' +
+     '<text x="116" y="142" text-anchor="middle" fill="#1e1910" font-family="var(--gh-mono)" font-size="16" font-weight="700">101 kPa</text>' +
+     '<text x="116" y="202" text-anchor="middle" fill="#e8c86a" font-family="var(--gh-mono)" font-size="14" font-weight="700">BRASS GAUGE</text>' +
+     /* Center: KAY Digital Sensor Panel */
+     '<rect x="210" y="48" width="186" height="132" rx="8" fill="#0b1322" stroke="' + vCol + '" stroke-width="2.4"/>' +
+     '<text x="303" y="72" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="14" font-weight="700">KAY DIGITAL PANEL</text>' +
+     '<text x="303" y="102" text-anchor="middle" fill="' + (fault ? '#f0525a' : '#3dd68c') + '" font-family="var(--gh-mono)" font-size="15" font-weight="700">S1: ' + s1 + '  S2: ' + s2 + '</text>' +
+     '<text x="303" y="126" text-anchor="middle" fill="#3dd68c" font-family="var(--gh-mono)" font-size="15" font-weight="700">S3: ' + s3 + ' kPa</text>' +
+     '<rect x="224" y="138" width="158" height="30" rx="5" fill="' + (fault ? 'rgba(240,82,90,.18)' : 'rgba(61,214,140,.16)') + '" stroke="' + vCol + '"/>' +
+     '<text x="303" y="159" text-anchor="middle" fill="' + vCol + '" font-family="var(--gh-mono)" font-size="15" font-weight="700">VOTER: ' + voter + ' kPa</text>' +
+     '<text x="303" y="202" text-anchor="middle" fill="' + vCol + '" font-family="var(--gh-mono)" font-size="13.5" font-weight="600">' + (fault ? '2-OF-3 FOOLED (10\u00d7)' : 'CHANNELS NOMINAL') + '</text>' +
+     /* Right: Physical Hatch Interlock Handle */
+     '<rect x="424" y="48" width="142" height="132" rx="10" fill="#18253b" stroke="' + hCol + '" stroke-width="2.6"/>' +
+     '<text x="495" y="74" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="700">HATCH LATCH</text>' +
+     '<rect x="456" y="92" width="78" height="22" rx="6" fill="' + hCol + '" transform="' + (open ? 'rotate(-26 495 103)' : '') + '"/>' +
+     '<circle cx="495" cy="103" r="8" fill="#0b1322" stroke="#fff" stroke-width="2"/>' +
+     '<text x="495" y="160" text-anchor="middle" fill="' + hCol + '" font-family="var(--gh-mono)" font-size="15" font-weight="700">' + (open ? 'OPEN / CLEAR' : 'LOCKED OUT') + '</text>' +
+     '<text x="495" y="202" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">' + (manual ? 'MANUAL OVERRIDE' : 'AUTO INTERLOCK') + '</text>' +
+    '</svg>';
+
+   /* Bottom: Signal Chain & Bar Comparison SVG */
+   const barW = val => Math.min(250, Math.round((val / 1010) * 250));
+   Z.sch.innerHTML =
+    '<svg viewBox="0 0 600 265" role="img" aria-label="Signal chain comparing digital ADC channels, 2-of-3 voter, and brass Bourdon tube ground truth">' +
+     /* Digital path boxes */
+     '<text x="20" y="54" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="14" font-weight="700">CHANNEL COMPARISON (kPa)</text>' +
+     /* S1 */
+     '<text x="20" y="88" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">S1 (ADC ' + (fault ? '10\u00d7' : '1\u00d7') + ')</text>' +
+     '<rect x="148" y="72" width="260" height="22" rx="4" fill="#0d1729" stroke="#2d4163"/>' +
+     '<rect x="148" y="72" width="' + barW(s1) + '" height="22" rx="4" fill="' + (fault ? '#f0525a' : '#4fd8eb') + '"/>' +
+     '<text x="418" y="88" fill="' + (fault ? '#f0525a' : '#e8f1ff') + '" font-family="var(--gh-mono)" font-size="15" font-weight="700">' + s1 + ' kPa</text>' +
+     /* S2 */
+     '<text x="20" y="124" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">S2 (ADC ' + (fault ? '10\u00d7' : '1\u00d7') + ')</text>' +
+     '<rect x="148" y="108" width="260" height="22" rx="4" fill="#0d1729" stroke="#2d4163"/>' +
+     '<rect x="148" y="108" width="' + barW(s2) + '" height="22" rx="4" fill="' + (fault ? '#f0525a' : '#4fd8eb') + '"/>' +
+     '<text x="418" y="124" fill="' + (fault ? '#f0525a' : '#e8f1ff') + '" font-family="var(--gh-mono)" font-size="15" font-weight="700">' + s2 + ' kPa</text>' +
+     /* S3 */
+     '<text x="20" y="160" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">S3 (ADC 1\u00d7)</text>' +
+     '<rect x="148" y="144" width="260" height="22" rx="4" fill="#0d1729" stroke="#2d4163"/>' +
+     '<rect x="148" y="144" width="' + barW(s3) + '" height="22" rx="4" fill="#3dd68c"/>' +
+     '<text x="418" y="160" fill="#3dd68c" font-family="var(--gh-mono)" font-size="15" font-weight="700">' + s3 + ' kPa (OUTVOTED)</text>' +
+     /* Brass Gauge */
+     '<text x="20" y="196" fill="#e8c86a" font-family="var(--gh-mono)" font-size="14" font-weight="700">BRASS TUBE</text>' +
+     '<rect x="148" y="180" width="260" height="22" rx="4" fill="#0d1729" stroke="#8a6820"/>' +
+     '<rect x="148" y="180" width="' + barW(P_TRUE) + '" height="22" rx="4" fill="#d9aa42"/>' +
+     '<text x="418" y="196" fill="#e8c86a" font-family="var(--gh-mono)" font-size="15" font-weight="700">101 kPa (PHYSICAL)</text>' +
+     /* Decision Summary Banner */
+     '<rect x="20" y="218" width="560" height="36" rx="6" fill="' + (open ? 'rgba(61,214,140,.14)' : 'rgba(240,82,90,.16)') + '" stroke="' + hCol + '" stroke-width="1.8"/>' +
+     '<text x="300" y="241" text-anchor="middle" fill="' + hCol + '" font-family="var(--gh-mono)" font-size="14.5" font-weight="700">' +
+      (fault ? (manual ? 'VERIFIED AGAINST BRASS GAUGE (101 kPa) \u2192 OVERRIDE PERMITTED' : 'COMMON-MODE ADC FAULT \u2192 KAY LOCKS HATCH AT FALSE 1010 kPa') : 'DIGITAL VOTER & PHYSICAL GAUGE AGREE AT 101 kPa \u2192 HATCH CLEAR') +
+     '</text>' +
+    '</svg>';
+  }
+  body.querySelector('#b_nom').onclick = () => { fault = false; upd(); };
+  body.querySelector('#b_flt').onclick = () => { fault = true; upd(); };
+  body.querySelector('#b_ov').onclick = () => { manual = !manual; upd(); };
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(f, m) { if (f != null) fault = !!f; if (m != null) manual = !!m; upd(); },
+   get() { return { fault, manual, voter: fault ? 1010 : 101, open: !fault || manual }; }
+  });
+ };
+
+ /* 10. BUILD 11 · VENTURI PRESSURE HEAD & SERIES RELIABILITY */
+ R.bernoulli = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  const RHO = 1141, P1 = 350, V1 = 4.0, PVAP = 110; // LOX at 90 K, kPa
+  let ratio = 0.65, rValve = 0.95;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="slrow"><div class="slhd"><span>THROAT RATIO d\u2082/d\u2081 (0.35 to 0.90)</span><b id="d_val">0.65</b></div><input id="sl_d" class="rng" type="range" min="0.35" max="0.90" step="0.05" value="0.65" aria-label="Venturi throat diameter ratio"></div>' +
+    '<div class="slrow"><div class="slhd"><span>VALVE RELIABILITY r (0.80 to 0.99)</span><b id="r_val">0.95</b></div><input id="sl_r" class="rng" type="range" min="0.80" max="0.99" step="0.01" value="0.95" aria-label="Single valve reliability"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>THROAT VELOCITY v\u2082</span><b id="rv"></b></div>' +
+    '<div class="rbox"><span>THROAT PRESSURE P\u2082</span><b id="rp"></b></div>' +
+    '<div class="rbox"><span>3-VALVE R_sys = r\u00b3</span><b id="rr"></b></div>' +
+    '<div class="rbox"><span>FLOW STATUS</span><b id="rs"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 LOX VENTURI FEEDLINE & 3-VALVE SERIES CHAIN', 'LIVE PLOT \u00b7 STATIC PRESSURE P(x) ALONG VENTURI VS. VAPOR LIMIT');
+  const b = splitBoard(Z.sch, [-1.4, 415, 10.8, -60], 'bernoulli');
+  b.create('segment', [[0, 0], [10.3, 0]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  b.create('segment', [[0, 0], [0, 390]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  [0, 5, 10].forEach((x, i) => {
+   b.create('segment', [[x, 0], [x, 380]], { strokeColor: '#1e2c44', strokeWidth: 1, dash: 2, fixed: true, highlight: false });
+   b.create('text', [x, -30, ['INLET', 'THROAT', 'OUTLET'][i]], { anchorX: 'middle', fontSize: 13.5, strokeColor: '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  [110, 200, 350].forEach(pk => {
+   b.create('segment', [[0, pk], [10.2, pk]], { strokeColor: pk === PVAP ? RED : '#1e2c44', strokeWidth: pk === PVAP ? 2 : 1, dash: pk === PVAP ? 3 : 2, fixed: true, highlight: false });
+   b.create('text', [-0.2, pk, pk + ''], { anchorX: 'right', fontSize: 13.5, strokeColor: pk === PVAP ? RED : '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  b.create('text', [10.1, PVAP + 18, '110 kPa LOX VAPOR LIMIT (CAVITATION)'], { anchorX: 'right', fontSize: 13.5, strokeColor: RED, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  const diamAt = x => 1 - (1 - ratio) * Math.exp(-Math.pow((x - 5) / 1.8, 2));
+  const pAt = x => {
+   const d = diamAt(x), v = V1 / (d * d);
+   const p = P1 - 0.5 * RHO * (v * v - V1 * V1) / 1000;
+   return Math.max(0, p);
+  };
+  b.create('curve', [x => x, x => pAt(x), 0, 10], { strokeColor: () => pAt(5) < PVAP ? RED : CY, strokeWidth: 3.2, highlight: false });
+  b.create('point', [5, () => pAt(5)], { size: 6.5, fillColor: () => pAt(5) < PVAP ? RED : CY, strokeColor: '#fff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+
+  function drawHw(v2, P2, Rsys) {
+   const cav = P2 < PVAP;
+   const fCol = cav ? '#f0525a' : '#4fd8eb';
+   const halfW = Math.round(32 * ratio);
+   const topY = 104 - halfW, botY = 104 + halfW;
+   const p2Bar = Math.max(5, Math.round((Math.max(0, P2) / 360) * 38));
+   const bubs = cav ? '<circle cx="286" cy="98" r="4" fill="#fff"/><circle cx="304" cy="110" r="5" fill="#fff"/><circle cx="322" cy="101" r="3.5" fill="#fff"/><text x="300" y="154" text-anchor="middle" fill="#f0525a" font-family="var(--gh-mono)" font-size="14" font-weight="700">CAVITATION BUBBLES!</text>' : '';
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="LOX Venturi pipe cutaway with throat constriction, pressure taps, and 3-valve series chain">' +
+     /* Venturi pipe body */
+     '<path d="M30 70 L170 70 Q245 70 275 ' + topY + ' L325 ' + topY + ' Q355 70 430 70 L570 70 L570 138 L430 138 Q355 138 325 ' + botY + ' L275 ' + botY + ' Q245 138 170 138 L30 138 Z" fill="#132a47" stroke="' + fCol + '" stroke-width="3"/>' +
+     /* Flow streamlines */
+     '<path d="M55 104 L545 104" stroke="' + fCol + '" stroke-width="2" stroke-dasharray="10,6" opacity="0.8"/>' +
+     bubs +
+     /* Pressure Manometer Taps (clearly below top tag) */
+     '<rect x="108" y="36" width="16" height="34" fill="#0d1526" stroke="#85a1c7"/>' +
+     '<rect x="110" y="40" width="12" height="30" fill="#4fd8eb"/>' +
+     '<text x="132" y="58" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="13.5" font-weight="600">P1 350 kPa</text>' +
+     '<rect x="292" y="36" width="16" height="' + (topY - 36) + '" fill="#0d1526" stroke="' + fCol + '"/>' +
+     '<rect x="294" y="' + Math.max(38, topY - p2Bar) + '" width="12" height="' + Math.min(topY - 38, p2Bar) + '" fill="' + fCol + '"/>' +
+     '<text x="316" y="58" fill="' + fCol + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">P2 ' + Math.round(P2) + ' kPa · ' + v2.toFixed(1) + ' m/s</text>' +
+     /* 3-Valve Series Reliability Chain at bottom */
+     '<line x1="60" y1="184" x2="540" y2="184" stroke="#6f8bb3" stroke-width="4"/>' +
+     [150, 300, 450].map((vx, i) =>
+      '<rect x="' + (vx - 44) + '" y="164" width="88" height="40" rx="6" fill="#18263d" stroke="' + (Rsys < 0.80 ? '#f2a93b' : '#3dd68c') + '" stroke-width="2"/>' +
+      '<text x="' + vx + '" y="182" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">VALVE ' + (i + 1) + '</text>' +
+      '<text x="' + vx + '" y="198" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">r=' + rValve.toFixed(2) + '</text>'
+     ).join('') +
+     '<text x="300" y="224" text-anchor="middle" fill="' + (Rsys < 0.80 ? '#f2a93b' : '#3dd68c') + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">3-VALVE SERIES RELIABILITY R_sys = r\u00b3 = ' + (Rsys * 100).toFixed(1) + '%</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   const v2 = V1 / (ratio * ratio);
+   const P2 = Math.max(0, P1 - 0.5 * RHO * (v2 * v2 - V1 * V1) / 1000);
+   const Rsys = Math.pow(rValve, 3);
+   body.querySelector('#d_val').textContent = ratio.toFixed(2);
+   body.querySelector('#r_val').textContent = rValve.toFixed(2);
+   body.querySelector('#rv').textContent = v2.toFixed(1) + ' m/s';
+   const rp = body.querySelector('#rp');
+   rp.textContent = Math.round(P2) + ' kPa';
+   rp.className = P2 < PVAP ? 'crit' : '';
+   const rr = body.querySelector('#rr');
+   rr.textContent = (Rsys * 100).toFixed(1) + '%';
+   rr.className = Rsys < 0.80 ? 'warn' : '';
+   const rs = body.querySelector('#rs');
+   rs.textContent = P2 < PVAP ? 'CAVITATION!' : 'LIQUID NOMINAL';
+   rs.className = P2 < PVAP ? 'crit' : '';
+   drawHw(v2, P2, Rsys);
+   b.update();
+  }
+  const sd = body.querySelector('#sl_d'), sr = body.querySelector('#sl_r');
+  sd.addEventListener('input', () => { ratio = +sd.value; upd(); });
+  sr.addEventListener('input', () => { rValve = +sr.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(dVal, rVal) {
+    if (dVal != null) { ratio = dVal; sd.value = dVal; }
+    if (rVal != null) { rValve = rVal; sr.value = rVal; }
+    upd();
+   },
+   get() {
+    const v2 = V1 / (ratio * ratio);
+    const P2 = Math.max(0, P1 - 0.5 * RHO * (v2 * v2 - V1 * V1) / 1000);
+    return { ratio, rValve, v2, P2, Rsys: Math.pow(rValve, 3), cavitation: P2 < PVAP };
+   }
+  });
+ };
+
+ /* 11. BUILD 12 · TSIOLKOVSKY STAGING & EULER BUCKLING */
+ R.rocket_eq = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  const VE = 3.30, ORBIT_DV = 4.10, THRUST_KN = 250, EI_MN = 1.60;
+  let stages = 2, pay = 500, colL = 6.0;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="bp-btnrow">' +
+     '<button id="b_s1" class="b" type="button">1-STAGE (SSTO)</button>' +
+     '<button id="b_s2" class="b" type="button">2-STAGE DROP</button>' +
+    '</div>' +
+    '<div class="slrow"><div class="slhd"><span>PAYLOAD MASS (100 to 1200 kg)</span><b id="p_val">500 kg</b></div><input id="sl_p" class="rng" type="range" min="100" max="1200" step="50" value="500" aria-label="Payload mass in kilograms"></div>' +
+    '<div class="slrow"><div class="slhd"><span>FUSELAGE LENGTH L (4 to 12 m)</span><b id="l_val">6.0 m</b></div><input id="sl_l" class="rng" type="range" min="4" max="12" step="0.5" value="6" aria-label="Fuselage column length in metres"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>TOTAL \u0394v</span><b id="rdv"></b></div>' +
+    '<div class="rbox"><span>ORBIT MARGIN (4.1)</span><b id="rmg"></b></div>' +
+    '<div class="rbox"><span>BUCKLING P_cr</span><b id="rpk"></b></div>' +
+    '<div class="rbox"><span>VEHICLE STATUS</span><b id="rst"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 MAV 2-STAGE CUTAWAY & INTERSTAGE COLUMN', 'LIVE PLOT \u00b7 TSIOLKOVSKY \u0394v VS. PAYLOAD (1-STAGE VS. 2-STAGE)');
+  const b = splitBoard(Z.sch, [-160, 7.2, 1320, -1.0], 'rocket_eq');
+  b.create('segment', [[0, 0], [1260, 0]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  b.create('segment', [[0, 0], [0, 6.8]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  [200, 500, 800, 1100].forEach(px => {
+   b.create('segment', [[px, 0], [px, 6.6]], { strokeColor: '#1e2c44', strokeWidth: 1, dash: 2, fixed: true, highlight: false });
+   b.create('text', [px, -0.52, px + ' kg'], { anchorX: 'middle', fontSize: 13.5, strokeColor: '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  [2, 4.1, 6].forEach(dv => {
+   b.create('segment', [[0, dv], [1240, dv]], { strokeColor: dv === ORBIT_DV ? NOM : '#1e2c44', strokeWidth: dv === ORBIT_DV ? 2 : 1, dash: dv === ORBIT_DV ? 3 : 2, fixed: true, highlight: false });
+   b.create('text', [-20, dv, dv.toFixed(1)], { anchorX: 'right', fontSize: 13.5, strokeColor: dv === ORBIT_DV ? NOM : '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  b.create('text', [30, ORBIT_DV - 0.48, '4.1 km/s MARS ORBIT TARGET'], { anchorX: 'left', fontSize: 13.5, strokeColor: NOM, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  const dv1 = m => VE * Math.log((9400 + m) / (2600 + m));
+  const dv2 = m => VE * Math.log((9400 + m) / (4400 + m)) + VE * Math.log((2600 + m) / (800 + m));
+  b.create('curve', [x => x, x => dv1(x), 100, 1200], { strokeColor: AMB, strokeWidth: 2.4, dash: 2, highlight: false });
+  b.create('curve', [x => x, x => dv2(x), 100, 1200], { strokeColor: CY, strokeWidth: 3.2, highlight: false });
+  b.create('text', [960, dv2(960) + 0.35, '2-STAGE'], { fontSize: 13.5, strokeColor: CY, cssStyle: 'font-family:var(--gh-mono);font-weight:700', fixed: true, highlight: false });
+  b.create('text', [960, dv1(960) - 0.42, '1-STAGE'], { fontSize: 13.5, strokeColor: AMB, cssStyle: 'font-family:var(--gh-mono);font-weight:700', fixed: true, highlight: false });
+  const curDv = () => stages === 2 ? dv2(pay) : dv1(pay);
+  b.create('point', [() => pay, () => curDv()], { size: 6.5, fillColor: () => curDv() >= ORBIT_DV ? NOM : RED, strokeColor: '#fff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+
+  function drawHw(dv, Pcr) {
+   const orbOk = dv >= ORBIT_DV, buckOk = Pcr >= THRUST_KN;
+   const gap = stages === 2 ? 22 : 0;
+   const sCol = orbOk ? '#4fd8eb' : '#f0525a';
+   const bCol = buckOk ? '#3dd68c' : '#f0525a';
+   const payW = Math.round(28 + (pay / 1200) * 34);
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="Mars Ascent Vehicle horizontal cutaway showing Stage 1 booster, interstage separation, Stage 2, and payload bay">' +
+     /* Exhaust Plume */
+     '<polygon points="74,104 20,86 38,115 20,144 74,126" fill="#f2a93b" opacity="0.8"/>' +
+     /* Stage 1 Booster */
+     '<rect x="76" y="76" width="186" height="78" rx="8" fill="#182740" stroke="#7c96bd" stroke-width="2.4"/>' +
+     '<rect x="88" y="88" width="76" height="54" rx="12" fill="#1e5c8a" stroke="#4fd8eb" stroke-width="1.5"/>' +
+     '<rect x="172" y="88" width="76" height="54" rx="12" fill="#6b3e1d" stroke="#f2a93b" stroke-width="1.5"/>' +
+     '<text x="126" y="120" text-anchor="middle" fill="#e8f6ff" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">LOX</text>' +
+     '<text x="210" y="120" text-anchor="middle" fill="#fff1d6" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">CH4</text>' +
+     '<text x="169" y="176" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">STAGE 1 BOOSTER</text>' +
+     /* Interstage / Separation */
+     (stages === 2 ? '<line x1="273" y1="68" x2="273" y2="162" stroke="#3dd68c" stroke-width="2.5" stroke-dasharray="5,4"/><text x="273" y="58" text-anchor="middle" fill="#3dd68c" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">DROP</text>' : '') +
+     /* Stage 2 + Nose Cone */
+     '<g transform="translate(' + gap + ',0)">' +
+      '<rect x="266" y="82" width="156" height="66" rx="6" fill="#1c2f4d" stroke="' + sCol + '" stroke-width="2.4"/>' +
+      '<path d="M422 82 Q510 82 544 115 Q510 148 422 148 Z" fill="#233a5e" stroke="' + sCol + '" stroke-width="2.4"/>' +
+      '<rect x="434" y="96" width="' + payW + '" height="38" rx="4" fill="#d8b24c" stroke="#fff" stroke-width="1.4"/>' +
+      '<text x="344" y="120" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">STAGE 2</text>' +
+      '<text x="456" y="176" text-anchor="middle" fill="#e8c86a" font-family="var(--gh-mono)" font-size="14" font-weight="600">PAYLOAD ' + pay + ' kg</text>' +
+     '</g>' +
+     /* Euler Buckling Strut Indicator */
+     '<rect x="18" y="196" width="564" height="26" rx="5" fill="rgba(10,16,30,.9)" stroke="' + bCol + '" stroke-width="1.6"/>' +
+     '<text x="300" y="214" text-anchor="middle" fill="' + bCol + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">EULER COLUMN (L = ' + colL.toFixed(1) + ' m): P_cr = ' + Math.round(Pcr) + ' kN VS. 250 kN THRUST \u2192 ' + (buckOk ? 'STIFF' : 'BUCKLES!') + '</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   const dv = curDv();
+   const Pcr = (Math.PI * Math.PI * EI_MN * 1000) / (colL * colL); // kN
+   const orbOk = dv >= ORBIT_DV, buckOk = Pcr >= THRUST_KN;
+   body.querySelector('#b_s1').className = 'b ' + (stages === 1 ? 'bp-off' : '');
+   body.querySelector('#b_s2').className = 'b ' + (stages === 2 ? 'bp-on' : '');
+   body.querySelector('#p_val').textContent = pay + ' kg';
+   body.querySelector('#l_val').textContent = colL.toFixed(1) + ' m';
+   const rdv = body.querySelector('#rdv');
+   rdv.textContent = dv.toFixed(2) + ' km/s';
+   rdv.className = orbOk ? '' : 'crit';
+   const rmg = body.querySelector('#rmg');
+   const mg = dv - ORBIT_DV;
+   rmg.textContent = (mg >= 0 ? '+' : '') + mg.toFixed(2) + ' km/s';
+   rmg.className = orbOk ? '' : 'crit';
+   const rpk = body.querySelector('#rpk');
+   rpk.textContent = Math.round(Pcr) + ' kN';
+   rpk.className = buckOk ? '' : 'crit';
+   const rst = body.querySelector('#rst');
+   rst.textContent = (!orbOk ? 'SHORT OF ORBIT' : (!buckOk ? 'COLUMN BUCKLES!' : 'ORBIT READY'));
+   rst.className = (!orbOk || !buckOk) ? 'crit' : '';
+   drawHw(dv, Pcr);
+   b.update();
+  }
+  body.querySelector('#b_s1').onclick = () => { stages = 1; upd(); };
+  body.querySelector('#b_s2').onclick = () => { stages = 2; upd(); };
+  const sp = body.querySelector('#sl_p'), sl = body.querySelector('#sl_l');
+  sp.addEventListener('input', () => { pay = +sp.value; upd(); });
+  sl.addEventListener('input', () => { colL = +sl.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(st, pVal, lVal) {
+    if (st != null) stages = st;
+    if (pVal != null) { pay = pVal; sp.value = pVal; }
+    if (lVal != null) { colL = lVal; sl.value = lVal; }
+    upd();
+   },
+   get() {
+    const dv = curDv(), Pcr = (Math.PI * Math.PI * EI_MN * 1000) / (colL * colL);
+    return { stages, pay, colL, dv, Pcr, orbitOk: dv >= ORBIT_DV, buckOk: Pcr >= THRUST_KN };
+   }
+  });
+ };
+
+ /* 12. BUILD 13 · PID ROCKET BALANCE SCOPE */
+ R.pid = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  let Kp = 2.6, Ki = 0.2, Kd = 2.2;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="slrow"><div class="slhd"><span>PROPORTIONAL Kp (0.5 to 6.0)</span><b id="kp_v">2.6</b></div><input id="sl_kp" class="rng" type="range" min="0.5" max="6.0" step="0.1" value="2.6" aria-label="Proportional gain Kp"></div>' +
+    '<div class="slrow"><div class="slhd"><span>INTEGRAL Ki (0.0 to 3.0)</span><b id="ki_v">0.2</b></div><input id="sl_ki" class="rng" type="range" min="0.0" max="3.0" step="0.1" value="0.2" aria-label="Integral gain Ki"></div>' +
+    '<div class="slrow"><div class="slhd"><span>DERIVATIVE Kd (0.0 to 4.0)</span><b id="kd_v">2.2</b></div><input id="sl_kd" class="rng" type="range" min="0.0" max="4.0" step="0.1" value="2.2" aria-label="Derivative gain Kd"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>PEAK OVERSHOOT</span><b id="rov"></b></div>' +
+    '<div class="rbox"><span>SETTLING TIME</span><b id="rst"></b></div>' +
+    '<div class="rbox"><span>WINDUP RISK</span><b id="rwu"></b></div>' +
+    '<div class="rbox"><span>CONTROL STATUS</span><b id="rcs"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 GIMBALED MAV THRUST-VECTOR NOZZLE', 'LIVE SCOPE \u00b7 PITCH ANGLE \u03b8(t) AFTER 15\u00b0 WIND GUST');
+  const b = splitBoard(Z.sch, [-1.2, 22, 10.6, -21], 'pid');
+  b.create('segment', [[0, 0], [10.2, 0]], { strokeColor: NOM, strokeWidth: 1.6, dash: 2, fixed: true, highlight: false });
+  b.create('segment', [[0, -18], [0, 19]], { strokeColor: '#4a5f82', strokeWidth: 1.5, fixed: true, highlight: false });
+  [2, 4, 6, 8, 10].forEach(tx => {
+   b.create('segment', [[tx, -17], [tx, 18]], { strokeColor: '#1e2c44', strokeWidth: 1, dash: 2, fixed: true, highlight: false });
+   b.create('text', [tx, -19.2, tx + ' s'], { anchorX: 'middle', fontSize: 13.5, strokeColor: '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  [-15, 0, 15].forEach(ang => {
+   b.create('text', [-0.2, ang, ang + '\u00b0'], { anchorX: 'right', fontSize: 13.5, strokeColor: ang === 0 ? NOM : '#c7d6ec', cssStyle: 'font-family:var(--gh-mono)', fixed: true, highlight: false });
+  });
+  b.create('text', [10.1, 17, 'TARGET 0\u00b0 VERTICAL'], { anchorX: 'right', fontSize: 13.5, strokeColor: NOM, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+
+  let simPts = [];
+  function simulate() {
+   const dt = 0.04, N = 250;
+   let th = 15.0, w = 0.0, integ = 0.0, satSteps = 0, minTh = 15.0, maxAbsEnd = 0, settleT = 10.0;
+   const xs = [], ys = [];
+   for (let i = 0; i <= N; i++) {
+    const t = i * dt;
+    xs.push(t);
+    ys.push(Math.max(-18, Math.min(18, th)));
+    if (th < minTh) minTh = th;
+    if (t > 7.0) maxAbsEnd = Math.max(maxAbsEnd, Math.abs(th));
+    if (Math.abs(th) > 1.0) settleT = t;
+    const e = -th;
+    integ += e * dt;
+    let u = Kp * e + Ki * integ - Kd * w;
+    if (Math.abs(u) > 12) { satSteps++; u = Math.sign(u) * 12; }
+    // Second-order rocket pitch dynamics with mild aero instability (+0.18*th)
+    const alpha = u + 0.18 * th - 0.08 * w;
+    w += alpha * dt;
+    th += w * dt;
+    if (Math.abs(th) > 45) { th = Math.sign(th) * 45; w *= 0.5; }
+   }
+   const overshoot = Math.max(0, -minTh);
+   const unstable = maxAbsEnd > 4.0 || overshoot > 14;
+   const windup = Ki >= 1.2 && satSteps > 18;
+   return { xs, ys, overshoot, settleT, unstable, windup, satSteps };
+  }
+  let sim = simulate();
+  const pidCurve = b.create('curve', [[], []], { strokeColor: () => sim.unstable ? RED : (sim.windup || sim.overshoot > 4 ? AMB : CY), strokeWidth: 3.2, highlight: false });
+  pidCurve.updateDataArray = function() { this.dataX = sim.xs; this.dataY = sim.ys; };
+
+  function drawHw(s) {
+   const col = s.unstable ? '#f0525a' : (s.windup || s.overshoot > 4 ? '#f2a93b' : '#3dd68c');
+   const bodyTilt = s.unstable ? 14 : (s.overshoot > 4 ? 7 : 2);
+   const gimTilt = Math.max(-14, Math.min(14, -(Kp * 2.2)));
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="MAV rocket body with gimbaled thrust vectoring nozzle and P I D gain bars">' +
+     /* Vertical reference dashed line */
+     '<line x1="170" y1="22" x2="170" y2="212" stroke="#3dd68c" stroke-width="1.6" stroke-dasharray="5,5" opacity="0.7"/>' +
+     /* Rocket Body rotated by bodyTilt */
+     '<g transform="translate(170,118) rotate(' + bodyTilt + ')">' +
+      '<path d="M-18,-72 Q0,-104 18,-72 L18,46 L-18,46 Z" fill="#1e3150" stroke="' + col + '" stroke-width="2.4"/>' +
+      '<circle cx="0" cy="-16" r="6" fill="#4fd8eb" stroke="#fff" stroke-width="1.5"/>' +
+      '<text x="26" y="-12" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="13.5">CM</text>' +
+      /* Gimbaled Nozzle */
+      '<g transform="translate(0,46) rotate(' + gimTilt.toFixed(1) + ')">' +
+       '<polygon points="-10,0 10,0 17,28 -17,28" fill="#506587" stroke="#e8f1ff" stroke-width="1.8"/>' +
+       '<polygon points="-11,28 11,28 0,62" fill="#f2a93b" opacity="0.88"/>' +
+      '</g>' +
+     '</g>' +
+     '<text x="170" y="218" text-anchor="middle" fill="' + col + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">GIMBAL STOP \u00b112\u00b0</text>' +
+     /* Right side: P / I / D contribution bars */
+     '<text x="310" y="48" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="14" font-weight="700">LIVE GAIN BALANCE</text>' +
+     [
+      ['P (STIFF)', Kp / 6.0, '#4fd8eb', Kp.toFixed(1)],
+      ['I (WINDUP)', Ki / 3.0, Ki >= 1.2 ? '#f0525a' : '#f2a93b', Ki.toFixed(1)],
+      ['D (BRAKE)', Kd / 4.0, '#3dd68c', Kd.toFixed(1)]
+     ].map((row, idx) => {
+      const y = 76 + idx * 42;
+      const w = Math.max(8, Math.round(row[1] * 175));
+      return '<text x="310" y="' + (y + 15) + '" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="600">' + row[0] + '</text>' +
+       '<rect x="404" y="' + y + '" width="175" height="20" rx="4" fill="#0d1729" stroke="#2d4163"/>' +
+       '<rect x="404" y="' + y + '" width="' + w + '" height="20" rx="4" fill="' + row[2] + '"/>' +
+       '<text x="574" y="' + (y + 15) + '" text-anchor="end" fill="#fff" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">' + row[3] + '</text>';
+     }).join('') +
+     '<text x="445" y="214" text-anchor="middle" fill="' + col + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">' +
+      (s.unstable ? 'OSCILLATING / UNSTABLE' : (s.windup ? 'INTEGRATOR WINDUP!' : (s.overshoot > 4 ? 'UNDERDAMPED SWING' : 'CRITICALLY DAMPED'))) +
+     '</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   sim = simulate();
+   body.querySelector('#kp_v').textContent = Kp.toFixed(1);
+   body.querySelector('#ki_v').textContent = Ki.toFixed(1);
+   body.querySelector('#kd_v').textContent = Kd.toFixed(1);
+   const rov = body.querySelector('#rov');
+   rov.textContent = sim.overshoot.toFixed(1) + '\u00b0';
+   rov.className = sim.overshoot > 8 ? 'crit' : (sim.overshoot > 3.5 ? 'warn' : '');
+   body.querySelector('#rst').textContent = sim.settleT >= 9.9 ? '> 10 s' : sim.settleT.toFixed(1) + ' s';
+   const rwu = body.querySelector('#rwu');
+   rwu.textContent = sim.windup ? 'HIGH (SATURATED)' : 'LOW';
+   rwu.className = sim.windup ? 'crit' : '';
+   const rcs = body.querySelector('#rcs');
+   rcs.textContent = sim.unstable ? 'UNSTABLE' : (sim.windup ? 'WINDUP' : (sim.overshoot > 4 ? 'UNDERDAMPED' : 'CLEAN DAMPING'));
+   rcs.className = sim.unstable ? 'crit' : ((sim.windup || sim.overshoot > 4) ? 'warn' : '');
+   drawHw(sim);
+   b.update();
+  }
+  const skp = body.querySelector('#sl_kp'), ski = body.querySelector('#sl_ki'), skd = body.querySelector('#sl_kd');
+  skp.addEventListener('input', () => { Kp = +skp.value; upd(); });
+  ski.addEventListener('input', () => { Ki = +ski.value; upd(); });
+  skd.addEventListener('input', () => { Kd = +skd.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(p, i, d) {
+    if (p != null) { Kp = p; skp.value = p; }
+    if (i != null) { Ki = i; ski.value = i; }
+    if (d != null) { Kd = d; skd.value = d; }
+    upd();
+   },
+   get() { return { Kp, Ki, Kd, overshoot: sim.overshoot, settleT: sim.settleT, windup: sim.windup, unstable: sim.unstable }; }
+  });
+ };
+
+ /* 13. BUILD 14 · NEWTON'S CANNONBALL & LOWER-FASTER PHASING */
+ R.orbit_phase = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  const RM = 3390, MU = 42828, R0 = 3690; // Mars R = 3390 km, mu = 42828 km^3/s^2, 300 km alt -> vc = 3.407 km/s
+  const VC = Math.sqrt(MU / R0); // 3.407 km/s
+  let vLaunch = 3.41, phaseMode = 'lower';
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="slrow"><div class="slhd"><span>LAUNCH SPEED v (1.50 to 4.60 km/s)</span><b id="v_val">3.41 km/s</b></div><input id="sl_v" class="rng" type="range" min="1.50" max="4.60" step="0.05" value="3.41" aria-label="Sideways launch speed in km per second"></div>' +
+    '<div class="bp-btnrow">' +
+     '<button id="b_low" class="b" type="button">PHASING: DROP LOWER (FASTER)</button>' +
+     '<button id="b_hi" class="b" type="button">RAISE HIGHER (SLOWER)</button>' +
+    '</div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>ORBITAL PERIOD T</span><b id="rt"></b></div>' +
+    '<div class="rbox"><span>FAR SIDE ALTITUDE</span><b id="ra"></b></div>' +
+    '<div class="rbox"><span>CATCH-UP RATE</span><b id="rc"></b></div>' +
+    '<div class="rbox"><span>TRAJECTORY</span><b id="rs"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 MAV CHASING ARGO IN MARS PHASING ORBIT', 'LIVE PLOT \u00b7 NEWTON\u2019S CANNONBALL AROUND MARS (300 km LAUNCH)');
+  const b = splitBoard(Z.sch, [-11000, 5600, 11000, -5600], 'orbit_phase', true);
+  // Mars globe
+  b.create('circle', [[0, 0], RM], { fillColor: '#7c3422', fillOpacity: 0.9, strokeColor: '#d46b48', strokeWidth: 2, fixed: true, highlight: false });
+  b.create('text', [0, 0, 'MARS'], { anchorX: 'middle', fontSize: 15, strokeColor: '#ffe0d0', cssStyle: 'font-family:var(--gh-mono);font-weight:700', fixed: true, highlight: false });
+  // 300 km reference circular orbit
+  b.create('circle', [[0, 0], R0], { strokeColor: '#3a547a', strokeWidth: 1.4, dash: 2, fixed: true, highlight: false });
+  // Cannon launch point at top (0, R0)
+  b.create('point', [0, R0], { size: 5, fillColor: '#fff', strokeColor: CY, strokeWidth: 2, name: '', fixed: true, highlight: false });
+
+  function orbModel() {
+   // Specific orbital energy eps = v^2/2 - MU/R0
+   const eps = 0.5 * vLaunch * vLaunch - MU / R0;
+   const a = -MU / (2 * eps); // positive for bound ellipse
+   const h = R0 * vLaunch;
+   const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (MU * MU)));
+   const rOpp = a > 0 ? (2 * a - R0) : 99999;
+   const crashed = rOpp < RM + 40 && vLaunch < VC - 0.03;
+   const escaped = eps >= 0;
+   const Tmin = (!escaped && !crashed) ? (2 * Math.PI * Math.sqrt(Math.pow(a, 3) / MU)) / 60 : 0;
+   const altOpp = escaped ? 9999 : Math.round(rOpp - RM);
+   const T_argo = (2 * Math.PI * Math.sqrt(Math.pow(R0, 3) / MU)) / 60; // ~113.1 min
+   const T_chaser = phaseMode === 'lower' ? (2 * Math.PI * Math.sqrt(Math.pow(RM + 180, 3) / MU)) / 60 : (2 * Math.PI * Math.sqrt(Math.pow(RM + 480, 3) / MU)) / 60;
+   const degPerLap = ((T_argo - T_chaser) / T_argo) * 360;
+   return { a, e, rOpp, altOpp, crashed, escaped, Tmin, T_argo, T_chaser, degPerLap };
+  }
+  function trajPts() {
+   const m = orbModel();
+   const xs = [], ys = [];
+   const p = (R0 * R0 * vLaunch * vLaunch) / MU;
+   // True anomaly measured from launch point (top = +y, moving +x prograde)
+   const atApo = vLaunch < VC;
+   for (let i = 0; i <= 180; i++) {
+    const th = (i / 180) * 2 * Math.PI;
+    const denom = atApo ? (1 - m.e * Math.cos(th)) : (1 + m.e * Math.cos(th));
+    if (denom <= 0.05) break;
+    const r = p / denom;
+    if (r > 12000) break;
+    const x = r * Math.sin(th), y = r * Math.cos(th);
+    xs.push(x); ys.push(y);
+    if (r < RM && i > 4) break;
+   }
+   return { xs, ys };
+  }
+  let tp = trajPts();
+  const orbCurve = b.create('curve', [[], []], { strokeColor: () => orbModel().crashed ? RED : (orbModel().escaped ? AMB : CY), strokeWidth: 3.2, highlight: false });
+  orbCurve.updateDataArray = function() { this.dataX = tp.xs; this.dataY = tp.ys; };
+
+  function drawHw(m) {
+   const low = phaseMode === 'lower';
+   const cCol = low ? '#3dd68c' : '#f2a93b';
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="Mars orbital chase geometry showing MAV in lower faster orbit catching ARGO ahead">' +
+     /* Curved Mars horizon at bottom */
+     '<path d="M0 198 Q300 148 600 198 L600 230 L0 230 Z" fill="#6b2b1b" stroke="#c96242" stroke-width="2"/>' +
+     '<text x="300" y="218" text-anchor="middle" fill="#ffd9c7" font-family="var(--gh-mono)" font-size="14" font-weight="700">MARS SURFACE (R = 3,390 km)</text>' +
+     /* ARGO Higher Orbit Arc */
+     '<path d="M20 96 Q300 40 580 96" fill="none" stroke="#4fd8eb" stroke-width="2" stroke-dasharray="6,5"/>' +
+     /* MAV Phasing Orbit Arc */
+     '<path d="M20 ' + (low ? 140 : 62) + ' Q300 ' + (low ? 84 : 6) + ' 580 ' + (low ? 140 : 62) + '" fill="none" stroke="' + cCol + '" stroke-width="2.4"/>' +
+     /* ARGO Spacecraft ahead (right) */
+     '<g transform="translate(430,72)">' +
+      '<rect x="-26" y="-10" width="52" height="20" rx="5" fill="#1b304d" stroke="#4fd8eb" stroke-width="2"/>' +
+      '<rect x="-44" y="-4" width="16" height="8" fill="#4fd8eb"/><rect x="28" y="-4" width="16" height="8" fill="#4fd8eb"/>' +
+      '<text x="0" y="-18" text-anchor="middle" fill="#4fd8eb" font-family="var(--gh-mono)" font-size="14" font-weight="700">ARGO (300 km · 113 min)</text>' +
+     '</g>' +
+     /* MAV Chaser behind (left) */
+     '<g transform="translate(175,' + (low ? 116 : 38) + ')">' +
+      '<polygon points="-18,-8 18,0 -18,8" fill="' + cCol + '" stroke="#fff" stroke-width="1.5"/>' +
+      '<line x1="20" y1="0" x2="' + (low ? 78 : 48) + '" y2="0" stroke="' + cCol + '" stroke-width="3"/>' +
+      '<text x="0" y="' + (low ? 26 : -14) + '" text-anchor="middle" fill="' + cCol + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">MAV (' + (low ? '180 km · FASTER' : '480 km · SLOWER') + ')</text>' +
+     '</g>' +
+     /* Catch-up badge */
+     '<rect x="354" y="138" width="216" height="30" rx="6" fill="rgba(10,16,30,.9)" stroke="' + cCol + '"/>' +
+     '<text x="462" y="158" text-anchor="middle" fill="' + cCol + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">' +
+      (low ? 'CLOSING +' + m.degPerLap.toFixed(1) + '\u00b0 / LAP' : 'FALLING ' + m.degPerLap.toFixed(1) + '\u00b0 / LAP') +
+     '</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   const m = orbModel();
+   tp = trajPts();
+   body.querySelector('#v_val').textContent = vLaunch.toFixed(2) + ' km/s';
+   body.querySelector('#b_low').className = 'b ' + (phaseMode === 'lower' ? 'bp-on' : '');
+   body.querySelector('#b_hi').className = 'b ' + (phaseMode === 'higher' ? 'bp-off' : '');
+   body.querySelector('#rt').textContent = m.escaped ? 'ESCAPE' : (m.crashed ? 'SUBORBITAL' : m.Tmin.toFixed(0) + ' min');
+   const ra = body.querySelector('#ra');
+   ra.textContent = m.escaped ? 'HYPERBOLIC' : (m.crashed ? 'IMPACTS MARS' : m.altOpp + ' km');
+   ra.className = m.crashed ? 'crit' : '';
+   const rc = body.querySelector('#rc');
+   rc.textContent = (m.degPerLap >= 0 ? '+' : '') + m.degPerLap.toFixed(1) + '\u00b0 / lap';
+   rc.className = m.degPerLap < 0 ? 'warn' : '';
+   const rs = body.querySelector('#rs');
+   rs.textContent = m.crashed ? 'CRASHES' : (m.escaped ? 'ESCAPES MARS' : (Math.abs(vLaunch - VC) < 0.08 ? 'CIRCULAR ORBIT' : 'ELLIPTICAL ORBIT'));
+   rs.className = m.crashed ? 'crit' : (m.escaped ? 'warn' : '');
+   drawHw(m);
+   b.update();
+  }
+  const sv = body.querySelector('#sl_v');
+  sv.addEventListener('input', () => { vLaunch = +sv.value; upd(); });
+  body.querySelector('#b_low').onclick = () => { phaseMode = 'lower'; upd(); };
+  body.querySelector('#b_hi').onclick = () => { phaseMode = 'higher'; upd(); };
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(v, pm) {
+    if (v != null) { vLaunch = v; sv.value = v; }
+    if (pm) phaseMode = pm;
+    upd();
+   },
+   get() { const m = orbModel(); return { vLaunch, phaseMode, crashed: m.crashed, escaped: m.escaped, Tmin: m.Tmin, degPerLap: m.degPerLap }; }
+  });
+ };
+
+ /* 14. BUILD 15 · FAULT-TREE PROBABILITY MULTIPLIER */
+ R.fault_tree = function(body, fig, D, hook) {
+  let mode = 'dual', p = 0.05;
+  const BETA = 0.10; // 10% common-cause coupling
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="bp-btnrow">' +
+     '<button id="b_s" class="b" type="button">SINGLE-STRING</button>' +
+     '<button id="b_d" class="b" type="button">DUAL INDEPENDENT</button>' +
+     '<button id="b_c" class="b" type="button">DUAL + COMMON CAUSE</button>' +
+    '</div>' +
+    '<div class="slrow"><div class="slhd"><span>SINGLE-VALVE FAILURE p (0.01 to 0.20)</span><b id="p_val">0.05</b></div><input id="sl_p" class="rng" type="range" min="0.01" max="0.20" step="0.01" value="0.05" aria-label="Single valve failure probability"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>SYSTEM LOSS PROB</span><b id="rp"></b></div>' +
+    '<div class="rbox"><span>FAILURE ODDS</span><b id="ro"></b></div>' +
+    '<div class="rbox"><span>RELIABILITY R</span><b id="rr"></b></div>' +
+    '<div class="rbox"><span>LAUNCH CALL</span><b id="rg"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 MAV PROPELLANT ISOLATION MANIFOLD', 'LIVE SCHEMATIC \u00b7 FAULT TREE GATE & PROBABILITY MULTIPLIER');
+
+  function calc() {
+   const pSys = mode === 'single' ? p : (mode === 'dual' ? p * p : (p * p + BETA * p));
+   const odds = Math.max(1, Math.round(1 / Math.max(1e-6, pSys)));
+   const rel = (1 - pSys) * 100;
+   const go = pSys <= 0.005;
+   return { pSys, odds, rel, go };
+  }
+
+  function upd() {
+   const m = calc();
+   const col = m.go ? '#3dd68c' : (m.pSys <= 0.02 ? '#f2a93b' : '#f0525a');
+   body.querySelector('#b_s').className = 'b ' + (mode === 'single' ? 'bp-off' : '');
+   body.querySelector('#b_d').className = 'b ' + (mode === 'dual' ? 'bp-on' : '');
+   body.querySelector('#b_c').className = 'b ' + (mode === 'cc' ? 'bp-off' : '');
+   body.querySelector('#p_val').textContent = p.toFixed(2);
+   const rp = body.querySelector('#rp');
+   rp.textContent = (m.pSys * 100).toFixed(2) + '%';
+   rp.className = m.go ? '' : (m.pSys <= 0.02 ? 'warn' : 'crit');
+   body.querySelector('#ro').textContent = '1 in ' + m.odds.toLocaleString('en-US');
+   body.querySelector('#rr').textContent = m.rel.toFixed(2) + '%';
+   const rg = body.querySelector('#rg');
+   rg.textContent = m.go ? 'GO FOR LAUNCH' : (m.pSys <= 0.02 ? 'MARGINAL RISK' : 'NO-GO (TOO RISKY)');
+   rg.className = m.go ? '' : (m.pSys <= 0.02 ? 'warn' : 'crit');
+
+   /* Top: Propellant Manifold Cutaway */
+   const manifoldSvg = mode === 'single'
+    ? '<line x1="80" y1="115" x2="520" y2="115" stroke="#4fd8eb" stroke-width="8"/>' +
+      '<rect x="242" y="85" width="116" height="60" rx="8" fill="#231926" stroke="#f0525a" stroke-width="2.6"/>' +
+      '<text x="300" y="112" text-anchor="middle" fill="#fff" font-family="var(--gh-mono)" font-size="14" font-weight="700">VALVE A</text>' +
+      '<text x="300" y="132" text-anchor="middle" fill="#f0525a" font-family="var(--gh-mono)" font-size="13.5">SINGLE POINT!</text>'
+    : '<path d="M80 115 L170 115 L170 68 L430 68 L430 115 L520 115 M170 115 L170 162 L430 162 L430 115" fill="none" stroke="#4fd8eb" stroke-width="6"/>' +
+      '<rect x="242" y="42" width="116" height="50" rx="8" fill="#182b42" stroke="' + col + '" stroke-width="2.4"/>' +
+      '<text x="300" y="64" text-anchor="middle" fill="#fff" font-family="var(--gh-mono)" font-size="14" font-weight="700">VALVE A</text>' +
+      '<text x="300" y="82" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">BUS A · p=' + p.toFixed(2) + '</text>' +
+      '<rect x="242" y="138" width="116" height="50" rx="8" fill="#182b42" stroke="' + col + '" stroke-width="2.4"/>' +
+      '<text x="300" y="160" text-anchor="middle" fill="#fff" font-family="var(--gh-mono)" font-size="14" font-weight="700">VALVE B</text>' +
+      '<text x="300" y="178" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">' + (mode === 'cc' ? 'SHARED BUS!' : 'BUS B · p=' + p.toFixed(2)) + '</text>' +
+      (mode === 'cc' ? '<line x1="300" y1="92" x2="300" y2="138" stroke="#f0525a" stroke-width="4" stroke-dasharray="5,3"/><text x="386" y="120" fill="#f0525a" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">\u03b2=10% SHARED FAULT</text>' : '');
+
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="MAV propellant isolation manifold showing single-string vs dual-parallel valves">' +
+     '<rect x="20" y="90" width="66" height="50" rx="6" fill="#14233b" stroke="#6f8bb3" stroke-width="2"/>' +
+     '<text x="53" y="120" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="700">TANK</text>' +
+     '<rect x="514" y="90" width="66" height="50" rx="6" fill="#14233b" stroke="#6f8bb3" stroke-width="2"/>' +
+     '<text x="547" y="120" text-anchor="middle" fill="#c7d6ec" font-family="var(--gh-mono)" font-size="14" font-weight="700">ENGINE</text>' +
+     manifoldSvg +
+     '<text x="300" y="218" text-anchor="middle" fill="' + col + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">' +
+      (mode === 'single' ? 'SINGLE STRING: 1 JAM = LOSS OF THRUST' : (mode === 'dual' ? 'PARALLEL INDEPENDENT: BOTH MUST FAIL' : 'COMMON-CAUSE HAZARD BYPASSES REDUNDANCY')) +
+     '</text>' +
+    '</svg>';
+
+   /* Bottom: Live Fault Tree SVG */
+   const gateLbl = mode === 'single' ? 'DIRECT' : 'AND';
+   const logScore = Math.max(8, Math.min(100, Math.round((Math.log10(m.odds) / 4.0) * 100)));
+   Z.sch.innerHTML =
+    '<svg viewBox="0 0 600 265" role="img" aria-label="Fault tree logic diagram showing top event probability and reliability bar">' +
+     /* Top Event Box */
+     '<rect x="150" y="34" width="300" height="44" rx="8" fill="#1a2235" stroke="' + col + '" stroke-width="2.4"/>' +
+     '<text x="300" y="54" text-anchor="middle" fill="#fff" font-family="var(--gh-mono)" font-size="14" font-weight="700">TOP EVENT: LOSS OF THRUST</text>' +
+     '<text x="300" y="72" text-anchor="middle" fill="' + col + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">P = ' + (m.pSys * 100).toFixed(2) + '% (1 IN ' + m.odds.toLocaleString('en-US') + ')</text>' +
+     '<line x1="300" y1="78" x2="300" y2="102" stroke="' + col + '" stroke-width="2.4"/>' +
+     /* Logic Gate */
+     '<path d="M265 138 L265 114 Q300 94 335 114 L335 138 Z" fill="#162740" stroke="#4fd8eb" stroke-width="2.2"/>' +
+     '<text x="300" y="128" text-anchor="middle" fill="#e8f6ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">' + gateLbl + '</text>' +
+     /* Branches */
+     (mode === 'single'
+      ? '<line x1="300" y1="138" x2="300" y2="162" stroke="#f0525a" stroke-width="2.2"/>' +
+        '<rect x="210" y="162" width="180" height="36" rx="6" fill="#231926" stroke="#f0525a" stroke-width="2"/>' +
+        '<text x="300" y="185" text-anchor="middle" fill="#fff" font-family="var(--gh-mono)" font-size="14" font-weight="700">VALVE A FAILS: ' + p.toFixed(2) + '</text>'
+      : '<path d="M282 138 L282 150 L170 150 L170 162 M318 138 L318 150 L430 150 L430 162" fill="none" stroke="#4fd8eb" stroke-width="2.2"/>' +
+        '<rect x="92" y="162" width="156" height="36" rx="6" fill="#15243b" stroke="#4fd8eb" stroke-width="2"/>' +
+        '<text x="170" y="185" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">A FAILS: ' + p.toFixed(2) + '</text>' +
+        '<rect x="352" y="162" width="156" height="36" rx="6" fill="#15243b" stroke="#4fd8eb" stroke-width="2"/>' +
+        '<text x="430" y="185" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">B FAILS: ' + p.toFixed(2) + '</text>' +
+        (mode === 'cc' ? '<path d="M450 56 L530 56 L530 150 L430 150" fill="none" stroke="#f0525a" stroke-width="2.2" stroke-dasharray="5,4"/><text x="526" y="114" text-anchor="end" fill="#f0525a" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">+\u03b2p=' + (BETA * p).toFixed(3) + '</text>' : '')
+     ) +
+     /* Log Safety Margin Bar */
+     '<text x="40" y="226" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">SAFETY MARGIN (LOG ODDS)</text>' +
+     '<rect x="40" y="234" width="520" height="18" rx="4" fill="#0d1729" stroke="#2d4163"/>' +
+     '<rect x="40" y="234" width="' + Math.round(5.2 * logScore) + '" height="18" rx="4" fill="' + col + '"/>' +
+    '</svg>';
+  }
+  body.querySelector('#b_s').onclick = () => { mode = 'single'; upd(); };
+  body.querySelector('#b_d').onclick = () => { mode = 'dual'; upd(); };
+  body.querySelector('#b_c').onclick = () => { mode = 'cc'; upd(); };
+  const sp = body.querySelector('#sl_p');
+  sp.addEventListener('input', () => { p = +sp.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(m, pVal) {
+    if (m) mode = m;
+    if (pVal != null) { p = pVal; sp.value = pVal; }
+    upd();
+   },
+   get() { const m = calc(); return { mode, p, pSys: m.pSys, odds: m.odds, go: m.go }; }
+  });
+ };
+
+ /* 15. BUILD 16 · MARS-TO-EARTH HOHMANN ELLIPSE & RE-ENTRY HEAT */
+ R.hohmann = function(body, fig, D, hook) {
+  const CY = css('--gh-cyan'), NOM = css('--gh-nominal'), AMB = css('--gh-amber'), RED = css('--gh-red');
+  const R_E = 1.00, R_M = 1.524, T_HALF = 259, OPT_PHI = -75.3;
+  // Earth advances 259 / 365.25 * 360 = 255.28 deg prograde; ARGO arrives at 180 deg -> optimal phi0 = 180 - 255.28 = -75.28 deg
+  const EARTH_ADV = (T_HALF / 365.25) * 360;
+  let phi0 = -75, vEntry = 11.5;
+  body.querySelector('#ctl').innerHTML =
+   '<div class="bp-ctl">' +
+    '<div class="slrow"><div class="slhd"><span>EARTH PHASE \u03c6\u2080 (-120\u00b0 to -30\u00b0)</span><b id="ph_v">-75\u00b0</b></div><input id="sl_ph" class="rng" type="range" min="-120" max="-30" step="1" value="-75" aria-label="Earth departure phase angle in degrees"></div>' +
+    '<div class="slrow"><div class="slhd"><span>ENTRY SPEED v (7.8 to 13.5 km/s)</span><b id="ve_v">11.5 km/s</b></div><input id="sl_ve" class="rng" type="range" min="7.8" max="13.5" step="0.1" value="11.5" aria-label="Earth atmospheric entry speed in km per second"></div>' +
+   '</div>';
+  body.querySelector('#rd').innerHTML =
+   '<div class="bp-reads2">' +
+    '<div class="rbox"><span>DAY 259 MISS</span><b id="rmis"></b></div>' +
+    '<div class="rbox"><span>SPECIFIC KE (\u00bdv\u00b2)</span><b id="rke"></b></div>' +
+    '<div class="rbox"><span>SHIELD TEMP</span><b id="rtmp"></b></div>' +
+    '<div class="rbox"><span>RETURN STATUS</span><b id="rst"></b></div>' +
+   '</div>';
+  const Z = splitView(fig, 'HARDWARE \u00b7 BLUNT-BODY HEAT SHIELD & BOW SHOCK PLASMA', 'LIVE ORBIT \u00b7 PROGRADE MARS-TO-EARTH HOHMANN TRANSFER (259 d)');
+  const b = splitBoard(Z.sch, [-3.3, 1.85, 3.3, -1.85], 'hohmann', true);
+  // Sun, Earth orbit (1.00 AU), Mars orbit (1.524 AU)
+  b.create('point', [0, 0], { size: 7, fillColor: '#ffd452', strokeColor: '#ff9d2e', strokeWidth: 2, name: '', fixed: true, highlight: false });
+  b.create('circle', [[0, 0], R_E], { strokeColor: '#3a78b8', strokeWidth: 1.6, dash: 2, fixed: true, highlight: false });
+  b.create('circle', [[0, 0], R_M], { strokeColor: '#b85a3a', strokeWidth: 1.6, dash: 2, fixed: true, highlight: false });
+  // Prograde inward Hohmann semi-ellipse from Mars aphelion (R_M, 0) at th=0 -> Earth perihelion (-R_E, 0) at th=PI
+  const aH = (R_E + R_M) / 2, eH = (R_M - R_E) / (R_M + R_E), pH = aH * (1 - eH * eH);
+  b.create('curve', [
+   th => (pH / (1 - eH * Math.cos(th))) * Math.cos(th),
+   th => (pH / (1 - eH * Math.cos(th))) * Math.sin(th),
+   0, Math.PI
+  ], { strokeColor: CY, strokeWidth: 3.0, highlight: false });
+  // Mars departure marker (Day 0) & ARGO arrival marker (Day 259 at (-1, 0))
+  b.create('point', [R_M, 0], { size: 5.5, fillColor: '#e06444', strokeColor: '#fff', strokeWidth: 1.5, name: '', fixed: true, highlight: false });
+  b.create('text', [R_M + 0.08, 0.14, 'MARS DAY 0'], { fontSize: 13.5, strokeColor: '#f29274', cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  b.create('point', [-R_E, 0], { size: 5.5, fillColor: CY, strokeColor: '#fff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+  b.create('text', [-R_E - 0.1, 0.24, 'ARGO DAY 259'], { anchorX: 'right', fontSize: 13.5, strokeColor: CY, cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+  // Earth at Day 0 (hollow blue) & Earth at Day 259 (solid green/red)
+  const e0Rad = () => phi0 * Math.PI / 180;
+  const e259Rad = () => (phi0 + EARTH_ADV) * Math.PI / 180;
+  b.create('point', [() => R_E * Math.cos(e0Rad()), () => R_E * Math.sin(e0Rad())], { size: 4.5, fillColor: '#10203a', strokeColor: '#5cb0ff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+  b.create('point', [() => R_E * Math.cos(e259Rad()), () => R_E * Math.sin(e259Rad())], { size: 6.5, fillColor: () => Math.abs(phi0 - OPT_PHI) <= 4 ? NOM : RED, strokeColor: '#fff', strokeWidth: 2, name: '', fixed: true, highlight: false });
+  b.create('text', [() => R_E * Math.cos(e259Rad()) + 0.12, () => R_E * Math.sin(e259Rad()) - 0.22, 'EARTH d259'], { fontSize: 13.5, strokeColor: '#8ad0ff', cssStyle: 'font-family:var(--gh-mono);font-weight:600', fixed: true, highlight: false });
+
+  function calc() {
+   const errDeg = Math.abs(phi0 - OPT_PHI);
+   const missMkm = 2 * 149.6 * Math.sin((errDeg * Math.PI / 180) / 2); // million km
+   const keMj = 0.5 * vEntry * vEntry; // MJ/kg since (km/s)^2 = MJ/kg
+   const tempC = Math.round(900 + (keMj - 30) * 32); // ~1650 C at 7.8, ~2050 C at 11.5, ~2850 C at 13.5
+   const hit = errDeg <= 4.0;
+   const shieldOk = tempC <= 2450;
+   return { errDeg, missMkm, keMj, tempC, hit, shieldOk };
+  }
+
+  function drawHw(m) {
+   const pCol = !m.shieldOk ? '#ff4a5a' : (vEntry >= 11.0 ? '#ff9d3b' : '#4fd8eb');
+   const glowW = Math.round(14 + (vEntry - 7.8) * 3.5);
+   Z.hw.innerHTML =
+    '<svg viewBox="0 0 600 230" role="img" aria-label="Blunt-body re-entry capsule heat shield with detached glowing plasma bow shock">' +
+     /* Detached Bow Shock Plasma Wave */
+     '<path d="M180 42 Q78 118 180 194" fill="none" stroke="' + pCol + '" stroke-width="' + glowW + '" opacity="0.32" stroke-linecap="round"/>' +
+     '<path d="M184 48 Q96 118 184 188" fill="none" stroke="' + pCol + '" stroke-width="5" stroke-linecap="round"/>' +
+     /* Airflow arrows hitting bow shock */
+     '<path d="M24 78 L98 78 M24 115 L92 115 M24 152 L98 152" stroke="#8ad0ff" stroke-width="2.4" opacity="0.8"/>' +
+     '<text x="60" y="64" text-anchor="middle" fill="#8ad0ff" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">' + vEntry.toFixed(1) + ' km/s</text>' +
+     /* Blunt Heat Shield (PICA tiles) */
+     '<path d="M196 42 Q142 115 196 188 L220 178 Q174 115 220 52 Z" fill="#3a2824" stroke="' + pCol + '" stroke-width="2.5"/>' +
+     /* Capsule Cabin behind shield */
+     '<path d="M220 52 L352 84 L352 146 L220 178 Q174 115 220 52 Z" fill="#1b2d4a" stroke="#7c96bd" stroke-width="2.4"/>' +
+     '<text x="276" y="112" text-anchor="middle" fill="#e8f6ff" font-family="var(--gh-mono)" font-size="14" font-weight="700">CREW CABIN</text>' +
+     '<text x="276" y="132" text-anchor="middle" fill="#3dd68c" font-family="var(--gh-mono)" font-size="13.5">22 \u00b0C INSIDE</text>' +
+     /* Right Telemetry Box */
+     '<rect x="386" y="42" width="194" height="146" rx="8" fill="#0d1729" stroke="' + pCol + '" stroke-width="2"/>' +
+     '<text x="483" y="68" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="14" font-weight="700">RE-ENTRY LOAD</text>' +
+     '<text x="483" y="98" text-anchor="middle" fill="#e8f1ff" font-family="var(--gh-mono)" font-size="16" font-weight="700">' + m.keMj.toFixed(1) + ' MJ/kg</text>' +
+     '<text x="483" y="128" text-anchor="middle" fill="' + pCol + '" font-family="var(--gh-mono)" font-size="16" font-weight="700">' + m.tempC + ' \u00b0C</text>' +
+     '<text x="483" y="156" text-anchor="middle" fill="' + (m.shieldOk ? '#3dd68c' : '#f0525a') + '" font-family="var(--gh-mono)" font-size="13.5" font-weight="700">' + (m.shieldOk ? 'PICA SHIELD OK' : 'OVER SHIELD LIMIT!') + '</text>' +
+     '<text x="483" y="176" text-anchor="middle" fill="#9ab0d0" font-family="var(--gh-mono)" font-size="13.5">MAX 2,450 \u00b0C</text>' +
+     '<text x="300" y="218" text-anchor="middle" fill="' + (m.hit ? '#3dd68c' : '#f0525a') + '" font-family="var(--gh-mono)" font-size="14" font-weight="700">' +
+      (m.hit ? 'DAY 259 INTERCEPT LOCKED (\u03c6\u2080 \u2248 -75\u00b0)' : 'MISSED EARTH BY ' + m.missMkm.toFixed(1) + ' MILLION km') +
+     '</text>' +
+    '</svg>';
+  }
+
+  function upd() {
+   const m = calc();
+   body.querySelector('#ph_v').textContent = phi0 + '\u00b0';
+   body.querySelector('#ve_v').textContent = vEntry.toFixed(1) + ' km/s';
+   const rmis = body.querySelector('#rmis');
+   rmis.textContent = m.hit ? 'INTERCEPT!' : m.missMkm.toFixed(1) + 'M km';
+   rmis.className = m.hit ? '' : 'crit';
+   body.querySelector('#rke').textContent = m.keMj.toFixed(1) + ' MJ/kg';
+   const rtmp = body.querySelector('#rtmp');
+   rtmp.textContent = m.tempC + ' \u00b0C';
+   rtmp.className = m.shieldOk ? '' : 'crit';
+   const rst = body.querySelector('#rst');
+   rst.textContent = (!m.hit ? 'MISSED EARTH' : (!m.shieldOk ? 'SHIELD BURN-THROUGH' : 'HOME SAFE'));
+   rst.className = (!m.hit || !m.shieldOk) ? 'crit' : '';
+   drawHw(m);
+   b.update();
+  }
+  const sph = body.querySelector('#sl_ph'), sve = body.querySelector('#sl_ve');
+  sph.addEventListener('input', () => { phi0 = +sph.value; upd(); });
+  sve.addEventListener('input', () => { vEntry = +sve.value; upd(); });
+  upd();
+  Object.assign(hook, {
+   ready: true,
+   set(ph, ve) {
+    if (ph != null) { phi0 = ph; sph.value = ph; }
+    if (ve != null) { vEntry = ve; sve.value = ve; }
+    upd();
+   },
+   get() { const m = calc(); return { phi0, vEntry, hit: m.hit, shieldOk: m.shieldOk, missMkm: m.missMkm, keMj: m.keMj, tempC: m.tempC }; }
   });
  };
 
