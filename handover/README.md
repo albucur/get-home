@@ -1,5 +1,19 @@
 # handover/ · supporting files for a zero-start takeover
 
+## Added in the v19.0 zero-start handover (Wed Dec 23 2026)
+
+New bot? Start with [../HANDOVER.md](../HANDOVER.md) (START HERE), then [../STATUS.md](../STATUS.md).
+
+| Path | What |
+|---|---|
+| [WORKFLOW-RULES.md](WORKFLOW-RULES.md) | All standing Get Home rules through Dec 23 2026 (reports, PDF delivery, art, UI, writing, staging, security) |
+| [CODE-ART-TOYS-MAP.md](CODE-ART-TOYS-MAP.md) | Every build, interlude, toy, art folder, canonical reference and Main Deck drawer mapped to files and routes |
+| [teaser/README.md](teaser/README.md) | Trailer asset and re-render map: v1 frames, 27 voices, 10 captures, music, stems, scripts, QA, final MP4; v2 script, proposals and paused Milestone v2-B |
+| teaser/trailer-v1/, teaser/trailer-v2/, teaser/frames/ | Trailer v1 kit, v2 work in progress, v2 Mars base + US flag plates |
+| reports/ | Morning reports v17.0 to v19.0 (PDF + md), Origin Stories art contact sheet, Main Deck drawers completion plan, overnight results |
+| docs/ | Gerry's annotated v18 review (PDF) |
+| skills/ | release-and-batch-morning-report and kids-character-kit skills |
+
 Everything here was on the previous bot's computer and is not needed to run the game; it is here so a bot in another account has the full record. Start with README.md and HANDOVER.md at the repo root, then AUTHORING/.
 
 | Path | What |

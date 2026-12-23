@@ -1,5 +1,7 @@
 # GET HOME · READ ME FIRST
 
+**Current version: BUILD 0.19.0 · v19.0 (Wed Dec 23 2026).** New bot? Start with **[HANDOVER.md](HANDOVER.md) (START HERE)**, then [STATUS.md](STATUS.md), [handover/WORKFLOW-RULES.md](handover/WORKFLOW-RULES.md), [handover/CODE-ART-TOYS-MAP.md](handover/CODE-ART-TOYS-MAP.md) (every build, toy, art folder and drawer) and [handover/teaser/README.md](handover/teaser/README.md) (trailer assets and re-render map).
+
 A Mars survival game in which Avi (Avram), 14, wakes alone in a damaged hab and engineers his way home. Plain HTML, CSS and JavaScript: no build step, no server, no keys. Live: https://albucur.github.io/get-home/ (BUILD 0.5.0 · M13, published from `main` with GitHub Pages). Owner: Gerry (Eastern Time).
 
 **New here, taking over from another bot? Read in this order:**

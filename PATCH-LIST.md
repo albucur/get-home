@@ -1,5 +1,7 @@
 # PATCH-LIST
 
+Current version: **BUILD 0.19.0 · v19.0** (Wed Dec 23 2026). For a new bot: [HANDOVER.md](HANDOVER.md) (START HERE), [handover/CODE-ART-TOYS-MAP.md](handover/CODE-ART-TOYS-MAP.md), [handover/WORKFLOW-RULES.md](handover/WORKFLOW-RULES.md), [handover/teaser/README.md](handover/teaser/README.md). Queued (not built, waits on Gerry): the Mars opening card replacement, see STATUS.md.
+
 Targeted changes to reused or vendored code. Re-apply if a file is replaced.
 
 | # | File | Change | Why |

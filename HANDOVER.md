@@ -1,6 +1,63 @@
 # HANDOVER · GET HOME · zero-start guide for the next bot
 
-Written Wed Dec 16 2026, after v0.5 (BUILD 0.5.0 · M13) went live. This file plus the repo is everything a bot in another account needs: it has no access to the previous bot's computer or storage.
+## START HERE · for a New Bot (BUILD 0.19.0 · v19.0 · Wed Dec 23, 2026, ET)
+
+Welcome. You are taking over Get Home with nothing but this repo. Read in this exact order:
+
+1. **`HANDOVER.md`** (this file): START HERE, then the project background, rules and publish procedure below.
+2. **`STATUS.md`**: what is live in v19.0, the handover summary, the two Mars opening-card notes, teaser/trailer status, the box-to-GitHub file map, and what waits on Gerry.
+3. **`handover/WORKFLOW-RULES.md`**: all standing Get Home rules through Dec 23, 2026 (reports, PDF delivery, art, UI, writing, science, staging, security). Where older text below disagrees, the workflow rules win (for example, review documents are now **PDF**, not Word).
+4. **`handover/CODE-ART-TOYS-MAP.md`**: every build, interlude, interactive toy, art folder, canonical ship/character reference and Main Deck drawer, mapped to its files and routes, with a quick fix index.
+5. **`handover/teaser/README.md`**: the trailer asset and re-render map (v1 complete; v2 paused at Milestone v2-B).
+
+Then, as needed: `docs/MASTER-FILE.md` (master content), `LAYOUT-SPEC.md`, `PLANTS.md`, `PATCH-LIST.md`, `AUTHORING/`, `handover/reports/` (morning reports v17.0 to v19.0).
+
+### Live state
+- Live: https://albucur.github.io/get-home/ · Version **BUILD 0.19.0 · v19.0** (published Wed Dec 23, 2026).
+- 16 Builds, 5 Legs, 4 Interludes, 37 Code Laws, 20 Live Blueprints, 23 Origin Stories / 80 panels, 32 Evening Streams, 102 Kay's Lost Memories, 37 Units Glossary, 54 Avi's Notes. 1,021/1,021 Playwright checks passing.
+
+### Repo access and pushing
+- Repo: https://github.com/albucur/get-home (public), served by GitHub Pages from `main`.
+- Push with the token stored in the environment variable **`GH_GETHOME_TOKEN`** (never print it, never write its value into a file, remote URL or git config):
+  ```bash
+  git -c credential.helper= -c credential.helper='!f(){ echo username=x-access-token; echo "password=$GH_GETHOME_TOKEN"; }; f' push origin main staging
+  ```
+- If the variable is missing, make a fine-grained token as described in section 4 ("Making your own GitHub token").
+- Stage explicit named paths only; **never `git add -A`**.
+
+### Run and verify locally
+```bash
+cd /workspace/get-home/app            # or your clone
+python3 -m http.server 8891 --bind 127.0.0.1 &
+# open http://127.0.0.1:8891/index.html
+cd tests && npm install               # once
+node m1.test.mjs                      # then the other suites (see README.md "Run the tests")
+```
+- Check layouts on the **3 target viewports** with Playwright: `1180×682` (Gerry's iPad Safari full screen), `1180×820` (iPad landscape), `1611×962` (desktop).
+- After publishing, confirm the version string on the live site and re-run the suites against the live URL.
+
+### Overnight staging and backups
+- Build and verify overnight work on `staging` (`origin/staging`), never directly on `main`.
+- Before publishing, back up the live `main` to `backup/main-<short id>`; **keep only the 2 most recent backups** and the 2 most recent archives.
+- Publish once per finished, verified batch. After a clean publish, don't report SHAs or branch names to Gerry.
+- After an overnight run or release, deliver the consolidated tagged morning report in chat + PDF (`handover/skills/release-and-batch-morning-report/SKILL.md`).
+
+### Resume the paused v2 trailer render (Milestone v2-B)
+The v2 render was paused at 12:51 PM ET on Dec 23, 2026 so this handover could be finished first. Resume only on Gerry's go-ahead.
+1. Read `handover/teaser/README.md` (v2 files, Gerry's approved notes, full v2-B steps) and `handover/teaser/trailer-v2/script/trailer-v2-script.md`.
+2. Recreate the working paths: `ln -sfn "$PWD/handover/teaser/trailer-v1" /workspace/get-home/trailer-v1` and `ln -sfn "$PWD/handover/teaser/trailer-v2" /workspace/get-home/trailer-v2`, and serve the app on port 8891.
+3. Make final v2 voices for the new/changed lines (31 lines total, locked voices), record the new live captures (Build 7 chemistry atom balance, Build 11 parts picker, Origin Stories grid), build the upgraded rocket launch SFX, mix to −14 LUFS.
+4. Render from the v1 compositor with the v2 Frame 0 and end card (Mars base + US flag), encode under 50 MB, run the 6-point QA, add the v2 MP4 and QA files under `handover/teaser/trailer-v2/`, and update STATUS.md.
+
+### Pending app change
+- Mars opening card: replace `assets/art/title/bg_night.jpg` with `handover/teaser/frames/mars_base_with_flag_clean.png` (see the two notes in STATUS.md). Waits on Gerry's go-ahead.
+
+---
+
+*The rest of this file is the earlier zero-start guide (written Dec 16, 2026, after v0.5). It is kept for background; `handover/WORKFLOW-RULES.md` and `STATUS.md` carry the current rules and state.*
+
+
+Written Wed Dec 16 2026, after v0.5 (BUILD 0.5.0 · M13) went live; refreshed for BUILD 0.19.0 · v19.0 on Wed Dec 23 2026. This file plus the repo is everything a bot in another account needs: it has no access to the previous bot's computer or storage.
 **Refresh rule:** this full handover pack (HANDOVER, README-first, distilled context, all supporting files) is rebuilt **only when Gerry asks**, not on every build. STATUS.md still gets a short update on each publish.
 
 ## 1. What the project is

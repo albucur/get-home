@@ -1,0 +1,169 @@
+{
+  "milestone": "M5A-Phase-3B-Part1",
+  "stories": 5,
+  "panels": 18,
+  "fixedPanels": 2,
+  "newSources": 15,
+  "items": [
+    {
+      "slug": "b17-checklist",
+      "kind": "archive-fix",
+      "path": "assets/art/story/b17-checklist/p1_model299.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/b17-checklist/p1_model299.jpg",
+      "caption": "Regenerated 1935 Boeing Model 299 as authentic conventional taildragger (main gear + tailwheel, nose-high stance, zero nose gear).",
+      "bytes": 520668
+    },
+    {
+      "slug": "skylab-parasol",
+      "kind": "archive-fix",
+      "path": "assets/art/story/skylab-parasol/p1_skylab.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/skylab-parasol/p1_skylab.jpg",
+      "caption": "Regenerated 1973 Skylab with golden Mylar parasol draped flat/parallel over damaged white cylindrical hull on central boom + one intact solar wing.",
+      "bytes": 583201
+    },
+    {
+      "slug": "dijkstra-voyager",
+      "kind": "archive",
+      "path": "assets/art/story/dijkstra-voyager/p1_amsterdam_cafe.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/dijkstra-voyager/p1_amsterdam_cafe.jpg",
+      "caption": "BUILD 08 · ROVER BRAIN — Dijkstra's twenty-minute coffee-shop algorithm (Panel 1)",
+      "bytes": 643984
+    },
+    {
+      "slug": "dijkstra-voyager",
+      "kind": "archive",
+      "path": "assets/art/story/dijkstra-voyager/p2_voyager_checksum.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/dijkstra-voyager/p2_voyager_checksum.jpg",
+      "caption": "BUILD 08 · ROVER BRAIN — Dijkstra's twenty-minute coffee-shop algorithm (Panel 2)",
+      "bytes": 657793
+    },
+    {
+      "slug": "dijkstra-voyager",
+      "kind": "hab",
+      "path": "assets/art/story/dijkstra-voyager/p3_hab_rover.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/dijkstra-voyager/p3_hab_rover.jpg",
+      "caption": "BUILD 08 · ROVER BRAIN — Dijkstra's twenty-minute coffee-shop algorithm (Panel 3)",
+      "bytes": 476002
+    },
+    {
+      "slug": "tipper-liberty",
+      "kind": "archive",
+      "path": "assets/art/story/tipper-liberty/p1_schenectady_dock.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/tipper-liberty/p1_schenectady_dock.jpg",
+      "caption": "BUILD 09 · COLD STORAGE — Constance Tipper and the ships that snapped at the dock (Panel 1)",
+      "bytes": 507445
+    },
+    {
+      "slug": "tipper-liberty",
+      "kind": "archive",
+      "path": "assets/art/story/tipper-liberty/p2_tipper_lab.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/tipper-liberty/p2_tipper_lab.jpg",
+      "caption": "BUILD 09 · COLD STORAGE — Constance Tipper and the ships that snapped at the dock (Panel 2)",
+      "bytes": 656582
+    },
+    {
+      "slug": "tipper-liberty",
+      "kind": "archive",
+      "path": "assets/art/story/tipper-liberty/p3_notch_fracture.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/tipper-liberty/p3_notch_fracture.jpg",
+      "caption": "BUILD 09 · COLD STORAGE — Constance Tipper and the ships that snapped at the dock (Panel 3)",
+      "bytes": 742491
+    },
+    {
+      "slug": "tipper-liberty",
+      "kind": "hab",
+      "path": "assets/art/story/tipper-liberty/p4_hab_cryo.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/tipper-liberty/p4_hab_cryo.jpg",
+      "caption": "BUILD 09 · COLD STORAGE — Constance Tipper and the ships that snapped at the dock (Panel 4)",
+      "bytes": 419285
+    },
+    {
+      "slug": "goddard-apology",
+      "kind": "archive",
+      "path": "assets/art/story/goddard-apology/p1_goddard_1926.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/goddard-apology/p1_goddard_1926.jpg",
+      "caption": "BUILD 10 · LIGHT THE FIRE — Robert Goddard and the 49-year apology (Panel 1)",
+      "bytes": 597428
+    },
+    {
+      "slug": "goddard-apology",
+      "kind": "archive",
+      "path": "assets/art/story/goddard-apology/p2_nyt_retraction.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/goddard-apology/p2_nyt_retraction.jpg",
+      "caption": "BUILD 10 · LIGHT THE FIRE — Robert Goddard and the 49-year apology (Panel 2)",
+      "bytes": 658433
+    },
+    {
+      "slug": "goddard-apology",
+      "kind": "archive",
+      "path": "assets/art/story/goddard-apology/p3_f1_injector.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/goddard-apology/p3_f1_injector.jpg",
+      "caption": "BUILD 10 · LIGHT THE FIRE — Robert Goddard and the 49-year apology (Panel 3)",
+      "bytes": 602253
+    },
+    {
+      "slug": "goddard-apology",
+      "kind": "hab",
+      "path": "assets/art/story/goddard-apology/p4_hab_fire.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/goddard-apology/p4_hab_fire.jpg",
+      "caption": "BUILD 10 · LIGHT THE FIRE — Robert Goddard and the 49-year apology (Panel 4)",
+      "bytes": 434888
+    },
+    {
+      "slug": "daisy-bell-af447",
+      "kind": "archive",
+      "path": "assets/art/story/daisy-bell-af447/p1_ibm7094_bell_labs.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/daisy-bell-af447/p1_ibm7094_bell_labs.jpg",
+      "caption": "INTERLUDE · KAY HATCH — IBM 7094's 'Daisy Bell' and the danger of trusting one sensor (Panel 1)",
+      "bytes": 566364
+    },
+    {
+      "slug": "daisy-bell-af447",
+      "kind": "archive",
+      "path": "assets/art/story/daisy-bell-af447/p2_mco_units.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/daisy-bell-af447/p2_mco_units.jpg",
+      "caption": "INTERLUDE · KAY HATCH — IBM 7094's 'Daisy Bell' and the danger of trusting one sensor (Panel 2)",
+      "bytes": 666092
+    },
+    {
+      "slug": "daisy-bell-af447",
+      "kind": "archive",
+      "path": "assets/art/story/daisy-bell-af447/p3_af447_cockpit.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/daisy-bell-af447/p3_af447_cockpit.jpg",
+      "caption": "INTERLUDE · KAY HATCH — IBM 7094's 'Daisy Bell' and the danger of trusting one sensor (Panel 3)",
+      "bytes": 473418
+    },
+    {
+      "slug": "daisy-bell-af447",
+      "kind": "hab",
+      "path": "assets/art/story/daisy-bell-af447/p4_hab_kh.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/daisy-bell-af447/p4_hab_kh.jpg",
+      "caption": "INTERLUDE · KAY HATCH — IBM 7094's 'Daisy Bell' and the danger of trusting one sensor (Panel 4)",
+      "bytes": 418864
+    },
+    {
+      "slug": "turbinia-cavitation",
+      "kind": "archive",
+      "path": "assets/art/story/turbinia-cavitation/p1_spithead_turbinia.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/turbinia-cavitation/p1_spithead_turbinia.jpg",
+      "caption": "BUILD 11 · FEED THE BEAST — Turbinia: the fastest ship, beaten by bubbles (Panel 1)",
+      "bytes": 642027
+    },
+    {
+      "slug": "turbinia-cavitation",
+      "kind": "archive",
+      "path": "assets/art/story/turbinia-cavitation/p2_cavitation_prop.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/turbinia-cavitation/p2_cavitation_prop.jpg",
+      "caption": "BUILD 11 · FEED THE BEAST — Turbinia: the fastest ship, beaten by bubbles (Panel 2)",
+      "bytes": 730065
+    },
+    {
+      "slug": "turbinia-cavitation",
+      "kind": "hab",
+      "path": "assets/art/story/turbinia-cavitation/p3_hab_pump.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/turbinia-cavitation/p3_hab_pump.jpg",
+      "caption": "BUILD 11 · FEED THE BEAST — Turbinia: the fastest ship, beaten by bubbles (Panel 3)",
+      "bytes": 438026
+    }
+  ]
+}

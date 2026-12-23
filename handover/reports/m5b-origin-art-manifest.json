@@ -1,0 +1,176 @@
+{
+  "milestone": "M5B-Phase-3B-Part2",
+  "stories": 6,
+  "panels": 21,
+  "newSources": 18,
+  "items": [
+    {
+      "slug": "moon-landers-no-seats",
+      "kind": "archive",
+      "path": "assets/art/story/moon-landers-no-seats/p1_grumman_lm.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/moon-landers-no-seats/p1_grumman_lm.jpg",
+      "caption": "BUILD 12 · EVERY GRAM COUNTS — Moon Landers Had No Seats (Panel 1: 1966 Grumman Apollo LM cleanroom, standing crew with no seats)",
+      "bytes": 694276
+    },
+    {
+      "slug": "moon-landers-no-seats",
+      "kind": "archive",
+      "path": "assets/art/story/moon-landers-no-seats/p2_shuttle_tank.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/moon-landers-no-seats/p2_shuttle_tank.jpg",
+      "caption": "BUILD 12 · EVERY GRAM COUNTS — Moon Landers Had No Seats (Panel 2: 1982 STS-3 unpainted orange foam External Tank saving 272 kg)",
+      "bytes": 644226
+    },
+    {
+      "slug": "moon-landers-no-seats",
+      "kind": "hab",
+      "path": "assets/art/story/moon-landers-no-seats/p3_hab_mass.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/moon-landers-no-seats/p3_hab_mass.jpg",
+      "caption": "BUILD 12 · EVERY GRAM COUNTS — Moon Landers Had No Seats (Panel 3: Hab holotable mass-ratio tie-in)",
+      "bytes": 407761
+    },
+    {
+      "slug": "minorsky-apollo11",
+      "kind": "archive",
+      "path": "assets/art/story/minorsky-apollo11/p1_uss_new_mexico.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/minorsky-apollo11/p1_uss_new_mexico.jpg",
+      "caption": "BUILD 13 · KEEP IT UPRIGHT — Minorsky's Helmsmen & Apollo 11's 1202 Alarm (Panel 1: 1922 USS New Mexico bridge PID observation)",
+      "bytes": 484074
+    },
+    {
+      "slug": "minorsky-apollo11",
+      "kind": "archive",
+      "path": "assets/art/story/minorsky-apollo11/p2_hamilton_agc.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/minorsky-apollo11/p2_hamilton_agc.jpg",
+      "caption": "BUILD 13 · KEEP IT UPRIGHT — Minorsky's Helmsmen & Apollo 11's 1202 Alarm (Panel 2: 1969 Margaret Hamilton & AGC priority code)",
+      "bytes": 580059
+    },
+    {
+      "slug": "minorsky-apollo11",
+      "kind": "archive",
+      "path": "assets/art/story/minorsky-apollo11/p3_eagle_descent.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/minorsky-apollo11/p3_eagle_descent.jpg",
+      "caption": "BUILD 13 · KEEP IT UPRIGHT — Minorsky's Helmsmen & Apollo 11's 1202 Alarm (Panel 3: Apollo 11 Eagle descent over Sea of Tranquility)",
+      "bytes": 686436
+    },
+    {
+      "slug": "minorsky-apollo11",
+      "kind": "hab",
+      "path": "assets/art/story/minorsky-apollo11/p4_hab_pid.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/minorsky-apollo11/p4_hab_pid.jpg",
+      "caption": "BUILD 13 · KEEP IT UPRIGHT — Minorsky's Helmsmen & Apollo 11's 1202 Alarm (Panel 4: Hab holotable finless gimbaled PID rocket)",
+      "bytes": 408829
+    },
+    {
+      "slug": "gemini4-rendezvous",
+      "kind": "archive",
+      "path": "assets/art/story/gemini4-rendezvous/p1_gemini4_chase.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/gemini4-rendezvous/p1_gemini4_chase.jpg",
+      "caption": "BUILD 14 · CLIMB TO ORBIT — Gemini 4: Chasing a Rocket Stage and Losing (Panel 1: 1965 Gemini 4 thrusting toward Titan II stage)",
+      "bytes": 623228
+    },
+    {
+      "slug": "gemini4-rendezvous",
+      "kind": "archive",
+      "path": "assets/art/story/gemini4-rendezvous/p2_gemini6a_7.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/gemini4-rendezvous/p2_gemini6a_7.jpg",
+      "caption": "BUILD 14 · CLIMB TO ORBIT — Gemini 4: Chasing a Rocket Stage and Losing (Panel 2: Dec 1965 Gemini 6A & Gemini 7 rendezvous)",
+      "bytes": 560830
+    },
+    {
+      "slug": "gemini4-rendezvous",
+      "kind": "hab",
+      "path": "assets/art/story/gemini4-rendezvous/p3_hab_orbit.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/gemini4-rendezvous/p3_hab_orbit.jpg",
+      "caption": "BUILD 14 · CLIMB TO ORBIT — Gemini 4: Chasing a Rocket Stage and Losing (Panel 3: Hab holotable Mars phasing rings)",
+      "bytes": 419610
+    },
+    {
+      "slug": "challenger-cold-launch",
+      "kind": "archive",
+      "path": "assets/art/story/challenger-cold-launch/p1_thiokol_telecon.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/challenger-cold-launch/p1_thiokol_telecon.jpg",
+      "caption": "BUILD 15 · GO / NO-GO — Challenger: The Cold Everyone Knew About (Panel 1: Jan 27, 1986 Morton Thiokol NO-GO teleconference)",
+      "bytes": 494045
+    },
+    {
+      "slug": "challenger-cold-launch",
+      "kind": "archive",
+      "path": "assets/art/story/challenger-cold-launch/p2_pad39b_icicles.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/challenger-cold-launch/p2_pad39b_icicles.jpg",
+      "caption": "BUILD 15 · GO / NO-GO — Challenger: The Cold Everyone Knew About (Panel 2: Jan 28, 1986 Pad 39B icicles at 36°F dawn)",
+      "bytes": 463256
+    },
+    {
+      "slug": "challenger-cold-launch",
+      "kind": "archive",
+      "path": "assets/art/story/challenger-cold-launch/p3_feynman_icewater.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/challenger-cold-launch/p3_feynman_icewater.jpg",
+      "caption": "BUILD 15 · GO / NO-GO — Challenger: The Cold Everyone Knew About (Panel 3: Feb 1986 Richard Feynman O-ring ice-water demo)",
+      "bytes": 435673
+    },
+    {
+      "slug": "challenger-cold-launch",
+      "kind": "hab",
+      "path": "assets/art/story/challenger-cold-launch/p4_hab_gonogo.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/challenger-cold-launch/p4_hab_gonogo.jpg",
+      "caption": "BUILD 15 · GO / NO-GO — Challenger: The Cold Everyone Knew About (Panel 4: Hab holotable fault tree & GO/NO-GO review)",
+      "bytes": 415934
+    },
+    {
+      "slug": "hohmann-aerobraking",
+      "kind": "archive",
+      "path": "assets/art/story/hohmann-aerobraking/p1_hohmann_desk.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/hohmann-aerobraking/p1_hohmann_desk.jpg",
+      "caption": "BUILD 16 · ALL THE WAY HOME — Walter Hohmann's 1925 Orbit & Mars Aerobraking (Panel 1: 1925 Walter Hohmann drafting tangent ellipses)",
+      "bytes": 570537
+    },
+    {
+      "slug": "hohmann-aerobraking",
+      "kind": "archive",
+      "path": "assets/art/story/hohmann-aerobraking/p2_allen_blunt_body.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/hohmann-aerobraking/p2_allen_blunt_body.jpg",
+      "caption": "BUILD 16 · ALL THE WAY HOME — Walter Hohmann's 1925 Orbit & Mars Aerobraking (Panel 2: 1953 H. Julian Allen blunt-body bow shock)",
+      "bytes": 524323
+    },
+    {
+      "slug": "hohmann-aerobraking",
+      "kind": "archive",
+      "path": "assets/art/story/hohmann-aerobraking/p3_mro_aerobraking.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/hohmann-aerobraking/p3_mro_aerobraking.jpg",
+      "caption": "BUILD 16 · ALL THE WAY HOME — Walter Hohmann's 1925 Orbit & Mars Aerobraking (Panel 3: 2006 Mars Reconnaissance Orbiter aerobraking)",
+      "bytes": 596594
+    },
+    {
+      "slug": "hohmann-aerobraking",
+      "kind": "hab",
+      "path": "assets/art/story/hohmann-aerobraking/p4_hab_transfer.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/hohmann-aerobraking/p4_hab_transfer.jpg",
+      "caption": "BUILD 16 · ALL THE WAY HOME — Walter Hohmann's 1925 Orbit & Mars Aerobraking (Panel 4: Hab holotable Mars-to-Earth Hohmann ellipse)",
+      "bytes": 442318
+    },
+    {
+      "slug": "nostos-bonus",
+      "kind": "archive",
+      "path": "assets/art/story/nostos-bonus/p1_odysseus_stars.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/nostos-bonus/p1_odysseus_stars.jpg",
+      "caption": "BUILD 16 · NOSTOS BONUS — Nostos: Why We Named the Mission After a Homecoming (Panel 1: Ancient Aegean navigator sighting home by stars)",
+      "bytes": 610683
+    },
+    {
+      "slug": "nostos-bonus",
+      "kind": "archive",
+      "path": "assets/art/story/nostos-bonus/p2_earthrise_bluedot.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/nostos-bonus/p2_earthrise_bluedot.jpg",
+      "caption": "BUILD 16 · NOSTOS BONUS — Nostos: Why We Named the Mission After a Homecoming (Panel 2: Apollo 8 Earthrise & Pale Blue Dot)",
+      "bytes": 667009
+    },
+    {
+      "slug": "nostos-bonus",
+      "kind": "hab",
+      "path": "assets/art/story/nostos-bonus/p3_nostos_homecoming.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/nostos-bonus/p3_nostos_homecoming.jpg",
+      "caption": "BUILD 16 · NOSTOS BONUS — Nostos: Why We Named the Mission After a Homecoming (Panel 3: Avi, Yo & KAY homecoming with NOSTOS emblem)",
+      "bytes": 437298
+    }
+  ]
+}

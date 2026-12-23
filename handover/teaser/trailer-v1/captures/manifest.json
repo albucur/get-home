@@ -1,0 +1,230 @@
+{
+ "source": "/workspace/get-home/trailer-v1/captures/raw/last_run.json",
+ "encode": "libx264 -preset fast -crf 14 -pix_fmt yuv420p -r 30 -an",
+ "clips": {
+  "toy_3b_storm": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_3b_storm.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 18.767,
+   "trim_s": 2.84,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@07b9fbd2360a3d77f497d9a41768ec22.webm",
+   "title_gone_raw_s": 2.72,
+   "raw_marks_offset_s": 1.97,
+   "marks_in_clip_s": {
+    "start": -0.87,
+    "delete_dead_mast": 1.85,
+    "storm_lights_off": 4.09,
+    "storm_welder_off": 5.84,
+    "night_lights_off": 7.68,
+    "wire_dust_rule": 9.68,
+    "loads_shed": 10.38,
+    "run_storm": 12.13,
+    "end": 16.13
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_5b_dish": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_5b_dish.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 20.533,
+   "trim_s": 2.64,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@9d6f01cd9b9f1de365308a5efde6ac0a.webm",
+   "title_gone_raw_s": 2.52,
+   "raw_marks_offset_s": 1.97,
+   "marks_in_clip_s": {
+    "start": -0.67,
+    "month_drag": 4.45,
+    "narrow_beam": 9.68,
+    "step_2deg": 11.04,
+    "run_scan": 12.62,
+    "end": 18.13
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_6a_winch": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_6a_winch.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 17.6,
+   "trim_s": 2.68,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@5d1225427107726ad6e7b3338ad5196d.webm",
+   "title_gone_raw_s": 2.56,
+   "raw_marks_offset_s": 1.99,
+   "marks_in_clip_s": {
+    "start": -0.69,
+    "raise_aframe": 5.72,
+    "gear_6to1": 7.97,
+    "drill_rig_load": 10.12,
+    "gear_12to1": 12.33,
+    "end": 14.13
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_8_rover": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_8_rover.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 16.533,
+   "trim_s": 2.68,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@c090e0091edb405fabd7b5a577d8cd96.webm",
+   "title_gone_raw_s": 2.56,
+   "raw_marks_offset_s": 2.0,
+   "marks_in_clip_s": {
+    "start": -0.68,
+    "dfs_run": 1.73,
+    "bfs": 3.29,
+    "dijkstra": 7.32,
+    "astar": 11.13,
+    "end": 14.13
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_10a_engine": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_10a_engine.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 21.0,
+   "trim_s": 2.92,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@4e6ad6ac84f45ec7c6a17a501624d961.webm",
+   "title_gone_raw_s": 2.8,
+   "raw_marks_offset_s": 1.97,
+   "marks_in_clip_s": {
+    "start": -0.95,
+    "of_3.4": 3.13,
+    "pc_40bar": 6.75,
+    "throat": 9.61,
+    "bell_expand": 16.18,
+    "end": 18.38
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_11b_pump": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_11b_pump.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 31.6,
+   "trim_s": 2.68,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@f792e2ca6315ab537c1ffe3c21576f50.webm",
+   "title_gone_raw_s": 2.56,
+   "raw_marks_offset_s": 1.97,
+   "marks_in_clip_s": {
+    "start": -0.71,
+    "pick_seals": 1.17,
+    "pick_wide": 2.6,
+    "pick_inducer": 4.07,
+    "open_toy": 6.54,
+    "rpm_up_cavitation": 12.41,
+    "widen_pipe": 17.7,
+    "raise_head": 22.44,
+    "raise_ullage": 26.62,
+    "end": 28.23
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_13a_pid": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_13a_pid.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 20.933,
+   "trim_s": 2.72,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@cd1993bc4e5909cf91d1978b8815f0b7.webm",
+   "title_gone_raw_s": 2.6,
+   "raw_marks_offset_s": 1.96,
+   "marks_in_clip_s": {
+    "start": -0.76,
+    "kp_4": 3.37,
+    "run_p_only": 4.92,
+    "add_d": 12.3,
+    "run_pd": 13.86,
+    "end": 18.46
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_hf_swiss": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_hf_swiss.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 14.867,
+   "trim_s": 2.64,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@85bfbe47cad3807c9d87688039a0f581.webm",
+   "title_gone_raw_s": 2.52,
+   "raw_marks_offset_s": 1.96,
+   "marks_in_clip_s": {
+    "start": -0.68,
+    "holes_aligned": 0.92,
+    "fix_fatigue": 2.08,
+    "fix_norm": 4.22,
+    "fix_gti": 6.62,
+    "fix_check": 8.86,
+    "end": 11.46
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "drawer_blueprints": {
+   "path": "/workspace/get-home/trailer-v1/captures/drawer_blueprints.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 39.833,
+   "trim_s": 2.68,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@5ea75b480d20b5eb48d92888b2467c2d.webm",
+   "title_gone_raw_s": 2.56,
+   "raw_marks_offset_s": 1.98,
+   "marks_in_clip_s": {
+    "start": -0.7,
+    "bernoulli_throat_narrow": 4.4,
+    "bernoulli_throat_wide": 8.45,
+    "bernoulli_reliability": 11.94,
+    "cryo_tank": 14.15,
+    "cryo_warm": 19.97,
+    "cryo_thicker_wall": 23.43,
+    "code": 25.64,
+    "code_scroll": 30.06,
+    "stories": 32.28,
+    "stories_scroll": 36.43,
+    "end": 37.43
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  },
+  "toy_16c_aero": {
+   "path": "/workspace/get-home/trailer-v1/captures/toy_16c_aero.mp4",
+   "width": 2560,
+   "height": 1440,
+   "fps": 30.0,
+   "duration_s": 18.967,
+   "trim_s": 2.72,
+   "raw": "/workspace/get-home/trailer-v1/captures/raw/page@6863ae11ec0099b7a3fa93a6a5bd9891.webm",
+   "title_gone_raw_s": 2.6,
+   "raw_marks_offset_s": 1.97,
+   "marks_in_clip_s": {
+    "start": -0.75,
+    "separate_crew_cone": 1.68,
+    "aerobraking": 5.59,
+    "dip_100km": 9.79,
+    "fly_arrival": 11.53,
+    "end": 16.53
+   },
+   "recorder_leaks": [],
+   "recorder_errors": []
+  }
+ }
+}

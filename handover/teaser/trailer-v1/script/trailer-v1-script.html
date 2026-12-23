@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@page { size: Letter landscape; margin: 14mm 14mm 16mm 14mm; }
+@font-face { font-family:'Barlow Semi Condensed'; font-weight:600; src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow Semi Condensed/BarlowSemiCondensed-SemiBold.ttf'); }
+@font-face { font-family:'Barlow Semi Condensed'; font-weight:400; src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf'); }
+@font-face { font-family:'IBM Plex Mono'; font-weight:500; src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Medium.ttf'); }
+body { font-family:'Barlow Semi Condensed', sans-serif; font-size: 12.5pt; color:#16213A; line-height:1.32; margin:0; }
+h1 { font-size: 26pt; font-weight:600; letter-spacing:.04em; color:#0B1426; margin:0 0 4px 0; padding-bottom:6px; border-bottom:3px solid #FF6A1A; }
+h2 { font-size: 18pt; font-weight:600; color:#0B1426; margin:18px 0 6px 0; border-left:5px solid #FF6A1A; padding-left:8px; }
+h2, h3 { break-after: avoid; }
+th { white-space: nowrap; }
+h3 { font-size: 15pt; font-weight:600; color:#0B1426; margin:14px 0 4px 0; background:#E8EEF8; padding:3px 8px; border-radius:3px; }
+p { margin: 4px 0; }
+code { font-family:'IBM Plex Mono', monospace; font-size: 9.5pt; color:#0B1426; background:#EEF2F8; padding:0 3px; border-radius:2px; }
+table { border-collapse: collapse; width:100%; margin: 6px 0 10px 0; font-size: 11.5pt; }
+th { font-family:'IBM Plex Mono', monospace; font-weight:500; font-size: 9pt; letter-spacing:.08em; text-transform:uppercase; background:#0B1426; color:#BCD0EE; text-align:left; padding:4px 6px; }
+td { border-bottom:1px solid #C9D4E6; padding:4px 6px; vertical-align:top; }
+tr { break-inside: avoid; }
+table:not(.beat) td:nth-child(2) { white-space:nowrap; }
+table:not(.beat) td:first-child { white-space:nowrap; }
+tbody tr:nth-child(even) td { background:#F4F7FB; }
+table.beat td:nth-child(1) { font-family:'IBM Plex Mono', monospace; font-size:9.5pt; white-space:nowrap; }
+table.beat td:nth-child(4) { font-family:'IBM Plex Mono', monospace; font-size:9pt; white-space:nowrap; }
+ol { margin: 4px 0 4px 22px; padding:0; } li { margin: 3px 0; }
+</style></head><body><h1>Get Home · Trailer v1 · Script &amp; Beat Sheet (Milestone 1)</h1>
+<p>For Gerry's review · Wednesday Dec 23, 2026 (ET) · Draft for discussion, nothing built or rendered yet beyond the 4 fresh frames.</p>
+<p><strong>Target:</strong> about 2:53 (173 s), strictly under 3:00 · 2560×1440 · 30 fps · under 50 MB · Frame 0 = title card · −14 LUFS.</p>
+<p><strong>Structure:</strong> the 6-act flow of the Build the Suit v4 trailer, in Get Home's own visual and audio print.</p>
+<p><strong>Spoken lines:</strong> 27 (Narrator 13 · KAY 7 · Engineer 7). Total speech about 84.5 s, measured from draft takes in the locked voices; the rest is picture, toys, teases, SFX and holds.</p>
+<p><strong>Music:</strong> the Build the Suit approved loop for now, kept as a separate swappable stem (<code>audio/music_stem_bts_loop.mp3</code>), to be replaced if you supply a track.</p>
+<h2>Get Home print used</h2>
+<table class=""><thead><tr><th>Item</th><th>Choice</th></tr></thead><tbody>
+<tr><td>Fonts</td><td>Barlow Semi Condensed (captions, titles), IBM Plex Mono (HUD pills, chips, telemetry, stat numbers), Allerta Stencil (accents only)</td></tr>
+<tr><td>Colours</td><td>void <code>#060A14</code>, navy <code>#0B1426</code>, panel <code>#121D33</code>, steel-white <code>#BCD0EE</code>, orange <code>#FF6A1A</code> action, amber <code>#F2A93B</code> warning, red <code>#F0525A</code> critical, cyan <code>#4FD8EB</code> for KAY only. No green.</td></tr>
+<tr><td>Speaker chips</td><td><strong>KAY</strong> cyan with glowing dot · <strong>ENGINEER</strong> steel-white on raised navy · <strong>NARRATOR</strong> muted grey <code>#B0B0CC</code></td></tr>
+<tr><td>Voices</td><td>KAY: Edge Ava Multilingual (+0%, −2 Hz) · ENGINEER: Edge Andrew Multilingual (+4%, +2 Hz) · NARRATOR: Kokoro-82M am_michael (speed 1.0)</td></tr>
+<tr><td>Captions</td><td>Bottom-centre, digits and short units (40%, 200 million km, 88 kPa). Spoken text spells numbers out.</td></tr>
+<tr><td>Captures</td><td>Live Playwright toy and drawer recordings at 2× device scale, eased glowing cursor, Get Home SFX on every click and slider</td></tr>
+</tbody></table>
+<h2>Act timing</h2>
+<table class=""><thead><tr><th>Act</th><th>Time</th><th>Length</th><th>What happens</th></tr></thead><tbody>
+<tr><td>1 · The Hook</td><td>0:00 – 0:21</td><td>21 s</td><td>Frame 0 title card, crash bang, pod POV, KAY at 40%, sleeping crew, 200 million km, no rescue ship</td></tr>
+<tr><td>2 · True History + First Mystery Teases</td><td>0:21 – 0:48</td><td>27 s</td><td>Origin Stories montage, crash-telemetry glitch, dry banter, stowaway tease</td></tr>
+<tr><td>3 · Rapid-Fire Live Toys</td><td>0:48 – 1:34</td><td>46 s</td><td>2× toy captures across Builds 3 to 13 + Swiss Cheese, then the "Trust the AI?" tease</td></tr>
+<tr><td>4 · Slowdown: "What if the math is too hard?"</td><td>1:34 – 1:52</td><td>18 s</td><td>Split Live Blueprints, The Code, Origin Stories, Evening Streams</td></tr>
+<tr><td>5 · Escalation: Leg 5 to Earth</td><td>1:52 – 2:26</td><td>34 s</td><td>Test hop, ascent, ARGO docking, aerobraking, ASTRA X re-entry, Blue Marble</td></tr>
+<tr><td>6 · Finale, Stat Count &amp; Closer</td><td>2:26 – 2:53</td><td>27 s</td><td>Hero backdrop, 6 stat cards on telemetry pings, synth hit, 3-line closer</td></tr>
+</tbody></table>
+<p>Act 1 runs about 5 s longer than the outline's 0:16 because the measured opening lines need about 16.4 s of speech after the title and bang.</p>
+<h2>Full beat sheet</h2>
+<p>Times are approximate. Each line's measured draft-take length is recorded as <code>dur_s</code> in <code>lines.json</code>.</p>
+<h3>Act 1 · The Hook (0:00 to 0:21)</h3>
+<table class="beat"><thead><tr><th>Time</th><th>Visual</th><th>HUD pill</th><th>Speaker</th><th>Line</th><th>SFX</th></tr></thead><tbody>
+<tr><td>0:00.0</td><td><strong>Frame 0: <code>frames/frame0_title_card.png</code></strong>, native 2560×1440 night Mars base + NOSTOS patch + GET HOME · NOSTOS · MISSION 01 · MARS. Held about 1.5 s so the Messages thumbnail is the title.</td><td></td><td></td><td></td><td>silence, faint hum</td></tr>
+<tr><td>0:01.5</td><td>Hard cut to black</td><td></td><td></td><td></td><td><strong>layered crash bang</strong>, metal groan, debris tail</td></tr>
+<tr><td>0:02.8</td><td>Pod POV, frost on the glass (<code>intro/t_pod_pov_v2.jpg</code>), slow push-in</td><td>NOSTOS BASE · SOL 1</td><td>NARRATOR</td><td>Mars. Nostos Base. One teenager wakes up alone.</td><td>hum</td></tr>
+<tr><td>0:06.6</td><td>KAY's cyan emitter flickers on (<code>intro/t_kay_meet_v3.jpg</code>)</td><td>KAY · CORE 40%</td><td>KAY</td><td>I'm KAY, flight engineering. Running at about 40%.</td><td>boot chime, soft glitch</td></tr>
+<tr><td>0:10.9</td><td>Back to pod POV</td><td>POD 4 · HEART RATE 140</td><td>ENGINEER</td><td>Okay. That's not the welcome party.</td><td>medbeep</td></tr>
+<tr><td>0:13.0</td><td>Sleeping crew pods and the open, empty Pod 4 (<code>intro/t_pods_v2.jpg</code>). No 5th pod.</td><td>EARTH LINK · 22 MIN ROUND TRIP</td><td>KAY</td><td>The crew is asleep. Earth is 200 million km away, and no rescue ship is coming.</td><td>carrier pulse</td></tr>
+<tr><td>0:19.3</td><td>The boy at the hab window (<code>intro/t_window_avram_v2.jpg</code>)</td><td></td><td>ENGINEER</td><td>So we build our way home.</td><td>cyan glow-line wipe</td></tr>
+</tbody></table>
+<h3>Act 2 · True History &amp; Stakes + First Mystery Teases (0:21 to 0:48)</h3>
+<table class="beat"><thead><tr><th>Time</th><th>Visual</th><th>HUD pill</th><th>Speaker</th><th>Line</th><th>SFX</th></tr></thead><tbody>
+<tr><td>0:21.2</td><td>Ken Burns montage, cyan glow-line wipes: dust-storm rover (<code>power/b3_dust_storm.jpg</code>) → Skylab with flat parasol (<code>story/skylab-parasol/p1_skylab.jpg</code>) → Mars Direct fuel plant (<code>story/sabatier-mars-direct/p2_mars_direct.jpg</code>) → Boeing 299 (<code>story/b17-checklist/p1_model299.jpg</code>)</td><td>FEED 02 · TRUE HISTORY</td><td>NARRATOR (0:22.2)</td><td>Every crisis on Mars has already been solved once, by engineers who refused to guess.</td><td>wind under the dust storm</td></tr>
+<tr><td>0:28.4</td><td>Goddard 1926 → Apollo 11 Eagle descent → MRO aerobraking</td><td>FEED 02 · TRUE HISTORY</td><td>NARRATOR</td><td>Now it's your turn to work out how.</td><td>wipe</td></tr>
+<tr><td>0:30.5</td><td><strong>Crash-telemetry glitch, 0.6 s:</strong> KAY's cyan HUD tears sideways, one corrupted readout flashes</td><td><strong>DESCENT LOG · −17m OFFSET</strong></td><td></td><td>(no line)</td><td>glitch + static burst, cut</td></tr>
+<tr><td>0:31.3</td><td>Back to montage tail</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>0:32.2</td><td>KAY listening (<code>kay/kt01_neutral_listening.jpg</code>)</td><td></td><td>ENGINEER</td><td>Great. No pressure.</td><td></td></tr>
+<tr><td>0:34.0</td><td>The 88 kPa dial (<code>intro/t_gauge.jpg</code>), then KAY's dry smirk (<code>kay/kt02_dry_smirk.jpg</code>)</td><td>CABIN · 88 kPa</td><td>KAY</td><td>Actually, about 88 kPa. And I'd check that dial myself.</td><td>tap, then a beat of silence (comic pause)</td></tr>
+<tr><td>0:40.0</td><td><strong>Stowaway tease, about 1.2 s:</strong> <code>frames/tease_stowaway.jpg</code>, slow push toward the small bootprint and the ajar storage hatch</td><td><strong>LIFE SUPPORT LOAD: +1 UNACCOUNTED</strong> flashes amber for 0.8 s</td><td></td><td>(no line)</td><td>one muffled thump from behind the hatch, hard cut</td></tr>
+<tr><td>0:41.2</td><td>Quiet corridor hold, then wipe into Act 3</td><td></td><td></td><td></td><td>wipe</td></tr>
+</tbody></table>
+<p>The glitch and the stowaway beat carry no dialogue and no explanation. Nothing names or shows who is behind the hatch.</p>
+<h3>Act 3 · Rapid-Fire Live Toys (0:48 to 1:34)</h3>
+<p>All toy shots are live Playwright captures at 2× scale, eased glowing cursor, Get Home SFX locked to clicks and sliders.</p>
+<table class="beat"><thead><tr><th>Time</th><th>Visual</th><th>HUD pill</th><th>Speaker</th><th>Line</th><th>SFX</th></tr></thead><tbody>
+<tr><td>0:48.0</td><td>Toy 3B 10-Sol Dust Storm / solar string balance → Toy 5B dish scan and Mars–Earth link</td><td>BUILD 3 · POWER → BUILD 5 · COMMS</td><td>NARRATOR (0:49.0)</td><td>Here, you don't just read the physics. You run it.</td><td>relay, servo, carrier</td></tr>
+<tr><td>0:55.0</td><td>Toy 6A A-frame winch → Toy 8 rover brain pathfinding</td><td>BUILD 6 · STRUCTURES → BUILD 8 · ROVER</td><td>ENGINEER (0:58.5)</td><td>If I change this, what breaks?</td><td>gear, servo, tap</td></tr>
+<tr><td>1:00.3</td><td>Toy 10A Engine Bench plume matching → Toy 11B pump cavitation</td><td>BUILD 10 · ENGINE → BUILD 11 · PUMPS</td><td>KAY</td><td>That's the right question. Try it and watch.</td><td>roar, bubble</td></tr>
+<tr><td>1:06.0</td><td>Toy 13A PID Balance Lab, live test hop → Swiss Cheese 4-slice hazard alignment</td><td>BUILD 13 · FLIGHT CONTROL → HUMAN FACTORS</td><td>NARRATOR (1:10.0)</td><td>Every build is a hands-on toy. Every toy earns a law.</td><td>servo; alarm sting as the holes line up</td></tr>
+<tr><td>1:16.0 to 1:29.5</td><td>Fast toy cuts continue (quick re-hits of the best toy moments, about 1.5 to 2 s each)</td><td>per build</td><td></td><td></td><td>clicks, sliders</td></tr>
+<tr><td>1:29.5</td><td><strong>Trust the AI? tease, 1.5 s hold + line:</strong> <code>frames/tease_kay_bulkhead.jpg</code>, crimson bulkhead, slow push-in</td><td><strong>BULKHEAD · SEALED</strong> (red)</td><td>KAY (1:30.6)</td><td>And when I sound sure of myself… check me anyway.</td><td>low alarm pulse, glitch, hard cut</td></tr>
+</tbody></table>
+<h3>Act 4 · Slowdown Beat (1:34 to 1:52)</h3>
+<table class="beat"><thead><tr><th>Time</th><th>Visual</th><th>HUD pill</th><th>Speaker</th><th>Line</th><th>SFX</th></tr></thead><tbody>
+<tr><td>1:34.0</td><td>Main Deck, BLUEPRINTS drawer opens; pace deliberately slows</td><td>MAIN DECK · BLUEPRINTS</td><td>ENGINEER (1:35.4)</td><td>What if the math is too hard?</td><td>music drops back, soft chime</td></tr>
+<tr><td>1:37.2</td><td>Split Live Blueprint (<code>.bp-split</code>): physical hardware cutaway beside the live schematic, slider dragged, schematic responds</td><td>LIVE BLUEPRINT · SPLIT VIEW</td><td>KAY</td><td>Then don't memorize it. Drag the hardware and watch the physics move.</td><td>slider ticks</td></tr>
+<tr><td>1:42.2</td><td>Second split Blueprint → THE CODE drawer (37 laws) → ORIGIN STORIES → Evening Stream card on a wrap screen</td><td>THE CODE · 37 LAWS</td><td>NARRATOR</td><td>Live blueprints, 37 code laws, origin stories, and evening streams.</td><td>drawer ticks</td></tr>
+</tbody></table>
+<h3>Act 5 · Escalation: Leg 5 to Earth (1:52 to 2:26)</h3>
+<table class="beat"><thead><tr><th>Time</th><th>Visual</th><th>HUD pill</th><th>Speaker</th><th>Line</th><th>SFX</th></tr></thead><tbody>
+<tr><td>1:52.0</td><td>MAV test hop (<code>launch/b13_test_hop.jpg</code>)</td><td>LEG 5 · ASCENT</td><td>NARRATOR (1:53.6)</td><td>Then comes the long way home.</td><td>roar builds</td></tr>
+<tr><td>1:55.7</td><td>Two-stage ascent liftoff (<code>launch/b14_ascent_liftoff.jpg</code>)</td><td>ASCENT · LIFTOFF</td><td>ENGINEER</td><td>Engines up. Let's go.</td><td>roar swell</td></tr>
+<tr><td>2:00.2</td><td>Orbit and ARGO rendezvous (<code>launch/b14_orbit_argo.jpg</code>) → docking (<code>launch/b16_docking_argo.jpg</code>)</td><td>RENDEZVOUS · ARGO</td><td>KAY</td><td>Match orbit. Easy on the thrusters.</td><td>docking clang, hiss</td></tr>
+<tr><td>2:04.0</td><td>Departure from Mars (<code>launch/b16_departure.jpg</code>) → live Toy 16C Aerobraking capture, dip into Earth's atmosphere glow → gleaming ASTRA X re-entry (<code>launch/b16_starship_reentry.jpg</code>) → <code>launch/b16_earth_aero.jpg</code></td><td>EARTH ARRIVAL · AEROBRAKING</td><td>NARRATOR (2:07.0)</td><td>Across deep space, then a dive into Earth's atmosphere, riding the air itself to slow down.</td><td>deep-space hum, plasma roar</td></tr>
+<tr><td>2:18.0</td><td>Blue Marble (<code>launch/b16_bluemarble.jpg</code>), slow push-in</td><td></td><td>ENGINEER (2:19.5)</td><td>Home.</td><td>music swells</td></tr>
+</tbody></table>
+<h3>Act 6 · Finale, Stat Count &amp; Closer (2:26 to 2:53)</h3>
+<table class=""><thead><tr><th>Time</th><th>Visual</th><th>Speaker</th><th>Line / on-screen</th><th>SFX</th></tr></thead><tbody>
+<tr><td>2:26.0</td><td><code>frames/finale_mars_to_earth.jpg</code> hero backdrop (Mars limb lower left, cruiser arcing toward the bright Milky Way and blue Earth)</td><td>NARRATOR (2:26.8)</td><td>16 builds across 5 legs, plus 4 interludes.</td><td></td></tr>
+<tr><td>2:27.0 / 2:29.0</td><td>Stat cards slam in top right</td><td></td><td><strong>16 BUILDS · 5 LEGS</strong> · <strong>4 INTERLUDES</strong></td><td>heavy telemetry ping each</td></tr>
+<tr><td>2:30.8</td><td></td><td>NARRATOR</td><td>20 live blueprints. 37 code laws.</td><td></td></tr>
+<tr><td>2:31.0 / 2:33.0</td><td></td><td></td><td><strong>20 LIVE BLUEPRINTS</strong> · <strong>37 CODE LAWS</strong></td><td>ping each</td></tr>
+<tr><td>2:34.4</td><td></td><td>NARRATOR</td><td>23 origin stories. 102 lost memories, including 32 evening streams, every one earned.</td><td></td></tr>
+<tr><td>2:35.0 / 2:38.5</td><td></td><td></td><td><strong>23 ORIGIN STORIES</strong> · <strong>102 LOST MEMORIES</strong></td><td>ping each</td></tr>
+<tr><td>2:42.6</td><td>Music cuts; end card: night Mars base + NOSTOS patch</td><td></td><td></td><td><strong>deep resonant synth hit</strong></td></tr>
+<tr><td>2:43.4</td><td>Closer lines fade in one by one</td><td>NARRATOR</td><td>Mars broke the ship. Engineering brings them home.</td><td></td></tr>
+<tr><td>2:47.0</td><td></td><td>NARRATOR</td><td>Get Home.</td><td>final low hit</td></tr>
+<tr><td>2:47.7 to 2:53.0</td><td><strong>GET HOME.</strong> holds, slow fade</td><td></td><td><em>Mars broke the ship.</em> / <em>Engineering brings them home.</em> / <em>GET HOME.</em></td><td>tail</td></tr>
+</tbody></table>
+<p>Stat counts are the verified v19.0 Main Deck totals.</p>
+<h2>Spoiler checklist</h2>
+<table class=""><thead><tr><th>Rule</th><th>Status</th></tr></thead><tbody>
+<tr><td>Never show or name Yo / Yohan</td><td>Pass. No line or planned shot names him; no <code><em>_yo_</em></code>, <code>yohan/*</code> or <code>yi_yohan_reveal</code> art is referenced. Stowaway tease shows only a bootprint, a wrapper and an ajar hatch.</td></tr>
+<tr><td>Never show a 5th pod</td><td>Pass. Only <code>intro/t_pods_v2.jpg</code> (sleeping pods + open empty Pod 4) is planned. <code>launch/b15_cabin_pods.jpg</code> and <code>b16_pods_waking.jpg</code> are left out until checked.</td></tr>
+<tr><td>Never spoil the Descent Log truth, override or scheduler bug</td><td>Pass. One 0.6 s glitch reading <code>DESCENT LOG · −17m OFFSET</code>, no explanation, no dialogue.</td></tr>
+<tr><td>KAY Hatch reveal (Daisy Bell, 10× fault)</td><td>Pass. The bulkhead tease only has KAY say "check me anyway".</td></tr>
+<tr><td>Name-free and shareable</td><td>Pass. No personal names; the learner is labelled ENGINEER.</td></tr>
+<tr><td>Banned words (lesson, lecture, module, class, homework)</td><td>Pass. None in any line.</td></tr>
+<tr><td>No all-caps words in TTS text; ranges with "to"</td><td>Pass. "KAY" is spoken as "Kay".</td></tr>
+<tr><td>No line opens with a personal name</td><td>Pass.</td></tr>
+</tbody></table>
+<h2>Script holes and calls for Gerry</h2>
+<ol>
+<li><strong>Learner label:</strong> the outline offered "the Fixer" or "the Engineer". This draft uses <strong>ENGINEER</strong>, as in the locked brief. Say if you prefer <strong>FIXER</strong>.</li>
+<li><strong>−17m OFFSET:</strong> this draft keeps the figure from the outline. If that offset is itself part of the Descent Log reveal in the game, I can swap it for a neutral <code>DESCENT LOG · CORRUPTED</code>.</li>
+<li><strong>Act 1 length:</strong> about 21 s instead of 16 s (see timing note). Lines can be trimmed if you want the hook tighter.</li>
+<li><strong>Bootprint size:</strong> the stowaway frame shows one bootprint that reads closer to a teen boot than a small child's. It still works as "someone else was here"; I can regenerate it smaller if you want the hint to point more clearly at a younger stowaway.</li>
+<li><strong>Music:</strong> Build the Suit loop for now, on its own stem, as you asked.</li>
+<li><strong>Engineer "Home."</strong> (2:19.5) is a new quiet payoff line over the Blue Marble, not in the outline. Easy to drop.</li>
+</ol></body></html>

@@ -10,6 +10,38 @@
   - **KAY'S LOST MEMORIES (102/102 Entries):** 67 historical story sources + 32 Evening Stream videos + 3 Descent Log fragments with a live 5-beat progressive decryption arc across Legs 1 to 5 (including KAY Hatch's 10x scale fault).
   - **UNITS GLOSSARY (37/37 Visible Units):** Exposed all previously hidden units and added 9 Leg 3 to 5 physics units.
 
+## Zero-start handover pack · v19.0 · Wed Dec 23 2026 (ET)
+- **START HERE for a new bot:** `HANDOVER.md` (the START HERE block at the very top). Read in this order: `HANDOVER.md` → `STATUS.md` → `handover/WORKFLOW-RULES.md` → `handover/CODE-ART-TOYS-MAP.md` → `handover/teaser/README.md`.
+- **Live v19.0 counts:** 16 Builds · 5 Legs · 4 Interludes · 37 Code Laws · 20 Live Blueprints · 23 Origin Stories / 80 panels · 32 Evening Streams · 102 Kay's Lost Memories · 37 Units Glossary · 54 Avi's Notes. 1,021/1,021 Playwright checks passing across `1180×682`, `1180×820` and `1611×962`.
+- **Handover contents:** the code/art/toys map (every build, interlude, toy, art folder, canonical reference and Main Deck drawer), the standing workflow rules through Dec 23 2026, the morning-report skill and character kit, reports (morning reports v17.0 to v19.0, Origin Stories art contact sheet, overnight results), and the full teaser/trailer kit with re-render map.
+
+### Queued / Pending App Updates
+- **Note 1 · Mars opening card replacement:** replace `assets/art/title/bg_night.jpg` (the title card background, set at `assets/css/kit.css` line 4) with the approved 2560×1440 clean plate `handover/teaser/frames/mars_base_with_flag_clean.png`. It adds the US flag on a mast at Mars Nostos Base, with no flag on the rover. When rolling it into the app, scale/export it cleanly to match `bg_night.jpg` (1280×720 source, shown with `center 62%/cover`). Not built; waits on Gerry's go-ahead.
+
+### Teaser / Trailer Status
+- Full map: `handover/teaser/README.md`.
+- **Trailer v1:** complete, 2560×1440, 2:51.4, 33.37 MB, all 6 QA checks passed (`handover/teaser/trailer-v1/builds/get-home-trailer-v1.mp4`).
+- **Trailer v2:** Gerry's 17 notes plus the parts-picker and human/life beats are in the v2 script; the visual proposals were approved ("Good, go"). The v2 render was paused at 12:51 PM ET on Dec 23 2026 to finish this zero-start handover before usage runs out. Milestone v2-B (captures, final voices, launch SFX, render, QA) has not started; the updated v2 MP4 and QA artifacts will be added under `handover/teaser/trailer-v2/` after the render.
+- **Note 2 · Teaser / Trailer Cross-Rollout:** the exact same `handover/teaser/frames/mars_base_with_flag_clean.png` plate drives both Frame 0 and the brighter Closing End Card of the Get Home v2 trailer, so rolling it into the app gives a 1:1 visual match between the app title screen and the trailer.
+
+### Box-to-GitHub File Map
+| Box location | In the repo |
+|---|---|
+| `/workspace/get-home/app/` (working repo) | repo root |
+| `/workspace/get-home/trailer-v1/` (art frames, 27 voices, 10 captures, music, stems, scripts, QA, final MP4) | `handover/teaser/trailer-v1/` |
+| `/workspace/get-home/trailer-v2/` (v2 script, proposals, frames, draft voices, stills) | `handover/teaser/trailer-v2/` |
+| v2 Mars base plates | `handover/teaser/frames/` |
+| Morning reports, overnight results, completion plan | `handover/reports/` |
+| Gerry's annotated v18 review | `handover/docs/` |
+| Morning-report skill, kids character kit | `handover/skills/` |
+| Left on the box only (too large or intermediate): v1 near-lossless `get-home-trailer-v1-crf12.mkv` (215 MB), v1 MP4 backup, raw screen recordings, v1 draft/alternate voice takes, v2 scout screenshots | rebuilt from the scripts in `handover/teaser/README.md` |
+
+### What Waits on Gerry
+- Review of the v19.0 morning report tags `A1` to `I2`, `J1` to `N3` and `O1` to `S2` (`handover/reports/morning-report-v19.0.pdf`).
+- Thin-art backfill across Builds 3 to 16 (at least 3 art panels per build).
+- Go-ahead to roll the Mars opening card (`mars_base_with_flag_clean.png`) into the app.
+- Go-ahead to resume the paused v2 trailer render (Milestone v2-B).
+
 ## Published v18.2 (BUILD 0.18.2 · v18.2) · Keplerian Transit Physics, Guided Earth Arrival & Blue Marble Finale · Tue Dec 22 2026 (ET)
 - Live: https://albucur.github.io/get-home/ . Version string: BUILD 0.18.2 · v18.2.
 - **What's new in v18.2 (all 5 review patch items):**

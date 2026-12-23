@@ -1,0 +1,199 @@
+{
+  "milestone": "M4-Phase-3A",
+  "stories": 7,
+  "panels": 24,
+  "items": [
+    {
+      "slug": "opportunity",
+      "kind": "archive",
+      "path": "assets/art/story/opportunity/p1_meridiani.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/opportunity/p1_meridiani.jpg",
+      "caption": "Opportunity crossing Meridiani Planum near Endurance Crater",
+      "bytes": 412155
+    },
+    {
+      "slug": "opportunity",
+      "kind": "archive",
+      "path": "assets/art/story/opportunity/p2_dust_storm.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/opportunity/p2_dust_storm.jpg",
+      "caption": "June 2018 planet-encircling Martian dust storm blanketing Opportunity's solar wings",
+      "bytes": 199352
+    },
+    {
+      "slug": "opportunity",
+      "kind": "archive",
+      "path": "assets/art/story/opportunity/p3_dsn_call.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/opportunity/p3_dsn_call.jpg",
+      "caption": "NASA 70-meter Deep Space Network dish calling Mars across the starry desert sky",
+      "bytes": 388926
+    },
+    {
+      "slug": "opportunity",
+      "kind": "hab",
+      "path": "assets/art/story/opportunity/p4_hab_power.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/opportunity/p4_hab_power.jpg",
+      "caption": "Avi and KAY reviewing Opportunity's power-budget curve in the Mars hab",
+      "bytes": 295510
+    },
+    {
+      "slug": "skylab-parasol",
+      "kind": "archive",
+      "path": "assets/art/story/skylab-parasol/p1_skylab.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/skylab-parasol/p1_skylab.jpg",
+      "caption": "Skylab in low Earth orbit with its emergency golden Mylar sunshade",
+      "bytes": 445674
+    },
+    {
+      "slug": "skylab-parasol",
+      "kind": "archive",
+      "path": "assets/art/story/skylab-parasol/p2_yakhchal.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/skylab-parasol/p2_yakhchal.jpg",
+      "caption": "Ancient Persian Yakhchal adobe ice dome and night-sky freezing pools",
+      "bytes": 306082
+    },
+    {
+      "slug": "skylab-parasol",
+      "kind": "hab",
+      "path": "assets/art/story/skylab-parasol/p3_hab_thermal.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/skylab-parasol/p3_hab_thermal.jpg",
+      "caption": "Avi and KAY examining Skylab's sunshade geometry over the hab emitter",
+      "bytes": 292899
+    },
+    {
+      "slug": "venera7",
+      "kind": "archive",
+      "path": "assets/art/story/venera7/p1_venera7.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/venera7/p1_venera7.jpg",
+      "caption": "Soviet Venera 7 titanium sphere resting tilted on Venusian basalt",
+      "bytes": 312389
+    },
+    {
+      "slug": "venera7",
+      "kind": "archive",
+      "path": "assets/art/story/venera7/p2_crimea_tape.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/venera7/p2_crimea_tape.jpg",
+      "caption": "1970 Crimea radio astronomers recovering Venera 7's 1% signal from magnetic tape",
+      "bytes": 296363
+    },
+    {
+      "slug": "venera7",
+      "kind": "archive",
+      "path": "assets/art/story/venera7/p3_psyche_laser.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/venera7/p3_psyche_laser.jpg",
+      "caption": "Palomar 200-inch Hale Telescope receiving NASA Psyche's deep-space laser link",
+      "bytes": 364316
+    },
+    {
+      "slug": "venera7",
+      "kind": "hab",
+      "path": "assets/art/story/venera7/p4_hab_comms.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/venera7/p4_hab_comms.jpg",
+      "caption": "Avi and KAY studying inverse-square signal spread over the hab emitter",
+      "bytes": 286327
+    },
+    {
+      "slug": "lavoisier-moxie",
+      "kind": "archive",
+      "path": "assets/art/story/lavoisier-moxie/p1_lavoisier.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/lavoisier-moxie/p1_lavoisier.jpg",
+      "caption": "Antoine and Marie-Anne Lavoisier's 1783 Paris lab proving water is a compound",
+      "bytes": 305504
+    },
+    {
+      "slug": "lavoisier-moxie",
+      "kind": "archive",
+      "path": "assets/art/story/lavoisier-moxie/p2_moxie_mars.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/lavoisier-moxie/p2_moxie_mars.jpg",
+      "caption": "Perseverance rover in Jezero Crater with its golden-foil MOXIE oxygen generator",
+      "bytes": 334825
+    },
+    {
+      "slug": "lavoisier-moxie",
+      "kind": "hab",
+      "path": "assets/art/story/lavoisier-moxie/p3_hab_water.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/lavoisier-moxie/p3_hab_water.jpg",
+      "caption": "Avi and KAY inspecting a holographic electrolysis cell in the Mars hab",
+      "bytes": 288838
+    },
+    {
+      "slug": "sabatier-mars-direct",
+      "kind": "archive",
+      "path": "assets/art/story/sabatier-mars-direct/p1_sabatier_lab.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/sabatier-mars-direct/p1_sabatier_lab.jpg",
+      "caption": "Paul Sabatier's Toulouse bench with his heated nickel catalyst tube",
+      "bytes": 301967
+    },
+    {
+      "slug": "sabatier-mars-direct",
+      "kind": "archive",
+      "path": "assets/art/story/sabatier-mars-direct/p2_mars_direct.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/sabatier-mars-direct/p2_mars_direct.jpg",
+      "caption": "1990s Colorado Mars Direct Sabatier propellant plant test rig",
+      "bytes": 320303
+    },
+    {
+      "slug": "sabatier-mars-direct",
+      "kind": "hab",
+      "path": "assets/art/story/sabatier-mars-direct/p3_hab_sabatier.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/sabatier-mars-direct/p3_hab_sabatier.jpg",
+      "caption": "Avi and KAY tracing the Sabatier methane-water loop over the hab emitter",
+      "bytes": 286463
+    },
+    {
+      "slug": "rogozov",
+      "kind": "archive",
+      "path": "assets/art/story/rogozov/p1_novolazarevskaya.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/rogozov/p1_novolazarevskaya.jpg",
+      "caption": "Novolazarevskaya Station in Antarctica buried in an April 1961 polar blizzard",
+      "bytes": 276145
+    },
+    {
+      "slug": "rogozov",
+      "kind": "archive",
+      "path": "assets/art/story/rogozov/p2_rogozov_exam.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/rogozov/p2_rogozov_exam.jpg",
+      "caption": "Dr. Leonid Rogozov preparing sterilized instruments and a mirror in the station infirmary",
+      "bytes": 278116
+    },
+    {
+      "slug": "rogozov",
+      "kind": "hab",
+      "path": "assets/art/story/rogozov/p3_hab_med.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/rogozov/p3_hab_med.jpg",
+      "caption": "Avi and KAY reviewing a calm medical diagnostic tree over the hab emitter",
+      "bytes": 258800
+    },
+    {
+      "slug": "b17-checklist",
+      "kind": "archive",
+      "path": "assets/art/story/b17-checklist/p1_model299.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/b17-checklist/p1_model299.jpg",
+      "caption": "Boeing Model 299 four-engine prototype at Wright Field, October 1935",
+      "bytes": 346212
+    },
+    {
+      "slug": "b17-checklist",
+      "kind": "archive",
+      "path": "assets/art/story/b17-checklist/p2_checklist_cockpit.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/b17-checklist/p2_checklist_cockpit.jpg",
+      "caption": "1930s flight crew running a challenge-and-response pre-flight checklist",
+      "bytes": 326553
+    },
+    {
+      "slug": "b17-checklist",
+      "kind": "archive",
+      "path": "assets/art/story/b17-checklist/p3_tenerife_fog.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/b17-checklist/p3_tenerife_fog.jpg",
+      "caption": "Dense Atlantic fog enveloping an island runway at dusk",
+      "bytes": 212933
+    },
+    {
+      "slug": "b17-checklist",
+      "kind": "hab",
+      "path": "assets/art/story/b17-checklist/p4_hab_hf.jpg",
+      "absPath": "/workspace/get-home/app/assets/art/story/b17-checklist/p4_hab_hf.jpg",
+      "caption": "Avi and KAY examining a 4-layer holographic Swiss Cheese defense stack and checklist",
+      "bytes": 295492
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[  0.00 ->   9.44] Mars Nastos Base. One teenager wakes up alone.
+[  9.44 ->  13.68] I'm Kay, Flight Engineering. Running at about 40%.
+[ 13.68 ->  16.28] Okay, that's not the welcome party.
+[ 16.28 ->  22.76] The crew is asleep. Earth is 200 million kilometers away and no rescue ship is coming.
+[ 22.76 ->  26.36] So we build our way home.
+[ 26.36 ->  32.62] crisis on Mars has already been solved once by engineers who refuse to guess now
+[ 32.62 ->  40.22] it's your turn to work out how great no pressure actually about 88 kilopascals
+[ 40.22 ->  44.74] and I check that dial myself
+[ 47.74 ->  53.02] here you don't just read the physics you run it
+[ 56.36 ->  60.36] If I change this, what breaks?
+[ 60.36 ->  62.36] That's the right question.
+[ 62.36 ->  64.36] Try it and watch.
+[ 70.36 ->  72.36] Every build is a hands-on toy.
+[ 72.36 ->  74.36] Every toy earns a law.
+[ 86.36 ->  91.36] And when I sound sure of myself, check me anyway.
+[ 91.36 ->  95.36] What the math is too hard?
+[ 95.36 -> 100.36] Then don't memorize it. Drag the hardware and watch the physics move.
+[100.36 -> 106.36] Live blueprints, 37 code laws, origin stories and evening streams.
+[110.36 -> 112.36] Then comes the long way home.
+[112.36 -> 115.36] Engine's up. Let's go.
+[116.36 -> 120.36] Match orbit. Easy on the thrusters.
+[124.36 -> 130.36] Across deep space, then a dive into Earth's atmosphere, riding the air itself to slow down.
+[137.36 -> 138.36] Home.
+[138.36 -> 152.56] 16 builds across 5 legs, plus 4 interludes, 20 live blueprints, 37 code laws, 23 origin
+[152.56 -> 160.88] stories, 102 lost memories, including 32 evening streams everyone earned.
+[160.88 -> 164.48] Mars broke the ship, engineering brings them home.
+[164.48 -> 164.98] at home.
