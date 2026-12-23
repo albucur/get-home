@@ -711,6 +711,7 @@
                   '<div class="b6-who"><span>DAD MEMORY FILED</span></div>' +
                   '<p class="b6-sub">“Slow is smooth, and smooth is fast. Don’t force a winch—multiply your force.”</p>' +
                 '</div>' +
+                (GH.eveningStreamHtml ? GH.eveningStreamHtml(6) : '') +
               '</div>' +
             '</div>' +
           '</div>';

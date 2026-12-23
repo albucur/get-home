@@ -1158,6 +1158,7 @@
                   '<div class="b8-hd"><span>NEXT ON THE ROADMAP</span><span>LEG 3 COMPLETE</span></div>' +
                   '<p class="b8-sub">Build 8 is checked off on Main Deck. Fuel Factory spares are back in the bay—next up is Leg 4: Cold Storage (Build 9).</p>' +
                 '</div>' +
+                (GH.eveningStreamHtml ? GH.eveningStreamHtml(8) : '') +
               '</div>' +
             '</div>' +
           '</div>';

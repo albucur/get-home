@@ -773,7 +773,7 @@ function parse(src) {
           '<div class="b8-col"><div class="b8-scroll" id="b14s9r"><div class="b8-green" id="b14done">✓ ORBIT AS FALLING AND MISSING · GRAVITY TURN FLOWN · GUIDANCE TYPED · PHASING CHECKED · ASCENT CHOSEN</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>CODE LAWS #27 &amp; #28</span></div><div class="b8-laws">' +
           D.stage9.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b14-leql">' + E(q) + '</span>').join('') + '</div></div>').join('') +
-          '</div></div><p class="b8-sub b14-bridge">' + E(D.stage9.bridge) + '</p></div></div></div>';
+          '</div></div>' + (GH.eveningStreamHtml ? GH.eveningStreamHtml(14) : '') + '<p class="b8-sub b14-bridge">' + E(D.stage9.bridge) + '</p></div></div></div>';
         setNext(true, 'Build 14 complete! Return to Main Deck.');
         bindScroll($('#b14s9r')); leftScroll(F.body);
       }

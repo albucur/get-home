@@ -741,7 +741,7 @@
           D.stage8.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b10-leql">' + E(q) + '</span>').join('') + '</div><div class="b8-row">' +
             L.tools.map(t => '<button type="button" class="b8-btn pri" data-holo="' + t + '">' + E(L.labels[t]) + '</button>').join('') + '</div></div>').join('') +
           '</div></div>' +
-          '<div class="b8-box"><div class="b8-hd"><span>NEXT ON THE ROADMAP</span><span>LEG 4</span></div><p class="b8-sub">Build 10 is checked off on Main Deck. Next up in Leg 4: Build 11, Feed the Beast.</p></div></div></div></div>';
+          (GH.eveningStreamHtml ? GH.eveningStreamHtml(10) : '') + '<div class="b8-box"><div class="b8-hd"><span>NEXT ON THE ROADMAP</span><span>LEG 4</span></div><p class="b8-sub">Build 10 is checked off on Main Deck. Next up in Leg 4: Build 11, Feed the Beast.</p></div></div></div></div>';
         $$('[data-holo]').forEach(b => { b.onclick = () => { if (window.PW_SCX && PW_SCX.mathTool) PW_SCX.mathTool(b.dataset.holo); }; });
         setNext(true, 'Build 10 complete! Return to Main Deck.');
         bindScroll($('#b10s8r'));

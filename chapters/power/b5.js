@@ -727,7 +727,8 @@
                 '<button type="button" class="b" data-law="' + c.id + '">OPEN LAW ▸</button></div>'
               ).join('') +
             '</div>' +
-            '<div class="b5-fb"><b>LEG 2 BUILDS 3–5 + MED COMPLETE!</b> Return to Main Deck to review THE CODE, Risk Cards, and Avi’s Notes.</div>' +
+            (GH.eveningStreamHtml ? GH.eveningStreamHtml(5) : '') +
+            '<div class="b5-fb"><b>LEG 2 BUILDS 3 to 5 + MED COMPLETE!</b> Return to Main Deck to review THE CODE, Risk Cards, and Avi’s Notes.</div>' +
           '</div>';
 
         A.openLaw = id => { if (GH.openCard) GH.openCard(id); };

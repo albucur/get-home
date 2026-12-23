@@ -855,6 +855,7 @@
                 '<button type="button" class="b" data-law="' + c.id + '">OPEN LAW \u25b8</button></div>'
               ).join('') +
             '</div>' +
+            (GH.eveningStreamHtml ? GH.eveningStreamHtml(3) : '') +
           '</div>';
 
         A.openLaw = id => { if (GH.openCard) GH.openCard(id); };

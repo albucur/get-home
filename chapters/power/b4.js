@@ -748,6 +748,7 @@
                 '<button type="button" class="b" data-law="' + c.id + '">OPEN LAW ▸</button></div>'
               ).join('') +
             '</div>' +
+            (GH.eveningStreamHtml ? GH.eveningStreamHtml(4) : '') +
             '<div class="b4-fb"><b>NEXT UP IN LEG 2:</b> Sol 17 Morning · Medical Interlude (7-step structured diagnosis).</div>' +
           '</div>';
 

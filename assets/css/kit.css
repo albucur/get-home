@@ -189,3 +189,54 @@ textarea.code{flex:1;min-height:0;resize:none;background:var(--gh-void);color:va
 #ctl .sc-filters{flex-wrap:wrap;gap:5px}
 #ctl .sc-filters button{white-space:nowrap;padding:5px 10px}
 #ctl .sc-count{white-space:nowrap;margin-left:auto}
+
+/* Evening Streams (Builds 3 to 16 wrap screens, Option A) */
+.b3-col.R, .b4-col.R, .b5-col.R { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.gh-evstream {
+  display: flex; gap: 12px; align-items: stretch;
+  background: rgba(11, 22, 42, .92);
+  border: 1px solid rgba(110, 174, 240, .42);
+  border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+}
+.gh-evthumb {
+  position: relative; flex: 0 0 116px; min-height: 82px;
+  border-radius: 8px; overflow: hidden; border: 1px solid rgba(110, 174, 240, .3);
+  background: #060f1e;
+}
+.gh-evthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gh-evtag {
+  position: absolute; left: 4px; bottom: 4px; right: 4px;
+  background: rgba(6, 14, 28, .86); color: #ffd48a;
+  font: 800 14px/1.15 var(--gh-mono, monospace);
+  padding: 2px 5px; border-radius: 4px; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gh-evbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.gh-evhd {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font: 800 14px/1.2 var(--gh-mono, monospace); letter-spacing: .04em; color: #ffd08a;
+}
+.gh-evvids { display: flex; flex-direction: column; gap: 6px; }
+.gh-evvid {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 10px; border-radius: 8px; text-decoration: none;
+  background: rgba(20, 38, 68, .85); border: 1px solid rgba(120, 185, 255, .35);
+  color: #eaf4ff; transition: background .15s, border-color .15s;
+}
+.gh-evvid:hover, .gh-evvid:focus-visible {
+  background: rgba(34, 64, 110, .95); border-color: #7cc4ff; outline: none;
+}
+.gh-evpl {
+  flex: 0 0 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 166, 61, .2); border: 1px solid rgba(255, 180, 90, .65);
+  color: #ffd08a; font-size: 14px;
+}
+.gh-evtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gh-evtxt b {
+  font: 700 16px/1.25 var(--gh-sans, system-ui, sans-serif); color: #ffffff;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.gh-evtxt small {
+  font: 600 14px/1.2 var(--gh-mono, monospace); color: #a9ccf2;
+}

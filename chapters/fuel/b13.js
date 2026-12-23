@@ -463,7 +463,7 @@
           '<div class="b8-col"><div class="b8-scroll" id="b13s9r"><div class="b8-green" id="b13done">✓ PID TUNED · WINDUP SEEN · 2-OF-3 VOTING CHECKED · ALIASING SEEN · SCHEDULER QUEUE FLUSHED</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>CODE LAWS #25 &amp; #26</span></div><div class="b8-laws">' +
           D.stage9.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b13-leql">' + E(q) + '</span>').join('') + '</div></div>').join('') +
-          '</div></div><p class="b8-sub b13-bridge">' + E(D.stage9.bridge) + '</p></div></div></div>';
+          '</div></div>' + (GH.eveningStreamHtml ? GH.eveningStreamHtml(13) : '') + '<p class="b8-sub b13-bridge">' + E(D.stage9.bridge) + '</p></div></div></div>';
         setNext(true, 'Build 13 complete! Return to Main Deck.');
         bindScroll($('#b13s9r')); leftScroll(F.body);
       }

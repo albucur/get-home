@@ -436,7 +436,7 @@
           '<div class="b8-col"><div class="b8-scroll" id="b15s9r">' + S.lines.map(lineHTML).join('') + '<div class="b8-green" id="b15done">✓ BOARD AND RISK REVIEW #3 DONE · FAULT TREE READ · FIVE STEPS CHECKED · FROST PLUG FOUND · HOLD AND PURGE · LAUNCH</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>CODE LAW #29</span></div><div class="b8-laws">' +
           S.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b15-leql">' + E(q) + '</span>').join('') + '</div></div>').join('') +
-          '</div></div><p class="b8-sub b15-bridge">' + E(S.bridge) + '</p></div></div></div>';
+          '</div></div>' + (GH.eveningStreamHtml ? GH.eveningStreamHtml(15) : '') + '<p class="b8-sub b15-bridge">' + E(S.bridge) + '</p></div></div></div>';
         setNext(true, 'Build 15 complete! Return to Main Deck.');
         bindScroll($('#b15s9r')); wireSpeech(F.body); leftScroll(F.body);
       }

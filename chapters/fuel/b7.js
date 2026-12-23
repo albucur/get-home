@@ -758,6 +758,7 @@
                   '<div class="b7-hd"><span>NEXT UP · BUILD 8</span><span>HERMES DROP · 18 KM OUT</span></div>' +
                   '<p class="b7-sub">Four missing parts sit across four scattered crates in a boulder field: (1) Spare Catalyst Cartridge, (2) Cryo Valve Seals, (3) High-Current Relay Board, and (4) Thermal Sensor Unit. Time to wake up Ada and code the rover’s brain.</p>' +
                 '</div>' +
+                (GH.eveningStreamHtml ? GH.eveningStreamHtml(7) : '') +
               '</div>' +
             '</div>' +
           '</div>';

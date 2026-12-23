@@ -997,7 +997,7 @@
           '<div class="b8-col"><div class="b8-scroll" id="b16s12r"><div class="b16-closing" id="b16closing">' + E(S.closing) + '</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>CODE LAW #30</span></div><div class="b8-laws">' +
           S.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b16-leql">' + E(q) + '</span>').join('') + '</div></div>').join('') +
-          '</div></div><div class="b16-fact" id="b16bonus">' + E(S.bonus) + '</div><p class="b8-sub b16-bridge">' + E(S.bridge) + '</p></div></div></div>';
+          '</div></div><div class="b16-fact" id="b16bonus">' + E(S.bonus) + '</div>' + (GH.eveningStreamHtml ? GH.eveningStreamHtml(16) : '') + '<p class="b8-sub b16-bridge">' + E(S.bridge) + '</p></div></div></div>';
         setNext(true, 'Build 16 complete! Return to Main Deck.');
         bindScroll($('#b16s12r')); wireSpeech(F.body); leftScroll(F.body);
         sfx('chime', { vol: 0.4 });

@@ -607,7 +607,7 @@
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>INTERACTIVE HOLO SIMS</span></div><div class="b8-laws">' +
           D.stage10.laws.map(L => '<div class="b8-law"><div class="lmeta"><span class="lnum">' + E(L.num) + '</span><span class="lname">' + E(L.name) + '</span>' + L.eqs.map(q => '<span class="leq b11-leql">' + E(q) + '</span>').join('') + '</div><div class="b8-row">' +
             L.tools.map(t => '<button type="button" class="b8-btn pri" data-holo="' + t + '">' + E(L.labels[t]) + '</button>').join('') + '</div></div>').join('') +
-          '</div></div></div></div></div>';
+          '</div></div>' + (GH.eveningStreamHtml ? GH.eveningStreamHtml(11) : '') + '</div></div></div>';
         $$('[data-holo]').forEach(b => { b.onclick = () => { if (window.PW_SCX && PW_SCX.mathTool) PW_SCX.mathTool(b.dataset.holo); }; });
         setNext(true, 'Build 11 complete! Return to Main Deck.');
         bindScroll($('#b11s10r'));
