@@ -581,6 +581,146 @@
     limits: 'Physical gauges can stick too—always compare at least two independent indications before overriding a safety interlock.', bonus: ''
   });
 
+  /* ===== PHASE 2A BLUEPRINT DRAWING CARDS (LEGS 2 TO 3 + HUMAN FACTORS) ===== */
+  PW_SC.push(
+    {
+      id: 'd_wire_loss', ch: 3, sub: 1, b: 'BUILD 3 · KEEP THE LIGHTS ON', topic: 'Power',
+      kind: 'draw', draw: 'wire_loss',
+      title: 'High-voltage power line: P_loss = I²R',
+      plain: 'Pushing the same watts at higher voltage cuts the current. Because wire heat grows with current squared, raising voltage slashes cable losses and keeps the hab powered.',
+      eq: String.raw`\S{Ploss}{P_{\text{loss}}}=\S{I}{I}^{2}\,\S{R}{R}\qquad \S{I}{I}=\dfrac{\S{P}{P_{\text{load}}}}{\S{V}{V}}`,
+      eqFull: null,
+      sym: [
+        ['Ploss', 'P_{\text{loss}}', 'power wasted as heat in the cable', 'watt (W)'],
+        ['I', 'I', 'current flowing through the cable', 'ampere (A)'],
+        ['R', 'R', 'round-trip resistance of the cable', 'ohm (Ω)'],
+        ['P', 'P_{\text{load}}', 'power delivered to the hab', 'watt (W)'],
+        ['V', 'V', 'bus voltage on the transmission line', 'volt (V)']
+      ],
+      ex: 'Delivering 600 W over a 2 Ω cable at 24 V draws 25 A and burns $25^{2} \times 2 = 1{,}250$ W in the trench. Step up to 240 V: current falls to 2.5 A and wire heat drops to 12.5 W.',
+      who: 'James Prescott Joule (heating law); Nikola Tesla and George Westinghouse (high-voltage transmission)',
+      when: '1841; 1880s',
+      limits: 'Higher voltage demands better insulation and DC-DC converters with their own small losses. Above a few hundred volts in thin Mars air, exposed terminals can arc.',
+      bonus: ''
+    },
+    {
+      id: 'd_heat_paths', ch: 4, sub: 1, b: 'BUILD 4 · DON’T FREEZE', topic: 'Thermal',
+      kind: 'draw', draw: 'heat_paths',
+      title: 'Three heat paths & thermal mass',
+      plain: 'Heat escapes a Martian hab by conduction through the wall and radiation to the dark sky. Thick insulation slows conduction, shiny low-emissivity foil blocks radiation, and water thermal mass buys hours of overnight survival.',
+      eq: String.raw`\S{Pcond}{P_{\text{cond}}}=\dfrac{kA\,\Delta T}{\S{d}{d}}\qquad \S{Prad}{P_{\text{rad}}}=\S{eps}{\varepsilon}\,\sigma A\,(T^{4}-T_{\text{sky}}^{4})`,
+      eqFull: null,
+      sym: [
+        ['Pcond', 'P_{\text{cond}}', 'conductive heat leak through wall', 'watt (W)'],
+        ['d', 'd', 'insulation thickness', 'metre (m)'],
+        ['Prad', 'P_{\text{rad}}', 'radiative heat loss to the night sky', 'watt (W)'],
+        ['eps', '\varepsilon', 'surface emissivity (0.05 shiny foil to 0.90 matte)', 'dimensionless']
+      ],
+      ex: 'Doubling insulation thickness halves conduction. Dropping outer emissivity from 0.85 to 0.05 with reflective foil cuts radiative loss by more than tenfold, and a water tank stretches the cooling time constant past dawn.',
+      who: 'Joseph Fourier (conduction); Josef Stefan and Ludwig Boltzmann (radiation)',
+      when: '1822; 1879 to 1884',
+      limits: 'Thin Mars air (0.6 kPa) makes outside convection small, but wind gusts and metal thermal bridges through bolts still leak extra heat.',
+      bonus: ''
+    },
+    {
+      id: 'd_invsq', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Power',
+      kind: 'draw', draw: 'invsq',
+      title: 'Inverse-square dish beam (1/r²)',
+      plain: 'Radio energy spreads over a sphere whose area grows as distance squared. Double the distance and signal strength drops to a quarter—so deep-space comms rely on a big dish to focus the beam.',
+      eq: String.raw`\S{S}{S}=\dfrac{\S{P}{P_{\text{tx}}}\,\S{G}{G}}{4\pi \S{r}{r}^{2}}\qquad \S{t}{t_{\text{delay}}}=\dfrac{\S{r}{r}}{c}`,
+      eqFull: null,
+      sym: [
+        ['S', 'S', 'signal flux reaching the receiver', 'W/m²'],
+        ['P', 'P_{\text{tx}}', 'transmitter power', 'watt (W)'],
+        ['G', 'G', 'antenna gain (scales with dish diameter squared)', 'ratio or dBi'],
+        ['r', 'r', 'Mars-to-Earth distance', 'AU or metre'],
+        ['t', 't_{\text{delay}}', 'one-way light travel time', 'minute (min)']
+      ],
+      ex: 'At 1.5 AU, one-way light delay is 12.5 minutes. Doubling dish diameter from 1.0 m to 2.0 m quadruples collecting area (+6 dB), restoring a locked link across the solar system.',
+      who: 'Harald Friis (free-space transmission equation)',
+      when: '1946',
+      limits: 'Assumes clear line of sight and accurate dish pointing. Narrower high-gain beams lose signal fast if the dish drifts even half a degree off Earth.',
+      bonus: ''
+    },
+    {
+      id: 'd_aframe', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics',
+      kind: 'draw', draw: 'aframe',
+      title: 'A-frame cable tension & gear ratio',
+      plain: 'Each cable leg shares half the vertical weight, divided by sin θ. Flatten the cable angle and tension spikes toward infinity. Meanwhile a gear train trades motor speed for multiplied lifting torque.',
+      eq: String.raw`\S{T}{T}=\dfrac{\S{W}{W}}{2\sin\S{th}{\theta}}\qquad \S{tau}{\tau_{\text{out}}}=\tau_{\text{in}}\cdot\dfrac{\S{N2}{N_{\text{drum}}}}{\S{N1}{N_{\text{motor}}}}`,
+      eqFull: null,
+      sym: [
+        ['T', 'T', 'tension in each cable leg', 'newton (N)'],
+        ['W', 'W', 'weight of the ice bucket on Mars', 'newton (N)'],
+        ['th', '\theta', 'cable elevation angle above horizontal', 'degree (°)'],
+        ['tau', '\tau_{\text{out}}', 'lifting torque at the winch drum', 'N·m'],
+        ['N2', 'N_{\text{drum}}', 'teeth on driven drum gear', 'count'],
+        ['N1', 'N_{\text{motor}}', 'teeth on motor pinion gear', 'count']
+      ],
+      ex: 'Lifting a 400 N ice bucket at 60° puts 231 N on each sling. Drop the angle to 15° and tension jumps to 773 N, snapping a 600 N cable. A 6 to 1 gear ratio cuts required motor torque by six.',
+      who: 'Archimedes (mechanical advantage); Simon Stevin (force triangles)',
+      when: 'c. 250 BCE; 1586',
+      limits: 'Real gear trains lose 5 to 15% of input work to friction, and shock loads from a jerking winch can briefly double cable tension.',
+      bonus: ''
+    },
+    {
+      id: 'd_sabatier', ch: 7, sub: 1, b: 'BUILD 7 · FUEL FACTORY', topic: 'Chemistry',
+      kind: 'draw', draw: 'sabatier',
+      title: 'Sabatier reactor & limiting reagent',
+      plain: 'Every mole of CO₂ needs exactly four moles of H₂ to produce one mole of methane and two moles of water. Whichever gas runs short sets the ceiling for the whole reactor; any excess vents unused.',
+      eq: String.raw`\text{CO}_{2} + 4\,\text{H}_{2} \longrightarrow \text{CH}_{4} + 2\,\text{H}_{2}\text{O}`,
+      eqFull: null,
+      sym: [
+        ['co2', '\text{CO}_{2}', 'carbon dioxide captured from Mars air', 'mol/h'],
+        ['h2', '\text{H}_{2}', 'hydrogen split from ice water', 'mol/h'],
+        ['ch4', '\text{CH}_{4}', 'methane rocket fuel produced', 'mol/h'],
+        ['h2o', '\text{H}_{2}\text{O}', 'water condensed and recycled', 'mol/h']
+      ],
+      ex: 'Feeding 3 mol/h CO₂ with only 8 mol/h H₂ caps output at 2 mol/h CH₄ and 4 mol/h H₂O. Hydrogen is the limiting reagent, leaving 1 mol/h of unreacted CO₂.',
+      who: 'Paul Sabatier (Nobel Prize in Chemistry, 1912)',
+      when: '1897',
+      limits: 'The reaction is exothermic (300 to 400 °C over a ruthenium catalyst) and needs active cooling; real conversion reaches 90 to 98% per pass.',
+      bonus: ''
+    },
+    {
+      id: 'd_swiss_cheese', ch: 'hf', sub: 1, b: 'INTERLUDE · HUMAN FACTORS', topic: 'Reliability',
+      kind: 'draw', draw: 'swiss_cheese',
+      title: 'Swiss cheese defense layers',
+      plain: 'No single human or hardware safeguard is perfect—every layer has holes. Catastrophe happens only when holes line up across every layer at once. Independent barriers multiply failure odds down toward zero.',
+      eq: String.raw`\S{P}{P_{\text{accident}}}=\S{P1}{P_{1}}\cdot \S{P2}{P_{2}}\cdot \S{P3}{P_{3}}\cdot \S{P4}{P_{4}}`,
+      eqFull: null,
+      sym: [
+        ['P', 'P_{\text{accident}}', 'combined chance a hazard slips past all layers', 'probability'],
+        ['P1', 'P_{1}', 'rested-crew slip probability', '0.20 active / 1.0 bypassed'],
+        ['P2', 'P_{2}', 'challenge-response checklist miss rate', '0.10 active / 1.0 bypassed'],
+        ['P3', 'P_{3}', 'independent cross-check miss rate', '0.10 active / 1.0 bypassed'],
+        ['P4', 'P_{4}', 'hardware interlock failure rate', '0.05 active / 1.0 bypassed']
+      ],
+      ex: 'With all four independent defenses active: $0.20 \times 0.10 \times 0.10 \times 0.05 = 0.0001$ (1 in 10,000). Bypass three layers when tired and rushing, and a single slip reaches the hardware.',
+      who: 'James Reason (Swiss Cheese Model of System Accidents)',
+      when: '1990',
+      limits: 'Multiplying probabilities assumes layers are independent. Fatigue or a rushed schedule can open holes in several human layers at the same time (common-cause failure).',
+      bonus: ''
+    },
+    {
+      id: 'd_bfs_grid', ch: 8, sub: 1, b: 'BUILD 8 · CODE THE ROVER BRAIN', topic: 'Control',
+      kind: 'draw', draw: 'bfs_grid',
+      title: 'Shortest-path frontier vs. greedy trap',
+      plain: 'A greedy rover steps straight toward the beacon and walks into a U-shaped canyon dead end. Breadth-First Search expands ring by ring (distance 0, 1, 2, ...) and is guaranteed to find the shortest path around obstacles.',
+      eq: String.raw`d(v) = d(u) + 1 \qquad \text{Queue: FIFO (ring by ring)}`,
+      eqFull: null,
+      sym: [
+        ['du', 'd(u)', 'steps from start to current tile u', 'steps'],
+        ['dv', 'd(v)', 'steps to unvisited neighbor tile v', 'steps']
+      ],
+      ex: 'Across a 9 by 6 Mars crater grid with a U-shaped ridge, naive greedy stalls inside the pocket at step 3 while BFS flows smoothly around the rim and reaches the ice beacon in 10 steps.',
+      who: 'Edward F. Moore (maze-routing BFS); Konrad Zuse (earlier graph search)',
+      when: '1959',
+      limits: 'BFS guarantees the fewest steps when every step costs the same. Steep slopes or soft sand with uneven energy cost need Dijkstra or A* search.',
+      bonus: ''
+    }
+  );
+
   /* ===== NORMALIZE TOPICS (10 CRISP TABS, 0 HIDDEN CARDS), BUILDS, & ORDER ===== */
   const TOPIC_MAP = {
     'Structures': 'Structures',
@@ -636,4 +776,9 @@
     15: 'BUILD 15 · GO / NO-GO',
     16: 'BUILD 16 · ALL THE WAY HOME'
   });
+  /* Keep PW_SC in clean mission order (PW_SC_ORDER) so Blueprints Vault and The Code list Builds 1 to 16 in sequence */
+  const _ordIdx = ch => { const i = window.PW_SC_ORDER.indexOf(ch); return i < 0 ? 999 : i; };
+  const _idx = PW_SC.map((c, i) => ({ c, i }));
+  _idx.sort((a, b) => (_ordIdx(a.c.ch) - _ordIdx(b.c.ch)) || (a.i - b.i));
+  PW_SC.splice(0, PW_SC.length, ..._idx.map(x => x.c));
 })();

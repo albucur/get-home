@@ -10,7 +10,7 @@ window.GH=(function(){
  const loaded={};
  function load(src){return loaded[src]||(loaded[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>res();s.onerror=()=>rej(new Error('could not load '+src));document.head.appendChild(s)}))}
  function loadAll(list){return list.reduce((p,s)=>p.then(()=>load(s)),Promise.resolve())}
- const ENGINES={jsx:['assets/vendor/diagrams/jsxgraphcore.js'],circuit:['assets/vendor/diagrams/elk.bundled.js','assets/vendor/diagrams/netlistsvg.bundle.js','assets/vendor/diagrams/skin.js'],logic:['assets/vendor/diagrams/logidrom.js']};
+ const ENGINES={jsx:['assets/vendor/diagrams/jsxgraphcore.js'],circuit:['assets/vendor/diagrams/elk.bundled.js','assets/vendor/diagrams/netlistsvg.bundle.js','assets/vendor/diagrams/skin.js'],logic:['assets/vendor/diagrams/logidrom.js'],svg:[]};
  function engine(name){return loadAll(ENGINES[name])}
  function hook(name,obj){hooks[name]=obj;return obj}
  function screen(id,def){screens[id]=def}

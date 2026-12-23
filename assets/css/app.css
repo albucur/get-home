@@ -149,3 +149,32 @@ table.tt tr.cur td{color:#fff;background:rgba(188,208,238,.12)}
 #sc-tool .box.two{max-height:calc(100vh - 84px)!important}
 .ttlcard .foot{top:92px!important}
 .scwrap:has(>.dc-left){flex:none;width:500px}.scwrap>.dc-left{width:100%}
+
+
+/* ===== Phase 2A: Split Blueprint View (Hardware Cutaway + Live Schematic) ===== */
+.bp-split{width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:10px 12px;overflow:hidden}
+.bp-zone{position:relative;border:1px solid var(--gh-hair);border-radius:8px;background:rgba(10,16,30,.72);overflow:hidden;display:flex;flex-direction:column}
+.bp-hw{flex:0 0 44%;min-height:220px}
+.bp-sch{flex:1 1 56%;min-height:240px}
+.bp-tag{position:absolute;left:10px;top:7px;z-index:4;font:600 14px/1 var(--gh-mono);letter-spacing:.12em;color:var(--gh-dim);background:rgba(6,10,20,.84);border:1px solid var(--gh-hair);border-radius:4px;padding:4px 8px;text-transform:uppercase;pointer-events:none}
+.bp-hw svg,.bp-sch svg{width:100%;height:100%;display:block}
+.bp-sch .jxgbox{width:100%!important;height:100%!important;border:0;background:transparent}
+.bp-ctl{display:flex;flex-direction:column;gap:8px}
+.bp-ctl .slrow{display:flex;flex-direction:column;gap:3px}
+.bp-ctl .slhd{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.15 var(--gh-mono);letter-spacing:.1em;color:var(--gh-dim);text-transform:uppercase}
+.bp-ctl .slhd b{font:600 18px/1 var(--gh-mono);color:var(--gh-text)}
+.bp-ctl input[type=range].rng{height:30px;margin:0}
+.bp-reads2{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.bp-reads2 .rbox{display:flex;flex-direction:column;gap:2px}
+.bp-reads2 .rbox span{font:500 14px/1.1 var(--gh-mono);letter-spacing:.1em;color:var(--gh-dim);text-transform:uppercase}
+.bp-reads2 .rbox b{font:600 19px/1.15 var(--gh-mono);color:var(--gh-text)}
+.bp-btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.bp-btnrow .b{height:38px;padding:0 14px;font-size:16px;letter-spacing:.06em}
+.bp-btnrow .b.bp-on{border-color:var(--gh-cyan);color:#D6F6FB;background:rgba(79,216,235,.14)}
+.bp-btnrow .b.bp-off{border-color:rgba(242,169,59,.6);color:var(--gh-amber);background:rgba(242,169,59,.08)}
+.dc-left.compact .pnl{padding:12px 14px}
+.dc-left.compact .lead{font-size:18px;line-height:1.32}
+.dc-left.compact .dc-eq{font-size:21px;padding:5px 6px}
+.dc-left.compact .kayline{padding:8px 10px}
+.dc-left.compact .kayline .t{font-size:16.5px;line-height:1.3}
+.dc-left.compact .kayline .t b{font-size:14px}
