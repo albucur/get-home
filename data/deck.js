@@ -52,10 +52,41 @@ window.GH_DECK={
   blueprints:'Live drawings of the laws: drag a part and watch the numbers move. Each one decrypts with its build.',
   stories:'Real engineering, told between builds. Every one of them happened.',
   notes:'Things {P} wrote down as they happened: what doesn\u2019t add up yet, and what finally clicked.',
-  memories:'Pieces of KAY\u2019s memory, recovered as you go: the sources behind every story and the videos from each Evening Stream. Amber entries are still corrupted.'},
+  memories:'Pieces of KAY\u2019s memory, recovered as you go: story sources, Evening Stream videos, and the Descent Log fragments that decrypt across Legs 1 to 5. Amber entries are still corrupted.'},
  /* GH_MEMORIES: corrupted fragments. Placeholder wording; the descent-log mystery is revealed later in the story, never here. */
 };
 window.GH_MEMORIES={corrupted:[
- {title:'Descent log \u00b7 fragment 1',note:'Corrupted during the landing. KAY can\u2019t read it yet.',garble:'D\u2591SC\u2592NT L\u2593G \u00b7 T-00:0\u2591:4\u2592 \u00b7 \u2593\u2591\u2592\u2591 \u2592\u2593\u2591\u2593\u2592 \u2591\u2593 \u2592\u2591\u2593\u2591\u2592\u2593'},
- {title:'Descent log \u00b7 fragment 2',note:'A voice line, mostly lost. KAY can\u2019t make out who is speaking.',garble:'\u2591\u2592\u2593 \u2592\u2591\u2593\u2592\u2591 \u2593\u2591\u2592 \u2591\u2593\u2592\u2593\u2591\u2592 \u2593\u2591 \u2592\u2593\u2591\u2592\u2593\u2591\u2592'}
+ {id:'dl_frag1',title:'Descent log \u00b7 fragment 1 \u00b7 Wave-Off Telemetry',
+  note:'Corrupted during the landing. KAY cannot read this telemetry block yet.',
+  garble:'D\u2591SC\u2592NT L\u2593G \u00b7 T-00:0\u2591:4\u2592 \u00b7 \u2593\u2591\u2592\u2591 \u2592\u2593\u2591\u2593\u2592 \u2591\u2593 \u2592\u2591\u2593\u2591\u2592\u2593',
+  stages:[
+   {when:'b5',state:'partial',
+    note:'Partial recovery after Build 5 Earth link: landing acknowledgement reached Earth 17 minutes before the hab log says it was sent.',
+    excerpt:'DESCENT LOG \u00b7 T-00:0\u2591:42 \u00b7 ACK_EARTH \u221217m OFFSET \u00b7 \u2592\u2593\u2591 WAVE-OFF \u2591\u2592\u2593'},
+   {when:'b9',state:'partial',
+    note:'Further parity blocks recovered via Ada\u2019s backup clock (Build 9): two clocks disagree by 17 min 14 s; wave-off telemetry header legible.',
+    excerpt:'DESCENT LOG \u00b7 T-00:02:42 \u00b7 RADAR WAVE-OFF HOLD \u00b7 BACKUP CLOCK +17m14s \u00b7 \u2591\u2592 SIG_LOCK'},
+   {when:'b15',state:'recovered',
+    note:'RECOVERED (Build 15 pre-launch audit) \u00b7 Full wave-off telemetry block decoded.',
+    text:'DESCENT LOG T-00:02:42 \u2014 Landing radar triggered a brief wave-off and clock-sync hold before touchdown. Ada\u2019s backup core reconciles the 17-minute Earth-link timestamp offset cleanly.'}
+  ]},
+ {id:'dl_frag2',title:'Descent log \u00b7 fragment 2 \u00b7 Voice Line',
+  note:'A voice line, mostly lost. KAY cannot make out who is speaking.',
+  garble:'\u2591\u2592\u2593 \u2592\u2591\u2593\u2592\u2591 \u2593\u2591\u2592 \u2591\u2593\u2592\u2593\u2591\u2592 \u2593\u2591 \u2592\u2593\u2591\u2592\u2593\u2591\u2592',
+  stages:[
+   {when:'b13',state:'partial',
+    note:'Partial recovery after flushing COMM_RELAY_SLOT_09 (Build 13): queued deorbit reply legible, speaker signature still scrambled.',
+    excerpt:'COMM_RELAY_SLOT_09 \u00b7 \u201c\u2591\u2592 NOTED. PROCEED. \u2592\u2593\u201d \u00b7 SIG: \u2593\u2591\u2592\u2593\u2591'},
+   {when:'b15',state:'recovered',
+    note:'RECOVERED (Build 15 pre-launch audit) \u00b7 Flight Director signature repaired.',
+    text:'COMM_RELAY_SLOT_09 \u2014 Flight Director sign-off: \u201cNoted. Proceed.\u201d A rubber-stamped clearance that brushed past a yellow sensor flag \u2014 the exact reason KAY insists: \u201cDo not write noted.\u201d'}
+  ]},
+ {id:'dl_frag3',title:'Descent log \u00b7 fragment 3 \u00b7 Scale-Fault Core Dump',
+  note:'Corrupted pressure-bus register from the Leg 4 corridor hatch lockout. Recovers after the KAY Hatch hardware reset.',
+  garble:'ADC_SCALE_REG \u00b7 101.325 \u00f7 10 = \u25910.\u25923\u25935 kPa \u00b7 HATCH_LOCK \u2593\u2591\u2592',
+  stages:[
+   {when:'kh',state:'recovered',
+    note:'RECOVERED (KAY Hatch Interlude) \u00b7 Hardware Soft Reset cleared the 10\u00d7 decimal-shift fault.',
+    text:'ADC_SCALE_REG CORE DUMP \u2014 A 10\u00d7 decimal shift turned 101.325 kPa into 10.1325 kPa, convincing KAY the corridor was near vacuum. Reading the physical brass gauge (101 kPa) proved the corridor safe and justified the hardware soft reset.'}
+  ]}
 ]};

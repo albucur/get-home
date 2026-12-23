@@ -377,6 +377,7 @@
       else if (sid === 'wrap') {
         st.done = true;
         save(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done('med');
         body.innerHTML =
           '<div class="med-col L">' +
             artBox({

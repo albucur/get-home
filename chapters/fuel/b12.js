@@ -511,6 +511,7 @@
       /* ===== STEP 10: WRAP + CODE LAWS #23 & #24 ===== */
       if (n === 10) {
         st.done = true; saveSt(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done(12);
         sfx('ok');
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('landing', 'BUILD 12 COMPLETE', 'EVERY GRAM COUNTS · SOL 176') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b12s10r"><div class="b8-green" id="b12done">✓ 5 CARGO SPARES + 6 SALVAGED PARTS · 39 PARTS, +4 MARGIN · CRITICAL PATH RE-RUN FOR SOL 198 · STAGING AND BUCKLING CHECKED</div>' +

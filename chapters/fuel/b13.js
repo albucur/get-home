@@ -457,6 +457,7 @@
       /* ===== STEP 9: WRAP + CODE LAWS #25 & #26 ===== */
       if (n === 9) {
         st.done = true; saveSt(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done(13);
         sfx('ok');
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('BUILD 13 COMPLETE', 'KEEP IT UPRIGHT · SOL 186') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b13s9r"><div class="b8-green" id="b13done">✓ PID TUNED · WINDUP SEEN · 2-OF-3 VOTING CHECKED · ALIASING SEEN · SCHEDULER QUEUE FLUSHED</div>' +

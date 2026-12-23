@@ -354,6 +354,7 @@
       /* ===== STAGE 1: ROVER DOCKING BAY OPENING + ADA ORIGIN + DISCO JOKE + DAD MEMORY + PICKER ===== */
       if (n === 1) {
         const S1 = D.stage1;
+        if (!st.dadSeen) { st.dadSeen = true; saveSt(st); if (GH.fileNotes) GH.fileNotes(['b8_dad_ahead'], true); }
         F.body.innerHTML =
           '<div class="b8-grid">' +
             '<div class="b8-col">' +

@@ -430,6 +430,7 @@
       if (n === 9) {
         const S = D.stage9;
         st.done = true; saveSt(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done(15);
         sfx('roar', { vol: 0.5 });
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('launch', S.badgeTop, S.badgeSub) + '<div class="b8-sfx">' + E(S.sfxCue) + '</div></div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b15s9r">' + S.lines.map(lineHTML).join('') + '<div class="b8-green" id="b15done">✓ BOARD AND RISK REVIEW #3 DONE · FAULT TREE READ · FIVE STEPS CHECKED · FROST PLUG FOUND · HOLD AND PURGE · LAUNCH</div>' +

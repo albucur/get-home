@@ -160,6 +160,9 @@ textarea.code{flex:1;min-height:0;resize:none;background:var(--gh-void);color:va
 .stamp.amb{color:var(--gh-amber);border-color:rgba(242,169,59,.6)}
 .mem.corrupt{border-color:rgba(242,169,59,.5);background:rgba(242,169,59,.06)}.mem.corrupt b{color:var(--gh-amber)}
 .mem.corrupt .scr2{font:500 14px var(--gh-mono);color:rgba(242,169,59,.7);letter-spacing:.08em;margin-top:4px;animation:memflick 2.6s steps(2) infinite}
+.stamp.part{color:#7CE6F7;border-color:rgba(124,230,247,.65);background:rgba(124,230,247,.08)}
+.mem.partial{border-color:rgba(124,230,247,.55);background:rgba(79,216,235,.07)}.mem.partial b{color:#A9EFFB}.mem.partial .scr2{font:500 15px var(--gh-mono);color:#F2C478;letter-spacing:.06em;margin-top:5px}
+.mem.logrec{border-color:rgba(79,216,235,.55);background:rgba(79,216,235,.06)}.mem.logrec b{color:#E8F6FF}.mem .logtxt{font:500 16px/1.45 var(--gh-sans);color:#DCE9FA;margin-top:6px}
 @keyframes memflick{50%{opacity:.55}}
 .mem.locked{border-style:dashed;opacity:.6;background:var(--gh-void)}
 .libbar{display:flex;gap:10px;flex:none}
@@ -180,3 +183,9 @@ textarea.code{flex:1;min-height:0;resize:none;background:var(--gh-void);color:va
 .drawer:active{transform:translateY(1px)}
 .dmission{display:flex;align-items:center;gap:8px;font:500 13px var(--gh-mono);letter-spacing:.24em;color:var(--gh-dim)}.dmission img{width:40px;height:40px}
 .dtabs{align-items:center}
+
+/* v18.3: keep THE CODE filter bar & counter cleanly inside 1180x682 without right-edge clipping */
+#ctl.ctl{flex-wrap:wrap;row-gap:6px;column-gap:8px;align-items:center}
+#ctl .sc-filters{flex-wrap:wrap;gap:5px}
+#ctl .sc-filters button{white-space:nowrap;padding:5px 10px}
+#ctl .sc-count{white-space:nowrap;margin-left:auto}

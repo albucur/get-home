@@ -50,7 +50,7 @@
     such as #17 (ch 9 sub 2) and #19 (ch 10 sub 2) no longer stay locked; saved progress with only subs:{1:true} is fixed too.
     Build 1 keeps its existing rule. */
  function buildDone(p,n,k){const c=((p&&p.ch)||{})[n]||{};if(n===1)return k===1?!!c.built:!!(c.subs||{})[k];return !!c.built||!!(c.subs||{})[k]}
- function unlocked(c,p){if(window.PW_ADMIN)return true;return buildDone(p||PW_STORE.get(),c.ch,c.sub)}
+ function unlocked(c,p){if(window.PW_ADMIN||(window.GH&&GH.demoOn&&GH.demoOn()))return true;if(buildDone(p||PW_STORE.get(),c.ch,c.sub))return true;if(window.GH){const ch=c.ch;if(typeof ch==='number'&&GH.buildDone)return GH.buildDone(ch);if(ch==='B11'&&GH.buildDone)return GH.buildDone(11);if(ch==='H'&&GH.hmDone)return GH.hmDone();if(ch==='med'&&GH.medDone)return GH.medDone();if(ch==='hf'&&GH.hfDone)return GH.hfDone();if(ch==='kh'&&GH.khDone)return GH.khDone();}return false}
  const KIND={law:'LAW',prop:'PROPOSITION',dep:'DEPRECATED',draw:'DRAWING CARD'}; /* GH: drawing cards pair a law with a live diagram */
 
  /* ---------- MATH TOOLS (reusable). Each tool: {title, def (tex), body(root) -> builds the interactive part} ---------- */

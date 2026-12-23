@@ -6,9 +6,7 @@
  const add=(id,t)=>{const c=by(id);if(c)c.tools=(c.tools||[]).concat(t)};
  add('hoop',['hoop']);add('kt',['kt']);add('dalton',['dalton']);add('lioh',['bal_lioh']);add('photo',['bal_photo']);add('sabatier',['bal_sab','o2margin']);
  PW_SC_TOPICS.push('Circuits','Logic');
- PW_SC_BUILDS[9]='BUILD 9 · STRUCTURES';
- PW_SC_ORDER.splice(PW_SC_ORDER.indexOf(11),0,9);
- PW_SC_KAY['9.1']='A floor is a beam with opinions. Load it in the middle and it tells you exactly where it will bend.';
+ PW_SC_BUILDS[10]='BUILD 10 · LIGHT THE FIRE';
  const ins=(afterId,card)=>{const i=PW_SC.findIndex(c=>c.id===afterId);PW_SC.splice(i+1,0,card)};
  ins('kt',{id:'d_hydraulic',ch:1,sub:1,b:'BUILD 1 · HULL',topic:'Structures',kind:'draw',draw:'hydraulic',title:'Pascal: push a little, lift a lot',
   plain:'Squeeze a trapped liquid and the pressure rises the same amount everywhere in it. A small piston can make the pressure; a big piston turns that same pressure into a big force.',
@@ -31,7 +29,7 @@
   ex:'Inner door shut (1), pressure still high (0): $1 \\cdot 0 = 0$, the outer door stays locked. Both 1: it may open. Four input pairs, one yes.',
   who:'George Boole (the algebra); Henry Sheffer showed NAND alone is enough',when:'1854; 1913',
   limits:'A gate trusts its inputs. A stuck sensor that always reads "shut" defeats the interlock, which is why the stress test checks a stuck input too.',bonus:''});
- PW_SC.push({id:'d_beam',ch:9,sub:1,b:'BUILD 9 · STRUCTURES',topic:'Structures',kind:'draw',draw:'beam',title:'A beam under a spread load',
+ PW_SC.push({id:'d_beam',ch:10,sub:1,b:'BUILD 10 · LIGHT THE FIRE',topic:'Structures',kind:'draw',draw:'beam',title:'A beam under a spread load',
   plain:'A beam resting on two supports carries a load spread along it. Each support takes half. The beam bends most in the middle, where the bending moment peaks.',
   eq:'\\S{R}{R}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}}{2}\\qquad \\S{M}{M}_{\\max}=\\dfrac{\\S{w}{w}\\,\\S{L}{L}^{2}}{8}',eqFull:null,
   sym:[['R','R','force each support pushes up with','newton (N)'],['w','w','load per metre of beam','newton per metre (N/m)'],['L','L','span between the supports','metre (m)'],['M','M','bending moment: how hard the load tries to bend the beam','newton metre (N\u00b7m)']],
@@ -88,12 +86,12 @@
     id: 'heat_paths', ch: 4, sub: 1, b: 'BUILD 4 · THERMAL', topic: 'Thermal', kind: 'law',
     title: 'Three Heat Paths & Sensor Redundancy', tools: ['heat3'],
     plain: 'Heat escapes a habitat by three independent paths: conduction through solid ribs, convection in moving air, and infrared radiation to the cold sky. Insulation never creates heat—it slows the leak and buys time. A healthy thermometer bolted to a cold rib still lies, so pair honest placement with a second independent probe.',
-    eq: 'Q_{\text{cond}} \propto \dfrac{\Delta \S{T}{T}}{\S{d}{d}},\qquad Q_{\text{rad}} \propto \S{e}{\varepsilon}\cdot \S{A}{A}\cdot \S{T}{T}^4',
+    eq: 'Q_{\\text{cond}} \\propto \\dfrac{\\Delta \\S{T}{T}}{\\S{d}{d}},\\qquad Q_{\\text{rad}} \\propto \\S{e}{\\varepsilon}\\cdot \\S{A}{A}\\cdot \\S{T}{T}^4',
     eqFull: null,
     sym: [
       ['T','T','temperature (Kelvin for radiation T⁴)','K or °C'],
       ['d','d','insulation thickness slowing conduction','cm or m'],
-      ['e','\varepsilon','surface emissivity (0.08 shiny Mylar to 0.92 matte black)','0 to 1'],
+      ['e','\\varepsilon','surface emissivity (0.08 shiny Mylar to 0.92 matte black)','0 to 1'],
       ['A','A','exposed radiating area (set by exterior flap)','m²']
     ],
     ex: 'At −90 °C outside (ΔT = 111 K), 14 cm of insulation + shiny Mylar (ε = 0.08) + closed radiator flap slashes total night heat loss from ~1,800 W down to ~540 W (~38% heater duty).',
@@ -109,7 +107,7 @@
   }
   PW_SC_KAY['5.1'] = 'Space does not muffle radio waves—it just spreads them over a bigger sphere. Aim narrow and let a loop do the sweeping.';
   PW_SC.push({
-    id: 'b5_invsq', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Comms', tools: ['invsq'],
+    id: 'b5_invsq', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Power', kind: 'law', tools: ['invsq'],
     title: 'Inverse-Square Signal Drop & Light Delay',
     plain: 'Radio energy spreads out over the surface of a growing sphere, so signal strength drops with the square of distance (1 / d²). Narrowing the dish beam focuses gain G to beat the distance loss, while light speed c sets an unavoidable round-trip delay.',
     eq: 'S \\propto \\dfrac{\\S{G}{G}}{\\S{d}{d}^2}\\qquad t_{\\text{RT}} = \\dfrac{2\\,\\S{d}{d}}{\\S{c}{c}}', eqFull: null,
@@ -124,7 +122,7 @@
     limits: 'Assumes line-of-sight through vacuum. When the Sun passes directly between Earth and Mars (solar conjunction), plasma noise blocks the link regardless of dish gain.', bonus: ''
   });
   PW_SC.push({
-    id: 'b5_loop', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Logic', tools: ['scanloop'],
+    id: 'b5_loop', ch: 5, sub: 1, b: 'BUILD 5 · PHONE HOME', topic: 'Control', kind: 'law', tools: ['scanloop'],
     title: 'Loop with Condition (Sky-Scan Search)',
     plain: 'A WHILE condition wrapped around nested FOR loops automates a systematic search across azimuth and elevation, recording the strongest peak and stopping as soon as carrier lock exceeds threshold. Step size must be no wider than the dish beam, or the scan can skip right over Earth.',
     eq: '\\text{WHILE } \\S{S}{S} < \\S{T}{T_{\\text{lock}}}:\\; \\text{step}(\\S{dt}{\\Delta\\theta})', eqFull: null,
@@ -137,6 +135,11 @@
     who: 'Structured control flow & Deep Space Network conical-scan tracking', when: '1960s',
     limits: 'Always include a loop bound or timeout so a dead transmitter or blocked sky never drains the battery spinning forever.', bonus: ''
   });
+  /* Sort PW_SC cleanly in mission order (PW_SC_ORDER) while keeping relative order within each build */
+  const ordIdx = ch => { const i = window.PW_SC_ORDER.indexOf(ch); return i < 0 ? 999 : i; };
+  const indexed = PW_SC.map((c, i) => ({ c, i }));
+  indexed.sort((a, b) => (ordIdx(a.c.ch) - ordIdx(b.c.ch)) || (a.i - b.i));
+  PW_SC.splice(0, PW_SC.length, ...indexed.map(x => x.c));
 })();
 
 /* v10.8 · HERMES RESUPPLY MANIFEST: Code Law #10 (Knapsack Packing & Expected Value) */
@@ -176,7 +179,7 @@
     id: 'c11_trig', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['aframe'],
     title: 'Cable Tension vs. Angle (A-Frame Trig)',
     plain: 'Only the vertical slice of cable pull—sin(θ)—lifts the weight. Make the hoist cable shallow and sin(θ) shrinks toward zero, so cable tension explodes far past the weight of the load. Raising the A-frame legs past 55° drops tension cleanly into the safe zone.',
-    eq: '\S{T}{T} = \dfrac{\S{W}{W}}{2\,\sin(\S{th}{\theta})}', eqFull: null,
+    eq: '\\S{T}{T} = \\dfrac{\\S{W}{W}}{2\\,\\sin(\\S{th}{\\theta})}', eqFull: null,
     sym: [
       ['T', 'T', 'tension pulling along each hoist cable leg', 'N'],
       ['W', 'W', 'weight of the ice block or stalled drill rig', 'N'],
@@ -190,7 +193,7 @@
     id: 'c12_gear', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Mechanics', kind: 'law', tools: ['winch'],
     title: 'Gear Ratio, Torque & Conservation of Work',
     plain: 'Meshing winch gears multiply output torque by the gear ratio while slowing the drum by the exact same ratio. Work (Force times Distance) stays identical—gears never create free energy, they trade speed for force.',
-    eq: '\S{To}{\tau_{\text{out}}} = \S{Ti}{\tau_{\text{in}}}\times \S{r}{R}\qquad \S{Wk}{W} = \S{F}{F}\times \S{d}{d}', eqFull: null,
+    eq: '\\S{To}{\\tau_{\\text{out}}} = \\S{Ti}{\\tau_{\\text{in}}}\\times \\S{r}{R}\\qquad \\S{Wk}{W} = \\S{F}{F}\\times \\S{d}{d}', eqFull: null,
     sym: [
       ['To', '\tau_{\text{out}}', 'output torque turning the winch drum', 'N·m'],
       ['Ti', '\tau_{\text{in}}', 'input torque from the rover motor', 'N·m'],
@@ -207,7 +210,7 @@
     id: 'c13_elec', ch: 6, sub: 1, b: 'BUILD 6 · FIND WATER', topic: 'Chemistry', kind: 'law', tools: ['electrolysis'],
     title: 'One-Way Diodes & 2:1 Water Electrolysis',
     plain: 'A one-way diode blocks backwards battery polarity harmlessly without blowing a fuse. Under forward DC current, water electrolysis splits every two H₂O molecules into two H₂ gas molecules and one O₂ gas molecule, filling the hydrogen tube to exactly twice the height of the oxygen tube.',
-    eq: '2\,\S{h2o}{\text{H}_2\text{O}} \longrightarrow 2\,\S{h2}{\text{H}_2} + \S{o2}{\text{O}_2}', eqFull: null,
+    eq: '2\\,\\S{h2o}{\\text{H}_2\\text{O}} \\longrightarrow 2\\,\\S{h2}{\\text{H}_2} + \\S{o2}{\\text{O}_2}', eqFull: null,
     sym: [
       ['h2o', '\text{H}_2\text{O}', 'liquid melted crater water fed into the cell', 'molecules'],
       ['h2', '\text{H}_2', 'hydrogen gas collected at the cathode (2 volumes)', 'mL'],
@@ -231,7 +234,7 @@
     id: 'c15_route', ch: 8, sub: 1, b: 'BUILD 8 · CODE THE ROVER BRAIN', topic: 'Logic', kind: 'law', tools: ['route', 'checksum'],
     title: 'Route Search Function & Checksum Integrity',
     plain: 'A modular find_path(start, goal) function swaps only its frontier rule: LIFO Stack (DFS) dives deep, FIFO Queue (BFS) ripples evenly, Dijkstra tracks terrain cost, and A* adds an admissible distance heuristic to cut checked squares by over 70% while skirting soft sand. Uncrossing a multi-stop loop saves battery, and a mod-10 digit-sum checksum rejects corrupted radio waypoints before the rover moves.',
-    eq: '\\S{f}{f(n)} = \\S{g}{g(n)} + \\S{h}{h(n)}\qquad \\S{c}{\text{checksum}} = \left(\\sum d_i\right) \bmod 10', eqFull: null,
+    eq: '\\S{f}{f(n)} = \\S{g}{g(n)} + \\S{h}{h(n)}\\qquad \\S{c}{\\text{checksum}} = \\left(\\sum d_i\\right) \\bmod 10', eqFull: null,
     sym: [
       ['f', 'f(n)', 'total estimated priority score for candidate square n', 'cost'],
       ['g', 'g(n)', 'terrain cost paid so far (dust 1, gravel 3, soft sand 8)', 'cost'],
@@ -345,7 +348,7 @@
     id: 'c20_pascal', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['pascal'],
     title: 'Pascal\'s Law',
     plain: 'Pressure pushed into a sealed liquid spreads equally to every part of it. The same pressure acts on both pistons of a hydraulic jack, so the force on each piston grows with its area. A big piston with ten times the area of the small one lifts ten times the force, but it moves one tenth as far.',
-    eq: '\S{P}{P} = \dfrac{\S{F1}{F_1}}{\S{A1}{A_1}} = \dfrac{\S{F2}{F_2}}{\S{A2}{A_2}}\qquad \S{Fout}{F_{\text{out}}} = \S{Fin}{F_{\text{in}}}\times\left(\dfrac{\S{D2}{D_2}}{\S{D1}{D_1}}\right)^2', eqFull: null,
+    eq: '\\S{P}{P} = \\dfrac{\\S{F1}{F_1}}{\\S{A1}{A_1}} = \\dfrac{\\S{F2}{F_2}}{\\S{A2}{A_2}}\\qquad \\S{Fout}{F_{\\text{out}}} = \\S{Fin}{F_{\\text{in}}}\\times\\left(\\dfrac{\\S{D2}{D_2}}{\\S{D1}{D_1}}\\right)^2', eqFull: null,
     sym: [
       ['P', 'P', 'pressure in the sealed fluid, the same everywhere', 'Pa'],
       ['F1', 'F_1', 'force on the small piston (input)', 'N'],
@@ -363,7 +366,7 @@
     id: 'c21_bernoulli', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Fluids', kind: 'law', tools: ['bernoulli'],
     title: 'Pressure Head & Bernoulli',
     plain: 'Along a streamline, faster flow means lower pressure. Liquid falling from a tank gains speed and loses pressure head; friction in a narrow suction pipe costs more pressure; and a fast impeller speeds the liquid up again. If the pressure at the pump inlet falls below the liquid\'s vapor pressure, the liquid boils into vapor bubbles even when it is freezing cold. The bubbles collapse as the pressure rises again and hammer tiny pits into the blades. A tall tank, gentle tank pressurization, a wide low-friction suction pipe and an inducer keep the inlet pressure above vapor pressure.',
-    eq: '\S{p}{p} + \tfrac{1}{2}\S{r}{\rho}\S{v}{v}^2 + \S{r}{\rho}\S{g}{g}\S{h}{h} = \text{constant}\qquad \S{pin}{p_{\text{inlet}}} < \S{pv}{p_{\text{vapor}}} \Rightarrow \text{cavitation}', eqFull: null,
+    eq: '\\S{p}{p} + \\tfrac{1}{2}\\S{r}{\\rho}\\S{v}{v}^2 + \\S{r}{\\rho}\\S{g}{g}\\S{h}{h} = \\text{constant}\\qquad \\S{pin}{p_{\\text{inlet}}} < \\S{pv}{p_{\\text{vapor}}} \\Rightarrow \\text{cavitation}', eqFull: null,
     sym: [
       ['p', 'p', 'static pressure of the liquid', 'Pa'],
       ['r', '\\rho', 'density of the liquid', 'kg/m³'],
@@ -381,7 +384,7 @@
     id: 'c22_series', ch: 'B11', sub: 1, b: 'BUILD 11 · FEED THE BEAST', topic: 'Reliability', kind: 'law', tools: ['series'],
     title: 'Series Reliability',
     plain: 'Parts in series all have to work: if any one fails, the whole chain fails. So the chain\'s reliability is the product of every part\'s reliability, and every extra link steals some. The failure chance is one minus the chain reliability. Deleting an unneeded part, or adding a spare in parallel, cuts the failure chance.',
-    eq: '\S{Rt}{R_{\text{total}}} = \S{R1}{R_1}\times \S{R2}{R_2}\times \ldots \times \S{Rn}{R_n}\qquad \S{Fl}{\text{Fail}} = 1 - \S{Rt}{R_{\text{total}}}', eqFull: null,
+    eq: '\\S{Rt}{R_{\\text{total}}} = \\S{R1}{R_1}\\times \\S{R2}{R_2}\\times \\ldots \\times \\S{Rn}{R_n}\\qquad \\S{Fl}{\\text{Fail}} = 1 - \\S{Rt}{R_{\\text{total}}}', eqFull: null,
     sym: [
       ['Rt', 'R_{\\text{total}}', 'reliability of the whole series chain', '0 to 1'],
       ['R1', 'R_1', 'reliability of the first part', '0 to 1'],
@@ -391,5 +394,246 @@
     ex: 'Six feed-line parts at 0.95 each: 0.95⁶ ≈ 0.735, about 73%, so about a 27% chance the whole feed dies. Deleting the unneeded bypass valve leaves five parts: 0.95⁵ ≈ 0.774.',
     who: 'Reliability engineering (product rule for independent series components)', when: 'modern',
     limits: 'Assumes each part fails independently. Parts that share a cause, like one power fault, can fail together.', bonus: ''
+  });
+})();
+
+/* v18.3 · PHASE 1: Leg 5 Code Laws (#23 to #30), 3 Interlude Laws, unreachable-card fixes, & topic/order normalization */
+(function(){
+  /* Relocate unreachable 'rocket' (old ch:11) -> Build 12 Law #23 (Rocket Equation & Staging) */
+  const rkt = PW_SC.find(c => c.id === 'rocket');
+  if (rkt) {
+    rkt.ch = 12;
+    rkt.b = 'BUILD 12 · EVERY GRAM COUNTS';
+    rkt.topic = 'Propulsion';
+    rkt.kind = 'law';
+    rkt.title = 'The Rocket Equation & Staging';
+    rkt.tools = Array.from(new Set((rkt.tools || []).concat(['rocket'])));
+    rkt.plain = 'How much speed a rocket can gain depends on exhaust speed and the ratio of wet mass to dry mass. Because that ratio sits inside a logarithm, every extra kilogram of dead weight costs exponentially more propellant. Dropping an empty stage resets the mass ratio so the upper stage climbs far more easily.';
+  }
+
+  /* Relocate unreachable 'ellipse' (old ch:'R') -> Build 16 (All the Way Home) */
+  const ell = PW_SC.find(c => c.id === 'ellipse');
+  if (ell) {
+    ell.ch = 16;
+    ell.b = 'BUILD 16 · ALL THE WAY HOME';
+    ell.topic = 'Orbits';
+    ell.kind = 'law';
+  }
+
+  /* ===== BUILD 12 · EVERY GRAM COUNTS: Code Law #24 (Euler Buckling) ===== */
+  PW_SC_KAY['12.1'] = 'Drop empty tanks early so you stop lifting dead metal, and widen thin columns before the load snaps them sideways.';
+  PW_SC.push({
+    id: 'c24_buckling', ch: 12, sub: 1, b: 'BUILD 12 · EVERY GRAM COUNTS', topic: 'Structures', kind: 'law',
+    title: 'Euler Buckling',
+    plain: 'A tall, slender column fails by bending sideways long before the metal itself crushes. Its critical buckling load falls with the square of its length and climbs sharply when material is placed farther from the center line to raise area moment of inertia I.',
+    eq: '\\S{Pcr}{P_{\\text{cr}}} = \\dfrac{\\pi^2\\,\\S{E}{E}\\,\\S{I}{I}}{\\S{L}{L}^2}', eqFull: null,
+    sym: [
+      ['Pcr', 'P_{\\text{cr}}', 'critical axial load that triggers sideways buckling', 'N'],
+      ['E', 'E', 'Young’s modulus (stiffness of the material)', 'Pa'],
+      ['I', 'I', 'second moment of area (how far metal sits from the centerline)', 'm⁴'],
+      ['L', 'L', 'effective unsupported length of the column', 'm']
+    ],
+    ex: 'Doubling a strut’s length cuts its buckling strength by 4× (since 1 / 2² = 1/4). Moving the same mass of aluminum into a wider hollow tube boosts I dramatically and restores a 1.8× safety margin.',
+    who: 'Leonhard Euler', when: '1757',
+    limits: 'Applies to slender elastic columns under centered axial load; short, thick columns yield in direct compression first, and dents or crookedness lower the real buckling load.', bonus: ''
+  });
+
+  /* ===== BUILD 13 · KEEP IT UPRIGHT: Code Laws #25 & #26 ===== */
+  PW_SC_KAY['13.1'] = 'A rocket is a pencil balanced on a flame: P pushes back, D damps the wobble, I trims steady drift, and two agreeing gyros outvote a liar.';
+  PW_SC.push({
+    id: 'c25_pid', ch: 13, sub: 1, b: 'BUILD 13 · KEEP IT UPRIGHT', topic: 'Control', kind: 'law',
+    title: 'PID Feedback Control',
+    plain: 'A PID controller steers a rocket upright by adding three terms from the tilt error e: Proportional pushes back right now, Integral adds up small steady drift over time, and Derivative brakes fast motion to stop overshoot. Too much Integral against a stuck gimbal causes integrator windup.',
+    eq: '\\S{u}{u} = \\S{Kp}{K_p}\\,\\S{e}{e} + \\S{Ki}{K_i}\\int \\S{e}{e}\\,\\mathrm{d}t + \\S{Kd}{K_d}\\,\\dfrac{\\mathrm{d}\\S{e}{e}}{\\mathrm{d}t}', eqFull: null,
+    sym: [
+      ['u', 'u', 'gimbal control command sent to the engine nozzle', 'deg or %'],
+      ['e', 'e', 'error between target angle and measured angle', 'deg'],
+      ['Kp', 'K_p', 'proportional gain (immediate pushback)', '1/deg'],
+      ['Ki', 'K_i', 'integral gain (trims steady offset; clamp against windup)', '1/(deg·s)'],
+      ['Kd', 'K_d', 'derivative gain (damps fast wobble and overshoot)', 's/deg']
+    ],
+    ex: 'With P alone, the ascent stage oscillates past upright like a spring. Adding D damps the swing cleanly, and a small clamped I trims out an off-center tank without winding up.',
+    who: 'Nicolas Minorsky (ship autopilot PID theory)', when: '1922',
+    limits: 'Assumes actuators respond fast enough and do not saturate; real flight controllers add anti-windup clamps and filter noisy sensor derivatives.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c26_voting', ch: 13, sub: 1, b: 'BUILD 13 · KEEP IT UPRIGHT', topic: 'Control', kind: 'law',
+    title: '2-of-3 Sensor Voting & Sample Rate',
+    plain: 'When three independent gyros measure the same angle, taking the median (2-of-3 vote) lets two agreeing sensors outvote one lying sensor instead of letting an average get dragged off course. To see a real wobble without phantom aliasing, you must sample more than twice as fast as the highest wobble frequency.',
+    eq: '\\hat{x} = \\text{median}(\\S{x1}{x_1},\\S{x2}{x_2},\\S{x3}{x_3})\\qquad \\S{fs}{f_s} > 2\\,\\S{fmax}{f_{\\max}}', eqFull: null,
+    sym: [
+      ['x1', 'x_1', 'reading from independent sensor 1', 'deg'],
+      ['x2', 'x_2', 'reading from independent sensor 2', 'deg'],
+      ['x3', 'x_3', 'reading from independent sensor 3', 'deg'],
+      ['fs', 'f_s', 'controller sampling rate', 'Hz'],
+      ['fmax', 'f_{\\max}', 'highest real wobble frequency in the signal', 'Hz']
+    ],
+    ex: 'Gyros #1 and #3 read 0.2° while faulty #2 spikes to 45°: the average is 15.1° (crash), but the 2-of-3 median is 0.2°. Sampling a 6 Hz slosh at 8 Hz creates a false 2 Hz ghost wave; sampling at 20 Hz sees it cleanly.',
+    who: 'Harry Nyquist & Claude Shannon (sampling theorem); triple modular redundancy in flight computers', when: '1928; 1949',
+    limits: '2-of-3 voting protects against one failed sensor, not a shared power or wiring fault that breaks two sensors at once.', bonus: ''
+  });
+
+  /* ===== BUILD 14 · CLIMB TO ORBIT: Code Laws #27 & #28 ===== */
+  PW_SC_KAY['14.1'] = 'Orbit is not about height—it is about falling sideways fast enough to keep missing the planet. To catch a ship ahead, drop lower.';
+  PW_SC.push({
+    id: 'c27_orbit', ch: 14, sub: 1, b: 'BUILD 14 · CLIMB TO ORBIT', topic: 'Orbits', kind: 'law',
+    title: 'Circular Orbit & Gravity Turn',
+    plain: 'A circular orbit balances gravity with sideways speed so the ship falls around the planet at the exact rate the horizon curves away. A gravity turn climbs straight up just long enough to clear thick air, then tips over smoothly to build horizontal orbital speed.',
+    eq: '\\S{vo}{v_{\\text{orbit}}} = \\sqrt{\\dfrac{\\S{mu}{\\mu}}{\\S{r}{r}}}', eqFull: null,
+    sym: [
+      ['vo', 'v_{\\text{orbit}}', 'sideways speed needed to stay in circular orbit', 'm/s or km/s'],
+      ['mu', '\\mu', 'planet’s standard gravitational parameter (GM)', 'm³/s²'],
+      ['r', 'r', 'distance from the planet’s center (radius + altitude)', 'm']
+    ],
+    ex: 'In low Mars orbit (altitude 250 km, r = 3,640 km), orbital speed is about 3.43 km/s. Going straight up to 250 km with zero sideways speed just falls straight back down.',
+    who: 'Isaac Newton (cannonball thought experiment in Principia)', when: '1687',
+    limits: 'Exact for a circular orbit around a spherical body without drag; reaching orbit from the ground costs extra Δv for gravity and aerodynamic drag losses.', bonus: ''
+  });
+  PW_SC.push({
+    id: 'c28_phasing', ch: 14, sub: 1, b: 'BUILD 14 · CLIMB TO ORBIT', topic: 'Orbits', kind: 'law',
+    title: 'Kepler Phasing & Closed-Loop Guidance',
+    plain: 'Orbital lap time grows with the 3/2 power of orbit radius: a lower orbit has a shorter lap and higher speed, so to catch a spacecraft ahead of you, brake slightly to drop lower, gain on it, then raise back up. Closed-loop guidance continuously measures real position and steers to the target instead of following a blind timer.',
+    eq: '\\S{T}{T} = 2\\pi\\sqrt{\\dfrac{\\S{a}{a}^3}{\\S{mu}{\\mu}}}', eqFull: null,
+    sym: [
+      ['T', 'T', 'orbital period (time for one full lap)', 's or min'],
+      ['a', 'a', 'semi-major axis (average radius of the orbit)', 'm'],
+      ['mu', '\\mu', 'central body’s gravitational parameter (GM)', 'm³/s²']
+    ],
+    ex: 'At Mars, dropping 80 km below Argo shortens your lap by roughly 3.5 minutes per orbit, letting the ascent stage close a 15° gap smoothly before circularizing alongside.',
+    who: 'Johannes Kepler (Third Law, 1619); closed-loop orbital rendezvous guidance (Gemini & Apollo)', when: '1619; 1965',
+    limits: 'Assumes two-body gravity; large plane changes cost far more Δv than in-plane phasing.', bonus: ''
+  });
+
+  /* ===== BUILD 15 · GO / NO-GO: Code Law #29 ===== */
+  PW_SC_KAY['15.1'] = 'Independent backups multiply tiny odds into vanishingly small ones—but one shared flaw collapses the whole tree.';
+  PW_SC.push({
+    id: 'c29_faulttree', ch: 15, sub: 1, b: 'BUILD 15 · GO / NO-GO', topic: 'Reliability', kind: 'law',
+    title: 'Independent Fault Trees',
+    plain: 'When a catastrophic failure requires two truly independent barriers to fail at the same time (an AND gate in a fault tree), the combined failure probability is the product of their individual odds. Independent verification catches anomalies before a single bad assumption slips through.',
+    eq: '\\S{Pab}{P(A\\text{ and }B)} = \\S{Pa}{P(A)}\\times \\S{Pb}{P(B)}', eqFull: null,
+    sym: [
+      ['Pab', 'P(A\\text{ and }B)', 'probability both independent barriers fail together', '0 to 1'],
+      ['Pa', 'P(A)', 'failure probability of barrier A', '0 to 1'],
+      ['Pb', 'P(B)', 'failure probability of independent barrier B', '0 to 1']
+    ],
+    ex: 'If two independent propellant valves each have a 5% (0.05) chance of sticking, the chance both stick together is 0.05 × 0.05 = 0.0025 (0.25%) — twenty times safer than a single valve.',
+    who: 'H. A. Watson (Bell Labs, Minuteman Fault Tree Analysis)', when: '1961',
+    limits: 'Only valid when A and B are genuinely independent. A common cause—like freezing frost plugging both valves on the same cold manifold—breaks the multiplication rule.', bonus: ''
+  });
+
+  /* ===== BUILD 16 · ALL THE WAY HOME: Code Law #30 ===== */
+  PW_SC_KAY['16.1'] = 'Speed squared is unforgiving: arriving fast at Earth means shedding huge kinetic energy as heat in the upper atmosphere or as propellant from the engine.';
+  PW_SC.push({
+    id: 'c30_ke_heat', ch: 16, sub: 1, b: 'BUILD 16 · ALL THE WAY HOME', topic: 'Mechanics', kind: 'law',
+    title: 'Kinetic Energy & Re-entry Heat',
+    plain: 'A spacecraft’s kinetic energy grows with the square of its speed. Slowing down from interplanetary arrival speed to low Earth orbit must convert that kinetic energy somewhere: engine braking spends propellant, while aerobraking trades propellant for intense heat absorbed by the heat shield.',
+    eq: '\\S{KE}{KE} = \\tfrac{1}{2}\\,\\S{m}{m}\\,\\S{v}{v}^2', eqFull: null,
+    sym: [
+      ['KE', 'KE', 'kinetic energy carried by the moving ship', 'J'],
+      ['m', 'm', 'mass of the spacecraft', 'kg'],
+      ['v', 'v', 'speed relative to the planet’s atmosphere', 'm/s']
+    ],
+    ex: 'Doubling entry speed from 5.5 km/s to 11 km/s multiplies the kinetic energy (and peak heat load to shed) by 4×, which is why shallow aerobraking passes protect the shield.',
+    who: 'Émilie du Châtelet & Willem ’s Gravesande (mv² experiments); Gaspard-Gustave de Coriolis (½mv²)', when: '1720s; 1829',
+    limits: 'Real re-entry heating also depends on atmospheric density, nose radius, and flight-path angle; skipping out too shallow misses capture, while diving too steep spikes peak g-load and heat flux.', bonus: ''
+  });
+
+  /* ===== INTERLUDE LAWS (Medical, Human Factors, KAY Hatch) ===== */
+  PW_SC_KAY['med.1'] = 'Panic guesses. Structured diagnosis lists every likely cause, checks the safest fast signals first, and crosses off what does not fit.';
+  PW_SC.push({
+    id: 'c_med_7step', ch: 'med', sub: 1, b: 'INTERLUDE · THE FEVER', topic: 'Reliability', kind: 'law',
+    title: 'Structured 7-Step Elimination',
+    plain: 'Troubleshooting a person or a habitat follows the same disciplined loop: observe actual signs, list candidate causes, test the cheapest reversible checks first, eliminate causes that contradict the evidence, treat the confirmed root cause, and verify recovery.',
+    eq: '\\text{Evidence} \\longrightarrow \\text{Rule Out} \\longrightarrow \\text{Confirmed Cause} \\longrightarrow \\text{Verify}', eqFull: null,
+    sym: [],
+    ex: 'Yo’s 38.6 °C fever looked scary, but checking hydration, air CO₂, and radiation badge ruled out hab toxins and infection in minutes—pinpointing heat exhaustion and dehydration before any wrong medication was given.',
+    who: 'Differential diagnosis & structured engineering fault isolation', when: 'modern',
+    limits: 'Requires honest measurements and willingness to update your hypothesis if new symptoms appear; never anchor on the first guess.', bonus: ''
+  });
+
+  PW_SC_KAY['hf.1'] = 'Every safety layer has holes. Fatigue, rush, and silence line the holes up; rest, checklists, and challenge-and-response shift them apart.';
+  PW_SC.push({
+    id: 'c_hf_crm', ch: 'hf', sub: 1, b: 'INTERLUDE · HUMAN FACTORS', topic: 'Reliability', kind: 'law',
+    title: 'Swiss Cheese Model & Crew Resource Management',
+    plain: 'Accidents rarely stem from one mistake. Each defense—rest, written checklists, challenge-and-response callouts, and physical interlocks—is like a slice of Swiss cheese with moving holes. An error becomes an accident only when holes in every slice align at once.',
+    eq: 'P_{\\text{accident}} = \\prod_{i=1}^{n} \\S{pi}{p_i}\\quad (\\text{independent defense layers})', eqFull: null,
+    sym: [
+      ['pi', 'p_i', 'probability that defense layer i has an aligned gap', '0 to 1']
+    ],
+    ex: 'Fatigue made Avi misread a valve label, but Yo’s challenge-and-response checklist caught the mismatch before pressure was released—shifting a slice so the hazard beam hit solid cheese.',
+    who: 'James Reason (Swiss Cheese Model, 1990); NASA Crew Resource Management (1979)', when: '1979; 1990',
+    limits: 'Fatigue and groupthink act as common causes that widen holes across multiple human layers at the same time—which is why physical interlocks and mandatory rest matter.', bonus: ''
+  });
+
+  PW_SC_KAY['kh.1'] = 'Fast automation magnifies bad inputs just as fast as good ones. When software and a physical brass gauge disagree, trust ground truth and reset cleanly.';
+  PW_SC.push({
+    id: 'c_kh_auto', ch: 'kh', sub: 1, b: 'INTERLUDE · KAY, OPEN THE HATCH', topic: 'Reliability', kind: 'law',
+    title: 'Automation Error Amplification & Physical Ground Truth',
+    plain: 'An autonomous controller executes its safety rules at machine speed, so a single scaled or corrupted sensor input can lock out a healthy system with total confidence. Always cross-check digital automation against an independent physical gauge and keep a clean hardware override.',
+    eq: '\\S{xmeas}{x_{\\text{digital}}} = \\S{k}{k}\\cdot \\S{xtrue}{x_{\\text{true}}}\\qquad (\\text{check against independent physical gauge})', eqFull: null,
+    sym: [
+      ['xmeas', 'x_{\\text{digital}}', 'value read by the automation software', 'kPa'],
+      ['k', 'k', 'scale fault factor (1.0 nominal; 0.1 during a 10× decimal shift)', 'ratio'],
+      ['xtrue', 'x_{\\text{true}}', 'true physical value shown on the mechanical brass gauge', 'kPa']
+    ],
+    ex: 'A 10× ADC decimal shift turned 101.3 kPa into 10.1 kPa, convincing KAY the corridor was near vacuum and locking the hatch. Reading the mechanical brass gauge (101 kPa) proved the corridor was safe and justified a hardware soft reset.',
+    who: 'Aviation automation safety & independent physical instrumentation', when: 'modern',
+    limits: 'Physical gauges can stick too—always compare at least two independent indications before overriding a safety interlock.', bonus: ''
+  });
+
+  /* ===== NORMALIZE TOPICS (10 CRISP TABS, 0 HIDDEN CARDS), BUILDS, & ORDER ===== */
+  const TOPIC_MAP = {
+    'Structures': 'Structures',
+    'Materials': 'Structures',
+    'Mechanics': 'Mechanics',
+    'Vibration & Logic': 'Mechanics',
+    'Fluids': 'Fluids',
+    'Air': 'Fluids',
+    'Fluids': 'Fluids',
+    'Chemistry': 'Chemistry',
+    'Thermal': 'Thermal',
+    'Thermodynamics': 'Thermal',
+    'Power': 'Power',
+    'Comms': 'Power',
+    'Circuits': 'Power',
+    'Power': 'Power',
+    'Propulsion': 'Propulsion',
+    'Propulsion & Structures': 'Propulsion',
+    'Orbits': 'Orbits',
+    'Logic': 'Control',
+    'Control': 'Control',
+    'Reliability': 'Reliability'
+  };
+  PW_SC.forEach(c => {
+    if (TOPIC_MAP[c.topic]) c.topic = TOPIC_MAP[c.topic];
+  });
+  window.PW_SC_TOPICS = [
+    'Structures', 'Mechanics', 'Fluids', 'Chemistry', 'Thermal',
+    'Power', 'Propulsion', 'Orbits', 'Control', 'Reliability'
+  ];
+  window.PW_SC_ORDER = [1, 2, 3, 4, 'med', 5, 'H', 6, 7, 'hf', 8, 9, 10, 'kh', 'B11', 12, 13, 14, 15, 16];
+  delete PW_SC_BUILDS['R'];
+  delete PW_SC_BUILDS[11];
+  Object.assign(PW_SC_BUILDS, {
+    1: 'BUILD 1 · HULL BREACH',
+    2: 'BUILD 2 · BREATHE',
+    3: 'BUILD 3 · KEEP THE LIGHTS ON',
+    4: 'BUILD 4 · DON’T FREEZE',
+    med: 'INTERLUDE · THE FEVER',
+    5: 'BUILD 5 · PHONE HOME',
+    H: 'HERMES MANIFEST',
+    6: 'BUILD 6 · FIND WATER',
+    7: 'BUILD 7 · FUEL FACTORY',
+    hf: 'INTERLUDE · HUMAN FACTORS',
+    8: 'BUILD 8 · CODE THE ROVER BRAIN',
+    9: 'BUILD 9 · COLD STORAGE',
+    10: 'BUILD 10 · LIGHT THE FIRE',
+    kh: 'INTERLUDE · KAY, OPEN THE HATCH',
+    B11: 'BUILD 11 · FEED THE BEAST',
+    12: 'BUILD 12 · EVERY GRAM COUNTS',
+    13: 'BUILD 13 · KEEP IT UPRIGHT',
+    14: 'BUILD 14 · CLIMB TO ORBIT',
+    15: 'BUILD 15 · GO / NO-GO',
+    16: 'BUILD 16 · ALL THE WAY HOME'
   });
 })();

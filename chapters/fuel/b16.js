@@ -992,6 +992,7 @@
       if (n === 12) {
         const S = D.stage12;
         st.done = true; saveSt(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done(16);
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('blue', S.badgeTop, S.badgeSub) + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b16s12r"><div class="b16-closing" id="b16closing">' + E(S.closing) + '</div>' +
           '<div class="b8-box"><div class="b8-hd"><span>DECRYPTED IN THE CODE</span><span>CODE LAW #30</span></div><div class="b8-laws">' +

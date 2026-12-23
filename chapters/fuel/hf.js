@@ -298,6 +298,7 @@
           const right = !!(opt && opt.right);
           if (right && !st.done) {
             st.done = true; saveSt(st);
+            if (window.PW_STORE && PW_STORE.done) PW_STORE.done('hf');
             if (GH.fileNotes) GH.fileNotes(['hf_gotit'], true);
           }
           F.body.innerHTML = '<div class="b8-grid"><div class="b8-col"><div class="b8-scroll" id="hfs7l">' +

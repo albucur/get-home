@@ -767,6 +767,7 @@ function parse(src) {
       /* ===== STEP 9: WRAP ===== */
       if (n === 9) {
         st.done = true; saveSt(st);
+        if (window.PW_STORE && PW_STORE.done) PW_STORE.done(14);
         sfx('ok');
         F.body.innerHTML = '<div class="b8-grid"><div class="b8-col">' + artHTML('orbit', 'BUILD 14 COMPLETE', 'CLIMB TO ORBIT · SOL 194') + '</div>' +
           '<div class="b8-col"><div class="b8-scroll" id="b14s9r"><div class="b8-green" id="b14done">✓ ORBIT AS FALLING AND MISSING · GRAVITY TURN FLOWN · GUIDANCE TYPED · PHASING CHECKED · ASCENT CHOSEN</div>' +
