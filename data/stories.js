@@ -1757,5 +1757,503 @@ window.GH_STORIES = {
     ]
    }
   ]
+ },
+ "moon-landers-no-seats": {
+  "slug": "moon-landers-no-seats",
+  "build": "BUILD 12 · EVERY GRAM COUNTS",
+  "title": "Moon Landers Had No Seats",
+  "era": "1966 to 1982 · USA",
+  "tag": "TOP PICK",
+  "key": "The rocket equation punishes dry mass exponentially: every spare kilogram you carry demands many more kilograms of propellant just to lift it. Shaving dead weight — even seats and paint — is how real rockets reach orbit.",
+  "sources": [
+   {
+    "t": "Apollo Lunar Lander (LM) engineering, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Apollo_Lunar_Module"
+   },
+   {
+    "t": "Space Shuttle External Tank (unpainted foam, STS-3), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Space_Shuttle_external_tank"
+   },
+   {
+    "t": "Tsiolkovsky rocket equation, NASA Glenn Research Center",
+    "u": "https://www.grc.nasa.gov/www/k-12/rocket/rktpow.html"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/moon-landers-no-seats/p1_grumman_lm.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "1966, Bethpage, New York. Grumman's Apollo lunar lander is overweight, and every extra kilogram on the Moon costs hundreds of kilograms of Saturn V propellant back on Earth."
+     },
+     {
+      "t": "c",
+      "x": "So engineers strip it to the bone. They mill aluminum hull sheets down to paper thickness, shrink the windows to tiny triangles, and throw out the astronauts' seats altogether."
+     },
+     {
+      "t": "a",
+      "x": "They flew all the way to the Moon standing up?"
+     },
+     {
+      "t": "k",
+      "x": "Clipped into light cable harnesses. In one-sixth lunar gravity you do not need plush chairs — and removing two seats plus bulky windows saved more than a hundred kilograms."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/moon-landers-no-seats/p2_shuttle_tank.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Sixteen years later, NASA fights the same exponential tax on the Space Shuttle. On STS-1 and STS-2, the giant External Tank flew painted gleaming white."
+     },
+     {
+      "t": "c",
+      "x": "For STS-3 in March 1982, engineers stopped painting it and left the raw rusty-orange spray-on foam bare — immediately saving 272 kilograms of dead mass on every single launch."
+     },
+     {
+      "t": "a",
+      "x": "Two hundred seventy-two kilos just for a coat of paint."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/moon-landers-no-seats/p3_hab_mass.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Konstantin Tsiolkovsky proved why in 1903: velocity grows only with the natural log of your mass ratio, so propellant grows exponentially with every extra gram of hull."
+     },
+     {
+      "t": "a",
+      "x": "Which is why dropping our empty first stage mid-ascent beats hauling dead tanks all the way to Mars orbit — and why we weighed every bolt on the MAV."
+     },
+     {
+      "t": "k",
+      "x": "Every gram you leave on the Martian dirt is fuel you never have to burn."
+     }
+    ]
+   }
+  ]
+ },
+ "minorsky-apollo11": {
+  "slug": "minorsky-apollo11",
+  "build": "BUILD 13 · KEEP IT UPRIGHT",
+  "title": "Minorsky's Helmsmen & Apollo 11's 1202 Alarm",
+  "era": "1922 & 1969 · USA",
+  "tag": "TOP PICK",
+  "key": "Feedback control balances present error (P), past drift (I), and rate of change (D) so a ship holds steady without wild oscillation — and priority software keeps that control loop alive even when overloaded.",
+  "sources": [
+   {
+    "t": "Nicolas Minorsky and PID control (1922), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Nicolas_Minorsky"
+   },
+   {
+    "t": "Margaret Hamilton and Apollo flight software, NASA",
+    "u": "https://science.nasa.gov/people/margaret-hamilton/"
+   },
+   {
+    "t": "Apollo 11 1202 program alarm, NASA History",
+    "u": "https://www.nasa.gov/history/alsj/a11/a11.1201-pa.html"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/minorsky-apollo11/p1_uss_new_mexico.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "1922, aboard the battleship USS New Mexico in heavy North Atlantic swells. Russian-American engineer Nicolas Minorsky stands quietly behind the helmsmen, taking notes."
+     },
+     {
+      "t": "c",
+      "x": "Bad helmsmen only turned the wheel after the bow swung off course — so the ship fishtailed. Skilled helmsmen judged three things at once: current error, lingering wind drift, and how fast the bow was swinging."
+     },
+     {
+      "t": "a",
+      "x": "Proportional, integral, and derivative. He turned human sea sense into PID."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/minorsky-apollo11/p2_hamilton_agc.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Forty-seven years later at MIT, Margaret Hamilton leads the flight-software team for the Apollo Guidance Computer — running on just 72 kilobytes of woven rope memory."
+     },
+     {
+      "t": "c",
+      "x": "Her team builds an asynchronous priority executive: if the computer ever runs out of time, it drops low-priority display chores and protects the critical engine-guidance loop."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/minorsky-apollo11/p3_eagle_descent.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "20 July 1969, three minutes before touchdown on the Sea of Tranquility. A rendezvous radar left switched on floods Eagle's computer with extra interrupts. The screen flashes 1202 — EXECUTIVE OVERFLOW."
+     },
+     {
+      "t": "c",
+      "x": "Instead of crashing, the priority software restarts cleanly in milliseconds, sheds the radar clutter, and keeps flying the descent engine right down to Tranquility Base."
+     },
+     {
+      "t": "a",
+      "x": "If that control loop had frozen for even two seconds, Eagle would have tipped over."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/minorsky-apollo11/p4_hab_pid.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Balancing a rocket on a plume of fire is like balancing a broomstick on your palm — except the broomstick is screaming at Mach 5."
+     },
+     {
+      "t": "a",
+      "x": "Tune P too hard and it whips back and forth. Add D to damp the swing, clamp I so windup never runs away, and the gimbal keeps our nose pinned straight."
+     },
+     {
+      "t": "k",
+      "x": "Minorsky's math in the gimbal, Hamilton's discipline in the flight computer — that is how we stay upright."
+     }
+    ]
+   }
+  ]
+ },
+ "gemini4-rendezvous": {
+  "slug": "gemini4-rendezvous",
+  "build": "BUILD 14 · CLIMB TO ORBIT",
+  "title": "Gemini 4: Chasing a Rocket Stage and Losing",
+  "era": "1965 · Low Earth Orbit",
+  "tag": "TOP PICK",
+  "key": "In orbit, thrusting straight at a target ahead pushes you into a higher, slower path so it pulls away. To catch a ship in front of you, brake into a lower, faster orbit first — then climb back up to meet it.",
+  "sources": [
+   {
+    "t": "Gemini 4 orbital rendezvous attempt (1965), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Gemini_4"
+   },
+   {
+    "t": "Gemini 6A and Gemini 7 first space rendezvous, NASA",
+    "u": "https://www.nasa.gov/missions/gemini/gemini-vi-a/"
+   },
+   {
+    "t": "Orbital rendezvous mechanics, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Space_rendezvous"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/gemini4-rendezvous/p1_gemini4_chase.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "June 1965, low Earth orbit. Gemini 4 commander Jim McDivitt spots his spent Titan II upper stage gleaming just 120 meters ahead and fires his aft thrusters straight toward it."
+     },
+     {
+      "t": "c",
+      "x": "To everyone's shock, the rocket stage drifts farther away and drops below him. The harder McDivitt thrusts toward it, the faster it escapes — until half his maneuvering fuel is gone and Mission Control calls off the chase."
+     },
+     {
+      "t": "a",
+      "x": "Wait — he stepped on the gas and fell behind?"
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/gemini4-rendezvous/p2_gemini6a_7.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Orbital mechanics runs backward from driving a car. Speeding up raises your altitude, and higher orbits travel slower around the planet."
+     },
+     {
+      "t": "c",
+      "x": "Six months later, guided by orbital phasing math championed by Buzz Aldrin, Gemini 6A did the opposite: Wally Schirra dipped into a lower, faster orbit underneath Gemini 7, caught up from below, and rose calmly nose-to-nose — the first rendezvous in history."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/gemini4-rendezvous/p3_hab_orbit.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Lower is faster. Higher is slower. Ignore that rule and you burn your whole tank chasing shadows."
+     },
+     {
+      "t": "a",
+      "x": "So when we climb off Mars to meet Argo in orbit, we do not point our nose at her and gun it. We park in a lower phasing orbit, let geometry close the gap, and time one clean transfer burn."
+     },
+     {
+      "t": "k",
+      "x": "Respect the orbit, and Argo slides right onto our docking ring."
+     }
+    ]
+   }
+  ]
+ },
+ "challenger-cold-launch": {
+  "slug": "challenger-cold-launch",
+  "build": "BUILD 15 · GO / NO-GO",
+  "title": "Challenger: The Cold Everyone Knew About",
+  "era": "28 Jan 1986 · Utah & Florida",
+  "tag": "TOP PICK",
+  "key": "Never invert the burden of proof before launch: you do not fly until someone proves it is unsafe — you stay on the pad until real data proves it is safe. Every engineer's NO-GO must count.",
+  "sources": [
+   {
+    "t": "Space Shuttle Challenger disaster, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster"
+   },
+   {
+    "t": "Report of the Presidential Commission on the Space Shuttle Challenger Accident (Rogers Commission), NASA",
+    "u": "https://history.nasa.gov/rogersrep/genindex.htm"
+   },
+   {
+    "t": "Roger Boisjoly & Allan McDonald testimony, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Roger_Boisjoly"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/challenger-cold-launch/p1_thiokol_telecon.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "The night of 27 January 1986, inside a conference room in Utah. Florida temperatures are plunging toward freezing — far below the 53 degrees Fahrenheit coldest launch on record."
+     },
+     {
+      "t": "c",
+      "x": "Morton Thiokol engineers Roger Boisjoly and Allan McDonald fax over joint cross-sections and argue clearly for a NO-GO: cold rubber O-rings stiffen and may fail to seal hot booster gas. Under schedule pressure, management overrides them and asks the engineers to prove it would fail."
+     },
+     {
+      "t": "a",
+      "x": "They flipped it backward. You are supposed to prove it is safe to fly, not prove it will blow up."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/challenger-cold-launch/p2_pad39b_icicles.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Dawn breaks at Pad 39B with long icicles hanging from the launch tower. At 36 degrees Fahrenheit, Space Shuttle Challenger lifts off."
+     },
+     {
+      "t": "c",
+      "x": "Less than a second after ignition, black soot puffs from the right solid rocket booster's aft field joint. Seventy-three seconds into flight, Challenger is lost along with all seven crew members."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/challenger-cold-launch/p3_feynman_icewater.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Weeks later at the Rogers Commission hearing, physicist Richard Feynman clamps a piece of booster O-ring rubber with a C-clamp and drops it into his glass of ice water."
+     },
+     {
+      "t": "c",
+      "x": "When he releases the clamp, the chilled rubber stays flat instead of springing back. In his appendix he wrote the sentence every engineer still memorizes: for a successful technology, reality must take precedence over public relations, for nature cannot be fooled."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/challenger-cold-launch/p4_hab_gonogo.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "That is why our Go / No-Go poll is not a formality. Redundancy only protects you when independent checks are honest and a single unverified red node stops the clock."
+     },
+     {
+      "t": "a",
+      "x": "We do not talk ourselves into green because we are tired or homesick. If a valve, a seal, or a fault-tree branch is outside its tested box, we hold."
+     },
+     {
+      "t": "k",
+      "x": "Nature cannot be fooled. Prove it is safe — then light the engines."
+     }
+    ]
+   }
+  ]
+ },
+ "hohmann-aerobraking": {
+  "slug": "hohmann-aerobraking",
+  "build": "BUILD 16 · ALL THE WAY HOME",
+  "title": "Walter Hohmann's 1925 Orbit & Mars Aerobraking",
+  "era": "1925 to 2006 · Germany & Mars",
+  "tag": "TOP PICK",
+  "key": "A tangent Hohmann ellipse bridges two planets for the least propellant, and a blunt-body bow shock plus careful atmospheric skimming trades excess arrival speed for heat instead of fuel.",
+  "sources": [
+   {
+    "t": "Walter Hohmann and the Hohmann transfer orbit (1925), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Hohmann_transfer_orbit"
+   },
+   {
+    "t": "H. Julian Allen and blunt-body re-entry theory (1953), NASA",
+    "u": "https://www.nasa.gov/centers-and-facilities/ames/h-julian-harvey-allen/"
+   },
+   {
+    "t": "Mars Reconnaissance Orbiter aerobraking (426 passes, 2006), NASA JPL",
+    "u": "https://mars.nasa.gov/mro/mission/timeline/mtaerobraking/"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/hohmann-aerobraking/p1_hohmann_desk.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "1925, Essen, Germany. By day Walter Hohmann is a quiet city building engineer. By night, under a desk lamp with compass and slide rule, he asks how a ship could reach another planet without burning impossible mountains of fuel."
+     },
+     {
+      "t": "c",
+      "x": "He discovers the minimum-energy path: an ellipse just kissing both planetary orbits. One brief burn kicks you onto the ellipse; gravity carries you silently for months; a second burn matches you to the destination."
+     },
+     {
+      "t": "a",
+      "x": "He solved interplanetary travel thirty-two years before Sputnik even flew."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/hohmann-aerobraking/p2_allen_blunt_body.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "1953, NACA Ames in California. Everyone assumed a spacecraft slamming back into Earth's air should be needle-sharp like a supersonic dart. Engineer H. Julian Allen ran the math and proved the exact opposite."
+     },
+     {
+      "t": "c",
+      "x": "A sharp needle traps blazing friction right against its skin and melts. A rounded blunt nose shoves a detached bow shock wave out in front of the craft, dumping over 95 percent of the re-entry heat into the surrounding air instead of the hull."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/hohmann-aerobraking/p3_mro_aerobraking.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "2006, high above Mars. NASA's Mars Reconnaissance Orbiter arrives in a wild 35-hour loop. Rather than hauling heavy braking fuel from Earth, controllers tilt its wide solar wings into the wispy upper air for 426 careful aerobraking passes."
+     },
+     {
+      "t": "c",
+      "x": "Each shallow skim sheds kinetic energy as gentle heat, shrinking the orbit down to two hours for almost zero propellant."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/hohmann-aerobraking/p4_hab_transfer.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Hohmann's ellipse gets Argo from Mars to Earth on our exact fuel budget, and Allen's blunt-body physics lets Earth's upper atmosphere do the final braking for us."
+     },
+     {
+      "t": "a",
+      "x": "Leave Mars on the exact launch window, coast 259 days inward, let the heat shield turn speed into glow, and drop straight into home orbit."
+     },
+     {
+      "t": "k",
+      "x": "A city architect from 1925 and a wind-tunnel rebel from 1953 just drew our road back to Earth."
+     }
+    ]
+   }
+  ]
+ },
+ "nostos-bonus": {
+  "slug": "nostos-bonus",
+  "build": "BUILD 16 · NOSTOS BONUS",
+  "title": "Nostos: Why We Named the Mission After a Homecoming",
+  "era": "800 BCE to 2026 · Mediterranean & Deep Space",
+  "tag": "BONUS",
+  "key": "In ancient Greek, nostos means a hard-won homecoming by sea — earned not by brute strength, but by craft, patience, and refusing to quit. Every law you decrypted was one more mile home.",
+  "sources": [
+   {
+    "t": "Nostos (homecoming in Homer's Odyssey), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Nostos"
+   },
+   {
+    "t": "Apollo 8 Earthrise (24 December 1968), NASA",
+    "u": "https://science.nasa.gov/moon/earthrise/"
+   },
+   {
+    "t": "Voyager 1 Pale Blue Dot (1990), NASA Jet Propulsion Laboratory",
+    "u": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/nostos-bonus/p1_odysseus_stars.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Nearly three thousand years ago, Homer sang of nostos — the ancient Greek word for a perilous homecoming across open water. It is also the root of our word nostalgia: the ache to return."
+     },
+     {
+      "t": "c",
+      "x": "Odysseus did not reach Ithaca by being the strongest warrior. He made it home by building rafts, reading currents, checking knots, and out-thinking every storm that tried to drown him."
+     },
+     {
+      "t": "a",
+      "x": "So the mission patch was never about planting a flag on Mars. It was always about getting back."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/nostos-bonus/p2_earthrise_bluedot.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "On Christmas Eve 1968, Apollo 8 swung around the far side of the Moon and photographed Earthrise — a fragile blue marble floating above dead grey rock. Astronaut Bill Anders said: we came all this way to explore the Moon, and the most important thing is that we discovered the Earth."
+     },
+     {
+      "t": "c",
+      "x": "Twenty-two years later, Voyager 1 turned back from six billion kilometers out and caught Earth as a single sunlit speck — Carl Sagan's Pale Blue Dot, the only home we have ever known."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/nostos-bonus/p3_nostos_homecoming.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Look at our patch on the bulkhead, Avi: red Mars below, the white chevron lifting upward, and that small blue marble waiting at the top."
+     },
+     {
+      "t": "a",
+      "x": "Sixteen builds, one patched hull, a stowaway little brother, a stubborn AI, and every law of physics we could squeeze out of a dusty hab. Look out the window, Yo."
+     },
+     {
+      "t": "k",
+      "x": "Blue oceans, white clouds, and 101 kilopascals of free air waiting below. Welcome home, crew of Nostos."
+     }
+    ]
+   }
+  ]
  }
 };
