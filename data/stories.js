@@ -1,7 +1,4 @@
-/* Story slider data: all five hab stories. Told between builds; one panel at a time, art left, that panel's lines right.
-   Source: /workspace/get-home/story-panels/stories_v2.json (approved scripts, facts and sources checked there). Build 1: comet, tea-leaves. Build 2: apollo13, bios3, biosphere2.
-   Beat types: c = caption, a = Avi, k = KAY. */
-window.GH_STORIES={
+window.GH_STORIES = {
  "comet": {
   "slug": "comet",
   "build": "BUILD 01 · HULL BREACH",
@@ -655,6 +652,677 @@ window.GH_STORIES={
      {
       "t": "k",
       "x": "Treat it as help, not a guarantee. Plan for what you can't see yet."
+     }
+    ]
+   }
+  ]
+ },
+ "opportunity": {
+  "slug": "opportunity",
+  "build": "BUILD 03 · LIGHTS ON",
+  "title": "Opportunity: \"My battery is low and it's getting dark\"",
+  "era": "2004 to 2018 · MARS",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "NASA Mars Exploration Rover Opportunity Overview",
+    "u": "https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
+   },
+   {
+    "t": "NASA's Record-Setting Opportunity Rover Mission on Mars Comes to End (JPL, 2019)",
+    "u": "https://www.jpl.nasa.gov/news/nasas-record-setting-opportunity-rover-mission-on-mars-comes-to-end/"
+   },
+   {
+    "t": "Opportunity (rover), Wikipedia (5,352 sols, 45.16 km, 2018 global dust storm)",
+    "u": "https://en.wikipedia.org/wiki/Opportunity_(rover)"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/opportunity/p1_meridiani.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "January 2004. NASA lands the solar-powered rover Opportunity on Meridiani Planum."
+     },
+     {
+      "t": "c",
+      "x": "Its warranty is 90 Martian sols and one kilometre of driving. Dust is expected to choke its panels within a season."
+     },
+     {
+      "t": "c",
+      "x": "Instead, Martian wind gusts clean the arrays again and again. Opportunity keeps rolling for 5,352 sols and 45.16 kilometres — nearly fifteen years."
+     },
+     {
+      "t": "a",
+      "x": "Fifty-nine times its design life on sunlight and batteries?"
+     },
+     {
+      "t": "k",
+      "x": "Because the engineers treated every watt-hour like water."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/opportunity/p2_dust_storm.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "June 2018. A planet-encircling dust storm swallows Mars. Optical depth climbs past 10 — midday turns darker than twilight."
+     },
+     {
+      "t": "c",
+      "x": "Opportunity's daily solar harvest collapses from about 645 Wh per sol down to just 22 Wh."
+     },
+     {
+      "t": "c",
+      "x": "On Sol 5111, the rover sheds every non-essential load and sends its final telemetry before entering low-power sleep."
+     },
+     {
+      "t": "c",
+      "x": "Science reporter Jacob Margolis translates that last engineering packet into nine words the whole world remembers: \"My battery is low and it's getting dark.\""
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/opportunity/p3_dsn_call.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "For eight months after the sky clears, NASA's 70-metre Deep Space Network dishes call Opportunity more than a thousand times."
+     },
+     {
+      "t": "c",
+      "x": "Without enough battery charge to run its survival heaters through the cold nights, the rover's mission clock and electronics have drifted past recovery."
+     },
+     {
+      "t": "c",
+      "x": "On February 13, 2019, JPL sends one last wake-up song — Billie Holiday's \"I'll Be Seeing You\" — and declares the mission complete."
+     },
+     {
+      "t": "a",
+      "x": "It didn't fail from a broken wheel. It ran out of margin in the dark."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/opportunity/p4_hab_power.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "That is why your power bus has priorities, not just switches."
+     },
+     {
+      "t": "k",
+      "x": "When sunlight drops or a wire loses energy as I²R heat, you shed non-critical loads early so survival systems never lose the night."
+     },
+     {
+      "t": "a",
+      "x": "Keep the heaters and the clock alive first. Everything else waits for sun."
+     },
+     {
+      "t": "k",
+      "x": "Opportunity proved that rule for fifteen years on this exact planet."
+     }
+    ]
+   }
+  ]
+ },
+ "skylab-parasol": {
+  "slug": "skylab-parasol",
+  "build": "BUILD 04 · DON'T FREEZE",
+  "title": "Skylab's emergency parasol (and desert ice)",
+  "era": "1973 · LEO & 400 BCE · PERSIA",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Skylab: Our First Space Station — The Sunshield Rescue, NASA History",
+    "u": "https://www.nasa.gov/history/skylab/"
+   },
+   {
+    "t": "Skylab 2, Wikipedia (Jack Kinzler's parasol sunshade, May 1973)",
+    "u": "https://en.wikipedia.org/wiki/Skylab_2"
+   },
+   {
+    "t": "Yakhchāl, Wikipedia (Persian thermal-mass & night-sky ice architecture)",
+    "u": "https://en.wikipedia.org/wiki/Yakhch%C4%81l"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/skylab-parasol/p1_skylab.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "May 14, 1973. Sixty-three seconds after launch, aerodynamic forces rip away Skylab's thermal shield and tear off one solar wing."
+     },
+     {
+      "t": "c",
+      "x": "Without shade in orbital sunlight, cabin temperatures climb toward 52 °C — hot enough to ruin film, spoil food, and bake toxic fumes out of foam insulation."
+     },
+     {
+      "t": "c",
+      "x": "In six frantic days, NASA engineer Jack Kinzler builds a collapsible gold-Mylar parasol. Astronauts poke it out through a tiny scientific airlock and open it over the bare hull."
+     },
+     {
+      "t": "c",
+      "x": "Simply blocking radiant heat drops the workshop below 24 °C and saves the entire station."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/skylab-parasol/p2_yakhchal.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Two thousand four hundred years earlier, Persian builders solved the mirror-image thermal puzzle in scorching desert heat."
+     },
+     {
+      "t": "c",
+      "x": "A Yakhchāl pairs a tall shade wall with shallow pools that radiate heat to the clear cold night sky until ice forms — even when daytime air is warm."
+     },
+     {
+      "t": "c",
+      "x": "Workers store that ice inside a thick, two-metre tapered adobe dome. High thermal mass and low conductivity keep the ice frozen straight through summer."
+     },
+     {
+      "t": "a",
+      "x": "No compressor. Just shade, radiation to the sky, and thick walls."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/skylab-parasol/p3_hab_thermal.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Whether you are baking in orbit or freezing at minus 60 °C on Mars, heat only moves three ways: conduction, convection, and radiation."
+     },
+     {
+      "t": "k",
+      "x": "Skylab won by cutting radiation. The Yakhchāl won by slowing conduction and banking thermal mass."
+     },
+     {
+      "t": "a",
+      "x": "So our hab needs both — tight insulation to slow the leak, and smart heat storage for the night."
+     },
+     {
+      "t": "k",
+      "x": "Same physics, two thousand years apart."
+     }
+    ]
+   }
+  ]
+ },
+ "venera7": {
+  "slug": "venera7",
+  "build": "BUILD 05 · PHONE HOME",
+  "title": "Venera 7: the whisper found on tape weeks later",
+  "era": "1970 · VENUS & 2023 · DEEP SPACE",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Venera 7, NASA Space Science Data Coordinated Archive",
+    "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A"
+   },
+   {
+    "t": "Venera 7, Wikipedia (23 minutes of 1% surface telemetry recovered from tape)",
+    "u": "https://en.wikipedia.org/wiki/Venera_7"
+   },
+   {
+    "t": "NASA's Tech Demo Streams First Video From Deep Space via Laser (JPL, 2023)",
+    "u": "https://www.jpl.nasa.gov/news/nasas-tech-demo-streams-first-video-from-deep-space-via-laser/"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/venera7/p1_venera7.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "December 15, 1970. The Soviet titanium sphere Venera 7 plunges into Venus's crushing 90-bar, 475 °C atmosphere."
+     },
+     {
+      "t": "c",
+      "x": "Its parachute tears during descent. The lander slams into volcanic rock at 17 metres per second and rolls onto its side."
+     },
+     {
+      "t": "c",
+      "x": "Its antenna now points away from Earth. In the control room, the live signal vanishes, and controllers assume Venera 7 died on impact."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/venera7/p2_crimea_tape.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Weeks later, radio astronomer Oleg Rzhiga and the Crimea team refuse to give up on the raw magnetic recording tapes."
+     },
+     {
+      "t": "c",
+      "x": "They filter the static band by band — and pull out a whisper at just 1% of full strength, lasting 23 full minutes after touchdown."
+     },
+     {
+      "t": "c",
+      "x": "Venera 7 had survived. Those faint pulses become the first telemetry ever received from the surface of another planet."
+     },
+     {
+      "t": "a",
+      "x": "The signal was there the whole time, just buried in noise because the dish was tilted!"
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/venera7/p3_psyche_laser.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Fifty-three years later, in December 2023, NASA's Psyche spacecraft tests a radically tighter beam: near-infrared laser light."
+     },
+     {
+      "t": "c",
+      "x": "From 31 million kilometres away — 80 times the distance to the Moon — Psyche streams an ultra-HD video of Taters the orange cat to Palomar Observatory at 267 megabits per second."
+     },
+     {
+      "t": "c",
+      "x": "Tighter beams waste less energy to the inverse-square law, packing ten to a hundred times more data into the same transmitter power."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/venera7/p4_hab_comms.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Every radio link across space fights the same two enemies: distance squared and pointing error."
+     },
+     {
+      "t": "k",
+      "x": "Point a dish a few degrees off and you drop from a clear voice to Venera's 1% whisper. Aim it dead-on, and even a few watts can cross the solar system."
+     },
+     {
+      "t": "a",
+      "x": "And never throw away the tape until you check the noise floor."
+     },
+     {
+      "t": "k",
+      "x": "Exactly. Signal-to-noise ratio decides who gets heard."
+     }
+    ]
+   }
+  ]
+ },
+ "lavoisier-moxie": {
+  "slug": "lavoisier-moxie",
+  "build": "BUILD 06 · FIND WATER",
+  "title": "Lavoisier and MOXIE: splitting molecules on two worlds",
+  "era": "1783 · PARIS & 2021 to 2023 · MARS",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Antoine-Laurent Lavoisier & the Composition of Water, Science History Institute",
+    "u": "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/"
+   },
+   {
+    "t": "NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission (JPL, 2023)",
+    "u": "https://www.jpl.nasa.gov/news/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/"
+   },
+   {
+    "t": "Mars Oxygen ISRU Experiment (MOXIE), Wikipedia (122 g O₂ across 16 runs)",
+    "u": "https://en.wikipedia.org/wiki/Mars_Oxygen_ISRU_Experiment"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/lavoisier-moxie/p1_lavoisier.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Paris, 1783. For two thousand years, scholars have taught that water is a fundamental, unbreakable element."
+     },
+     {
+      "t": "c",
+      "x": "Antoine and Marie-Anne Lavoisier pass steam through a red-hot iron gun barrel, splitting water into hydrogen gas and oxygen locked to the iron — then spark hydrogen and oxygen back into pure water droplets."
+     },
+     {
+      "t": "c",
+      "x": "Weighing every gram before and after on precision brass scales, they prove conservation of mass: atoms never vanish, they only change partners."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/lavoisier-moxie/p2_moxie_mars.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Nearly 240 years later, NASA puts that exact same molecular accounting to work in Jezero Crater on Mars."
+     },
+     {
+      "t": "c",
+      "x": "Tucked inside the Perseverance rover's belly is MOXIE — a golden-foil solid-oxide electrolysis box the size of a toaster."
+     },
+     {
+      "t": "c",
+      "x": "Between 2021 and 2023, MOXIE heats thin Martian CO₂ air to 800 °C and pulls off one oxygen atom per molecule, generating 122 grams of breathable O₂ across 16 runs."
+     },
+     {
+      "t": "a",
+      "x": "A toaster making real oxygen straight out of the Martian sky."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/lavoisier-moxie/p3_hab_water.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Lavoisier gave us the rule; MOXIE proved it works on another world."
+     },
+     {
+      "t": "k",
+      "x": "Every two water molecules you split give you two hydrogen molecules and one oxygen molecule — no magic, just electricity paying the bond bill."
+     },
+     {
+      "t": "a",
+      "x": "So ice in the regolith isn't just drinking water. It's breathing air and half a rocket tank."
+     },
+     {
+      "t": "k",
+      "x": "Every atom accounted for, just like Paris in 1783."
+     }
+    ]
+   }
+  ]
+ },
+ "sabatier-mars-direct": {
+  "slug": "sabatier-mars-direct",
+  "build": "BUILD 07 · FUEL FACTORY",
+  "title": "Paul Sabatier's nickel tube and living off the Martian sky",
+  "era": "1912 · FRANCE & 1990s · USA",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Paul Sabatier — 1912 Nobel Prize in Chemistry, NobelPrize.org",
+    "u": "https://www.nobelprize.org/prizes/chemistry/1912/sabatier/lecture/"
+   },
+   {
+    "t": "Sabatier reaction, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Sabatier_reaction"
+   },
+   {
+    "t": "Mars Direct, Wikipedia (Zubrin & Baker 1990 ISRU propellant architecture)",
+    "u": "https://en.wikipedia.org/wiki/Mars_Direct"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/sabatier-mars-direct/p1_sabatier_lab.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Toulouse, France, around 1900. Chemist Paul Sabatier packs a heated glass tube with finely divided nickel powder and flows carbon dioxide and hydrogen through it."
+     },
+     {
+      "t": "c",
+      "x": "At 300 to 400 °C, the nickel catalyst lowers the reaction barrier without being used up itself."
+     },
+     {
+      "t": "c",
+      "x": "CO₂ + 4 H₂ → CH₄ + 2 H₂O"
+     },
+     {
+      "t": "c",
+      "x": "Out come methane gas and liquid water — plus extra heat that keeps the tube running. In 1912 the discovery wins Sabatier the Nobel Prize in Chemistry."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/sabatier-mars-direct/p2_mars_direct.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "In 1990, aerospace engineers Robert Zubrin and David Baker realize Sabatier's glass-tube reaction solves the hardest problem in human Mars exploration: how to get home."
+     },
+     {
+      "t": "c",
+      "x": "Hauling return rocket fuel all the way from Earth makes a Mars mission impossibly heavy. Instead, their Mars Direct test rig scoops 95% CO₂ from Mars's air and combines it with seed hydrogen."
+     },
+     {
+      "t": "c",
+      "x": "Every tonne of hydrogen brought along turns into 18 tonnes of methane and liquid oxygen propellant — the exact methalox pair burned by modern reusable rocket engines."
+     },
+     {
+      "t": "a",
+      "x": "An eighteen-to-one mass multiplier just from knowing which catalyst to pack."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/sabatier-mars-direct/p3_hab_sabatier.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "And notice the hidden gift on the right side of Sabatier's equation: two molecules of water come back out."
+     },
+     {
+      "t": "k",
+      "x": "Loop that water back into your electrolyser, split it again, and you recycle your hydrogen while banking liquid oxygen for the ascent ship."
+     },
+     {
+      "t": "a",
+      "x": "So the fuel factory feeds itself — air plus ice plus electricity equals a ticket to orbit."
+     },
+     {
+      "t": "k",
+      "x": "Paul Sabatier never saw Mars, yet his nickel tube is what lifts us off it."
+     }
+    ]
+   }
+  ]
+ },
+ "rogozov": {
+  "slug": "rogozov",
+  "build": "INTERLUDE · MEDICAL",
+  "unlock": "med",
+  "title": "Dr. Leonid Rogozov: diagnosing yourself at the end of the world",
+  "era": "1961 · ANTARCTICA",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Leonid Rogozov, Wikipedia (Novolazarevskaya Station, April 1961)",
+    "u": "https://en.wikipedia.org/wiki/Leonid_Rogozov"
+   },
+   {
+    "t": "Self-operation by L. I. Rogozov, British Medical Journal (2009)",
+    "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2806924/"
+   },
+   {
+    "t": "The Man Who Cut Out His Own Appendix, BBC News (2015)",
+    "u": "https://www.bbc.com/news/magazine-32481442"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/rogozov/p1_novolazarevskaya.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "April 29, 1961. Novolazarevskaya Station, Antarctica. Twelve men are sealed in by polar blizzards — 1,600 kilometres from the nearest base, with no ship or aircraft able to fly."
+     },
+     {
+      "t": "c",
+      "x": "Twenty-seven-year-old Dr. Leonid Rogozov is the expedition's only physician. That morning he wakes with weakness, nausea, fever, and pain shifting to his lower right abdomen."
+     },
+     {
+      "t": "c",
+      "x": "He refuses to guess or panic. Step by step, he runs a calm differential diagnosis on himself and rules out minor stomach illness: it is acute appendicitis."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/rogozov/p2_rogozov_exam.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "By the next evening, his temperature climbs and the danger of rupture is clear. Waiting for rescue is not an option."
+     },
+     {
+      "t": "c",
+      "x": "Rogozov assigns each teammate a simple, clear job: the meteorologist holds a small mirror, the driver hands sterilized instruments, and the station chief stands by in case either faints."
+     },
+     {
+      "t": "c",
+      "x": "Using local anesthetic, steady pauses every few minutes, and methodical discipline, he completes the operation in 1 hour and 45 minutes. Two weeks later he is back on duty."
+     },
+     {
+      "t": "a",
+      "x": "He stayed calm enough to turn a mechanic and a weatherman into a surgical team."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/rogozov/p3_hab_med.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "When the nearest hospital is millions of kilometres away, panic is the fastest way to miss a clue."
+     },
+     {
+      "t": "k",
+      "x": "Rogozov survived because he separated observation from fear: gather vitals, check symptoms in order, narrow the cause, and act deliberately."
+     },
+     {
+      "t": "a",
+      "x": "Same engineering mindset — just applied to a human body instead of a circuit."
+     },
+     {
+      "t": "k",
+      "x": "Calm method saves lives anywhere, from Antarctica to Mars."
+     }
+    ]
+   }
+  ]
+ },
+ "b17-checklist": {
+  "slug": "b17-checklist",
+  "build": "INTERLUDE · HUMAN FACTORS",
+  "unlock": "hf",
+  "title": "The bomber crash that invented the checklist",
+  "era": "1935 · DAYTON & 1977 · TENERIFE",
+  "tag": "TOP PICK",
+  "sources": [
+   {
+    "t": "Boeing Model 299 crash & birth of the flight checklist, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress#Model_299"
+   },
+   {
+    "t": "Tenerife airport disaster (1977), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Tenerife_airport_disaster"
+   },
+   {
+    "t": "Crew resource management (CRM), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Crew_resource_management"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/b17-checklist/p1_model299.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "October 30, 1935, Wright Field, Ohio. Boeing rolls out the sleek four-engine Model 299 — prototype of the future B-17."
+     },
+     {
+      "t": "c",
+      "x": "At the controls is Major Ployer Hill, one of the most experienced test pilots in the U.S. Army Air Corps. Yet moments after liftoff, the aircraft pitches steeply upward, stalls, and crashes."
+     },
+     {
+      "t": "c",
+      "x": "Investigators find nothing mechanically broken. Amid dozens of new levers and gauges, the crew simply forgot to unlock the elevator and rudder gust locks."
+     },
+     {
+      "t": "c",
+      "x": "Newspapers declare the Model 299 \"too much airplane for one man to fly.\""
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/b17-checklist/p2_checklist_cockpit.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Instead of abandoning the aircraft, a small group of test pilots invent a humble tool: a printed index card listing critical steps for takeoff, flight, and landing."
+     },
+     {
+      "t": "c",
+      "x": "One pilot reads the challenge aloud; the other physically verifies the switch and calls the response."
+     },
+     {
+      "t": "c",
+      "x": "With that single card, the next twelve Model 299 aircraft fly 1.8 million miles without a single accident. The modern aviation checklist is born."
+     },
+     {
+      "t": "a",
+      "x": "Even an ace test pilot can miss one lever when overloaded. The card catches what memory drops."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/b17-checklist/p3_tenerife_fog.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Forty-two years later, in March 1977, dense fog blankets the runway at Tenerife in the Canary Islands."
+     },
+     {
+      "t": "c",
+      "x": "Fatigue, time pressure, overlapping radio calls, and a cockpit culture where junior officers hesitated to challenge a senior captain all line up at once — costing 583 lives."
+     },
+     {
+      "t": "c",
+      "x": "From that tragedy, aviation builds Crew Resource Management: every voice in the cockpit has the duty to speak up, question, and verify."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/b17-checklist/p4_hab_hf.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Every accident is a stack of Swiss Cheese slices. Fatigue, rush, and silence poke holes in the defenses; a checklist and a second pair of eyes shift the slices so no hazard passes straight through."
+     },
+     {
+      "t": "a",
+      "x": "That's why Yo's challenge-and-response card matters just as much as any wrench in this hab."
+     },
+     {
+      "t": "k",
+      "x": "Skill starts the flight. Checklists and honest teamwork bring everyone home."
      }
     ]
    }

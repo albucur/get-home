@@ -29,6 +29,8 @@
  GH.nextLeg=()=>GH_DECK.chapters.find(c=>!GH.legDone(c));
  const chk='<span class="donechk"><i>✓</i>COMPLETED</span>';
  const storyBuild=s=>parseInt((s.build.match(/BUILD 0?(\d+)/)||[])[1]||0);
+ const storyUnlockLabel=s=>s.unlock==='med'?'Medical Interlude':s.unlock==='hf'?'Human Factors Interlude':s.unlock==='kh'?'KAY Hatch Interlude':(storyBuild(s)?'build '+storyBuild(s):'');
+ const storyRec=(s,k,demo)=>{if(demo||GH.isSeen('story:'+k))return true;if(s.unlock==='med')return GH.medDone();if(s.unlock==='hf')return GH.hfDone();if(s.unlock==='kh')return GH.khDone();const b=storyBuild(s);return b?GH.buildDone(b):false};
  /* memories: sources from the stories, Evening Stream videos, and the corrupted descent-log clues */
  function memFlag(when){
   if(GH.demoOn&&GH.demoOn())return true;
@@ -39,8 +41,8 @@
   return false;
  }
  GH.memories=function(){const out=[],M=window.GH_MEMORIES||{};const demo=GH.demoOn&&GH.demoOn();
-  Object.keys(GH_STORIES).forEach(k=>{const s=GH_STORIES[k],b=storyBuild(s),rec=demo||GH.isSeen('story:'+k)||GH.buildDone(b);
-   (s.sources||[]).forEach(src=>out.push({kind:'source',build:b,title:src.t,href:src.u,from:s.title,rec}))});
+  Object.keys(GH_STORIES).forEach(k=>{const s=GH_STORIES[k],b=storyBuild(s),lbl=storyUnlockLabel(s),rec=storyRec(s,k,demo);
+   (s.sources||[]).forEach(src=>out.push({kind:'source',build:b,unlockLabel:lbl,title:src.t,href:src.u,from:s.title,rec}))});
   (GH_HAB.builds||[]).forEach((B,bi)=>B.stages.forEach(S=>{if(S.kind==='watch')(S.videos||[]).forEach(v=>out.push({kind:'video',build:bi+1,title:v.title,href:v.href,from:v.site+' \u00b7 YouTube',rec:demo||GH.isSeen('watch:'+(bi+1))||GH.buildDone(bi+1)}))}));
   (M.corrupted||[]).forEach(c=>{
    let state='corrupt',note=c.note,garble=c.garble,text='';
@@ -53,7 +55,7 @@
    if(m.state==='partial')return '<div class="mem partial" data-log="'+E(m.id||'')+'"><span class="stamp part">PARTIAL</span><div><b>'+E(m.title)+'</b><small>'+E(m.note)+'</small><div class="scr2">'+E(m.garble)+'</div></div></div>';
    return '<div class="mem corrupt" data-log="'+E(m.id||'')+'"><span class="stamp amb">CORRUPTED</span><div><b>'+E(m.title)+'</b><small>'+E(m.note)+'</small><div class="scr2" aria-hidden="true">'+E(m.garble)+'</div></div></div>';
   }
-  if(!m.rec)return '<div class="mem locked dimcorrupt"><span class="stamp">CORRUPTED</span><div><b class="scr2" aria-hidden="true">'+E(PW_SCX.scramble((m.title||'').length*131+7,Math.min(26,Math.max(10,(m.title||'').length))))+'</b><small>'+(m.build?'Recovers when you reach build '+m.build+'\u2019s stories':'Not recovered yet')+'</small></div></div>';
+  if(!m.rec)return '<div class="mem locked dimcorrupt"><span class="stamp">CORRUPTED</span><div><b class="scr2" aria-hidden="true">'+E(PW_SCX.scramble((m.title||'').length*131+7,Math.min(26,Math.max(10,(m.title||'').length))))+'</b><small>'+(m.unlockLabel?'Recovers when you reach '+E(m.unlockLabel)+'\u2019s stories':(m.build?'Recovers when you reach build '+m.build+'\u2019s stories':'Not recovered yet'))+'</small></div></div>';
   return '<a class="mem" href="'+E(m.href)+'" target="_blank" rel="noopener"><span class="stamp rec">RECOVERED</span><div><b>'+E(m.title)+'</b><small>'+(m.kind==='video'?'VIDEO \u00b7 ':'SOURCE \u00b7 ')+E(m.from)+'</small></div><span class="open">OPEN \u2197</span></a>'}
  function cardTile(c){const u=unlocked(c);return u?'<button class="mini" type="button" data-card="'+c.id+'"><span class="kind k-'+c.kind+'">'+(c.kind==='draw'?'BLUEPRINT':'LAW')+'</span><b>'+E(c.title)+'</b></button>':'<div class="mini locked"><span class="kind">ENCRYPTED</span><b>'+(c.ch==='hf'?'Finish Human Factors Interlude to decrypt':c.ch==='kh'?'Finish KAY Hatch Interlude to decrypt':c.ch==='med'?'Finish Medical Interlude to decrypt':c.ch==='B11'?'Finish build 11 to decrypt':'Finish build '+E(c.ch)+' to decrypt')+'</b></div>'}
  function storyTile(k){const s=GH_STORIES[k];return '<a class="stile2" href="#/story/'+k+'"><img src="'+s.panels[0].img+'" alt=""><span><b>'+E(s.title)+'</b><small>'+E(s.era)+(GH.isSeen('story:'+k)?' \u00b7 READ':'')+'</small></span></a>'}
