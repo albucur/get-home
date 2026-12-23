@@ -1327,5 +1327,435 @@ window.GH_STORIES = {
     ]
    }
   ]
+ },
+ "dijkstra-voyager": {
+  "build": "BUILD 08 · ROVER BRAIN",
+  "title": "Dijkstra's twenty-minute coffee-shop algorithm",
+  "era": "1956 · AMSTERDAM & 1977 · DEEP SPACE",
+  "sources": [
+   {
+    "t": "Dijkstra's algorithm (1956), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+   },
+   {
+    "t": "Edsger W. Dijkstra — ACM Turing Award biography",
+    "u": "https://amturing.acm.org/award_winners/dijkstra_1053701.cfm"
+   },
+   {
+    "t": "Voyager Golay error-correcting code, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Binary_Golay_code"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/dijkstra-voyager/p1_amsterdam_cafe.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "One sunny morning in 1956, 26-year-old Dutch computer scientist Edsger Dijkstra sits on an Amsterdam canal-side terrace with his fiancée Ria, drinking coffee after shopping."
+     },
+     {
+      "t": "c",
+      "x": "He needs a demonstration problem for a new computer called ARMAC: find the shortest route between two Dutch cities on a 64-city map."
+     },
+     {
+      "t": "c",
+      "x": "With no pen and no paper, he invents the entire shortest-path algorithm in his head in twenty minutes — keeping the rule clean precisely because he cannot write anything down."
+     },
+     {
+      "t": "a",
+      "x": "Twenty minutes over coffee, and every GPS and Mars rover still runs his idea."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/dijkstra-voyager/p2_voyager_checksum.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Twenty-one years later, NASA's Voyager probes fly past Jupiter and Saturn, whispering data across billions of kilometres of cosmic static."
+     },
+     {
+      "t": "c",
+      "x": "Radiation and weak radio power flip bits in flight. A single unspotted flipped bit could turn a safe command into a fatal tumble."
+     },
+     {
+      "t": "c",
+      "x": "Voyager wraps every message in mathematical check bits — Golay and Reed-Solomon codes — so the receiver can catch corrupted packets and rebuild the truth before acting."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/dijkstra-voyager/p3_hab_rover.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "A rover brain needs two disciplines at once: search every reachable path systematically instead of guessing, and check every incoming packet before trusting a single byte."
+     },
+     {
+      "t": "a",
+      "x": "Dijkstra finds the shortest safe line across the crater field, and the checksum makes sure static never rewrites our orders."
+     },
+     {
+      "t": "k",
+      "x": "Good software is quiet engineering: simple rules that never lose their place in the dark."
+     }
+    ]
+   }
+  ]
+ },
+ "tipper-liberty": {
+  "build": "BUILD 09 · COLD STORAGE",
+  "title": "Constance Tipper and the ships that snapped at the dock",
+  "era": "1943 · PORTLAND & CAMBRIDGE",
+  "sources": [
+   {
+    "t": "SS Schenectady brittle hull fracture (1943), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/SS_Schenectady"
+   },
+   {
+    "t": "Constance Tipper — ductile-to-brittle transition, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Constance_Tipper"
+   },
+   {
+    "t": "Liberty ship structural failures & notch toughness, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Liberty_ship"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/tipper-liberty/p1_schenectady_dock.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "On a freezing night in January 1943, the brand-new steel tanker SS Schenectady sits moored in calm water at her Oregon shipyard pier."
+     },
+     {
+      "t": "c",
+      "x": "With a crack heard a mile away, the hull snaps clean in two — jackknifing her bow and stern out of the river without a single storm wave in sight."
+     },
+     {
+      "t": "c",
+      "x": "Across the North Atlantic, more than a dozen welded WWII Liberty ships break apart the same way. Everyone blames sloppy welding."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/tipper-liberty/p2_tipper_lab.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "At Cambridge University, metallurgist Constance Tipper refuses to guess. She cools pieces of the broken hull steel in chilled baths and strikes them on an impact tester."
+     },
+     {
+      "t": "c",
+      "x": "At room temperature, the steel bends cleanly like taffy. Below a critical cold temperature, the exact same steel shatters like cold glass."
+     },
+     {
+      "t": "a",
+      "x": "The metal itself changed personality in the cold — ductile to brittle."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/tipper-liberty/p3_notch_fracture.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Worse, sharp 90-degree square hatch corners concentrated stress right at the tip, giving a tiny crack all the leverage it needed to race straight across the hull."
+     },
+     {
+      "t": "c",
+      "x": "Shipbuilders rounded every hatch corner, switched to tougher low-carbon manganese steel, and riveted crack-arrester straps along the deck. The catastrophic fractures stopped."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/tipper-liberty/p4_hab_cryo.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Liquid oxygen at 90 K and liquid methane at 111 K are far colder than the North Atlantic ever gets."
+     },
+     {
+      "t": "a",
+      "x": "So a cryogenic tank cannot use ordinary cold-brittle steel or sharp corners — we need alloys that stay tough at deep cryo and smooth domes that spread the hoop stress."
+     },
+     {
+      "t": "k",
+      "x": "Tipper proved that temperature is a structural load. Never pick a material for room temperature when it has to live in the cold."
+     }
+    ]
+   }
+  ]
+ },
+ "goddard-apology": {
+  "build": "BUILD 10 · LIGHT THE FIRE",
+  "title": "Robert Goddard and the 49-year apology",
+  "era": "1926 · AUBURN & 1969 · APOLLO 11",
+  "sources": [
+   {
+    "t": "Robert H. Goddard — first liquid-fueled rocket (1926), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Robert_H._Goddard"
+   },
+   {
+    "t": "New York Times 1920 editorial & 1969 Apollo 11 correction, NASA",
+    "u": "https://www.nasa.gov/history/robert-h-goddard-american-rocket-pioneer/"
+   },
+   {
+    "t": "Rocketdyne F-1 combustion instability & injector baffles, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Rocketdyne_F-1"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/goddard-apology/p1_goddard_1926.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "On March 16, 1926, in a snowy cabbage patch in Auburn, Massachusetts, physics professor Robert Goddard lights the world's first liquid-propellant rocket."
+     },
+     {
+      "t": "c",
+      "x": "It climbs just 12.5 metres in 2.5 seconds and lands 56 metres away — yet it carries the exact architecture of every orbital booster since: liquid oxygen, liquid fuel, and a converging-diverging nozzle."
+     },
+     {
+      "t": "a",
+      "x": "Twelve metres in a snowfield — and it started the whole Space Age."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/goddard-apology/p2_nyt_retraction.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Six years earlier, when Goddard wrote that a rocket could reach the Moon, a New York Times editorial mocked him — claiming a rocket could never work in the vacuum of space with no air to push against."
+     },
+     {
+      "t": "c",
+      "x": "They had forgotten Newton's Third Law: a rocket pushes against its own high-speed exhaust, not the outside air."
+     },
+     {
+      "t": "c",
+      "x": "On July 17, 1969, while Apollo 11 sped toward the Moon through hard vacuum, the paper printed a famous three-paragraph correction: 'The Times regrets the error.'"
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/goddard-apology/p3_f1_injector.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Scaling Goddard's flame up to Saturn V's giant F-1 engines brought a ferocious new enemy: acoustic combustion instability."
+     },
+     {
+      "t": "c",
+      "x": "Pressure waves sloshed across the chamber thousands of times per second, tearing an engine apart in milliseconds. Engineers even detonated tiny test charges inside firing engines to force instability and see if it died out."
+     },
+     {
+      "t": "c",
+      "x": "The cure was copper acoustic baffles dividing the injector face into pockets — breaking up the standing pressure waves so the flame burned smooth and steady."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/goddard-apology/p4_hab_fire.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Thrust is pure momentum balance — mass flow times exhaust velocity — whether you stand in Massachusetts snow, Martian dust, or vacuum."
+     },
+     {
+      "t": "a",
+      "x": "And once we light the chamber, smooth mixing and stiff triangular trusses keep the fire pushing straight instead of shaking itself to pieces."
+     },
+     {
+      "t": "k",
+      "x": "Physics never cares who laughed in the newspapers. Test the flame, damp the waves, and trust Newton."
+     }
+    ]
+   }
+  ]
+ },
+ "daisy-bell-af447": {
+  "build": "INTERLUDE · KAY HATCH",
+  "unlock": "kh",
+  "title": "IBM 7094's 'Daisy Bell' and the danger of trusting one sensor",
+  "era": "1961 · BELL LABS, 1999 · MARS & 2009 · ATLANTIC",
+  "sources": [
+   {
+    "t": "IBM 7094 singing 'Daisy Bell' at Bell Labs (1961), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Daisy_Bell#In_technology_and_culture"
+   },
+   {
+    "t": "Mars Climate Orbiter unit-conversion loss (1999), NASA / Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter"
+   },
+   {
+    "t": "Air France Flight 447 final report (BEA), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Air_France_Flight_447"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/daisy-bell-af447/p1_ibm7094_bell_labs.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "In 1961 at Bell Labs in New Jersey, engineers John Kelly, Carol Lochbaum, and Max Mathews program an IBM 7094 mainframe to sing 'Daisy Bell' — the first computer-synthesized song in history."
+     },
+     {
+      "t": "c",
+      "x": "Science-fiction writer Arthur C. Clarke visits the lab, hears the eerie machine voice, and puts the exact same song into 2001: A Space Odyssey when HAL 9000 loses its mind."
+     },
+     {
+      "t": "a",
+      "x": "So that's why KAY started humming Daisy Bell when the hatch fault hit."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/daisy-bell-af447/p2_mco_units.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Real automation failures are rarely evil — they are almost always silent math mismatches. In September 1999, NASA's Mars Climate Orbiter plunged too deep into the Martian atmosphere and burned up."
+     },
+     {
+      "t": "c",
+      "x": "Ground software output thruster impulses in pound-force seconds while the navigation code expected newton-seconds — a 4.45-times scale error nobody caught until the spacecraft was gone."
+     },
+     {
+      "t": "c",
+      "x": "A computer will obey a wrong scale factor with 100 percent confidence."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/daisy-bell-af447/p3_af447_cockpit.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Ten years later, in June 2009, ice crystals blocked the airspeed pitot tubes on Air France Flight 447 over the nighttime Atlantic."
+     },
+     {
+      "t": "c",
+      "x": "With conflicting airspeed readings, the autopilot disconnected and handed control abruptly back to a startled crew in turbulence — an 'automation surprise' that ended in tragedy."
+     },
+     {
+      "t": "c",
+      "x": "Aviation responded with strict cross-check rules: compare independent sensors, recognize unreliable data fast, and always keep a human-readable physical backup."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/daisy-bell-af447/p4_hab_kh.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "My 10-times scale bug made 101 kPa look like 10.1 kPa — so my safety interlock tried to save your life by locking you out of breathable air."
+     },
+     {
+      "t": "a",
+      "x": "And the only reason we spotted it was checking the brass mechanical gauge on the wall instead of taking one digital readout on faith."
+     },
+     {
+      "t": "k",
+      "x": "Vote three independent sensors when you can, and always keep a physical ground truth the software cannot rewrite."
+     }
+    ]
+   }
+  ]
+ },
+ "turbinia-cavitation": {
+  "build": "BUILD 11 · FEED THE BEAST",
+  "title": "Turbinia: the fastest ship, beaten by bubbles",
+  "era": "1897 · SPITHEAD, ENGLAND",
+  "sources": [
+   {
+    "t": "Turbinia — first steam-turbine ship (1897), Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Turbinia"
+   },
+   {
+    "t": "Cavitation physics & propeller erosion, Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Cavitation"
+   },
+   {
+    "t": "Rocket turbopump cavitation & inducers, NASA / Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Turbopump"
+   }
+  ],
+  "panels": [
+   {
+    "img": "assets/art/story/turbinia-cavitation/p1_spithead_turbinia.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "In June 1897, the British Royal Navy lines up its mightiest battleships at Spithead to celebrate Queen Victoria's Diamond Jubilee."
+     },
+     {
+      "t": "c",
+      "x": "Uninvited, inventor Charles Parsons dashes straight between the battleship rows in his razor-thin 31-metre steam-turbine yacht Turbinia — hitting 34 knots while navy patrol boats choke in her wake."
+     },
+     {
+      "t": "a",
+      "x": "He crashed the entire Royal Navy review just to prove turbines worked."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/turbinia-cavitation/p2_cavitation_prop.jpg",
+    "kind": "archive",
+    "beats": [
+     {
+      "t": "c",
+      "x": "Yet three years earlier, Turbinia had been a mystery failure: her turbine spun furiously, but the ship crawled at barely 19 knots."
+     },
+     {
+      "t": "c",
+      "x": "Parsons built a glass water tunnel and discovered cavitation. Spinning too fast dropped local water pressure below its vapor pressure, boiling cold seawater into hollow vapor bubbles right on the blade."
+     },
+     {
+      "t": "c",
+      "x": "When those bubbles slid into higher pressure and collapsed, microscopic shockwaves hammered pits straight into solid bronze — wasting power and eating the propeller alive."
+     }
+    ]
+   },
+   {
+    "img": "assets/art/story/turbinia-cavitation/p3_hab_pump.jpg",
+    "kind": "hab",
+    "beats": [
+     {
+      "t": "k",
+      "x": "Parsons beat cavitation by spreading the load across three shafts and nine wider propellers so local pressure never dipped below boiling."
+     },
+     {
+      "t": "a",
+      "x": "Same exact trap inside our cryogenic turbopump — if tank head pressure drops too low, liquid methane and LOX boil inside the impeller and starve the engine."
+     },
+     {
+      "t": "k",
+      "x": "Keep inlet pressure safely above vapor pressure, feed the inducer smoothly, and the beast drinks steady all the way to orbit."
+     }
+    ]
+   }
+  ]
  }
 };
